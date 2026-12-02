@@ -1,0 +1,68 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { referralCode } from "@/lib/session";
+import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
+import { createPendingOrder, OrderError } from "@/lib/orders";
+import { paymentsMode } from "@/lib/company";
+import { CHECKOUT_COUNTRIES } from "@/lib/vat";
+import { createStripeCheckout } from "@/lib/stripe-fulfill";
+
+const schema = z.object({
+  locale: z.enum(["nl", "en", "fr", "de"]),
+  email: z.string().email().max(200),
+  buyerName: z.string().trim().min(2).max(120),
+  countryCode: z.string().regex(/^[A-Za-z]{2}$/),
+  companyName: z.string().max(160).optional(),
+  vatNumber: z.string().max(24).optional(),
+  withdrawalConsent: z.literal(true),
+  lines: z
+    .array(
+      z.object({
+        slug: z.string().min(1).max(80),
+        fileLocale: z.enum(["nl", "en", "fr", "de"]),
+        qty: z.number().int().min(1).max(3),
+      }),
+    )
+    .min(1)
+    .max(12),
+});
+
+export async function POST(request: Request) {
+  try {
+    assertSameOrigin(request);
+    if (!allow(`checkout:${clientIp(request)}`, 15, 60_000)) {
+      return NextResponse.json({ error: "rate" }, { status: 429 });
+    }
+    const parsed = schema.safeParse(await request.json());
+    if (!parsed.success) return NextResponse.json({ error: "validation" }, { status: 400 });
+    const country = parsed.data.countryCode.toUpperCase();
+    if (!CHECKOUT_COUNTRIES.includes(country as (typeof CHECKOUT_COUNTRIES)[number])) {
+      return NextResponse.json({ error: "validation" }, { status: 400 });
+    }
+    const partnerCode = await referralCode();
+    const order = await createPendingOrder({
+      lines: parsed.data.lines,
+      email: parsed.data.email,
+      buyerName: parsed.data.buyerName,
+      countryCode: country,
+      companyName: parsed.data.companyName,
+      vatNumber: parsed.data.vatNumber,
+      shopLocale: parsed.data.locale,
+      partnerCode,
+    });
+    if (paymentsMode() === "stripe") {
+      const url = await createStripeCheckout(order.orderNumber, parsed.data.locale);
+      return NextResponse.json({ ...order, url });
+    }
+    return NextResponse.json(order);
+  } catch (error) {
+    if (error instanceof OrderError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+    if (error instanceof Error && error.message.includes("origin")) {
+      return NextResponse.json({ error: "origin" }, { status: 403 });
+    }
+    console.error(error);
+    return NextResponse.json({ error: "generic" }, { status: 500 });
+  }
+}

@@ -1,0 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// A city a game can be set in. Planned cities have no purchasable product.
+model Destination {
+  id           String                     @id @default(cuid())
+  slug         String                     @unique
+  countryCode  String
+  latitude     Float
+  longitude    Float
+  /// ready | planned
+  status       String
+  /// Seeded demonstration record, not a claim that the game is on sale.
+  isExample    Boolean                    @default(true)
+  products     Product[]
+  translations DestinationTranslation[]
+}
+
+model DestinationTranslation {
+  id            String      @id @default(cuid())
+  destinationId String
+  locale        String
+  name          String
+  tagline       String
+  summary       String
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+  @@unique([destinationId, locale])
+}
+
+/// A sellable download: a kids game, an adult game, or a bundle of both.
+model Product {
+  id                String               @id @default(cuid())
+  slug              String               @unique
+  sku               String               @unique
+  destinationId     String
+  /// bundle | kids | adult
+  kind              String
+  /// Belgian shelf price, VAT inclusive, euro cents.
+  priceGrossBeCents Int
+  stops             Int
+  distanceKm        Float
+  durationMin       Float
+  durationMax       Float
+  ageMin            Int
+  ageMax            Int?
+  playersMin        Int
+  playersMax        Int
+  shorterFromStop   Int?
+  shorterToStop     Int?
+  shorterDistanceKm Float?
+  routeFrom         String
+  routeTo           String
+  published         Boolean              @default(true)
+  isExample         Boolean              @default(true)
+  destination       Destination          @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  translations      ProductTranslation[]
+  files             ProductFile[]
+  orderItems        OrderItem[]
+}
+
+model ProductTranslation {
+  id        String  @id @default(cuid())
+  productId String
+  locale    String
+  name      String
+  subtitle  String
+  summary   String
+  detail    String
+  includes  Json
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, locale])
+}
+
+/// One downloadable artefact for a product in a play language.
+model ProductFile {
+  id          String  @id @default(cuid())
+  productId   String
+  locale      String
+  /// kids-a4 | kids-letter | adult-a4 | adult-letter | companions
+  role        String
+  filename    String
+  /// Path relative to the storage directory.
+  storagePath String
+  bytes       Int
+  product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, locale, role])
+}
+
+model Partner {
+  id            String       @id @default(cuid())
+  code          String       @unique
+  name          String
+  /// hotel | bnb | tourism | other
+  kind          String
+  city          String
+  countryCode   String
+  contactName   String
+  email         String       @unique
+  passwordHash  String?
+  /// pending | active | suspended
+  status        String
+  /// Commission in basis points of the net (ex-VAT) order amount.
+  commissionBps Int
+  isExample     Boolean      @default(false)
+  note          String       @default("")
+  createdAt     DateTime     @default(now())
+  orders        Order[]
+  commissions   Commission[]
+}
+
+model Order {
+  id                 String          @id @default(cuid())
+  number             String          @unique
+  email              String
+  buyerName          String
+  countryCode        String
+  companyName        String          @default("")
+  vatNumber          String          @default("")
+  /// standard | reverse_charge | non_eu
+  vatTreatment       String
+  vatRateBps         Int
+  netCents           Int
+  vatCents           Int
+  grossCents         Int
+  currency           String          @default("EUR")
+  /// pending | paid | cancelled
+  status             String
+  /// simulate | stripe
+  paymentMode        String
+  paymentNonceHash   String?
+  stripeSessionId    String?
+  withdrawalConsent  Boolean
+  partnerId          String?
+  locale             String
+  /// Simulated or Stripe-test checkouts are not revenue.
+  isTest             Boolean         @default(true)
+  createdAt          DateTime        @default(now())
+  paidAt             DateTime?
+  partner            Partner?        @relation(fields: [partnerId], references: [id])
+  items              OrderItem[]
+  grants             DownloadGrant[]
+  commissions        Commission[]
+
+  @@index([email])
+}
+
+model OrderItem {
+  id         String  @id @default(cuid())
+  orderId    String
+  productId  String
+  /// Language of the files, which can differ from the shop UI language.
+  locale     String
+  name       String
+  quantity   Int
+  netCents   Int
+  vatCents   Int
+  grossCents Int
+  order      Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product    Product @relation(fields: [productId], references: [id])
+}
+
+model DownloadGrant {
+  id           String   @id @default(cuid())
+  orderId      String
+  tokenHash    String   @unique
+  /// AES-GCM sealed raw token, so a verified buyer can be shown the link again.
+  sealedToken  String
+  expiresAt    DateTime
+  downloads    Int      @default(0)
+  maxDownloads Int      @default(30)
+  createdAt    DateTime @default(now())
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Commission {
+  id          String   @id @default(cuid())
+  partnerId   String
+  orderId     String
+  basisCents  Int
+  amountCents Int
+  currency    String   @default("EUR")
+  /// accrued | void
+  status      String
+  createdAt   DateTime @default(now())
+  partner     Partner  @relation(fields: [partnerId], references: [id])
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Sequence {
+  id    String @id
+  value Int
+}

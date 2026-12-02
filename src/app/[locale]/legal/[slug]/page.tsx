@@ -1,0 +1,30 @@
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { legalDocument } from "@/content/legal";
+import { company } from "@/lib/company";
+
+export default async function LegalPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const doc = legalDocument(slug, locale);
+  if (!doc) notFound();
+  const seller = company();
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12">
+      <h1 className="font-serif text-5xl tracking-tight">{doc.title}</h1>
+      <p className="mt-4 text-sm text-ink/60">
+        {seller.legalName} · {seller.address}
+        {seller.email ? ` · ${seller.email}` : ""}
+      </p>
+      <div className="mt-8 space-y-4 text-sm leading-7 text-ink/80">
+        {doc.paragraphs.map((paragraph) => (
+          <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  );
+}

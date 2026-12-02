@@ -1,0 +1,155 @@
+import { prisma } from "./db";
+import { formatKm } from "./money";
+import { localeTag } from "./locales";
+
+export function asList(value: unknown): string[] {
+  if (Array.isArray(value) && value.every((item) => typeof item === "string")) return value;
+  return [];
+}
+
+export function pickLocale<T extends { locale: string }>(rows: T[], locale: string): T {
+  const found = rows.find((row) => row.locale === locale) ?? rows.find((row) => row.locale === "en");
+  if (!found) throw new Error("Missing translation.");
+  return found;
+}
+
+const productInclude = {
+  translations: true,
+  files: true,
+  destination: { include: { translations: true } },
+} as const;
+
+export async function getDestinations(locale: string) {
+  const rows = await prisma.destination.findMany({
+    include: { translations: true, products: { where: { published: true } } },
+    orderBy: { slug: "asc" },
+  });
+  return rows
+    .map((row) => {
+      const copy = pickLocale(row.translations, locale);
+      return {
+        slug: row.slug,
+        countryCode: row.countryCode,
+        status: row.status,
+        isExample: row.isExample,
+        productCount: row.products.length,
+        name: copy.name,
+        tagline: copy.tagline,
+        summary: copy.summary,
+      };
+    })
+    .sort((a, b) => Number(a.status === "planned") - Number(b.status === "planned"));
+}
+
+export async function getDestination(slug: string, locale: string) {
+  const row = await prisma.destination.findUnique({
+    where: { slug },
+    include: { translations: true },
+  });
+  if (!row) return null;
+  const copy = pickLocale(row.translations, locale);
+  return {
+    slug: row.slug,
+    countryCode: row.countryCode,
+    status: row.status,
+    isExample: row.isExample,
+    name: copy.name,
+    tagline: copy.tagline,
+    summary: copy.summary,
+  };
+}
+
+function presentProduct(
+  row: {
+    slug: string;
+    sku: string;
+    kind: string;
+    priceGrossBeCents: number;
+    stops: number;
+    distanceKm: number;
+    durationMin: number;
+    durationMax: number;
+    ageMin: number;
+    ageMax: number | null;
+    playersMin: number;
+    playersMax: number;
+    shorterFromStop: number | null;
+    shorterToStop: number | null;
+    shorterDistanceKm: number | null;
+    routeFrom: string;
+    routeTo: string;
+    isExample: boolean;
+    translations: { locale: string; name: string; subtitle: string; summary: string; detail: string; includes: unknown }[];
+    destination: { slug: string; countryCode: string; translations: { locale: string; name: string }[] };
+    files?: { id: string; locale: string; role: string; filename: string; bytes: number }[];
+  },
+  locale: string,
+) {
+  const copy = pickLocale(row.translations, locale);
+  const city = pickLocale(row.destination.translations, locale);
+  return {
+    slug: row.slug,
+    sku: row.sku,
+    kind: row.kind,
+    priceGrossBeCents: row.priceGrossBeCents,
+    stops: row.stops,
+    distanceKm: row.distanceKm,
+    durationMin: row.durationMin,
+    durationMax: row.durationMax,
+    ageMin: row.ageMin,
+    ageMax: row.ageMax,
+    playersMin: row.playersMin,
+    playersMax: row.playersMax,
+    shorterFromStop: row.shorterFromStop,
+    shorterToStop: row.shorterToStop,
+    shorterDistanceKm: row.shorterDistanceKm,
+    routeFrom: row.routeFrom,
+    routeTo: row.routeTo,
+    isExample: row.isExample,
+    name: copy.name,
+    subtitle: copy.subtitle,
+    summary: copy.summary,
+    detail: copy.detail,
+    includes: asList(copy.includes),
+    destinationSlug: row.destination.slug,
+    destinationName: city.name,
+    countryCode: row.destination.countryCode,
+    files: (row.files ?? []).map((file) => ({
+      id: file.id,
+      locale: file.locale,
+      role: file.role,
+      filename: file.filename,
+      bytes: file.bytes,
+    })),
+  };
+}
+
+export async function listProducts(locale: string) {
+  const rows = await prisma.product.findMany({
+    where: { published: true },
+    include: productInclude,
+  });
+  const order = { bundle: 0, kids: 1, adult: 2 } as Record<string, number>;
+  return rows
+    .map((row) => presentProduct(row, locale))
+    .sort((a, b) => a.destinationName.localeCompare(b.destinationName, locale) || (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
+}
+
+export async function getProduct(slug: string, locale: string) {
+  const row = await prisma.product.findUnique({
+    where: { slug },
+    include: productInclude,
+  });
+  if (!row || !row.published) return null;
+  return presentProduct(row, locale);
+}
+
+export function formatHours(min: number, max: number, locale: string): string {
+  const fmt = new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: 1 });
+  if (min === max) return fmt.format(min);
+  return `${fmt.format(min)}–${fmt.format(max)}`;
+}
+
+export function distanceLabel(km: number, locale: string): string {
+  return formatKm(km, locale);
+}

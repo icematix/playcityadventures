@@ -1,0 +1,24 @@
+import createMiddleware from "next-intl/middleware";
+import { NextRequest } from "next/server";
+import { routing } from "./i18n/routing";
+
+const handleI18n = createMiddleware(routing);
+
+export default function middleware(request: NextRequest) {
+  const response = handleI18n(request);
+  const ref = request.nextUrl.searchParams.get("ref");
+  if (ref && /^[A-Za-z0-9-]{3,24}$/.test(ref)) {
+    response.cookies.set("ca_ref", ref.toUpperCase(), {
+      maxAge: 60 * 60 * 24 * 30,
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+    });
+  }
+  return response;
+}
+
+export const config = {
+  matcher: ["/((?!api|_next|.*\\..*).*)"],
+};
