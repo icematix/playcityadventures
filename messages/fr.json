@@ -297,12 +297,12 @@
         "text": "La commission de base est de 30 % du montant hors TVA. Les paiements test sont affichés à part et ne sont pas payables."
       },
       "three": {
-        "title": "D’abord une approbation",
-        "text": "Une demande reste en attente. Il n’y a un mot de passe qu’après l’activation par le vendeur."
+        "title": "En ligne tout de suite",
+        "text": "Vous recevez tout de suite une page hôte, un QR et les fichiers numériques. La commission n’est versée qu’après confirmation d’un mois."
       }
     },
     "applyTitle": "Demander",
-    "applyLead": "Ceci crée une vraie demande sur cette installation, avec le statut en attente. Aucun chiffre d’affaires n’est inventé.",
+    "applyLead": "La page hôte est active dès l’envoi. Pas d’approbation manuelle. Aucun argent n’est viré.",
     "venue": "Nom de l’établissement",
     "kind": "Type",
     "kindHotel": "Hôtel",
@@ -316,7 +316,7 @@
     "message": "Message",
     "send": "Envoyer la demande",
     "sending": "En cours…",
-    "sent": "Demande reçue. Votre code, pas encore actif : {code}",
+    "sent": "Vous êtes en ligne. Code : {code}",
     "applyError": "La demande n’est pas passée. Utilisez un autre e-mail s’il existe déjà.",
     "loginTitle": "Portail partenaire",
     "loginLead": "Partenaires actifs seulement. Le partenaire d’exemple n’a pas encore de commission.",
@@ -342,44 +342,40 @@
     "exampleBadge": "Exemple",
     "start": "Commencer l’aventure",
     "properties": "Hébergements",
-    "kit": "Carte de chambre (PDF)",
+    "kit": "Kit numérique",
     "dateFrom": "Du",
     "dateTo": "Au",
     "applyFilter": "Filtrer",
     "csvLedger": "CSV du grand livre",
     "csvStatement": "CSV du relevé",
     "placements": "Emplacements",
-    "placementLead": "Un scan sur une carte de chambre compte à part d’une affiche dans le hall. Les visites test sont incluses. Les paiements test ne sont pas du chiffre d’affaires.",
+    "placementLead": "Chaque canal numérique est compté à part. Les visites test sont incluses. Les paiements test ne sont pas du chiffre d’affaires.",
     "place": "Lieu",
     "visits": "Visites",
     "purchases": "Achats",
-    "kitTitle": "Kit d’impression",
-    "kitLead": "Chaque pièce a son propre QR, dans la langue de cette page. Exemple, en attendant le vrai logo.",
+    "kitTitle": "Kit numérique",
+    "kitLead": "Uniquement en ligne : la page hôte, un QR pour les canaux numériques, un widget, un bandeau e-mail et le texte avant l’arrivée. Rien n’est imprimé.",
     "widget": "Widget de site (HTML)",
     "settled": "réglé",
     "placeName": {
-      "reception": "Réception",
-      "room": "Chambre",
-      "breakfast": "Petit-déjeuner",
-      "lobby": "Hall",
-      "welcome-guide": "Guide d’accueil",
+      "website": "Site et QR",
+      "welcome-guide": "Guide d’accueil en ligne",
       "confirmation": "E-mail de confirmation",
-      "pre-arrival": "E-mail avant l’arrivée",
-      "television": "Télévision",
-      "booklet": "Livret d’accueil"
+      "pre-arrival": "E-mail avant l’arrivée"
     },
     "kitPiece": {
-      "a6-room": "Carte de chambre A6",
-      "a5-reception": "Affiche réception A5",
-      "a4-poster": "Affiche A4",
-      "table-card": "Chevalet de table",
-      "window-sticker": "Sticker vitrine",
-      "welcome-banner": "Bandeau guide d’accueil",
+      "welcome-banner": "Bandeau d’accueil en ligne",
       "email-banner": "Bandeau e-mail",
-      "guest-text": "Message aux hôtes",
-      "staff-sheet": "Notes de réception"
+      "guest-text": "Texte avant l’arrivée",
+      "widget": "Widget de site"
     },
-    "statusActive": "Actif"
+    "statusActive": "Actif",
+    "guestLink": "Page hôte",
+    "qrImage": "Code QR (PNG)",
+    "noLocalGames": "Aucune aventure n’est en ligne pour cette ville. La page et le lien fonctionnent quand même.",
+    "savePassword": "Conservez ce mot de passe. Il ne sera plus affiché. Les virements ne sont jamais automatiques.",
+    "pointTitle": "En ligne tout de suite",
+    "pointText": "Vous recevez tout de suite une page hôte, un QR et les fichiers numériques. La commission n’est versée qu’après confirmation d’un mois."
   },
   "admin": {
     "title": "Administration",

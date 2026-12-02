@@ -160,7 +160,15 @@ export default async function PartnerDashboard({
           {partner.properties.map((property) => (
             <div key={property.id} className="mt-4 rounded-2xl border border-line p-4">
               <p className="font-medium">{property.name}{property.isExample ? ` · ${t("exampleBadge")}` : ""}</p>
+              <p className="mt-1 break-all text-sm text-ink/70">
+                {t("guestLink")}: /{uiLocale}/p/{property.slug}
+              </p>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                <li>
+                  <a className="text-sm underline decoration-brass underline-offset-4" href={`/api/properties/${property.publicId}/qr?format=png&place=website&locale=${uiLocale}`}>
+                    {t("qrImage")}
+                  </a>
+                </li>
                 {KIT_PIECES.map((piece) => (
                   <li key={piece}>
                     <a className="text-sm underline decoration-brass underline-offset-4" href={`/api/properties/${property.publicId}/kit?piece=${piece}&locale=${uiLocale}`}>
@@ -168,11 +176,6 @@ export default async function PartnerDashboard({
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a className="text-sm underline decoration-brass underline-offset-4" href={`/api/properties/${property.publicId}/kit?piece=guest-text&format=widget&locale=${uiLocale}`}>
-                    {t("widget")}
-                  </a>
-                </li>
               </ul>
             </div>
           ))}

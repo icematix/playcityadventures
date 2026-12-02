@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { sendPartnerApplicationNotice } from "@/lib/mail";
+import { sendPartnerWelcome } from "@/lib/mail";
 import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
-import { randomToken } from "@/lib/secrets";
+import { hashPassword, randomToken } from "@/lib/secrets";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -15,6 +15,24 @@ const schema = z.object({
   note: z.string().max(1000).optional(),
 });
 
+function slugify(value: string): string {
+  const slug = value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 48);
+  return slug || "stay";
+}
+
+const welcome = (name: string, city: string) => ({
+  nl: `Welkom bij ${name}. Je gastheer in ${city} heeft een digitale City Adventure klaargezet. Er wordt niets geprint.`,
+  en: `Welcome to ${name}. Your host in ${city} has a digital City Adventure ready. Nothing is printed.`,
+  fr: `Bienvenue à ${name}. Votre hôte à ${city} a préparé une City Adventure numérique. Rien n’est imprimé.`,
+  de: `Willkommen bei ${name}. Euer Gastgeber in ${city} hat ein digitales City Adventure bereit. Es wird nichts gedruckt.`,
+});
+
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
@@ -23,28 +41,66 @@ export async function POST(request: Request) {
     }
     const parsed = schema.safeParse(await request.json());
     if (!parsed.success) return NextResponse.json({ error: "validation" }, { status: 400 });
+
+    const destinations = await prisma.destination.findMany({
+      where: { status: "ready" },
+      include: { translations: true },
+    });
+    const city = parsed.data.city.trim();
+    const match = destinations.find((destination) =>
+      destination.translations.some((item) => item.name.toLowerCase() === city.toLowerCase()),
+    );
+
+    let slug = slugify(parsed.data.name);
+    const taken = await prisma.property.findUnique({ where: { slug } });
+    if (taken) slug = `${slug}-${randomToken(3).replace(/[^a-z0-9]/gi, "x").slice(0, 4).toLowerCase()}`;
+
+    const password = `stay-${randomToken(9)}`;
     const code = `STAY-${randomToken(4).replace(/[^A-Za-z0-9]/g, "X").slice(0, 4).toUpperCase()}`;
     const partner = await prisma.partner.create({
       data: {
         code,
-        name: parsed.data.name,
+        name: parsed.data.name.trim(),
         kind: parsed.data.kind,
-        city: parsed.data.city,
+        city,
         countryCode: parsed.data.countryCode.toUpperCase(),
-        contactName: parsed.data.contactName,
+        contactName: parsed.data.contactName.trim(),
         email: parsed.data.email.toLowerCase(),
-        status: "pending",
+        passwordHash: hashPassword(password),
+        status: "active",
         commissionBps: 3000,
         isExample: false,
         note: parsed.data.note?.trim() || "",
+        properties: {
+          create: {
+            publicId: `prp_${randomToken(8).replace(/[^a-z0-9]/gi, "a").slice(0, 10).toLowerCase()}`,
+            slug,
+            name: parsed.data.name.trim(),
+            city,
+            countryCode: parsed.data.countryCode.toUpperCase(),
+            destinationSlug: match?.slug ?? "",
+            isExample: false,
+            welcome: welcome(parsed.data.name.trim(), city),
+          },
+        },
       },
+      include: { properties: true },
     });
-    await sendPartnerApplicationNotice({
+
+    await sendPartnerWelcome({
+      to: partner.email,
       venue: partner.name,
-      email: partner.email,
       code: partner.code,
+      password,
+      slug,
+    }).catch(() => undefined);
+
+    return NextResponse.json({
+      code: partner.code,
+      password,
+      slug,
+      active: true,
     });
-    return NextResponse.json({ code: partner.code });
   } catch (error) {
     if (typeof error === "object" && error && "code" in error && error.code === "P2002") {
       return NextResponse.json({ error: "exists" }, { status: 409 });

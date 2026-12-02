@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 4317",
     "lint": "eslint",
-    "test": "tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts",
+    "test": "tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts src/lib/kit-digital.test.ts",
     "db:setup": "prisma db push && tsx prisma/seed.ts"
   },
   "prisma": {

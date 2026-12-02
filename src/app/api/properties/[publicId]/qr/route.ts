@@ -14,7 +14,7 @@ export async function GET(
   const property = await prisma.property.findUnique({ where: { publicId } });
   if (!property) return NextResponse.json({ error: "not_found" }, { status: 404 });
   const url = new URL(request.url);
-  const place = url.searchParams.get("place") ?? "reception";
+  const place = url.searchParams.get("place") ?? "website";
   const locale = url.searchParams.get("locale") ?? "en";
   if (!isPlacement(place)) return NextResponse.json({ error: "validation" }, { status: 400 });
   const target = `${siteUrl()}/${locale}/go/${property.publicId}?place=${place}`;

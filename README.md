@@ -67,7 +67,7 @@ Accounts you need: Stripe (Belgium, cards, webhooks), Resend or another mailer, 
 - Explicit consent that delivery starts immediately and the 14-day withdrawal right ends
 - Stripe Checkout when configured, including amount check on the webhook and on the success page
 - Download grants: hashed token, 7 days, 30 downloads, path confined to `storage/`
-- Partner application, approval with a one-time password, 30% of net, referral sessions, guest page `/p/maison-demo`, a print kit in four languages, placement counts, manual monthly settlement, and CSV exports. Test accruals stay out of the payable balance. Automatic payouts stay off.
+- Partner application, approval is automatic, 30% of net, a digital-only kit (guest page, QR, widget, email and welcome banners), placement counts, manual monthly settlement, and CSV exports. Test accruals stay out of the payable balance. Automatic payouts stay off.
 - Draft terms, privacy, cookies and partner terms in four languages
 - Admin readiness list that reports whether secrets are set, never their values
 

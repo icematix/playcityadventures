@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -9,8 +9,9 @@ import { Label } from "./ui/label";
 
 export function PartnerApplyForm() {
   const t = useTranslations("partners");
+  const locale = useLocale();
   const [pending, setPending] = useState(false);
-  const [done, setDone] = useState("");
+  const [done, setDone] = useState<{ code: string; password: string; slug: string } | null>(null);
   const [error, setError] = useState("");
 
   return (
@@ -32,7 +33,7 @@ export function PartnerApplyForm() {
           setError(t("applyError"));
           return;
         }
-        setDone(body.code);
+        setDone({ code: body.code, password: body.password, slug: body.slug });
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
@@ -56,7 +57,18 @@ export function PartnerApplyForm() {
         <textarea id="note" name="note" rows={4} className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-sm" maxLength={1000} />
       </div>
       {error ? <p className="text-sm text-stamp">{error}</p> : null}
-      {done ? <p className="text-sm">{t("sent", { code: done })}</p> : null}
+      {done ? (
+        <div className="rounded-2xl bg-sea/10 px-3 py-3 text-sm leading-6">
+          <p>{t("sent", { code: done.code })}</p>
+          <p className="mt-2">
+            {t("password")}: <span className="font-medium">{done.password}</span>
+          </p>
+          <p>
+            {t("guestLink")}: /{locale}/p/{done.slug}
+          </p>
+          <p className="text-ink/70">{t("savePassword")}</p>
+        </div>
+      ) : null}
       <Button type="submit" disabled={pending || Boolean(done)}>
         {pending ? t("sending") : t("send")}
       </Button>

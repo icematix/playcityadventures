@@ -297,12 +297,12 @@
         "text": "The base commission is 30% of the amount excluding VAT. Test payments are shown separately and are not payable."
       },
       "three": {
-        "title": "Approval first",
-        "text": "An application stays pending. There is a password only after the seller activates the partner."
+        "title": "Live immediately",
+        "text": "You get a guest page, a QR code and the digital files at once. Commission is paid only after an admin confirms a month."
       }
     },
     "applyTitle": "Apply",
-    "applyLead": "This creates a real application on this installation, with status pending. No revenue is invented.",
+    "applyLead": "The guest page is active as soon as you submit. There is no manual approval. No money is transferred.",
     "venue": "Property name",
     "kind": "Kind",
     "kindHotel": "Hotel",
@@ -316,7 +316,7 @@
     "message": "Message",
     "send": "Send application",
     "sending": "Working…",
-    "sent": "Application received. Your code, not active yet: {code}",
+    "sent": "You are live. Code: {code}",
     "applyError": "The application did not go through. Use another email if this one already exists.",
     "loginTitle": "Partner portal",
     "loginLead": "Active partners only. The example partner has no commission yet.",
@@ -342,44 +342,40 @@
     "exampleBadge": "Example",
     "start": "Start your adventure",
     "properties": "Properties",
-    "kit": "Room card (PDF)",
+    "kit": "Digital kit",
     "dateFrom": "From",
     "dateTo": "To",
     "applyFilter": "Filter",
     "csvLedger": "Ledger CSV",
     "csvStatement": "Statement CSV",
     "placements": "Placements",
-    "placementLead": "A scan on a room card is counted apart from a poster in the lobby. Test visits are included. Test payments are not revenue.",
+    "placementLead": "Each digital channel is counted on its own. Test visits are included. Test payments are not revenue.",
     "place": "Place",
     "visits": "Visits",
     "purchases": "Purchases",
-    "kitTitle": "Print kit",
-    "kitLead": "Each piece has its own QR, in the language of this page. Example material until the real logo is in it.",
+    "kitTitle": "Digital kit",
+    "kitLead": "Online only: the guest page, a QR code for digital channels, a website widget, an email banner and the pre-arrival email text. Nothing is printed.",
     "widget": "Website widget (HTML)",
     "settled": "settled",
     "placeName": {
-      "reception": "Reception",
-      "room": "Room",
-      "breakfast": "Breakfast",
-      "lobby": "Lobby",
-      "welcome-guide": "Welcome guide",
+      "website": "Website and QR",
+      "welcome-guide": "Online welcome guide",
       "confirmation": "Confirmation email",
-      "pre-arrival": "Pre-arrival email",
-      "television": "Television",
-      "booklet": "Welcome booklet"
+      "pre-arrival": "Pre-arrival email"
     },
     "kitPiece": {
-      "a6-room": "Room card A6",
-      "a5-reception": "Reception poster A5",
-      "a4-poster": "Poster A4",
-      "table-card": "Table card",
-      "window-sticker": "Window sticker",
-      "welcome-banner": "Welcome-guide banner",
+      "welcome-banner": "Online welcome banner",
       "email-banner": "Email banner",
-      "guest-text": "Guest message",
-      "staff-sheet": "Reception notes"
+      "guest-text": "Pre-arrival email text",
+      "widget": "Website widget"
     },
-    "statusActive": "Active"
+    "statusActive": "Active",
+    "guestLink": "Guest page",
+    "qrImage": "QR code (PNG)",
+    "noLocalGames": "No adventure is online for this city yet. The page and the link still work.",
+    "savePassword": "Save this password. It is not shown again. Payouts are never automatic.",
+    "pointTitle": "Live immediately",
+    "pointText": "You get a guest page, a QR code and the digital files at once. Commission is paid only after an admin confirms a month."
   },
   "admin": {
     "title": "Admin",

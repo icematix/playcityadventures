@@ -23,24 +23,24 @@ export async function GET(
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   const url = new URL(request.url);
-  const piece = url.searchParams.get("piece") ?? "a6-room";
+  const piece = url.searchParams.get("piece") ?? "welcome-banner";
   const locale = isLocale(url.searchParams.get("locale") ?? "") ? (url.searchParams.get("locale") as Locale) : "en";
   if (!isKitPiece(piece)) return NextResponse.json({ error: "validation" }, { status: 400 });
   const place = PIECE_PLACEMENT[piece];
   const target = `${siteUrl()}/${locale}/go/${property.publicId}?place=${place}`;
   const filename = `${property.slug}-${piece}-${locale}`;
 
-  if (piece === "guest-text" && url.searchParams.get("format") === "widget") {
+  if (piece === "widget") {
     const html = widgetHtml({
       locale,
       propertyName: property.name,
       targetUrl: target,
-      qrUrl: `${siteUrl()}/api/properties/${property.publicId}/qr?format=png&place=${place}&locale=${locale}`,
+      qrUrl: `${siteUrl()}/api/properties/${property.publicId}/qr?format=png&place=website&locale=${locale}`,
     });
     return new NextResponse(html, {
       headers: {
         "Content-Type": "text/html; charset=utf-8",
-        "Content-Disposition": `attachment; filename="${filename}-widget.html"`,
+        "Content-Disposition": `attachment; filename="${filename}.html"`,
       },
     });
   }

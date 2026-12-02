@@ -17,17 +17,7 @@ export function destinationPath(countryCode: string, citySlug: string): string {
   return `/destinations/${countrySlug(countryCode)}/${citySlug}`;
 }
 
-export const PLACEMENTS = [
-  "reception",
-  "room",
-  "breakfast",
-  "lobby",
-  "welcome-guide",
-  "confirmation",
-  "pre-arrival",
-  "television",
-  "booklet",
-] as const;
+export const PLACEMENTS = ["website", "welcome-guide", "confirmation", "pre-arrival"] as const;
 
 export type Placement = (typeof PLACEMENTS)[number];
 

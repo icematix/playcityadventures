@@ -44,22 +44,26 @@ export default async function GuestPage({
       <p className="mt-3 text-xs uppercase tracking-[0.16em] text-sea">{property.city}</p>
       <h1 className="mt-2 font-serif text-5xl">{property.name}</h1>
       <p className="mt-4 text-lg leading-8">{welcome}</p>
-      <div className="mt-8 grid gap-3">
-        {adventures.map((product) => (
-          <div key={product.slug} className="flex flex-col gap-3 rounded-2xl border border-line bg-foam p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-serif text-2xl">{product.name}</h2>
-              <p className="text-sm text-ink/70">{product.subtitle}</p>
+      {adventures.length === 0 ? (
+        <p className="mt-8 text-sm text-ink/70">{t("noLocalGames")}</p>
+      ) : (
+        <div className="mt-8 grid gap-3">
+          {adventures.map((product) => (
+            <div key={product.slug} className="flex flex-col gap-3 rounded-2xl border border-line bg-foam p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="font-serif text-2xl">{product.name}</h2>
+                <p className="text-sm text-ink/70">{product.subtitle}</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="font-medium">{formatMoney(product.priceGrossBeCents, locale)}</span>
+                <Button asChild>
+                  <Link href={`/adventures/${product.slug}`}>{t("start")}</Link>
+                </Button>
+              </div>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="font-medium">{formatMoney(product.priceGrossBeCents, locale)}</span>
-              <Button asChild>
-                <Link href={`/adventures/${product.slug}`}>{t("start")}</Link>
-              </Button>
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

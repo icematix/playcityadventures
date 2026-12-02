@@ -297,12 +297,12 @@
         "text": "Die Basisprovision beträgt 30 % des Betrags ohne MwSt. Testzahlungen werden getrennt gezeigt und sind nicht auszahlbar."
       },
       "three": {
-        "title": "Erst freigeben",
-        "text": "Eine Anfrage bleibt pending. Ein Passwort gibt es erst, wenn der Verkäufer den Partner aktiviert."
+        "title": "Sofort online",
+        "text": "Du bekommst sofort eine Gästeseite, einen QR-Code und die digitalen Dateien. Provision wird erst ausgezahlt, wenn ein Monat bestätigt wird."
       }
     },
     "applyTitle": "Anfragen",
-    "applyLead": "Das legt eine echte Anfrage in dieser Installation an, mit Status pending. Es wird kein Umsatz erfunden.",
+    "applyLead": "Die Gästeseite ist sofort aktiv. Keine manuelle Freigabe. Es wird kein Geld überwiesen.",
     "venue": "Name des Betriebs",
     "kind": "Art",
     "kindHotel": "Hotel",
@@ -316,7 +316,7 @@
     "message": "Nachricht",
     "send": "Anfrage senden",
     "sending": "Bitte warten…",
-    "sent": "Anfrage erhalten. Dein Code, noch nicht aktiv: {code}",
+    "sent": "Du bist sofort online. Code: {code}",
     "applyError": "Die Anfrage ist nicht durchgegangen. Nimm eine andere E-Mail, wenn diese schon existiert.",
     "loginTitle": "Partnerportal",
     "loginLead": "Nur aktive Partner. Der Beispielpartner hat noch keine Provision.",
@@ -342,44 +342,40 @@
     "exampleBadge": "Beispiel",
     "start": "Abenteuer beginnen",
     "properties": "Unterkünfte",
-    "kit": "Zimmerkarte (PDF)",
+    "kit": "Digitales Paket",
     "dateFrom": "Von",
     "dateTo": "Bis",
     "applyFilter": "Filtern",
     "csvLedger": "CSV-Buch",
     "csvStatement": "CSV-Abrechnung",
     "placements": "Platzierungen",
-    "placementLead": "Ein Scan auf einer Zimmerkarte zählt getrennt von einem Plakat in der Lobby. Testbesuche sind dabei. Testzahlungen sind kein Umsatz.",
+    "placementLead": "Jeder digitale Kanal zählt für sich. Testbesuche sind dabei. Testzahlungen sind kein Umsatz.",
     "place": "Ort",
     "visits": "Besuche",
     "purchases": "Käufe",
-    "kitTitle": "Druckset",
-    "kitLead": "Jedes Stück hat einen eigenen QR-Code, in der Sprache dieser Seite. Beispiel, bis das echte Logo drin ist.",
+    "kitTitle": "Digital",
+    "kitLead": "Nur online: die Gästeseite, ein QR-Code für digitale Kanäle, ein Website-Widget, ein E-Mail-Banner und der Text vor der Anreise. Nichts wird gedruckt.",
     "widget": "Website-Widget (HTML)",
     "settled": "abgerechnet",
     "placeName": {
-      "reception": "Rezeption",
-      "room": "Zimmer",
-      "breakfast": "Frühstück",
-      "lobby": "Lobby",
-      "welcome-guide": "Willkommensguide",
+      "website": "Website und QR",
+      "welcome-guide": "Online-Willkommensguide",
       "confirmation": "Bestätigungsmail",
-      "pre-arrival": "Mail vor der Anreise",
-      "television": "Fernseher",
-      "booklet": "Willkommensheft"
+      "pre-arrival": "Mail vor der Anreise"
     },
     "kitPiece": {
-      "a6-room": "Zimmerkarte A6",
-      "a5-reception": "Rezeptionsplakat A5",
-      "a4-poster": "Plakat A4",
-      "table-card": "Tischkarte",
-      "window-sticker": "Fensterscheibe",
-      "welcome-banner": "Banner Willkommensguide",
+      "welcome-banner": "Online-Willkommensbanner",
       "email-banner": "E-Mail-Banner",
-      "guest-text": "Text für Gäste",
-      "staff-sheet": "Hinweise Rezeption"
+      "guest-text": "Text vor der Anreise",
+      "widget": "Website-Widget"
     },
-    "statusActive": "Aktiv"
+    "statusActive": "Aktiv",
+    "guestLink": "Gästeseite",
+    "qrImage": "QR-Code (PNG)",
+    "noLocalGames": "Für diese Stadt ist noch kein Abenteuer online. Seite und Link funktionieren trotzdem.",
+    "savePassword": "Bewahre dieses Passwort. Es wird nicht noch einmal gezeigt. Auszahlungen laufen nie automatisch.",
+    "pointTitle": "Sofort online",
+    "pointText": "Du bekommst sofort eine Gästeseite, einen QR-Code und die digitalen Dateien. Provision wird erst ausgezahlt, wenn ein Monat bestätigt wird."
   },
   "admin": {
     "title": "Verwaltung",

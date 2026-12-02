@@ -48,6 +48,42 @@ export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; r
   return { sent: true };
 }
 
+export async function sendPartnerWelcome(input: {
+  to: string;
+  venue: string;
+  code: string;
+  password: string;
+  slug: string;
+}): Promise<void> {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  if (!key || !from) return;
+  const link = `${siteUrl()}/en/p/${input.slug}`;
+  await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from,
+      to: [input.to],
+      subject: `City Adventures — ${input.venue}`,
+      text: [
+        `${input.venue} is live.`,
+        ``,
+        `Guest page: ${link}`,
+        `Partner login: ${input.to}`,
+        `Password: ${input.password}`,
+        `Code: ${input.code}`,
+        ``,
+        `Commission is 30% of the net amount. Payouts are manual and never automatic.`,
+        `Save this password. It is not shown again.`,
+      ].join("\n"),
+    }),
+  });
+}
+
 export async function sendPartnerApplicationNotice(input: {
   venue: string;
   email: string;

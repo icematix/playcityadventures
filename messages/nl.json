@@ -297,12 +297,12 @@
         "text": "De basiscommissie is 30% van het bedrag zonder btw. Testbetalingen worden apart getoond en zijn niet uitbetaalbaar."
       },
       "three": {
-        "title": "Eerst goedkeuren",
-        "text": "Een aanvraag blijft in afwachting. Er is pas een wachtwoord nadat de verkoper de partner activeert."
+        "title": "Meteen online",
+        "text": "Je krijgt meteen een gastpagina, een QR-code en de digitale bestanden. Commissie wordt pas uitbetaald als de beheerder een maand bevestigt."
       }
     },
     "applyTitle": "Aanvragen",
-    "applyLead": "Dit maakt een echte aanvraag in deze installatie, met status in afwachting. Er wordt geen omzet verzonnen.",
+    "applyLead": "Na het versturen is de gastpagina meteen actief. Er is geen handmatige goedkeuring. Er wordt geen geld overgemaakt.",
     "venue": "Naam van de zaak",
     "kind": "Soort",
     "kindHotel": "Hotel",
@@ -316,7 +316,7 @@
     "message": "Bericht",
     "send": "Aanvraag versturen",
     "sending": "Bezig…",
-    "sent": "Aanvraag ontvangen. Je code, nog niet actief: {code}",
+    "sent": "Je bent meteen online. Code: {code}",
     "applyError": "De aanvraag lukte niet. Gebruik een ander e-mailadres als dit al bestaat.",
     "loginTitle": "Partnerportaal",
     "loginLead": "Alleen actieve partners. De voorbeeldpartner heeft nog geen commissie.",
@@ -342,44 +342,40 @@
     "exampleBadge": "Voorbeeld",
     "start": "Begin het avontuur",
     "properties": "Verblijven",
-    "kit": "Kamerkaart (pdf)",
+    "kit": "Digitaal pakket",
     "dateFrom": "Van",
     "dateTo": "Tot",
     "applyFilter": "Filter",
     "csvLedger": "CSV grootboek",
     "csvStatement": "CSV afrekening",
     "placements": "Plaatsingen",
-    "placementLead": "Een scan op een kamerkaart telt apart van een poster in de lobby. Testbezoeken zitten hierbij. Testbetalingen zijn geen omzet.",
+    "placementLead": "Elk digitaal kanaal telt apart. Testbezoeken zitten hierbij. Testbetalingen zijn geen omzet.",
     "place": "Plaats",
     "visits": "Bezoeken",
     "purchases": "Aankopen",
-    "kitTitle": "Drukwerk",
-    "kitLead": "Elk stuk heeft een eigen QR, in de taal van deze pagina. Voorbeeld tot het echte logo erin staat.",
+    "kitTitle": "Digitaal",
+    "kitLead": "Alleen online: de gastpagina, een QR-code voor digitale kanalen, een websitewidget, een e-mailbanner en de tekst voor de mail vóór aankomst. Er is geen drukwerk.",
     "widget": "Websitewidget (HTML)",
     "settled": "afgerekend",
     "placeName": {
-      "reception": "Receptie",
-      "room": "Kamer",
-      "breakfast": "Ontbijt",
-      "lobby": "Lobby",
-      "welcome-guide": "Welkomstgids",
+      "website": "Website en QR",
+      "welcome-guide": "Online welkomstgids",
       "confirmation": "Bevestigingsmail",
-      "pre-arrival": "Mail voor aankomst",
-      "television": "Televisie",
-      "booklet": "Welkomstboekje"
+      "pre-arrival": "Mail vóór aankomst"
     },
     "kitPiece": {
-      "a6-room": "Kamerkaart A6",
-      "a5-reception": "Receptieposter A5",
-      "a4-poster": "Poster A4",
-      "table-card": "Tafelkaart",
-      "window-sticker": "Raamsticker",
-      "welcome-banner": "Banner welkomstgids",
+      "welcome-banner": "Online welkomstbanner",
       "email-banner": "E-mailbanner",
-      "guest-text": "Tekst voor gasten",
-      "staff-sheet": "Instructies receptie"
+      "guest-text": "Tekst voor de mail vóór aankomst",
+      "widget": "Websitewidget"
     },
-    "statusActive": "Actief"
+    "statusActive": "Actief",
+    "guestLink": "Gastpagina",
+    "qrImage": "QR-code (PNG)",
+    "noLocalGames": "Voor deze stad staat nog geen avontuur online. De pagina en de link werken wel.",
+    "savePassword": "Bewaar dit wachtwoord. Het wordt niet opnieuw getoond. Uitbetalingen gebeuren nooit automatisch.",
+    "pointTitle": "Meteen online",
+    "pointText": "Je krijgt meteen een gastpagina, een QR-code en de digitale bestanden. Commissie wordt pas uitbetaald als de beheerder een maand bevestigt."
   },
   "admin": {
     "title": "Beheer",
