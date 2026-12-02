@@ -53,3 +53,10 @@ export async function referralCode(): Promise<string | null> {
   if (!value || !/^[A-Z0-9-]{3,24}$/.test(value)) return null;
   return value;
 }
+
+export async function referralSessionId(): Promise<string | null> {
+  const jar = await cookies();
+  const value = jar.get("ca_sid")?.value;
+  if (!value || !/^c[a-z0-9]{8,}$/i.test(value)) return null;
+  return value;
+}

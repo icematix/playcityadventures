@@ -22,7 +22,14 @@
     "terms": "Verkaufsbedingungen",
     "privacy": "Datenschutz",
     "cookies": "Cookies",
-    "partnerTerms": "Partnerbedingungen"
+    "partnerTerms": "Partnerbedingungen",
+    "destinations": "Reiseziele",
+    "kids": "Kinder",
+    "adults": "Erwachsene",
+    "families": "Familien",
+    "indoor": "Drinnen",
+    "hosts": "Für Gastgeber",
+    "myAdventures": "Meine Abenteuer"
   },
   "footer": {
     "note": "Selbstgeführte Stadtspiele zum Drucken oder Öffnen auf dem Handy. Von SmartFormKit in Knokke-Heist.",
@@ -31,9 +38,9 @@
     "rights": "City Adventures · SmartFormKit · Knokke-Heist. Beispielshop, noch nicht live."
   },
   "home": {
-    "eyebrow": "Stadtspiele ohne Führung",
-    "title": "Die Stadt wird ein Fall.",
-    "lead": "Druckbare Schnitzeljagden für Kinder und Detektivrundgänge für Erwachsene. Ihr geht sie selbst: keine Führung, kein Ticket, keine App. Jeder Hinweis ist draußen.",
+    "eyebrow": "Jede Stadt hat ein Geheimnis",
+    "title": "Besuch eine Stadt nicht nur. Entdecke ihre Geheimnisse.",
+    "lead": "Außergewöhnliche selbstgeführte Abenteuer für neugierige Kinder, Familien und Erwachsene.",
     "ctaAdventures": "Abenteuer ansehen",
     "ctaPartners": "Für Hotels und B&Bs",
     "case": "Ermittlungsakte",
@@ -42,23 +49,81 @@
     "hours": "Std.",
     "inclBe": "inkl. MwSt. in Belgien",
     "facts": {
-      "one": { "kicker": "Draußen", "title": "Kein Museum, kein Ticket", "text": "Jeder Hinweis ist kostenlos vom öffentlichen Raum aus zu sehen. Eine Sperrung hat einen Plan B." },
-      "two": { "kicker": "Papier oder Handy", "title": "Drucken ist freiwillig", "text": "A4 und US Letter, in Farbe und druckerfreundlich, plus Handy-Ausgabe und die Lösungen." },
-      "three": { "kicker": "Ehrlich geprüft", "title": "Aus der Ferne geprüft", "text": "Strecken, Übergänge und Öffnungszeiten werden mit Karten und datierten Fotos geprüft. Ein Spiel heißt erst dann vor Ort gelaufen, wenn das wirklich geschehen ist." }
+      "one": {
+        "kicker": "Draußen",
+        "title": "Kein Museum, kein Ticket",
+        "text": "Jeder Hinweis ist kostenlos vom öffentlichen Raum aus zu sehen. Eine Sperrung hat einen Plan B."
+      },
+      "two": {
+        "kicker": "Papier oder Handy",
+        "title": "Drucken ist freiwillig",
+        "text": "A4 und US Letter, in Farbe und druckerfreundlich, plus Handy-Ausgabe und die Lösungen."
+      },
+      "three": {
+        "kicker": "Ehrlich geprüft",
+        "title": "Aus der Ferne geprüft",
+        "text": "Strecken, Übergänge und Öffnungszeiten werden mit Karten und datierten Fotos geprüft. Ein Spiel heißt erst dann vor Ort gelaufen, wenn das wirklich geschehen ist."
+      }
     },
     "cities": "Städte",
     "all": "Alle Abenteuer",
     "planned": "Noch kein Spiel",
     "day": "Ein Spieltag",
     "steps": {
-      "1": { "title": "Wählt die Sprache des Spiels", "text": "Niederländisch, Englisch, Französisch oder Deutsch. Das ist die Sprache der PDFs, unabhängig von der Sprache dieser Website." },
-      "2": { "title": "Drucken oder die Handy-Ausgabe öffnen", "text": "Nehmt einen Stift für die Akte mit. Kinder bleiben bei einem Erwachsenen." },
-      "3": { "title": "Von Station zu Station gehen", "text": "Ihr sucht ein echtes Detail draußen. Eine falsche Antwort führt zu einer Sackgassenkarte, danach schaut ihr noch einmal." },
-      "4": { "title": "Ein Haushalt, eine Lizenz", "text": "Die Dateien sind für den privaten Gebrauch einer Gruppe. Eine Unterkunft, die sie Gästen anbieten will, nutzt einen Partnercode." }
+      "1": {
+        "title": "Wählt die Sprache des Spiels",
+        "text": "Niederländisch, Englisch, Französisch oder Deutsch. Das ist die Sprache der PDFs, unabhängig von der Sprache dieser Website."
+      },
+      "2": {
+        "title": "Drucken oder die Handy-Ausgabe öffnen",
+        "text": "Nehmt einen Stift für die Akte mit. Kinder bleiben bei einem Erwachsenen."
+      },
+      "3": {
+        "title": "Von Station zu Station gehen",
+        "text": "Ihr sucht ein echtes Detail draußen. Eine falsche Antwort führt zu einer Sackgassenkarte, danach schaut ihr noch einmal."
+      },
+      "4": {
+        "title": "Ein Haushalt, eine Lizenz",
+        "text": "Die Dateien sind für den privaten Gebrauch einer Gruppe. Eine Unterkunft, die sie Gästen anbieten will, nutzt einen Partnercode."
+      }
     },
     "hotelKicker": "Hospitality",
-    "hotelTitle": "Legt ein Spiel ins Zimmer, kein Faltblatt mit zehn Logos.",
-    "hotelText": "Hotels und B&Bs bekommen einen eigenen Link. Eine bezahlte Bestellung über diesen Link bringt Provision auf den Betrag ohne MwSt. In diesem Beispiel steht der Zähler auf null."
+    "hotelTitle": "Mach aus jedem Aufenthalt ein Abenteuer.",
+    "hotelText": "Biete deinen Gästen ein lokales Abenteuer und verdiene Provision auf jeden berechtigten Kauf. Beispielzahlen werden nicht erfunden: ein neuer Partner startet bei null.",
+    "searchLabel": "Wohin geht die Reise?",
+    "searchPlaceholder": "Stadt oder Land",
+    "currencyNote": "Andere Währungen sind eine illustrative Umrechnung, kein Marktkurs. Du zahlst in Euro.",
+    "popular": "Reiseziele",
+    "forKids": "Für Kinder",
+    "forAdults": "Für Erwachsene",
+    "forFamilies": "Für Familien",
+    "whyTitle": "Warum City Adventures",
+    "faqTitle": "Fragen",
+    "benefit": {
+      "group": "Ein Preis pro Gruppe",
+      "instant": "Sofortiger Zugang",
+      "noApp": "Keine App nötig",
+      "pace": "Im eigenen Tempo",
+      "offline": "Offline nach dem Download"
+    },
+    "faq": {
+      "1": {
+        "q": "Ist das eine App?",
+        "a": "Nein. Du lädst ein Abenteuer herunter, zum Drucken oder Öffnen auf dem Handy. Zum Kaufen brauchst du kein Konto."
+      },
+      "2": {
+        "q": "Für wen gilt die Lizenz?",
+        "a": "Ein Kauf gilt für einen Haushalt oder eine Gruppe, die gemeinsam geht."
+      },
+      "3": {
+        "q": "Sind die Spiele vor Ort gelaufen?",
+        "a": "Noch nicht. Routen werden aus der Ferne geprüft. Die Produktseite sagt das, bis es einen Feldtest gibt."
+      },
+      "4": {
+        "q": "Was lade ich in diesem Beispiel herunter?",
+        "a": "Ein einseitiges Blatt, klar als Beispiel markiert. Nicht das spielbare Spiel."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Katalog",
@@ -71,12 +136,18 @@
     "adult": "Erwachsene",
     "emptyTitle": "Nichts in dieser Auswahl",
     "empty": "Wählt eine andere Stadt oder eine andere Spielart.",
-    "count": "{count} Abenteuer"
+    "count": "{count} Abenteuer",
+    "destinations": "Reiseziele",
+    "directoryLead": "Nur Städte mit einem Abenteuer in diesem Katalog. Leere Zielseiten veröffentlichen wir nicht.",
+    "collections": "Kollektionen",
+    "collectionsLead": "Gruppen von Abenteuern, die es schon gibt. Eine Stadt kann mehr als zwei haben.",
+    "indoorTitle": "Indoor-Abenteuer",
+    "indoorEmpty": "Es ist noch kein Indoor-Abenteuer veröffentlicht. Diese Seite ist absichtlich leer und wird nicht indexiert."
   },
   "product": {
     "fileLanguage": "Sprache der Dateien",
     "fileNote": "Ihr bekommt die PDFs in dieser Sprache. Die Sprache des Shops ändert sich dadurch nicht.",
-    "add": "In den Korb",
+    "add": "Abenteuer beginnen",
     "inCart": "Hinzugefügt.",
     "viewCart": "Zum Korb",
     "stops": "Stationen",
@@ -179,11 +250,26 @@
     "title": "So funktioniert ein City Adventure",
     "lead": "Ihr braucht keine App. Die Straße ist das Spielbrett, die Akte die Anleitung.",
     "steps": {
-      "1": { "title": "Wer mitgeht", "text": "Kinderspiele sind für 6 bis 12 Jahre, immer mit einem Erwachsenen. Für jüngere Kinder gibt es eine kürzere Route. Detektivrundgänge sind ab 16, für 1 bis 6 Spieler." },
-      "2": { "title": "Das richtige Papier", "text": "A4 oder US Letter, Farbe oder druckerfreundlich. Oder nur die Handy-Ausgabe." },
-      "3": { "title": "Der Station folgen, nicht einem QR-Code", "text": "Die Wegbeschreibung und eine Minikarte bringen euch hin. Ihr sucht das Detail in der echten Straße." },
-      "4": { "title": "Die Antwort prüfen", "text": "Eine richtige Antwort öffnet die nächste Karte. Eine falsche Antwort ist eine Sackgasse. Hinweise stehen in einem eigenen Heft, damit sie die Lösung nicht sofort verraten." },
-      "5": { "title": "Einen halben Tag einplanen", "text": "Die Kinderrunden dauern 2 bis 3 Stunden, die Detektivrundgänge etwa 3 bis 3,5 Stunden, Pausen inklusive. Nehmt Wasser und gute Schuhe mit." }
+      "1": {
+        "title": "Wer mitgeht",
+        "text": "Kinderspiele sind für 6 bis 12 Jahre, immer mit einem Erwachsenen. Für jüngere Kinder gibt es eine kürzere Route. Detektivrundgänge sind ab 16, für 1 bis 6 Spieler."
+      },
+      "2": {
+        "title": "Das richtige Papier",
+        "text": "A4 oder US Letter, Farbe oder druckerfreundlich. Oder nur die Handy-Ausgabe."
+      },
+      "3": {
+        "title": "Der Station folgen, nicht einem QR-Code",
+        "text": "Die Wegbeschreibung und eine Minikarte bringen euch hin. Ihr sucht das Detail in der echten Straße."
+      },
+      "4": {
+        "title": "Die Antwort prüfen",
+        "text": "Eine richtige Antwort öffnet die nächste Karte. Eine falsche Antwort ist eine Sackgasse. Hinweise stehen in einem eigenen Heft, damit sie die Lösung nicht sofort verraten."
+      },
+      "5": {
+        "title": "Einen halben Tag einplanen",
+        "text": "Die Kinderrunden dauern 2 bis 3 Stunden, die Detektivrundgänge etwa 3 bis 3,5 Stunden, Pausen inklusive. Nehmt Wasser und gute Schuhe mit."
+      }
     },
     "cta": "Eine Stadt wählen"
   },
@@ -199,12 +285,21 @@
   },
   "partners": {
     "eyebrow": "Für Unterkünfte",
-    "title": "Ein Spiel im Zimmer ist ein Grund, in die Stadt zu gehen.",
-    "lead": "Hotels, B&Bs und Tourismusstellen können Gästen einen eigenen Link geben. Eine bezahlte Bestellung über diesen Link schreibt eine Provision gut. In diesem Beispiel gibt es nichts auszuzahlen.",
+    "title": "Mach aus jedem Aufenthalt ein Abenteuer.",
+    "lead": "Biete deinen Gästen unvergessliche lokale Erlebnisse und verdiene Provision auf jeden berechtigten Kauf.",
     "points": {
-      "one": { "title": "Eigener Code", "text": "Ein Link wie ?ref=STAY-EXAMPLE gilt 30 Tage. Ein neuer Besuch mit einem anderen Code ersetzt den vorigen." },
-      "two": { "title": "15 % vom Netto", "text": "Die Basisprovision beträgt 15 % des Betrags ohne MwSt. Testzahlungen werden getrennt gezeigt und sind nicht auszahlbar." },
-      "three": { "title": "Erst freigeben", "text": "Eine Anfrage bleibt pending. Ein Passwort gibt es erst, wenn der Verkäufer den Partner aktiviert." }
+      "one": {
+        "title": "Eigener Code",
+        "text": "Ein Link wie ?ref=STAY-EXAMPLE gilt 30 Tage. Ein neuer Besuch mit einem anderen Code ersetzt den vorigen."
+      },
+      "two": {
+        "title": "30 % vom Netto",
+        "text": "Die Basisprovision beträgt 30 % des Betrags ohne MwSt. Testzahlungen werden getrennt gezeigt und sind nicht auszahlbar."
+      },
+      "three": {
+        "title": "Erst freigeben",
+        "text": "Eine Anfrage bleibt pending. Ein Passwort gibt es erst, wenn der Verkäufer den Partner aktiviert."
+      }
     },
     "applyTitle": "Anfragen",
     "applyLead": "Das legt eine echte Anfrage in dieser Installation an, mit Status pending. Es wird kein Umsatz erfunden.",
@@ -243,7 +338,11 @@
     "liveAccrual": "echt",
     "orders": "Zugeordnete Bestellungen",
     "noOrders": "Noch keine bezahlten Bestellungen über diesen Code.",
-    "openLink": "Partnerlink öffnen"
+    "openLink": "Partnerlink öffnen",
+    "exampleBadge": "Beispiel",
+    "start": "Abenteuer beginnen",
+    "properties": "Unterkünfte",
+    "kit": "Zimmerkarte (PDF)"
   },
   "admin": {
     "title": "Verwaltung",

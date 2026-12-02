@@ -1,10 +1,33 @@
 import { localeTag } from "./locales";
 
-export function formatMoney(cents: number, locale: string): string {
+export const CURRENCIES = ["EUR", "USD", "GBP"] as const;
+export type Currency = (typeof CURRENCIES)[number];
+
+/**
+ * Round illustrative multiples so a browser can preview another currency.
+ * These are not a live foreign-exchange rate and are not what the customer pays.
+ */
+export const ILLUSTRATIVE_PER_EUR: Record<Currency, number> = {
+  EUR: 1,
+  USD: 1.08,
+  GBP: 0.84,
+};
+
+export function isCurrency(value: string | undefined | null): value is Currency {
+  return value === "EUR" || value === "USD" || value === "GBP";
+}
+
+export function formatMoney(cents: number, locale: string, currency: Currency = "EUR"): string {
   return new Intl.NumberFormat(localeTag(locale), {
     style: "currency",
-    currency: "EUR",
+    currency,
   }).format(cents / 100);
+}
+
+/** Preview only. Checkout charges the euro amount. */
+export function illustrativeCents(eurCents: number, currency: Currency): number {
+  if (currency === "EUR") return eurCents;
+  return Math.round(eurCents * ILLUSTRATIVE_PER_EUR[currency]);
 }
 
 export function formatKm(km: number, locale: string): string {
@@ -16,8 +39,6 @@ export function formatKm(km: number, locale: string): string {
 }
 
 export function countryName(code: string, locale: string): string {
-  const name = new Intl.DisplayNames([localeTag(locale)], { type: "region" }).of(
-    code,
-  );
+  const name = new Intl.DisplayNames([localeTag(locale)], { type: "region" }).of(code);
   return name ?? code;
 }

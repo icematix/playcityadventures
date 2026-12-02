@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1c1915;
-  --color-paper: #f3efe6;
-  --color-foam: #f7f4ee;
-  --color-line: #d9d0c1;
-  --color-sea: #1a5c57;
-  --color-sea-deep: #0e3d3a;
-  --color-brass: #a68546;
-  --color-stamp: #b6402c;
+  --color-ink: #242824;
+  --color-paper: #faf9f5;
+  --color-foam: #eee7d8;
+  --color-line: #e4dccb;
+  --color-sea: #203d32;
+  --color-sea-deep: #183229;
+  --color-brass: #e7bd79;
+  --color-stamp: #bf7055;
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 }
@@ -18,16 +18,19 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(900px 420px at 0% -10%, rgba(166, 133, 70, 0.18), transparent 55%),
-    radial-gradient(800px 380px at 100% 0%, rgba(26, 92, 87, 0.1), transparent 50%),
-    var(--color-paper);
+  background: var(--color-paper);
   color: var(--color-ink);
 }
 
 ::selection {
-  background: #1a5c57;
-  color: #f7f4ee;
+  background: #203d32;
+  color: #faf9f5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 .case-frame {

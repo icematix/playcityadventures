@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { referralCode } from "@/lib/session";
+import { referralCode, referralSessionId } from "@/lib/session";
 import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
 import { createPendingOrder, OrderError } from "@/lib/orders";
 import { paymentsMode } from "@/lib/company";
@@ -40,6 +40,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "validation" }, { status: 400 });
     }
     const partnerCode = await referralCode();
+    const sessionId = await referralSessionId();
     const order = await createPendingOrder({
       lines: parsed.data.lines,
       email: parsed.data.email,
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
       companyName: parsed.data.companyName,
       vatNumber: parsed.data.vatNumber,
       shopLocale: parsed.data.locale,
+      referralSessionId: sessionId,
       partnerCode,
     });
     if (paymentsMode() === "stripe") {

@@ -21,9 +21,15 @@ async function main() {
     throw new Error("Refusing to wipe the database in production. Set ALLOW_RESEED=true to override.");
   }
   await prisma.commission.deleteMany();
+  await prisma.refund.deleteMany();
   await prisma.downloadGrant.deleteMany();
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
+  await prisma.referralSession.deleteMany();
+  await prisma.property.deleteMany();
+  await prisma.collectionItem.deleteMany();
+  await prisma.collectionTranslation.deleteMany();
+  await prisma.collection.deleteMany();
   await prisma.productFile.deleteMany();
   await prisma.productTranslation.deleteMany();
   await prisma.product.deleteMany();
@@ -79,6 +85,11 @@ async function main() {
         shorterDistanceKm: product.shorterDistanceKm,
         routeFrom: product.routeFrom,
         routeTo: product.routeTo,
+        stableKey: product.slug,
+        version: 1,
+        difficulty: product.kind === "adult" ? "moderate" : "easy",
+        setting: "outdoor",
+        verification: "remote",
         published: true,
         isExample: true,
         translations: {
@@ -134,11 +145,102 @@ async function main() {
       email: "partner@example.com",
       passwordHash: hashPassword("example-partner"),
       status: "active",
-      commissionBps: 1500,
+      commissionBps: 3000,
       isExample: true,
-      note: "Seeded demonstration partner. No real guests, no revenue.",
+      note: "Seeded demonstration partner. No real guests, no revenue. Commission 30% of net.",
+      properties: {
+        create: {
+          publicId: "prp_example_paris",
+          slug: "maison-demo",
+          name: "Example — Maison Démo",
+          city: "Paris",
+          countryCode: "FR",
+          destinationSlug: "paris",
+          isExample: true,
+          welcome: {
+            nl: "Welkom. Je gastheer heeft een paar Parijse avonturen klaargezet. Dit is een voorbeeldverblijf, geen echt hotel.",
+            en: "Welcome. Your host has set aside a few Paris adventures. This is an example property, not a real hotel.",
+            fr: "Bienvenue. Votre hôte a préparé quelques aventures à Paris. Ceci est un hébergement d’exemple, pas un vrai hôtel.",
+            de: "Willkommen. Euer Gastgeber hat ein paar Paris-Abenteuer bereitgelegt. Dies ist eine Beispielunterkunft, kein echtes Hotel.",
+          },
+        },
+      },
     },
   });
+
+  const collections = [
+    {
+      slug: "little-explorers",
+      sort: 1,
+      kinds: ["kids"],
+      name: {
+        nl: "Kleine ontdekkers",
+        en: "Little Explorers",
+        fr: "Petits explorateurs",
+        de: "Kleine Entdecker",
+      },
+      summary: {
+        nl: "De kinderspeurtochten, 6 tot 12 jaar, altijd met een volwassene.",
+        en: "The children’s hunts, ages 6 to 12, always with an adult.",
+        fr: "Les chasses pour enfants, de 6 à 12 ans, toujours avec un adulte.",
+        de: "Die Schnitzeljagden für Kinder, 6 bis 12 Jahre, immer mit einem Erwachsenen.",
+      },
+    },
+    {
+      slug: "mystery-detective",
+      sort: 2,
+      kinds: ["adult"],
+      name: {
+        nl: "Mysterie en detective",
+        en: "Mystery & Detective",
+        fr: "Mystère et enquête",
+        de: "Mystery und Detektiv",
+      },
+      summary: {
+        nl: "De detectivewandelingen vanaf 16 jaar.",
+        en: "The detective walks from age 16.",
+        fr: "Les enquêtes à partir de 16 ans.",
+        de: "Die Detektivrundgänge ab 16 Jahren.",
+      },
+    },
+    {
+      slug: "family-bundles",
+      sort: 3,
+      kinds: ["bundle"],
+      name: {
+        nl: "Gezinsbundels",
+        en: "Family bundles",
+        fr: "Lots famille",
+        de: "Familienpakete",
+      },
+      summary: {
+        nl: "Kinderspel en detectivewandeling van dezelfde stad, in één download.",
+        en: "The children’s game and the detective walk for the same city, in one download.",
+        fr: "Le jeu pour enfants et l’enquête de la même ville, en un téléchargement.",
+        de: "Kinderspiel und Detektivrundgang derselben Stadt, in einem Download.",
+      },
+    },
+  ];
+  for (const collection of collections) {
+    const productsForCollection = await prisma.product.findMany({
+      where: { kind: { in: collection.kinds }, published: true },
+    });
+    await prisma.collection.create({
+      data: {
+        slug: collection.slug,
+        sort: collection.sort,
+        isExample: true,
+        translations: {
+          create: (["nl", "en", "fr", "de"] as const).map((locale) => ({
+            locale,
+            name: collection.name[locale],
+            summary: collection.summary[locale],
+          })),
+        },
+        items: { create: productsForCollection.map((product) => ({ productId: product.id })) },
+      },
+    });
+  }
 
   await prisma.sequence.create({ data: { id: "order", value: 1000 } });
 

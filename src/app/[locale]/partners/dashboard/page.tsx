@@ -33,6 +33,7 @@ export default async function PartnerDashboard({ params }: { params: Promise<{ l
     include: {
       commissions: { include: { order: true }, orderBy: { createdAt: "desc" } },
       orders: { where: { status: "paid" }, orderBy: { createdAt: "desc" }, take: 20 },
+      properties: true,
     },
   });
   if (!partner) {
@@ -44,8 +45,8 @@ export default async function PartnerDashboard({ params }: { params: Promise<{ l
   }
   const uiLocale = await getLocale();
   const payable = partner.commissions
-    .filter((row) => row.status === "accrued" && !row.order.isTest)
-    .reduce((sum, row) => sum + row.amountCents, 0);
+    .filter((row) => !row.order.isTest)
+    .reduce((sum, row) => sum + (row.entryType === "reversal" ? -row.amountCents : row.amountCents), 0);
   const link = `${siteUrl()}/${uiLocale}?ref=${partner.code}`;
 
   return (
@@ -77,6 +78,30 @@ export default async function PartnerDashboard({ params }: { params: Promise<{ l
       <p className="mt-4 break-all text-sm">
         {t("link")}: {link}
       </p>
+      {partner.properties.length > 0 ? (
+        <div className="mt-8">
+          <h2 className="font-serif text-3xl">{t("properties")}</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {partner.properties.map((property) => (
+              <li key={property.id} className="rounded-2xl border border-line px-4 py-3">
+                <p className="font-medium">{property.name}</p>
+                <p className="mt-1 break-all text-ink/70">/{uiLocale}/p/{property.slug}</p>
+                <p className="mt-2 flex flex-wrap gap-3">
+                  <a className="underline decoration-brass underline-offset-4" href={`/api/properties/${property.publicId}/qr?place=room&locale=${uiLocale}`}>
+                    QR SVG
+                  </a>
+                  <a className="underline decoration-brass underline-offset-4" href={`/api/properties/${property.publicId}/qr?format=png&place=room&locale=${uiLocale}`}>
+                    QR PNG
+                  </a>
+                  <a className="underline decoration-brass underline-offset-4" href={`/api/properties/${property.publicId}/kit`}>
+                    {t("kit")}
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <h2 className="mt-10 font-serif text-3xl">{t("ledger")}</h2>
       {partner.commissions.length === 0 ? (
         <p className="mt-3 rounded-3xl border border-dashed border-line px-5 py-10 text-sm text-ink/70">{t("ledgerEmpty")}</p>

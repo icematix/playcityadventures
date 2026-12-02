@@ -2,7 +2,7 @@
 
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useCart } from "./cart-provider";
 import { Button } from "./ui/button";
@@ -12,11 +12,11 @@ const locales = ["nl", "en", "fr", "de"] as const;
 function Mark() {
   return (
     <svg viewBox="0 0 36 36" className="h-9 w-9" aria-hidden="true">
-      <circle cx="18" cy="18" r="17" fill="#1a5c57" />
-      <circle cx="18" cy="18" r="11" fill="none" stroke="#e6d7b4" strokeWidth="1.2" />
-      <path d="M18 6.5 L20.2 16.2 L18 14.4 L15.8 16.2 Z" fill="#f3efe6" />
-      <path d="M18 29.5 L15.8 19.8 L18 21.6 L20.2 19.8 Z" fill="#a68546" />
-      <circle cx="18" cy="18" r="1.6" fill="#f3efe6" />
+      <circle cx="18" cy="18" r="17" fill="#203D32" />
+      <circle cx="18" cy="18" r="11" fill="none" stroke="#E7BD79" strokeWidth="1.2" />
+      <path d="M18 6.5 L20.2 16.2 L18 14.4 L15.8 16.2 Z" fill="#FAF9F5" />
+      <path d="M18 29.5 L15.8 19.8 L18 21.6 L20.2 19.8 Z" fill="#E7BD79" />
+      <circle cx="18" cy="18" r="1.6" fill="#FAF9F5" />
     </svg>
   );
 }
@@ -28,10 +28,13 @@ export function SiteHeader() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
   const links = [
-    ["/adventures", t("adventures")],
+    ["/destinations", t("destinations")],
+    ["/adventures?kind=kids", t("kids")],
+    ["/adventures?kind=adult", t("adults")],
+    ["/adventures?kind=bundle", t("families")],
+    ["/indoor", t("indoor")],
     ["/how-it-works", t("how")],
-    ["/partners", t("partners")],
-    ["/about", t("about")],
+    ["/partners", t("hosts")],
   ] as const;
 
   return (
@@ -44,12 +47,12 @@ export function SiteHeader() {
             <span className="block text-[10px] uppercase tracking-[0.18em] text-ink/55">SmartFormKit</span>
           </span>
         </Link>
-        <nav className="ml-6 hidden items-center gap-5 text-sm md:flex">
+        <nav className="ml-4 hidden min-w-0 flex-1 items-center gap-3 overflow-x-auto text-[13px] lg:flex">
           {links.map(([href, label]) => (
             <Link
               key={href}
               href={href}
-              className={pathname === href ? "text-sea-deep" : "text-ink/75 hover:text-ink"}
+              className={`whitespace-nowrap ${pathname === href ? "text-sea-deep" : "text-ink/75 hover:text-ink"}`}
             >
               {label}
             </Link>
@@ -71,6 +74,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </div>
+          <CurrencySwitch />
           <Button asChild variant="outline" size="sm">
             <Link href="/cart" aria-label={t("cart")}>
               <ShoppingBag className="h-4 w-4" />
@@ -79,7 +83,7 @@ export function SiteHeader() {
             </Link>
           </Button>
           <button
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line lg:hidden"
             aria-expanded={open}
             aria-label={open ? t("close") : t("menu")}
             onClick={() => setOpen((value) => !value)}
@@ -89,7 +93,8 @@ export function SiteHeader() {
         </div>
       </div>
       {open ? (
-        <div className="border-t border-line px-4 py-4 md:hidden">
+        <div className="border-t border-line bg-paper px-4 py-4 lg:hidden">
+          <CurrencySwitch className="mb-3 flex" />
           <div className="mb-3 flex gap-2">
             {locales.map((code) => (
               <Link
@@ -112,11 +117,37 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link href="/orders/lookup" onClick={() => setOpen(false)} className="py-1">
-              {t("orders")}
+              {t("myAdventures")}
             </Link>
           </div>
         </div>
       ) : null}
     </header>
+  );
+}
+
+function CurrencySwitch({ className = "hidden items-center sm:flex" }: { className?: string }) {
+  const [current, setCurrent] = useState("EUR");
+  useEffect(() => {
+    const match = document.cookie.match(/(?:^|; )ca_cur=([A-Z]{3})/);
+    if (match?.[1] === "USD" || match?.[1] === "GBP" || match?.[1] === "EUR") setCurrent(match[1]);
+  }, []);
+  return (
+    <div className={`${className} w-fit rounded-xl border border-line bg-foam p-0.5`} aria-label="Currency">
+      {(["EUR", "USD", "GBP"] as const).map((code) => (
+        <button
+          key={code}
+          type="button"
+          className={`rounded-lg px-2 py-1 text-[11px] font-semibold ${current === code ? "bg-ink text-foam" : "text-ink/60"}`}
+          onClick={() => {
+            document.cookie = `ca_cur=${code};path=/;max-age=31536000;samesite=lax`;
+            setCurrent(code);
+            window.location.reload();
+          }}
+        >
+          {code}
+        </button>
+      ))}
+    </div>
   );
 }

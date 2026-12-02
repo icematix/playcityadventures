@@ -22,7 +22,14 @@
     "terms": "Terms of sale",
     "privacy": "Privacy",
     "cookies": "Cookies",
-    "partnerTerms": "Partner terms"
+    "partnerTerms": "Partner terms",
+    "destinations": "Destinations",
+    "kids": "Kids",
+    "adults": "Adults",
+    "families": "Families",
+    "indoor": "Indoor",
+    "hosts": "For hotels & hosts",
+    "myAdventures": "My adventures"
   },
   "footer": {
     "note": "Self-guided city games to print or open on your phone. Made by SmartFormKit in Knokke-Heist.",
@@ -31,9 +38,9 @@
     "rights": "City Adventures · SmartFormKit · Knokke-Heist. Example shop, not live yet."
   },
   "home": {
-    "eyebrow": "City games with no guide",
-    "title": "The city becomes a case.",
-    "lead": "Printable hunts for children and detective walks for adults. You walk them yourself: no guide, no ticket, no app. Every clue is outdoors.",
+    "eyebrow": "Every city has a secret",
+    "title": "Don’t just visit a city. Discover its secrets.",
+    "lead": "Extraordinary self-guided adventures for curious kids, families and grown-ups.",
     "ctaAdventures": "See the adventures",
     "ctaPartners": "For hotels and B&Bs",
     "case": "Case file",
@@ -42,23 +49,81 @@
     "hours": "h",
     "inclBe": "incl. VAT in Belgium",
     "facts": {
-      "one": { "kicker": "Outdoors", "title": "No museum, no ticket", "text": "Every clue can be seen for free from public space. A closure has a Plan B." },
-      "two": { "kicker": "Paper or phone", "title": "Printing is optional", "text": "A4 and US Letter, in colour and ink-saver, plus a mobile edition and the solutions." },
-      "three": { "kicker": "Checked honestly", "title": "Checked from a distance", "text": "Distances, crossings and opening hours are checked against maps and dated photos. A game is called walked in person only after that has happened." }
+      "one": {
+        "kicker": "Outdoors",
+        "title": "No museum, no ticket",
+        "text": "Every clue can be seen for free from public space. A closure has a Plan B."
+      },
+      "two": {
+        "kicker": "Paper or phone",
+        "title": "Printing is optional",
+        "text": "A4 and US Letter, in colour and ink-saver, plus a mobile edition and the solutions."
+      },
+      "three": {
+        "kicker": "Checked honestly",
+        "title": "Checked from a distance",
+        "text": "Distances, crossings and opening hours are checked against maps and dated photos. A game is called walked in person only after that has happened."
+      }
     },
     "cities": "Cities",
     "all": "All adventures",
     "planned": "No game yet",
     "day": "A day of play",
     "steps": {
-      "1": { "title": "Choose the language of the game", "text": "Dutch, English, French or German. That is the language of the PDFs, separate from the language of this site." },
-      "2": { "title": "Print, or open the mobile edition", "text": "Bring a pen for the case file. Children stay with an adult." },
-      "3": { "title": "Walk from stop to stop", "text": "You look for a real detail outdoors. A wrong answer leads to a dead-end card, and then you look again." },
-      "4": { "title": "One household, one licence", "text": "The files are for private use by one group. A property that wants to offer them to guests uses a partner code." }
+      "1": {
+        "title": "Choose the language of the game",
+        "text": "Dutch, English, French or German. That is the language of the PDFs, separate from the language of this site."
+      },
+      "2": {
+        "title": "Print, or open the mobile edition",
+        "text": "Bring a pen for the case file. Children stay with an adult."
+      },
+      "3": {
+        "title": "Walk from stop to stop",
+        "text": "You look for a real detail outdoors. A wrong answer leads to a dead-end card, and then you look again."
+      },
+      "4": {
+        "title": "One household, one licence",
+        "text": "The files are for private use by one group. A property that wants to offer them to guests uses a partner code."
+      }
     },
     "hotelKicker": "Hospitality",
-    "hotelTitle": "Leave a game in the room, not a leaflet of ten logos.",
-    "hotelText": "Hotels and B&Bs get their own link. A paid order through that link earns commission on the amount excluding VAT. In this example the counter is at zero."
+    "hotelTitle": "Make every stay an adventure.",
+    "hotelText": "Offer your guests a local adventure and earn commission on every eligible purchase. Example figures are not invented: a new partner starts at zero.",
+    "searchLabel": "Where are you going?",
+    "searchPlaceholder": "City or country",
+    "currencyNote": "Other currencies are an illustrative conversion, not a market rate. You pay in euros.",
+    "popular": "Destinations",
+    "forKids": "For children",
+    "forAdults": "For adults",
+    "forFamilies": "For families",
+    "whyTitle": "Why City Adventures",
+    "faqTitle": "Questions",
+    "benefit": {
+      "group": "One price per group",
+      "instant": "Instant access",
+      "noApp": "No app required",
+      "pace": "At your own pace",
+      "offline": "Offline after download"
+    },
+    "faq": {
+      "1": {
+        "q": "Is this an app?",
+        "a": "No. You download an adventure to print or open on your phone. You do not need an account to buy."
+      },
+      "2": {
+        "q": "Who is the licence for?",
+        "a": "One purchase is for one household or one group walking together."
+      },
+      "3": {
+        "q": "Have the games been walked in person?",
+        "a": "Not yet. Routes are checked remotely. The product page says so until a field test exists."
+      },
+      "4": {
+        "q": "What do I download in this example?",
+        "a": "A one-page sheet, clearly marked as a sample. Not the playable game."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Catalog",
@@ -71,12 +136,18 @@
     "adult": "Adults",
     "emptyTitle": "Nothing in this selection",
     "empty": "Choose another city or another kind of game.",
-    "count": "{count} adventures"
+    "count": "{count} adventures",
+    "destinations": "Destinations",
+    "directoryLead": "Only cities with an adventure in this catalog. We do not publish empty destination pages.",
+    "collections": "Collections",
+    "collectionsLead": "Groups of adventures that already exist. A city can have more than two.",
+    "indoorTitle": "Indoor adventures",
+    "indoorEmpty": "No indoor adventure is published yet. This page is deliberately empty and is not indexed."
   },
   "product": {
     "fileLanguage": "Language of the files",
     "fileNote": "You receive the PDFs in this language. It does not change the shop language.",
-    "add": "Add to basket",
+    "add": "Start your adventure",
     "inCart": "Added.",
     "viewCart": "Go to the basket",
     "stops": "Stops",
@@ -179,11 +250,26 @@
     "title": "How a City Adventure works",
     "lead": "You do not need an app. The street is the board, the case file is the manual.",
     "steps": {
-      "1": { "title": "Choose who is walking", "text": "Children’s games are for ages 6 to 12, always with an adult. There is a shorter route for younger children. Detective walks are from age 16, for 1 to 6 players." },
-      "2": { "title": "Take the right paper", "text": "A4 or US Letter, colour or ink-saver. Or only the mobile edition on a phone." },
-      "3": { "title": "Follow the stop, not a QR code", "text": "The directions and a mini-map get you there. You look for the detail in the real street." },
-      "4": { "title": "Check the answer", "text": "A right answer opens the next card. A wrong answer is a dead-end card. Hints live in a separate booklet, so they do not give the solution away at once." },
-      "5": { "title": "Plan on half a day", "text": "The children’s walks take 2 to 3 hours, the detective walks about 3 to 3.5 hours, breaks included. Bring water and comfortable shoes." }
+      "1": {
+        "title": "Choose who is walking",
+        "text": "Children’s games are for ages 6 to 12, always with an adult. There is a shorter route for younger children. Detective walks are from age 16, for 1 to 6 players."
+      },
+      "2": {
+        "title": "Take the right paper",
+        "text": "A4 or US Letter, colour or ink-saver. Or only the mobile edition on a phone."
+      },
+      "3": {
+        "title": "Follow the stop, not a QR code",
+        "text": "The directions and a mini-map get you there. You look for the detail in the real street."
+      },
+      "4": {
+        "title": "Check the answer",
+        "text": "A right answer opens the next card. A wrong answer is a dead-end card. Hints live in a separate booklet, so they do not give the solution away at once."
+      },
+      "5": {
+        "title": "Plan on half a day",
+        "text": "The children’s walks take 2 to 3 hours, the detective walks about 3 to 3.5 hours, breaks included. Bring water and comfortable shoes."
+      }
     },
     "cta": "Choose a city"
   },
@@ -199,12 +285,21 @@
   },
   "partners": {
     "eyebrow": "For places to stay",
-    "title": "A game in the room is a reason to go out into the city.",
-    "lead": "Hotels, B&Bs and tourism desks can give guests their own link. A paid order through that link records a commission. In this example there is nothing to pay out.",
+    "title": "Make every stay an adventure.",
+    "lead": "Offer unforgettable local experiences to your guests and earn commission on every eligible purchase.",
     "points": {
-      "one": { "title": "Your own code", "text": "A link such as ?ref=STAY-EXAMPLE lasts 30 days. A new visit with another code replaces the previous one." },
-      "two": { "title": "15% of the net", "text": "The base commission is 15% of the amount excluding VAT. Test payments are shown separately and are not payable." },
-      "three": { "title": "Approval first", "text": "An application stays pending. There is a password only after the seller activates the partner." }
+      "one": {
+        "title": "Your own code",
+        "text": "A link such as ?ref=STAY-EXAMPLE lasts 30 days. A new visit with another code replaces the previous one."
+      },
+      "two": {
+        "title": "30% of the net",
+        "text": "The base commission is 30% of the amount excluding VAT. Test payments are shown separately and are not payable."
+      },
+      "three": {
+        "title": "Approval first",
+        "text": "An application stays pending. There is a password only after the seller activates the partner."
+      }
     },
     "applyTitle": "Apply",
     "applyLead": "This creates a real application on this installation, with status pending. No revenue is invented.",
@@ -243,7 +338,11 @@
     "liveAccrual": "live",
     "orders": "Attributed orders",
     "noOrders": "No paid orders through this code yet.",
-    "openLink": "Open the partner link"
+    "openLink": "Open the partner link",
+    "exampleBadge": "Example",
+    "start": "Start your adventure",
+    "properties": "Properties",
+    "kit": "Room card (PDF)"
   },
   "admin": {
     "title": "Admin",

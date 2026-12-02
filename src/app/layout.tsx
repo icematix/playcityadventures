@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
+const outfit = Inter({
   subsets: ["latin"],
   variable: "--font-outfit",
 });
 
-const fraunces = Fraunces({
+const fraunces = Manrope({
   subsets: ["latin"],
   variable: "--font-fraunces",
 });
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: "City Adventures",
     template: "%s · City Adventures",
   },
-  description: "Self-guided city games to print and walk. SmartFormKit, Knokke-Heist.",
+  description: "Every city has a secret. Self-guided adventures for curious kids, families and grown-ups.",
   robots: process.env.SITE_INDEXABLE === "true" ? undefined : { index: false, follow: false },
 };
 

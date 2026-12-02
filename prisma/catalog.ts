@@ -259,7 +259,7 @@ export const products: ProductSeed[] = [
     sku: "CA-NYC-ADT",
     destinationSlug: "new-york",
     kind: "adult",
-    priceGrossBeCents: 1495,
+    priceGrossBeCents: 1995,
     stops: 12,
     distanceKm: 5.8,
     durationMin: 3,
@@ -301,7 +301,7 @@ export const products: ProductSeed[] = [
     sku: "CA-NYC-BND",
     destinationSlug: "new-york",
     kind: "bundle",
-    priceGrossBeCents: 1895,
+    priceGrossBeCents: 2795,
     stops: 24,
     distanceKm: 9,
     durationMin: 5,
@@ -343,7 +343,7 @@ export const products: ProductSeed[] = [
     sku: "CA-PAR-KID",
     destinationSlug: "paris",
     kind: "kids",
-    priceGrossBeCents: 1095,
+    priceGrossBeCents: 1295,
     stops: 12,
     distanceKm: 3.9,
     durationMin: 2,
@@ -388,7 +388,7 @@ export const products: ProductSeed[] = [
     sku: "CA-PAR-ADT",
     destinationSlug: "paris",
     kind: "adult",
-    priceGrossBeCents: 1250,
+    priceGrossBeCents: 1995,
     stops: 12,
     distanceKm: 5.8,
     durationMin: 3,
@@ -430,7 +430,7 @@ export const products: ProductSeed[] = [
     sku: "CA-PAR-BND",
     destinationSlug: "paris",
     kind: "bundle",
-    priceGrossBeCents: 1650,
+    priceGrossBeCents: 2795,
     stops: 24,
     distanceKm: 9.7,
     durationMin: 5,
@@ -473,7 +473,8 @@ export const products: ProductSeed[] = [
  * Example shelf prices in EUR, Belgian VAT included.
  * The unpublished Etsy drafts priced the New York bundle at USD 19.95,
  * the New York adult game at USD 14.95, and an earlier Paris bundle at
- * USD 12.50. These euro amounts are shop examples to confirm before launch.
+ * USD 12.50. The shop now uses the suggested editable prices:
+ * kids €12.95, adult €19.95, family bundle €27.95.
  */
 export const PRICE_NOTE =
-  "Example EUR shelf prices, Belgian VAT included. Confirm before launch.";
+  "Suggested example EUR shelf prices, Belgian VAT included. Editable, not a fixed commitment.";

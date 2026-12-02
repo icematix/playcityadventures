@@ -1,5 +1,6 @@
 import { prisma } from "./db";
 import { isLocale, type Locale } from "./locales";
+import { commissionOnNet, reversalAmount } from "./finance";
 import { sendOrderMail } from "./mail";
 import { paymentsMode, stripeIsTestKey } from "./company";
 import { randomToken, seal, sha256, unseal } from "./secrets";
@@ -123,11 +124,21 @@ export async function createPendingOrder(input: {
   vatNumber?: string;
   shopLocale: string;
   partnerCode?: string | null;
+  referralSessionId?: string | null;
 }): Promise<{ orderNumber: string; paymentNonce: string; grossCents: number; mode: "simulate" | "stripe" }> {
   const priced = await priceLines(input);
   const mode = paymentsMode();
   let partnerId: string | null = null;
-  if (input.partnerCode) {
+  if (input.referralSessionId) {
+    const session = await prisma.referralSession.findUnique({
+      where: { id: input.referralSessionId },
+    });
+    if (session?.partnerId) {
+      const partner = await prisma.partner.findUnique({ where: { id: session.partnerId } });
+      if (partner && partner.status === "active") partnerId = partner.id;
+    }
+  }
+  if (!partnerId && input.partnerCode) {
     const partner = await prisma.partner.findUnique({
       where: { code: input.partnerCode.toUpperCase() },
     });
@@ -156,6 +167,7 @@ export async function createPendingOrder(input: {
       paymentNonceHash: sha256(nonce),
       withdrawalConsent: true,
       partnerId,
+      referralSessionId: input.referralSessionId || null,
       locale: input.shopLocale,
       isTest,
       items: {
@@ -215,16 +227,21 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
       },
     });
     if (order.partner && order.partner.status === "active") {
-      const amount = Math.round((order.netCents * order.partner.commissionBps) / 10000);
-      await tx.commission.create({
-        data: {
-          partnerId: order.partner.id,
-          orderId: order.id,
-          basisCents: order.netCents,
-          amountCents: amount,
-          status: "accrued",
-        },
+      const existing = await tx.commission.findFirst({
+        where: { orderId: order.id, entryType: "accrual" },
       });
+      if (!existing) {
+        await tx.commission.create({
+          data: {
+            partnerId: order.partner.id,
+            orderId: order.id,
+            basisCents: order.netCents,
+            amountCents: commissionOnNet(order.netCents, order.partner.commissionBps),
+            status: "accrued",
+            entryType: "accrual",
+          },
+        });
+      }
     }
   });
 
@@ -279,4 +296,49 @@ export async function issueLookupGrant(orderNumber: string, email: string) {
     },
   });
   return { token, order };
+}
+
+export async function refundOrder(orderNumber: string, amountCents: number, reason: string) {
+  const order = await prisma.order.findUnique({
+    where: { number: orderNumber },
+    include: { commissions: true },
+  });
+  if (!order || order.status !== "paid") throw new OrderError("not_paid", 409);
+  if (!Number.isInteger(amountCents) || amountCents < 1) throw new OrderError("validation", 400);
+  const remaining = order.grossCents - order.refundedCents;
+  if (amountCents > remaining) throw new OrderError("too_much", 400);
+  const accrual = order.commissions.find((entry) => entry.entryType === "accrual");
+  const reversed = order.commissions
+    .filter((entry) => entry.entryType === "reversal")
+    .reduce((sum, entry) => sum + entry.amountCents, 0);
+  const reversal = accrual
+    ? Math.min(
+        Math.max(0, accrual.amountCents - reversed),
+        reversalAmount(accrual.amountCents, amountCents, order.grossCents),
+      )
+    : 0;
+
+  return prisma.$transaction(async (tx) => {
+    const refund = await tx.refund.create({
+      data: { orderId: order.id, amountCents, reason: reason.slice(0, 240) },
+    });
+    await tx.order.update({
+      where: { id: order.id },
+      data: { refundedCents: { increment: amountCents } },
+    });
+    if (accrual && reversal > 0) {
+      await tx.commission.create({
+        data: {
+          partnerId: accrual.partnerId,
+          orderId: order.id,
+          basisCents: amountCents,
+          amountCents: reversal,
+          status: "reversed",
+          entryType: "reversal",
+          refundId: refund.id,
+        },
+      });
+    }
+    return { refundId: refund.id, reversalCents: reversal };
+  });
 }

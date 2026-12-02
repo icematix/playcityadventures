@@ -84,7 +84,7 @@ export default async function AdventurePage({
           <p className="mt-6 text-sm leading-6 text-ink/70">{t("licence")}</p>
           <p className="mt-3 text-sm leading-6 text-stamp">{t("sample")}</p>
         </div>
-        <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <div className="sticky bottom-4 z-30 space-y-4 self-start lg:top-24">
           <div>
             <p className="font-serif text-4xl">{formatMoney(product.priceGrossBeCents, locale)}</p>
             <p className="text-xs text-ink/50">{home("inclBe")}</p>

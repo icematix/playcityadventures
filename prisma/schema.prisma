@@ -57,12 +57,22 @@ model Product {
   shorterDistanceKm Float?
   routeFrom         String
   routeTo           String
+  /// Stable id used by the production engine. Independent of the shop slug.
+  stableKey         String?              @unique
+  version           Int                  @default(1)
+  /// easy | moderate | challenging
+  difficulty        String               @default("moderate")
+  /// outdoor | indoor
+  setting           String               @default("outdoor")
+  /// remote | field
+  verification      String               @default("remote")
   published         Boolean              @default(true)
   isExample         Boolean              @default(true)
   destination       Destination          @relation(fields: [destinationId], references: [id], onDelete: Cascade)
   translations      ProductTranslation[]
   files             ProductFile[]
   orderItems        OrderItem[]
+  collectionItems   CollectionItem[]
 }
 
 model ProductTranslation {
@@ -115,6 +125,7 @@ model Partner {
   createdAt     DateTime     @default(now())
   orders        Order[]
   commissions   Commission[]
+  properties    Property[]
 }
 
 model Order {
@@ -140,6 +151,8 @@ model Order {
   stripeSessionId    String?
   withdrawalConsent  Boolean
   partnerId          String?
+  referralSessionId  String?
+  refundedCents      Int             @default(0)
   locale             String
   /// Simulated or Stripe-test checkouts are not revenue.
   isTest             Boolean         @default(true)
@@ -149,6 +162,7 @@ model Order {
   items              OrderItem[]
   grants             DownloadGrant[]
   commissions        Commission[]
+  refunds            Refund[]
 
   @@index([email])
 }
@@ -188,11 +202,84 @@ model Commission {
   basisCents  Int
   amountCents Int
   currency    String   @default("EUR")
-  /// accrued | void
+  /// pending | accrued | reversed
   status      String
+  /// accrual | reversal. Reversals are new rows. History is not overwritten.
+  entryType   String   @default("accrual")
+  refundId    String?  @unique
   createdAt   DateTime @default(now())
   partner     Partner  @relation(fields: [partnerId], references: [id])
   order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Refund {
+  id          String   @id @default(cuid())
+  orderId     String
+  amountCents Int
+  currency    String   @default("EUR")
+  reason      String   @default("")
+  createdAt   DateTime @default(now())
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Collection {
+  id           String                    @id @default(cuid())
+  slug         String                    @unique
+  sort         Int                       @default(0)
+  isExample    Boolean                   @default(true)
+  translations CollectionTranslation[]
+  items        CollectionItem[]
+}
+
+model CollectionTranslation {
+  id           String     @id @default(cuid())
+  collectionId String
+  locale       String
+  name         String
+  summary      String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, locale])
+}
+
+model CollectionItem {
+  id           String     @id @default(cuid())
+  collectionId String
+  productId    String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, productId])
+}
+
+/// A stay that can hand guests a stable link and a QR code.
+model Property {
+  id              String            @id @default(cuid())
+  /// Printed forever. Survives a slug change.
+  publicId        String            @unique
+  slug            String            @unique
+  partnerId       String
+  name            String
+  city            String
+  countryCode     String
+  destinationSlug String
+  welcome         Json
+  isExample       Boolean           @default(false)
+  partner         Partner           @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  sessions        ReferralSession[]
+
+  @@index([partnerId])
+}
+
+model ReferralSession {
+  id            String    @id @default(cuid())
+  propertyId    String?
+  partnerId     String?
+  placementCode String    @default("")
+  createdAt     DateTime  @default(now())
+  property      Property? @relation(fields: [propertyId], references: [id])
+
+  @@index([partnerId])
 }
 
 model Sequence {

@@ -34,7 +34,7 @@ export async function POST(request: Request) {
         contactName: parsed.data.contactName,
         email: parsed.data.email.toLowerCase(),
         status: "pending",
-        commissionBps: 1500,
+        commissionBps: 3000,
         isExample: false,
         note: parsed.data.note?.trim() || "",
       },

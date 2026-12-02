@@ -22,7 +22,14 @@
     "terms": "Conditions de vente",
     "privacy": "Vie privée",
     "cookies": "Cookies",
-    "partnerTerms": "Conditions partenaires"
+    "partnerTerms": "Conditions partenaires",
+    "destinations": "Destinations",
+    "kids": "Enfants",
+    "adults": "Adultes",
+    "families": "Familles",
+    "indoor": "Intérieur",
+    "hosts": "Pour les hébergements",
+    "myAdventures": "Mes aventures"
   },
   "footer": {
     "note": "Jeux de ville autonomes à imprimer ou à ouvrir sur votre téléphone. Préparés par SmartFormKit à Knokke-Heist.",
@@ -31,9 +38,9 @@
     "rights": "City Adventures · SmartFormKit · Knokke-Heist. Boutique d’exemple, pas encore en ligne."
   },
   "home": {
-    "eyebrow": "Jeux de ville sans guide",
-    "title": "La ville devient une affaire.",
-    "lead": "Des chasses à imprimer pour les enfants et des enquêtes pour les adultes. Vous les marchez vous-même : pas de guide, pas de billet, pas d’application. Chaque indice est dehors.",
+    "eyebrow": "Chaque ville a un secret",
+    "title": "Ne vous contentez pas de visiter une ville. Découvrez ses secrets.",
+    "lead": "Des aventures autonomes pour les enfants curieux, les familles et les adultes.",
     "ctaAdventures": "Voir les aventures",
     "ctaPartners": "Pour les hôtels et B&B",
     "case": "Dossier d’enquête",
@@ -42,23 +49,81 @@
     "hours": "h",
     "inclBe": "TVA comprise en Belgique",
     "facts": {
-      "one": { "kicker": "Dehors", "title": "Pas de musée, pas de billet", "text": "Chaque indice se voit gratuitement depuis la voie publique. Une fermeture a un plan B." },
-      "two": { "kicker": "Papier ou téléphone", "title": "Imprimer est facultatif", "text": "A4 et US Letter, en couleur et en version économe en encre, plus une édition mobile et les solutions." },
-      "three": { "kicker": "Vérifié honnêtement", "title": "Contrôlé à distance", "text": "Distances, passages et horaires sont vérifiés avec des cartes et des photos datées. Un jeu n’est dit testé sur place qu’une fois que c’est fait." }
+      "one": {
+        "kicker": "Dehors",
+        "title": "Pas de musée, pas de billet",
+        "text": "Chaque indice se voit gratuitement depuis la voie publique. Une fermeture a un plan B."
+      },
+      "two": {
+        "kicker": "Papier ou téléphone",
+        "title": "Imprimer est facultatif",
+        "text": "A4 et US Letter, en couleur et en version économe en encre, plus une édition mobile et les solutions."
+      },
+      "three": {
+        "kicker": "Vérifié honnêtement",
+        "title": "Contrôlé à distance",
+        "text": "Distances, passages et horaires sont vérifiés avec des cartes et des photos datées. Un jeu n’est dit testé sur place qu’une fois que c’est fait."
+      }
     },
     "cities": "Villes",
     "all": "Toutes les aventures",
     "planned": "Pas encore de jeu",
     "day": "Une journée de jeu",
     "steps": {
-      "1": { "title": "Choisissez la langue du jeu", "text": "Néerlandais, anglais, français ou allemand. C’est la langue des PDF, distincte de la langue de ce site." },
-      "2": { "title": "Imprimez, ou ouvrez l’édition mobile", "text": "Prenez un stylo pour le dossier. Les enfants restent avec un adulte." },
-      "3": { "title": "Marchez d’étape en étape", "text": "Vous cherchez un détail réel dehors. Une mauvaise réponse mène à une carte sans issue, puis vous regardez à nouveau." },
-      "4": { "title": "Un foyer, une licence", "text": "Les fichiers sont pour l’usage privé d’un groupe. Un hébergement qui veut les proposer à ses hôtes utilise un code partenaire." }
+      "1": {
+        "title": "Choisissez la langue du jeu",
+        "text": "Néerlandais, anglais, français ou allemand. C’est la langue des PDF, distincte de la langue de ce site."
+      },
+      "2": {
+        "title": "Imprimez, ou ouvrez l’édition mobile",
+        "text": "Prenez un stylo pour le dossier. Les enfants restent avec un adulte."
+      },
+      "3": {
+        "title": "Marchez d’étape en étape",
+        "text": "Vous cherchez un détail réel dehors. Une mauvaise réponse mène à une carte sans issue, puis vous regardez à nouveau."
+      },
+      "4": {
+        "title": "Un foyer, une licence",
+        "text": "Les fichiers sont pour l’usage privé d’un groupe. Un hébergement qui veut les proposer à ses hôtes utilise un code partenaire."
+      }
     },
     "hotelKicker": "Hospitality",
-    "hotelTitle": "Laissez un jeu dans la chambre, pas un dépliant de dix logos.",
-    "hotelText": "Les hôtels et les B&B reçoivent leur propre lien. Une commande payée via ce lien donne une commission sur le montant hors TVA. Dans cet exemple, le compteur est à zéro."
+    "hotelTitle": "Faites de chaque séjour une aventure.",
+    "hotelText": "Proposez une aventure locale à vos hôtes et touchez une commission sur chaque achat éligible. Aucun chiffre d’exemple n’est inventé : un nouveau partenaire part de zéro.",
+    "searchLabel": "Où allez-vous ?",
+    "searchPlaceholder": "Ville ou pays",
+    "currencyNote": "Les autres devises sont une conversion illustrative, pas un cours du marché. Vous payez en euros.",
+    "popular": "Destinations",
+    "forKids": "Pour les enfants",
+    "forAdults": "Pour les adultes",
+    "forFamilies": "Pour les familles",
+    "whyTitle": "Pourquoi City Adventures",
+    "faqTitle": "Questions",
+    "benefit": {
+      "group": "Un prix par groupe",
+      "instant": "Accès immédiat",
+      "noApp": "Sans application",
+      "pace": "À votre rythme",
+      "offline": "Hors ligne après téléchargement"
+    },
+    "faq": {
+      "1": {
+        "q": "Est-ce une application ?",
+        "a": "Non. Vous téléchargez une aventure à imprimer ou à ouvrir sur votre téléphone. Aucun compte n’est nécessaire pour acheter."
+      },
+      "2": {
+        "q": "Pour qui est la licence ?",
+        "a": "Un achat vaut pour un foyer ou un groupe qui marche ensemble."
+      },
+      "3": {
+        "q": "Les jeux ont-ils été testés sur place ?",
+        "a": "Pas encore. Les parcours sont vérifiés à distance. La page du produit le dit jusqu’à un test sur le terrain."
+      },
+      "4": {
+        "q": "Que télécharge-t-on dans cet exemple ?",
+        "a": "Une feuille d’une page, clairement marquée comme exemple. Pas le jeu jouable."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Catalogue",
@@ -71,12 +136,18 @@
     "adult": "Adultes",
     "emptyTitle": "Rien dans cette sélection",
     "empty": "Choisissez une autre ville ou un autre type de jeu.",
-    "count": "{count} aventures"
+    "count": "{count} aventures",
+    "destinations": "Destinations",
+    "directoryLead": "Seules les villes qui ont une aventure dans ce catalogue. Nous ne publions pas de pages de destination vides.",
+    "collections": "Collections",
+    "collectionsLead": "Des groupes d’aventures qui existent déjà. Une ville peut en avoir plus de deux.",
+    "indoorTitle": "Aventures d’intérieur",
+    "indoorEmpty": "Aucune aventure d’intérieur n’est publiée. Cette page est volontairement vide et n’est pas indexée."
   },
   "product": {
     "fileLanguage": "Langue des fichiers",
     "fileNote": "Vous recevez les PDF dans cette langue. Cela ne change pas la langue de la boutique.",
-    "add": "Ajouter au panier",
+    "add": "Commencer l’aventure",
     "inCart": "Ajouté.",
     "viewCart": "Voir le panier",
     "stops": "Étapes",
@@ -179,11 +250,26 @@
     "title": "Comment se joue une City Adventure",
     "lead": "Vous n’avez pas besoin d’application. La rue est le plateau, le dossier est le mode d’emploi.",
     "steps": {
-      "1": { "title": "Choisissez qui marche", "text": "Les jeux pour enfants sont pour les 6 à 12 ans, toujours avec un adulte. Un parcours plus court existe pour les plus jeunes. Les enquêtes sont à partir de 16 ans, pour 1 à 6 joueurs." },
-      "2": { "title": "Prenez le bon papier", "text": "A4 ou US Letter, couleur ou économe en encre. Ou seulement l’édition mobile sur un téléphone." },
-      "3": { "title": "Suivez l’étape, pas un code QR", "text": "Les indications et une mini-carte vous y mènent. Vous cherchez le détail dans la vraie rue." },
-      "4": { "title": "Vérifiez la réponse", "text": "Une bonne réponse ouvre la carte suivante. Une mauvaise réponse est une carte sans issue. Les indices sont dans un livret séparé, pour ne pas donner la solution tout de suite." },
-      "5": { "title": "Prévoyez une demi-journée", "text": "Les parcours enfants durent 2 à 3 heures, les enquêtes environ 3 à 3 h 30, pauses comprises. Emportez de l’eau et de bonnes chaussures." }
+      "1": {
+        "title": "Choisissez qui marche",
+        "text": "Les jeux pour enfants sont pour les 6 à 12 ans, toujours avec un adulte. Un parcours plus court existe pour les plus jeunes. Les enquêtes sont à partir de 16 ans, pour 1 à 6 joueurs."
+      },
+      "2": {
+        "title": "Prenez le bon papier",
+        "text": "A4 ou US Letter, couleur ou économe en encre. Ou seulement l’édition mobile sur un téléphone."
+      },
+      "3": {
+        "title": "Suivez l’étape, pas un code QR",
+        "text": "Les indications et une mini-carte vous y mènent. Vous cherchez le détail dans la vraie rue."
+      },
+      "4": {
+        "title": "Vérifiez la réponse",
+        "text": "Une bonne réponse ouvre la carte suivante. Une mauvaise réponse est une carte sans issue. Les indices sont dans un livret séparé, pour ne pas donner la solution tout de suite."
+      },
+      "5": {
+        "title": "Prévoyez une demi-journée",
+        "text": "Les parcours enfants durent 2 à 3 heures, les enquêtes environ 3 à 3 h 30, pauses comprises. Emportez de l’eau et de bonnes chaussures."
+      }
     },
     "cta": "Choisir une ville"
   },
@@ -199,12 +285,21 @@
   },
   "partners": {
     "eyebrow": "Pour les hébergements",
-    "title": "Un jeu dans la chambre est une raison de sortir dans la ville.",
-    "lead": "Hôtels, B&B et offices de tourisme peuvent donner à leurs hôtes un lien propre. Une commande payée via ce lien enregistre une commission. Dans cet exemple, il n’y a rien à verser.",
+    "title": "Faites de chaque séjour une aventure.",
+    "lead": "Offrez des expériences locales inoubliables à vos hôtes et touchez une commission sur chaque achat éligible.",
     "points": {
-      "one": { "title": "Un code à vous", "text": "Un lien comme ?ref=STAY-EXAMPLE dure 30 jours. Une nouvelle visite avec un autre code remplace le précédent." },
-      "two": { "title": "15 % du net", "text": "La commission de base est de 15 % du montant hors TVA. Les paiements test sont affichés à part et ne sont pas payables." },
-      "three": { "title": "D’abord une approbation", "text": "Une demande reste en attente. Il n’y a un mot de passe qu’après l’activation par le vendeur." }
+      "one": {
+        "title": "Un code à vous",
+        "text": "Un lien comme ?ref=STAY-EXAMPLE dure 30 jours. Une nouvelle visite avec un autre code remplace le précédent."
+      },
+      "two": {
+        "title": "30 % du net",
+        "text": "La commission de base est de 30 % du montant hors TVA. Les paiements test sont affichés à part et ne sont pas payables."
+      },
+      "three": {
+        "title": "D’abord une approbation",
+        "text": "Une demande reste en attente. Il n’y a un mot de passe qu’après l’activation par le vendeur."
+      }
     },
     "applyTitle": "Demander",
     "applyLead": "Ceci crée une vraie demande sur cette installation, avec le statut en attente. Aucun chiffre d’affaires n’est inventé.",
@@ -243,7 +338,11 @@
     "liveAccrual": "réel",
     "orders": "Commandes attribuées",
     "noOrders": "Pas encore de commande payée via ce code.",
-    "openLink": "Ouvrir le lien partenaire"
+    "openLink": "Ouvrir le lien partenaire",
+    "exampleBadge": "Exemple",
+    "start": "Commencer l’aventure",
+    "properties": "Hébergements",
+    "kit": "Carte de chambre (PDF)"
   },
   "admin": {
     "title": "Administration",

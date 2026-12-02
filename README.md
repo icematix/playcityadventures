@@ -56,7 +56,7 @@ Set these before taking real payments. Do not invent an enterprise or VAT number
 | `SITE_INDEXABLE` | `true` only when the example catalog is gone. `public/robots.txt` also disallows indexing until you change it |
 | `DATABASE_URL` | `file:./dev.db` locally. Point this at Postgres and change the Prisma datasource before more than one server process writes orders |
 
-Replace the files under `storage/samples/` with the real print PDFs (A4 and US Letter, colour and ink-saver, guides and mobile) and set `isExample` to false. Confirm the euro shelf prices. The unpublished Etsy drafts priced the New York bundle at USD 19.95, the New York adult game at USD 14.95, and an earlier Paris bundle note at USD 12.50. This shop uses example euro prices including Belgian VAT: New York bundle €18.95, adult €14.95, children €12.95; Paris bundle €16.50, adult €12.50, children €10.95.
+Replace the files under `storage/samples/` with the real print PDFs (A4 and US Letter, colour and ink-saver, guides and mobile) and set `isExample` to false. Confirm the euro shelf prices. The unpublished Etsy drafts priced the New York bundle at USD 19.95, the New York adult game at USD 14.95, and an earlier Paris bundle note at USD 12.50. This shop uses the suggested editable euro prices, Belgian VAT included: children €12.95, adult €19.95, family bundle €27.95. USD and GBP on screen are illustrative previews. Checkout charges euros.
 
 Accounts you need: Stripe (Belgium, cards, webhooks), Resend or another mailer, a host that can store the SQLite file or Postgres, and a Belgian bookkeeper to confirm OSS VAT and the withdrawal waiver for digital content.
 
@@ -67,7 +67,7 @@ Accounts you need: Stripe (Belgium, cards, webhooks), Resend or another mailer, 
 - Explicit consent that delivery starts immediately and the 14-day withdrawal right ends
 - Stripe Checkout when configured, including amount check on the webhook and on the success page
 - Download grants: hashed token, 7 days, 30 downloads, path confined to `storage/`
-- Partner application, approval with a one-time password, 15% of net, last-click cookie, test accruals kept out of the payable balance
+- Partner application, approval with a one-time password, 30% of net, referral sessions, guest page `/p/maison-demo`, QR codes, test accruals kept out of the payable balance
 - Draft terms, privacy, cookies and partner terms in four languages
 - Admin readiness list that reports whether secrets are set, never their values
 
