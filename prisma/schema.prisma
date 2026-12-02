@@ -126,6 +126,7 @@ model Partner {
   orders        Order[]
   commissions   Commission[]
   properties    Property[]
+  settlements   Settlement[]
 }
 
 model Order {
@@ -210,6 +211,7 @@ model Commission {
   createdAt   DateTime @default(now())
   partner     Partner  @relation(fields: [partnerId], references: [id])
   order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  settlementItem SettlementItem?
 }
 
 model Refund {
@@ -280,6 +282,31 @@ model ReferralSession {
   property      Property? @relation(fields: [propertyId], references: [id])
 
   @@index([partnerId])
+}
+
+model Settlement {
+  id             String           @id @default(cuid())
+  partnerId      String
+  year           Int
+  month          Int
+  amountCents    Int
+  currency       String           @default("EUR")
+  belowThreshold Boolean          @default(false)
+  note           String           @default("")
+  confirmedAt    DateTime         @default(now())
+  partner        Partner          @relation(fields: [partnerId], references: [id])
+  items          SettlementItem[]
+
+  @@unique([partnerId, year, month])
+}
+
+model SettlementItem {
+  id           String     @id @default(cuid())
+  settlementId String
+  commissionId String     @unique
+  amountCents  Int
+  settlement   Settlement @relation(fields: [settlementId], references: [id], onDelete: Cascade)
+  commission   Commission @relation(fields: [commissionId], references: [id])
 }
 
 model Sequence {

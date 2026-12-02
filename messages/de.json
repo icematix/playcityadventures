@@ -342,7 +342,44 @@
     "exampleBadge": "Beispiel",
     "start": "Abenteuer beginnen",
     "properties": "Unterkünfte",
-    "kit": "Zimmerkarte (PDF)"
+    "kit": "Zimmerkarte (PDF)",
+    "dateFrom": "Von",
+    "dateTo": "Bis",
+    "applyFilter": "Filtern",
+    "csvLedger": "CSV-Buch",
+    "csvStatement": "CSV-Abrechnung",
+    "placements": "Platzierungen",
+    "placementLead": "Ein Scan auf einer Zimmerkarte zählt getrennt von einem Plakat in der Lobby. Testbesuche sind dabei. Testzahlungen sind kein Umsatz.",
+    "place": "Ort",
+    "visits": "Besuche",
+    "purchases": "Käufe",
+    "kitTitle": "Druckset",
+    "kitLead": "Jedes Stück hat einen eigenen QR-Code, in der Sprache dieser Seite. Beispiel, bis das echte Logo drin ist.",
+    "widget": "Website-Widget (HTML)",
+    "settled": "abgerechnet",
+    "placeName": {
+      "reception": "Rezeption",
+      "room": "Zimmer",
+      "breakfast": "Frühstück",
+      "lobby": "Lobby",
+      "welcome-guide": "Willkommensguide",
+      "confirmation": "Bestätigungsmail",
+      "pre-arrival": "Mail vor der Anreise",
+      "television": "Fernseher",
+      "booklet": "Willkommensheft"
+    },
+    "kitPiece": {
+      "a6-room": "Zimmerkarte A6",
+      "a5-reception": "Rezeptionsplakat A5",
+      "a4-poster": "Plakat A4",
+      "table-card": "Tischkarte",
+      "window-sticker": "Fensterscheibe",
+      "welcome-banner": "Banner Willkommensguide",
+      "email-banner": "E-Mail-Banner",
+      "guest-text": "Text für Gäste",
+      "staff-sheet": "Hinweise Rezeption"
+    },
+    "statusActive": "Aktiv"
   },
   "admin": {
     "title": "Verwaltung",
@@ -370,6 +407,15 @@
     "approve": "Aktivieren",
     "approved": "Einmalpasswort: {password}",
     "test": "Test",
-    "example": "Beispiel"
+    "example": "Beispiel",
+    "settlements": "Monatsabrechnung",
+    "settlementLead": "Automatische Auszahlungen sind aus. Ein Monat gilt erst als bezahlt, wenn du das hier bestätigst. Testbestellungen zählen nicht. Die Wartezeit ist 14 Tage, das Minimum 25 €.",
+    "csvLedger": "CSV-Buch",
+    "csvStatements": "CSV-Abrechnungen",
+    "confirmed": "Bestätigt",
+    "held": "{count} noch in der Wartezeit",
+    "confirmPay": "Als bezahlt markieren",
+    "belowMin": "Trotzdem bestätigen, auch unter 25 €",
+    "nothingToSettle": "Nichts auszuzahlen"
   }
 }

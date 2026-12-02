@@ -20,6 +20,8 @@ async function main() {
   if (process.env.NODE_ENV === "production" && process.env.ALLOW_RESEED !== "true") {
     throw new Error("Refusing to wipe the database in production. Set ALLOW_RESEED=true to override.");
   }
+  await prisma.settlementItem.deleteMany();
+  await prisma.settlement.deleteMany();
   await prisma.commission.deleteMany();
   await prisma.refund.deleteMany();
   await prisma.downloadGrant.deleteMany();

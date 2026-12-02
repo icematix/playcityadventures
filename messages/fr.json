@@ -342,7 +342,44 @@
     "exampleBadge": "Exemple",
     "start": "Commencer l’aventure",
     "properties": "Hébergements",
-    "kit": "Carte de chambre (PDF)"
+    "kit": "Carte de chambre (PDF)",
+    "dateFrom": "Du",
+    "dateTo": "Au",
+    "applyFilter": "Filtrer",
+    "csvLedger": "CSV du grand livre",
+    "csvStatement": "CSV du relevé",
+    "placements": "Emplacements",
+    "placementLead": "Un scan sur une carte de chambre compte à part d’une affiche dans le hall. Les visites test sont incluses. Les paiements test ne sont pas du chiffre d’affaires.",
+    "place": "Lieu",
+    "visits": "Visites",
+    "purchases": "Achats",
+    "kitTitle": "Kit d’impression",
+    "kitLead": "Chaque pièce a son propre QR, dans la langue de cette page. Exemple, en attendant le vrai logo.",
+    "widget": "Widget de site (HTML)",
+    "settled": "réglé",
+    "placeName": {
+      "reception": "Réception",
+      "room": "Chambre",
+      "breakfast": "Petit-déjeuner",
+      "lobby": "Hall",
+      "welcome-guide": "Guide d’accueil",
+      "confirmation": "E-mail de confirmation",
+      "pre-arrival": "E-mail avant l’arrivée",
+      "television": "Télévision",
+      "booklet": "Livret d’accueil"
+    },
+    "kitPiece": {
+      "a6-room": "Carte de chambre A6",
+      "a5-reception": "Affiche réception A5",
+      "a4-poster": "Affiche A4",
+      "table-card": "Chevalet de table",
+      "window-sticker": "Sticker vitrine",
+      "welcome-banner": "Bandeau guide d’accueil",
+      "email-banner": "Bandeau e-mail",
+      "guest-text": "Message aux hôtes",
+      "staff-sheet": "Notes de réception"
+    },
+    "statusActive": "Actif"
   },
   "admin": {
     "title": "Administration",
@@ -370,6 +407,15 @@
     "approve": "Activer",
     "approved": "Mot de passe à usage unique : {password}",
     "test": "test",
-    "example": "exemple"
+    "example": "exemple",
+    "settlements": "Règlement mensuel",
+    "settlementLead": "Les virements automatiques sont coupés. Un mois n’est marqué payé que si vous le confirmez ici. Les commandes test sont exclues. Le délai est de 14 jours et le minimum est de 25 €.",
+    "csvLedger": "CSV du grand livre",
+    "csvStatements": "CSV des relevés",
+    "confirmed": "Confirmé",
+    "held": "{count} encore dans le délai",
+    "confirmPay": "Marquer comme payé",
+    "belowMin": "Confirmer quand même, même sous 25 €",
+    "nothingToSettle": "Rien à verser"
   }
 }

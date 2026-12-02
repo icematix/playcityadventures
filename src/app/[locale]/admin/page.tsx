@@ -1,9 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdminLogin, ApprovePartner } from "@/components/admin-panel";
+import { ConfirmSettlement } from "@/components/confirm-settlement";
 import { LogoutButton } from "@/components/logout-button";
 import { readiness } from "@/lib/company";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
+import { draftStatement } from "@/lib/settlement";
+import { holdingDays, minimumPayoutCents, statementOrders } from "@/lib/settlements";
 import { isAdmin } from "@/lib/session";
 
 export default async function AdminPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -56,6 +59,16 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
           ))}
         </ul>
       )}
+      <h2 className="mt-10 font-serif text-3xl">{t("settlements")}</h2>
+      <p className="mt-2 max-w-2xl text-sm text-ink/70">{t("settlementLead")}</p>
+      <p className="mt-2 text-sm">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a className="underline decoration-brass underline-offset-4" href="/api/admin/exports">{t("csvLedger")}</a>
+        {" · "}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a className="underline decoration-brass underline-offset-4" href="/api/admin/exports?kind=statements">{t("csvStatements")}</a>
+      </p>
+      <SettlementTable locale={locale} />
       <h2 className="mt-10 font-serif text-3xl">{t("partners")}</h2>
       <ul className="mt-4 divide-y divide-line rounded-3xl border border-line text-sm">
         {partners.map((partner) => (
@@ -69,5 +82,84 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
         ))}
       </ul>
     </div>
+  );
+}
+
+async function SettlementTable({ locale }: { locale: string }) {
+  const t = await getTranslations("admin");
+  const partners = await prisma.partner.findMany({ where: { status: "active" }, orderBy: { name: "asc" } });
+  const now = new Date();
+  const months = [0, 1, 2].map((offset) => {
+    const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - offset, 1));
+    return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1 };
+  });
+  const confirmed = await prisma.settlement.findMany();
+  const confirmedKey = new Set(confirmed.map((row) => `${row.partnerId}:${row.year}:${row.month}`));
+
+  return (
+    <ul className="mt-4 divide-y divide-line rounded-3xl border border-line text-sm">
+      {partners.flatMap((partner) =>
+        months.map(({ year, month }) => {
+          const key = `${partner.id}:${year}:${month}`;
+          const label = `${year}-${String(month).padStart(2, "0")}`;
+          if (confirmedKey.has(key)) {
+            const row = confirmed.find((item) => item.partnerId === partner.id && item.year === year && item.month === month);
+            return (
+              <li key={key} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                <span>{partner.name} · {label}{partner.isExample ? ` · ${t("example")}` : ""}</span>
+                <span>{t("confirmed")} · {formatMoney(row?.amountCents ?? 0, locale)}</span>
+              </li>
+            );
+          }
+          return (
+            <SettlementRow key={key} partnerId={partner.id} name={partner.name} example={partner.isExample} year={year} month={month} label={label} locale={locale} />
+          );
+        }),
+      )}
+    </ul>
+  );
+}
+
+async function SettlementRow({
+  partnerId,
+  name,
+  example,
+  year,
+  month,
+  label,
+  locale,
+}: {
+  partnerId: string;
+  name: string;
+  example: boolean;
+  year: number;
+  month: number;
+  label: string;
+  locale: string;
+}) {
+  const t = await getTranslations("admin");
+  const draft = draftStatement(await statementOrders(partnerId), year, month, new Date(), holdingDays(), minimumPayoutCents());
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <span>
+        {name} · {label}
+        {example ? ` · ${t("example")}` : ""}
+        {draft.heldCount > 0 ? ` · ${t("held", { count: draft.heldCount })}` : ""}
+      </span>
+      {draft.amountCents > 0 ? (
+        <ConfirmSettlement
+          partnerId={partnerId}
+          year={year}
+          month={month}
+          amountLabel={formatMoney(draft.amountCents, locale)}
+          needsOverride={!draft.meetsMinimum}
+          confirmLabel={t("confirmPay")}
+          overrideLabel={t("belowMin")}
+          doneLabel={t("confirmed")}
+        />
+      ) : (
+        <span className="text-ink/50">{t("nothingToSettle")}</span>
+      )}
+    </li>
   );
 }

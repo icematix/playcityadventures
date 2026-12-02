@@ -342,7 +342,44 @@
     "exampleBadge": "Example",
     "start": "Start your adventure",
     "properties": "Properties",
-    "kit": "Room card (PDF)"
+    "kit": "Room card (PDF)",
+    "dateFrom": "From",
+    "dateTo": "To",
+    "applyFilter": "Filter",
+    "csvLedger": "Ledger CSV",
+    "csvStatement": "Statement CSV",
+    "placements": "Placements",
+    "placementLead": "A scan on a room card is counted apart from a poster in the lobby. Test visits are included. Test payments are not revenue.",
+    "place": "Place",
+    "visits": "Visits",
+    "purchases": "Purchases",
+    "kitTitle": "Print kit",
+    "kitLead": "Each piece has its own QR, in the language of this page. Example material until the real logo is in it.",
+    "widget": "Website widget (HTML)",
+    "settled": "settled",
+    "placeName": {
+      "reception": "Reception",
+      "room": "Room",
+      "breakfast": "Breakfast",
+      "lobby": "Lobby",
+      "welcome-guide": "Welcome guide",
+      "confirmation": "Confirmation email",
+      "pre-arrival": "Pre-arrival email",
+      "television": "Television",
+      "booklet": "Welcome booklet"
+    },
+    "kitPiece": {
+      "a6-room": "Room card A6",
+      "a5-reception": "Reception poster A5",
+      "a4-poster": "Poster A4",
+      "table-card": "Table card",
+      "window-sticker": "Window sticker",
+      "welcome-banner": "Welcome-guide banner",
+      "email-banner": "Email banner",
+      "guest-text": "Guest message",
+      "staff-sheet": "Reception notes"
+    },
+    "statusActive": "Active"
   },
   "admin": {
     "title": "Admin",
@@ -370,6 +407,15 @@
     "approve": "Activate",
     "approved": "One-time password: {password}",
     "test": "test",
-    "example": "example"
+    "example": "example",
+    "settlements": "Monthly settlement",
+    "settlementLead": "Automatic payouts are off. A month is marked paid only when you confirm it here. Test orders are excluded. The holding period is 14 days and the minimum is €25.",
+    "csvLedger": "Ledger CSV",
+    "csvStatements": "Statements CSV",
+    "confirmed": "Confirmed",
+    "held": "{count} still in the holding period",
+    "confirmPay": "Mark as paid",
+    "belowMin": "Confirm anyway, even under €25",
+    "nothingToSettle": "Nothing to pay out"
   }
 }

@@ -342,7 +342,44 @@
     "exampleBadge": "Voorbeeld",
     "start": "Begin het avontuur",
     "properties": "Verblijven",
-    "kit": "Kamerkaart (pdf)"
+    "kit": "Kamerkaart (pdf)",
+    "dateFrom": "Van",
+    "dateTo": "Tot",
+    "applyFilter": "Filter",
+    "csvLedger": "CSV grootboek",
+    "csvStatement": "CSV afrekening",
+    "placements": "Plaatsingen",
+    "placementLead": "Een scan op een kamerkaart telt apart van een poster in de lobby. Testbezoeken zitten hierbij. Testbetalingen zijn geen omzet.",
+    "place": "Plaats",
+    "visits": "Bezoeken",
+    "purchases": "Aankopen",
+    "kitTitle": "Drukwerk",
+    "kitLead": "Elk stuk heeft een eigen QR, in de taal van deze pagina. Voorbeeld tot het echte logo erin staat.",
+    "widget": "Websitewidget (HTML)",
+    "settled": "afgerekend",
+    "placeName": {
+      "reception": "Receptie",
+      "room": "Kamer",
+      "breakfast": "Ontbijt",
+      "lobby": "Lobby",
+      "welcome-guide": "Welkomstgids",
+      "confirmation": "Bevestigingsmail",
+      "pre-arrival": "Mail voor aankomst",
+      "television": "Televisie",
+      "booklet": "Welkomstboekje"
+    },
+    "kitPiece": {
+      "a6-room": "Kamerkaart A6",
+      "a5-reception": "Receptieposter A5",
+      "a4-poster": "Poster A4",
+      "table-card": "Tafelkaart",
+      "window-sticker": "Raamsticker",
+      "welcome-banner": "Banner welkomstgids",
+      "email-banner": "E-mailbanner",
+      "guest-text": "Tekst voor gasten",
+      "staff-sheet": "Instructies receptie"
+    },
+    "statusActive": "Actief"
   },
   "admin": {
     "title": "Beheer",
@@ -370,6 +407,15 @@
     "approve": "Activeren",
     "approved": "Eenmalig wachtwoord: {password}",
     "test": "test",
-    "example": "voorbeeld"
+    "example": "voorbeeld",
+    "settlements": "Maandafrekening",
+    "settlementLead": "Automatische uitbetalingen staan uit. Een maand wordt pas als betaald gemarkeerd als je dat hier bevestigt. Testbestellingen tellen niet mee. De wachttijd is 14 dagen, het minimum is € 25.",
+    "csvLedger": "CSV grootboek",
+    "csvStatements": "CSV afrekeningen",
+    "confirmed": "Bevestigd",
+    "held": "{count} nog in de wachttijd",
+    "confirmPay": "Markeer als betaald",
+    "belowMin": "Toch bevestigen, ook onder € 25",
+    "nothingToSettle": "Niets uit te betalen"
   }
 }

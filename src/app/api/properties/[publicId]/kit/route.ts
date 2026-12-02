@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
-import QRCode from "qrcode";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { prisma } from "@/lib/db";
 import { siteUrl } from "@/lib/company";
+import { isLocale, type Locale } from "@/lib/locales";
 import { isAdmin, partnerIdFromSession } from "@/lib/session";
+import { isKitPiece, PIECE_PLACEMENT } from "@/content/kit";
+import { renderKitPdf, widgetHtml } from "@/lib/kit-pdf";
 
 export const runtime = "nodejs";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ publicId: string }> },
 ) {
   const { publicId } = await context.params;
@@ -21,24 +22,42 @@ export async function GET(
   if (!(await isAdmin()) && partnerId !== property.partnerId) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
-  const target = `${siteUrl()}/en/go/${property.publicId}?place=room`;
-  const png = await QRCode.toBuffer(target, { type: "png", width: 600, margin: 1 });
-  const doc = await PDFDocument.create();
-  const page = doc.addPage([419.53, 595.28]);
-  const font = await doc.embedFont(StandardFonts.Helvetica);
-  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const ink = rgb(0.14, 0.16, 0.14);
-  const image = await doc.embedPng(png);
-  page.drawText("CITY ADVENTURES", { x: 36, y: 550, size: 11, font: bold, color: ink });
-  page.drawText(property.name, { x: 36, y: 510, size: 22, font: bold, color: ink });
-  page.drawText("A game for your stay. Scan to begin.", { x: 36, y: 478, size: 12, font, color: ink });
-  page.drawImage(image, { x: 110, y: 180, width: 200, height: 200 });
-  page.drawText("Example kit — not a real property.", { x: 36, y: 48, size: 9, font, color: ink });
-  const bytes = await doc.save();
-  return new NextResponse(new Uint8Array(bytes), {
+  const url = new URL(request.url);
+  const piece = url.searchParams.get("piece") ?? "a6-room";
+  const locale = isLocale(url.searchParams.get("locale") ?? "") ? (url.searchParams.get("locale") as Locale) : "en";
+  if (!isKitPiece(piece)) return NextResponse.json({ error: "validation" }, { status: 400 });
+  const place = PIECE_PLACEMENT[piece];
+  const target = `${siteUrl()}/${locale}/go/${property.publicId}?place=${place}`;
+  const filename = `${property.slug}-${piece}-${locale}`;
+
+  if (piece === "guest-text" && url.searchParams.get("format") === "widget") {
+    const html = widgetHtml({
+      locale,
+      propertyName: property.name,
+      targetUrl: target,
+      qrUrl: `${siteUrl()}/api/properties/${property.publicId}/qr?format=png&place=${place}&locale=${locale}`,
+    });
+    return new NextResponse(html, {
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Disposition": `attachment; filename="${filename}-widget.html"`,
+      },
+    });
+  }
+
+  const pdf = await renderKitPdf({
+    piece,
+    locale,
+    propertyName: property.name,
+    city: property.city,
+    targetUrl: target,
+    example: property.isExample,
+  });
+  const disposition = url.searchParams.get("preview") === "1" ? "inline" : "attachment";
+  return new NextResponse(Buffer.from(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${property.slug}-room-card.pdf"`,
+      "Content-Disposition": `${disposition}; filename="${filename}.pdf"`,
     },
   });
 }
