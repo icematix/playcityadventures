@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { distanceLabel, formatHours, getDestinations, listProducts } from "@/lib/catalog";
+import { getDestinations, listProducts, routeCaption } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
 import { Badge } from "@/components/ui/badge";
 
@@ -74,17 +74,11 @@ export default async function AdventuresPage({
                 <p className="text-xs uppercase tracking-[0.16em] text-ink/50">
                   {product.destinationName} · {t(product.kind as "bundle")}
                 </p>
-                <Badge>{home("exampleBadge")}</Badge>
+                {product.filesAreSample ? <Badge>{home("sampleBadge")}</Badge> : null}
               </div>
               <h2 className="mt-3 font-serif text-3xl leading-tight">{product.name}</h2>
               <p className="mt-2 text-sm leading-6 text-ink/70">{product.summary}</p>
-              <p className="mt-4 text-sm text-ink/60">
-                {product.routeFrom} → {product.routeTo}
-                {" · "}
-                {distanceLabel(product.distanceKm, locale)}
-                {" · "}
-                {formatHours(product.durationMin, product.durationMax, locale)} {home("hours")}
-              </p>
+              <p className="mt-4 text-sm text-ink/60">{routeCaption(product, locale, home("hours"))}</p>
               <p className="mt-4 font-serif text-2xl">{formatMoney(product.priceGrossBeCents, locale)}</p>
               <p className="text-xs text-ink/45">{home("inclBe")}</p>
             </Link>

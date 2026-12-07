@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
-import { distanceLabel, formatHours, getDestination, listProducts } from "@/lib/catalog";
+import { getDestination, listProducts, routeCaption } from "@/lib/catalog";
 import { countryName, formatMoney } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
 
@@ -34,9 +34,11 @@ export default async function CityPage({
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <h1 className="font-serif text-5xl tracking-tight">{destination.name}</h1>
-        <Badge>{home("exampleBadge")}</Badge>
+        {products.some((product) => product.filesAreSample) ? <Badge>{home("sampleBadge")}</Badge> : null}
       </div>
-      <p className="mt-3 text-lg text-ink/70">{destination.tagline}</p>
+      {destination.tagline && destination.tagline !== destination.name ? (
+        <p className="mt-3 text-lg text-ink/70">{destination.tagline}</p>
+      ) : null}
       <p className="mt-4 max-w-2xl leading-7">{destination.summary}</p>
       <div className="mt-10 grid gap-4">
         {products.map((product) => (
@@ -48,10 +50,7 @@ export default async function CityPage({
             <div>
               <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t(product.kind as "bundle")}</p>
               <h2 className="mt-1 font-serif text-3xl">{product.name}</h2>
-              <p className="mt-2 text-sm text-ink/70">
-                {product.routeFrom} → {product.routeTo} · {distanceLabel(product.distanceKm, locale)} ·{" "}
-                {formatHours(product.durationMin, product.durationMax, locale)} {home("hours")}
-              </p>
+              <p className="mt-2 text-sm text-ink/70">{routeCaption(product, locale, home("hours"))}</p>
             </div>
             <p className="font-serif text-3xl">{formatMoney(product.priceGrossBeCents, locale)}</p>
           </Link>

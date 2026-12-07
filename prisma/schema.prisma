@@ -12,10 +12,12 @@ model Destination {
   id           String                     @id @default(cuid())
   slug         String                     @unique
   countryCode  String
-  latitude     Float
-  longitude    Float
+  /// Not in the catalog sources. Left empty. The shop does not display coordinates.
+  latitude     Float?
+  longitude    Float?
   /// ready | planned
   status       String
+  sortOrder    Int                        @default(0)
   /// Seeded demonstration record, not a claim that the game is on sale.
   isExample    Boolean                    @default(true)
   products     Product[]
@@ -64,15 +66,22 @@ model Product {
   difficulty        String               @default("moderate")
   /// outdoor | indoor
   setting           String               @default("outdoor")
-  /// remote | field
-  verification      String               @default("remote")
+  /// Not a statement about field testing. Left blank when the source does not say.
+  verification      String               @default("")
   published         Boolean              @default(true)
   isExample         Boolean              @default(true)
+  /// True until the real print PDFs are stored. The download is a labelled sample.
+  filesAreSample    Boolean              @default(true)
+  /// Etsy list price in US cents. Source: PRODUCTS.json. Shop currency is USD.
+  priceUsdCents     Int                  @default(0)
+  /// How the euro shelf price was derived. Empty when there is no assumption.
+  priceNote         String               @default("")
   destination       Destination          @relation(fields: [destinationId], references: [id], onDelete: Cascade)
   translations      ProductTranslation[]
   files             ProductFile[]
   orderItems        OrderItem[]
   collectionItems   CollectionItem[]
+  etsyListings      EtsyListing[]
 }
 
 model ProductTranslation {
@@ -90,6 +99,21 @@ model ProductTranslation {
 }
 
 /// One downloadable artefact for a product in a play language.
+model EtsyListing {
+  id            String  @id @default(cuid())
+  productId     String
+  /// Shop language of that Etsy listing. en, nl, fr or de.
+  locale        String
+  /// Empty when PRODUCTS.json does not assign an ID to this product.
+  etsyListingId String  @default("")
+  /// verified | reported | unavailable
+  idStatus      String
+  note          String  @default("")
+  product       Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, locale])
+}
+
 model ProductFile {
   id          String  @id @default(cuid())
   productId   String

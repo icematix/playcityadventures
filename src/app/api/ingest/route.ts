@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       playersMax: 6,
       routeFrom: "",
       routeTo: "",
-      verification: "remote",
+      verification: "",
       published: false,
       isExample: true,
       translations: {

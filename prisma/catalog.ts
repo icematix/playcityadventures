@@ -1,3 +1,7 @@
+/**
+ * Retired example catalog. The shop seed loads ./games.ts.
+ * Nothing should import this file.
+ */
 import type { Locale } from "../src/lib/locales";
 
 export type Localized = Record<Locale, string>;

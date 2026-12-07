@@ -4,7 +4,7 @@ import { DestinationSearch } from "@/components/destination-search";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { getDestinations, listProducts, formatHours, distanceLabel } from "@/lib/catalog";
+import { getDestinations, listProducts, routeCaption } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
 import { pickLocale } from "@/lib/catalog";
 import { formatMoney, illustrativeCents, isCurrency } from "@/lib/money";
@@ -53,15 +53,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {destinations.map((city) => (
             <Link key={city.slug} href={destinationPath(city.countryCode, city.slug)} className="rounded-2xl border border-line bg-foam p-6">
               <h3 className="font-serif text-3xl">{city.name}</h3>
-              <p className="mt-2 text-sm leading-6 text-ink/70">{city.tagline}</p>
+              <p className="mt-2 text-sm leading-6 text-ink/70">{city.summary}</p>
             </Link>
           ))}
         </div>
       </Section>
 
-      <ProductRow title={t("forKids")} products={kids} locale={locale} money={money} hours={t("hours")} example={t("exampleBadge")} />
-      <ProductRow title={t("forAdults")} products={adults} locale={locale} money={money} hours={t("hours")} example={t("exampleBadge")} />
-      <ProductRow title={t("forFamilies")} products={families} locale={locale} money={money} hours={t("hours")} example={t("exampleBadge")} />
+      <ProductRow title={t("forKids")} products={kids} locale={locale} money={money} sample={t("sampleBadge")} />
+      <ProductRow title={t("forAdults")} products={adults} locale={locale} money={money} sample={t("sampleBadge")} />
+      <ProductRow title={t("forFamilies")} products={families} locale={locale} money={money} sample={t("sampleBadge")} />
 
       <Section title={catalog("collections")}>
         <div className="grid gap-4 md:grid-cols-3">
@@ -138,15 +138,13 @@ function ProductRow({
   products,
   locale,
   money,
-  hours,
-  example,
+  sample,
 }: {
   title: string;
   products: Awaited<ReturnType<typeof listProducts>>;
   locale: string;
   money: (cents: number) => string;
-  hours: string;
-  example: string;
+  sample: string;
 }) {
   return (
     <Section title={title}>
@@ -155,12 +153,10 @@ function ProductRow({
           <Link key={product.slug} href={`/adventures/${product.slug}`} className="rounded-2xl border border-line p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{product.destinationName}</p>
-              {product.isExample ? <Badge>{example}</Badge> : null}
+              {product.filesAreSample ? <Badge>{sample}</Badge> : product.isExample ? <Badge>{sample}</Badge> : null}
             </div>
             <h3 className="mt-2 font-serif text-2xl">{product.name}</h3>
-            <p className="mt-2 text-sm text-ink/70">
-              {distanceLabel(product.distanceKm, locale)} · {formatHours(product.durationMin, product.durationMax, locale)} {hours}
-            </p>
+            <p className="mt-2 text-sm text-ink/70">{routeCaption(product, locale, "")}</p>
             <p className="mt-3 font-medium">{money(product.priceGrossBeCents)}</p>
           </Link>
         ))}

@@ -45,6 +45,7 @@
     "ctaPartners": "For hotels and B&Bs",
     "case": "Case file",
     "exampleBadge": "Example",
+    "sampleBadge": "Sample file",
     "stops": "stops",
     "hours": "h",
     "inclBe": "incl. VAT in Belgium",
@@ -60,9 +61,9 @@
         "text": "A4 and US Letter, in colour and ink-saver, plus a mobile edition and the solutions."
       },
       "three": {
-        "kicker": "Checked honestly",
-        "title": "Checked from a distance",
-        "text": "Distances, crossings and opening hours are checked against maps and dated photos. A game is called walked in person only after that has happened."
+        "kicker": "Files",
+        "title": "The real PDF is not in the shop yet",
+        "text": "Each adventure is listed from the Etsy catalog. The download here is a one-page sample until the real PDF is uploaded."
       }
     },
     "cities": "Cities",
@@ -72,7 +73,7 @@
     "steps": {
       "1": {
         "title": "Choose the language of the game",
-        "text": "Dutch, English, French or German. That is the language of the PDFs, separate from the language of this site."
+        "text": "The language of the PDFs is chosen on the product. It is separate from the language of this site. Not every city has a file in every language."
       },
       "2": {
         "title": "Print, or open the mobile edition",
@@ -116,8 +117,8 @@
         "a": "One purchase is for one household or one group walking together."
       },
       "3": {
-        "q": "Have the games been walked in person?",
-        "a": "Not yet. Routes are checked remotely. The product page says so until a field test exists."
+        "q": "Is the download the full game?",
+        "a": "No. This shop delivers a one-page sample. The real PDF for each adventure is not uploaded yet."
       },
       "4": {
         "q": "What do I download in this example?",
@@ -128,7 +129,7 @@
   "catalog": {
     "eyebrow": "Catalog",
     "title": "Adventures",
-    "lead": "New York and Paris are in the shop as examples, based on the games SmartFormKit is preparing. The downloads here are deliberately not playable case files.",
+    "lead": "Bruges, Amsterdam, Paris, New York, London and Rome. Titles, file languages and US dollar prices come from the Etsy catalog. The euro price on each product is an assumed conversion. The download is a sample until the real PDF is uploaded.",
     "allCities": "All cities",
     "allKinds": "All",
     "bundle": "Bundle",
@@ -157,10 +158,12 @@
     "players": "players",
     "shorter": "Shorter route: stops {from}–{to}, {km}.",
     "included": "What you download",
-    "honestyTitle": "How a game is checked",
-    "honesty": "The route, walking distance, crossings, steps and opening hours are checked remotely with OpenStreetMap, official sites and dated photos. Illustrations in the real games are made with image generators. Facts come from public heritage sources, not from those images. This shop page does not give away the solution.",
     "licence": "Private use by one household or one group. Do not resell the files or share them publicly.",
     "sample": "The file you download here is a one-page sample. It does not contain the route.",
+    "sourceTitle": "Price and Etsy listing",
+    "priceNote": "Etsy list price in USD, from PRODUCTS.json (catalog updated 2026-12-05; shop currency note 2026-11-21). The euro amount is that USD price × 0.92, rounded to the cent. 0.92 is an assumption, not a live rate and not Etsy’s euro price including Belgian VAT.",
+    "sampleFlag": "Sample file. The real PDF is not uploaded yet.",
+    "etsyMissing": "no listing ID in the source",
     "also": "Also in this city"
   },
   "cart": {

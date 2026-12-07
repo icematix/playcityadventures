@@ -56,7 +56,7 @@ Set these before taking real payments. Do not invent an enterprise or VAT number
 | `SITE_INDEXABLE` | `true` only when the example catalog is gone. `public/robots.txt` also disallows indexing until you change it |
 | `DATABASE_URL` | `file:./dev.db` locally. Point this at Postgres and change the Prisma datasource before more than one server process writes orders |
 
-Replace the files under `storage/samples/` with the real print PDFs (A4 and US Letter, colour and ink-saver, guides and mobile) and set `isExample` to false. Confirm the euro shelf prices. The unpublished Etsy drafts priced the New York bundle at USD 19.95, the New York adult game at USD 14.95, and an earlier Paris bundle note at USD 12.50. This shop uses the suggested editable euro prices, Belgian VAT included: children €12.95, adult €19.95, family bundle €27.95. USD and GBP on screen are illustrative previews. Checkout charges euros.
+Replace the files under `storage/samples/` with the real print PDFs and set `filesAreSample` to false on that product. Shelf prices in euros are the Etsy USD list price from PRODUCTS.json times 0.92, rounded to the cent. 0.92 is an assumption, recorded on each product as `priceNote`. It is not a live rate and it is not the euro price Etsy shows a Belgian buyer. Checkout charges euros. USD and GBP in the header are a separate illustrative preview.
 
 Accounts you need: Stripe (Belgium, cards, webhooks), Resend or another mailer, a host that can store the SQLite file or Postgres, and a Belgian bookkeeper to confirm OSS VAT and the withdrawal waiver for digital content.
 
@@ -75,12 +75,10 @@ Accounts you need: Stripe (Belgium, cards, webhooks), Resend or another mailer, 
 
 The prompt file itself was missing, so treat this list as the known gap against a full commercial shop, not as a claim about every line of that prompt.
 
-- Real game PDFs and a way to upload a new edition without a reseed
+- Real game PDFs. Every product is flagged `filesAreSample` until those files are stored.
 - VIES check, PDF invoices, credit notes, and a refund that revokes the download
 - Customer accounts, and email sequences beyond the single download message
 - Payouts to partners (bank details, threshold, partner invoice)
 - Stronger rate limiting than the in-memory limiter, and a content-security policy on the production host
-- Postgres (or another shared database) before more than one instance
+- Postgres (or another shared database) before more than one instance. See the hosting note in DECISIONS.md. The shop has not been moved off SQLite.
 - A reviewed Dutch legal text, OSS registration, and the real company block
-- More cities only when a game actually exists. Knokke-Heist is listed as the publisher’s home, with nothing for sale
-- Walking a route in person before a product page says the game was field-tested

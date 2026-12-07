@@ -45,6 +45,7 @@
     "ctaPartners": "Für Hotels und B&Bs",
     "case": "Ermittlungsakte",
     "exampleBadge": "Beispiel",
+    "sampleBadge": "Musterdatei",
     "stops": "Stationen",
     "hours": "Std.",
     "inclBe": "inkl. MwSt. in Belgien",
@@ -60,9 +61,9 @@
         "text": "A4 und US Letter, in Farbe und druckerfreundlich, plus Handy-Ausgabe und die Lösungen."
       },
       "three": {
-        "kicker": "Ehrlich geprüft",
-        "title": "Aus der Ferne geprüft",
-        "text": "Strecken, Übergänge und Öffnungszeiten werden mit Karten und datierten Fotos geprüft. Ein Spiel heißt erst dann vor Ort gelaufen, wenn das wirklich geschehen ist."
+        "kicker": "Dateien",
+        "title": "Das echte PDF ist noch nicht im Shop",
+        "text": "Jedes Abenteuer kommt aus dem Etsy-Katalog. Der Download hier ist ein einseitiges Muster, bis das echte PDF hochgeladen ist."
       }
     },
     "cities": "Städte",
@@ -72,7 +73,7 @@
     "steps": {
       "1": {
         "title": "Wählt die Sprache des Spiels",
-        "text": "Niederländisch, Englisch, Französisch oder Deutsch. Das ist die Sprache der PDFs, unabhängig von der Sprache dieser Website."
+        "text": "Die Sprache der PDFs wählt ihr am Produkt. Sie ist unabhängig von der Sprache dieser Website. Nicht jede Stadt hat eine Datei in jeder Sprache."
       },
       "2": {
         "title": "Drucken oder die Handy-Ausgabe öffnen",
@@ -116,8 +117,8 @@
         "a": "Ein Kauf gilt für einen Haushalt oder eine Gruppe, die gemeinsam geht."
       },
       "3": {
-        "q": "Sind die Spiele vor Ort gelaufen?",
-        "a": "Noch nicht. Routen werden aus der Ferne geprüft. Die Produktseite sagt das, bis es einen Feldtest gibt."
+        "q": "Ist der Download das ganze Spiel?",
+        "a": "Nein. Dieser Shop liefert ein einseitiges Muster. Das echte PDF jedes Abenteuers ist noch nicht hochgeladen."
       },
       "4": {
         "q": "Was lade ich in diesem Beispiel herunter?",
@@ -128,7 +129,7 @@
   "catalog": {
     "eyebrow": "Katalog",
     "title": "Abenteuer",
-    "lead": "New York und Paris stehen als Beispiele im Shop, nach den Spielen, die SmartFormKit vorbereitet. Die Downloads hier sind absichtlich keine spielbaren Akten.",
+    "lead": "Brügge, Amsterdam, Paris, New York, London und Rom. Titel, Dateisprachen und Dollarpreise kommen aus dem Etsy-Katalog. Der Euro-Preis auf jedem Produkt ist eine angenommene Umrechnung. Der Download ist ein Muster, bis das echte PDF hochgeladen ist.",
     "allCities": "Alle Städte",
     "allKinds": "Alles",
     "bundle": "Paket",
@@ -157,10 +158,12 @@
     "players": "Spieler",
     "shorter": "Kürzere Route: Station {from}–{to}, {km}.",
     "included": "Was ihr herunterladet",
-    "honestyTitle": "Wie ein Spiel geprüft wird",
-    "honesty": "Route, Gehweg, Übergänge, Stufen und Öffnungszeiten werden aus der Ferne mit OpenStreetMap, offiziellen Seiten und datierten Fotos geprüft. Illustrationen in den echten Spielen entstehen mit Bildgeneratoren. Fakten stammen aus öffentlichen Denkmalquellen, nicht aus diesen Bildern. Diese Shopseite verrät die Lösung nicht.",
     "licence": "Privater Gebrauch durch einen Haushalt oder eine Gruppe. Dateien nicht weiterverkaufen und nicht öffentlich teilen.",
     "sample": "Die Datei, die ihr hier ladet, ist ein einseitiges Muster. Sie enthält die Route nicht.",
+    "sourceTitle": "Preis und Etsy-Angebot",
+    "priceNote": "Etsy-Preis in USD, aus PRODUCTS.json (Katalog aktualisiert am 2026-12-05; Shop-Währung notiert am 2026-11-21). Der Euro-Betrag ist dieser USD-Preis × 0,92, auf den Cent gerundet. 0,92 ist eine Annahme, kein Tageskurs und nicht der Euro-Preis, den Etsy einem Käufer in Belgien zeigt, inklusive 21 % MwSt.",
+    "sampleFlag": "Musterdatei. Das echte PDF ist noch nicht hochgeladen.",
+    "etsyMissing": "keine Angebots-ID in der Quelle",
     "also": "Auch in dieser Stadt"
   },
   "cart": {

@@ -45,6 +45,7 @@
     "ctaPartners": "Voor hotels en B&B’s",
     "case": "Onderzoeksdossier",
     "exampleBadge": "Voorbeeld",
+    "sampleBadge": "Voorbeeldbestand",
     "stops": "haltes",
     "hours": "uur",
     "inclBe": "incl. btw in België",
@@ -60,9 +61,9 @@
         "text": "A4 en US Letter, in kleur en printvriendelijk, plus een mobiele editie en de oplossingen."
       },
       "three": {
-        "kicker": "Eerlijk nagekeken",
-        "title": "Op afstand gecontroleerd",
-        "text": "Afstanden, oversteken en openingsuren worden met kaarten en gedateerde foto’s nagekeken. Een spel heet pas ter plaatse gelopen als dat ook gebeurd is."
+        "kicker": "Bestanden",
+        "title": "De echte pdf staat hier nog niet",
+        "text": "Elk avontuur komt uit de Etsy-catalogus. De download hier is een blad van één pagina tot de echte pdf geüpload is."
       }
     },
     "cities": "Steden",
@@ -72,7 +73,7 @@
     "steps": {
       "1": {
         "title": "Kies de taal van het spel",
-        "text": "Nederlands, Engels, Frans of Duits. Dat is de taal van de pdf’s, los van de taal van deze site."
+        "text": "De taal van de pdf’s kies je op het product. Die staat los van de taal van deze site. Niet elke stad heeft een bestand in elke taal."
       },
       "2": {
         "title": "Print of open de mobiele editie",
@@ -116,8 +117,8 @@
         "a": "Eén aankoop is voor één gezin of één groep die samen wandelt."
       },
       "3": {
-        "q": "Zijn de spellen ter plaatse gelopen?",
-        "a": "Nog niet. Routes zijn op afstand nagekeken. Dat staat op de productpagina tot er een veldtest is."
+        "q": "Is de download het volledige spel?",
+        "a": "Nee. Deze winkel levert een voorbeeld van één pagina. De echte pdf van elk avontuur is nog niet geüpload."
       },
       "4": {
         "q": "Wat download ik in dit voorbeeld?",
@@ -128,7 +129,7 @@
   "catalog": {
     "eyebrow": "Catalogus",
     "title": "Avonturen",
-    "lead": "New York en Parijs staan als voorbeeld in de winkel, op basis van de spellen die SmartFormKit voorbereidt. De downloads hier zijn bewust geen speelbare dossiers.",
+    "lead": "Brugge, Amsterdam, Parijs, New York, Londen en Rome. Titels, bestandstalen en prijzen in dollar komen uit de Etsy-catalogus. De euro-prijs op elk product is een aangenomen omrekening. De download is een voorbeeld tot de echte pdf geüpload is.",
     "allCities": "Alle steden",
     "allKinds": "Alles",
     "bundle": "Bundel",
@@ -157,10 +158,12 @@
     "players": "spelers",
     "shorter": "Kortere route: halte {from}–{to}, {km}.",
     "included": "Wat je downloadt",
-    "honestyTitle": "Hoe een spel nagekeken wordt",
-    "honesty": "Route, wandelafstand, oversteken, trappen en openingsuren worden op afstand gecontroleerd met OpenStreetMap, officiële sites en gedateerde foto’s. Illustraties in de echte spellen worden met beeldgeneratoren gemaakt. Feiten komen uit openbare erfgoedbronnen, niet uit die beelden. Deze winkelpagina verklapt de oplossing niet.",
     "licence": "Privégebruik door één gezin of één groep. Niet doorverkopen en niet publiek verspreiden.",
     "sample": "Het bestand dat je hier downloadt is een voorbeeldblad van één pagina. Het bevat de route niet.",
+    "sourceTitle": "Prijs en Etsy-listing",
+    "priceNote": "Etsy-prijs in USD, uit PRODUCTS.json (catalogus bijgewerkt op 2026-12-05; shopvaluta genoteerd op 2026-11-21). Het eurobedrag is die USD-prijs × 0,92, afgerond op de cent. 0,92 is een aanname, geen dagkoers en niet de euro-prijs die Etsy aan een Belgische koper toont, inclusief 21% btw.",
+    "sampleFlag": "Voorbeeldbestand. De echte pdf is nog niet geüpload.",
+    "etsyMissing": "geen listing-ID in de bron",
     "also": "Ook in deze stad"
   },
   "cart": {

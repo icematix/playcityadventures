@@ -1,12 +1,48 @@
 import { PrismaClient } from "@prisma/client";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { destinations, products } from "./catalog";
+import { destinations, eurCentsFromUsdCents, PRICE_NOTE, products } from "./games";
 import { LOCALES, rolesForKind } from "../src/lib/locales";
 import { writeSamplePdf } from "../src/lib/sample-pdf";
 import { hashPassword } from "../src/lib/secrets";
 
 const prisma = new PrismaClient();
+
+const sourceNote: Record<string, string> = {
+  nl: "Brontekst Engels.",
+  fr: "Texte source en anglais.",
+  de: "Quelltext auf Englisch.",
+};
+
+function textFor(texts: { en: string; nl?: string; fr?: string; de?: string }, locale: string): string {
+  const direct = texts[locale as "en" | "nl" | "fr" | "de"];
+  if (direct) return direct;
+  const note = sourceNote[locale];
+  return note ? `${texts.en} (${note})` : texts.en;
+}
+
+const includesByLocale: Record<string, string[]> = {
+  en: [
+    "Printable PDF, A4 and US Letter, where the Etsy listing says so.",
+    "A phone edition, where the listing says so.",
+    "The file in this shop is a one-page sample. The real PDF is not uploaded yet.",
+  ],
+  nl: [
+    "Printbare pdf, A4 en US Letter, waar de Etsy-listing dat zegt.",
+    "Een telefooneditie, waar de listing dat zegt.",
+    "Het bestand in deze winkel is een voorbeeld van één pagina. De echte pdf is nog niet geüpload.",
+  ],
+  fr: [
+    "PDF imprimable, A4 et US Letter, là où l’annonce Etsy le dit.",
+    "Une édition téléphone, là où l’annonce le dit.",
+    "Le fichier de cette boutique est un exemple d’une page. Le vrai PDF n’est pas encore téléversé.",
+  ],
+  de: [
+    "Druckbares PDF, A4 und US Letter, wo das Etsy-Angebot das sagt.",
+    "Eine Handy-Ausgabe, wo das Angebot das sagt.",
+    "Die Datei in diesem Shop ist ein einseitiges Muster. Das echte PDF ist noch nicht hochgeladen.",
+  ],
+};
 
 const roleFile: Record<string, string> = {
   "kids-a4": "kids-A4-colour-and-ink-saver",
@@ -32,6 +68,7 @@ async function main() {
   await prisma.collectionItem.deleteMany();
   await prisma.collectionTranslation.deleteMany();
   await prisma.collection.deleteMany();
+  await prisma.etsyListing.deleteMany();
   await prisma.productFile.deleteMany();
   await prisma.productTranslation.deleteMany();
   await prisma.product.deleteMany();
@@ -47,16 +84,15 @@ async function main() {
       data: {
         slug: destination.slug,
         countryCode: destination.countryCode,
-        latitude: destination.latitude,
-        longitude: destination.longitude,
-        status: destination.status,
-        isExample: true,
+        status: "ready",
+        sortOrder: destination.sortOrder,
+        isExample: false,
         translations: {
           create: LOCALES.map((locale) => ({
             locale,
-            name: destination.name[locale],
-            tagline: destination.tagline[locale],
-            summary: destination.summary[locale],
+            name: textFor(destination.name, locale),
+            tagline: textFor(destination.name, locale),
+            summary: textFor(destination.summary, locale),
           })),
         },
       },
@@ -73,41 +109,49 @@ async function main() {
         sku: product.sku,
         destinationId: destination.id,
         kind: product.kind,
-        priceGrossBeCents: product.priceGrossBeCents,
+        priceGrossBeCents: eurCentsFromUsdCents(product.priceUsdCents),
+        priceUsdCents: product.priceUsdCents,
+        priceNote: PRICE_NOTE,
         stops: product.stops,
         distanceKm: product.distanceKm,
-        durationMin: product.durationMin,
-        durationMax: product.durationMax,
+        durationMin: 0,
+        durationMax: 0,
         ageMin: product.ageMin,
         ageMax: product.ageMax,
         playersMin: product.playersMin,
         playersMax: product.playersMax,
-        shorterFromStop: product.shorterFromStop,
-        shorterToStop: product.shorterToStop,
-        shorterDistanceKm: product.shorterDistanceKm,
         routeFrom: product.routeFrom,
         routeTo: product.routeTo,
         stableKey: product.slug,
         version: 1,
-        difficulty: product.kind === "adult" ? "moderate" : "easy",
+        difficulty: "",
         setting: "outdoor",
-        verification: "remote",
+        verification: "",
         published: true,
-        isExample: true,
+        isExample: false,
+        filesAreSample: true,
         translations: {
           create: LOCALES.map((locale) => ({
             locale,
-            name: product.name[locale],
-            subtitle: product.subtitle[locale],
-            summary: product.summary[locale],
-            detail: product.detail[locale],
-            includes: product.includes[locale],
+            name: product.name,
+            subtitle: locale === "en" ? product.ages : `${product.ages} (${sourceNote[locale] ?? "English source"})`,
+            summary: textFor(product.summary, locale),
+            detail: locale === "en" ? product.facts : `${product.facts} (${sourceNote[locale] ?? "English source"})`,
+            includes: includesByLocale[locale] ?? includesByLocale.en,
+          })),
+        },
+        etsyListings: {
+          create: product.listings.map((item) => ({
+            locale: item.locale,
+            etsyListingId: item.etsyListingId,
+            idStatus: item.idStatus,
+            note: item.note,
           })),
         },
       },
     });
 
-    for (const locale of LOCALES) {
+    for (const locale of product.fileLocales) {
       for (const role of rolesForKind(product.kind)) {
         const storagePath = path.posix.join(
           "samples",
@@ -117,7 +161,7 @@ async function main() {
         );
         const bytes = await writeSamplePdf({
           storagePath,
-          title: `${product.name.en} (${locale})`,
+          title: `${product.name} (${locale})`,
           role,
           locale,
           sku: product.sku,
@@ -182,10 +226,10 @@ async function main() {
         de: "Kleine Entdecker",
       },
       summary: {
-        nl: "De kinderspeurtochten, 6 tot 12 jaar, altijd met een volwassene.",
-        en: "The children’s hunts, ages 6 to 12, always with an adult.",
-        fr: "Les chasses pour enfants, de 6 à 12 ans, toujours avec un adulte.",
-        de: "Die Schnitzeljagden für Kinder, 6 bis 12 Jahre, immer mit einem Erwachsenen.",
+        nl: "De kinderspellen uit de catalogus. De leeftijd staat op elk product.",
+        en: "The children’s games in the catalog. The age range is on each product.",
+        fr: "Les jeux pour enfants du catalogue. L’âge est indiqué sur chaque produit.",
+        de: "Die Kinderspiele im Katalog. Die Altersangabe steht auf jedem Produkt.",
       },
     },
     {
@@ -199,10 +243,10 @@ async function main() {
         de: "Mystery und Detektiv",
       },
       summary: {
-        nl: "De detectivewandelingen vanaf 16 jaar.",
-        en: "The detective walks from age 16.",
-        fr: "Les enquêtes à partir de 16 ans.",
-        de: "Die Detektivrundgänge ab 16 Jahren.",
+        nl: "De spellen voor volwassenen en tieners uit de catalogus. De leeftijd staat op elk product.",
+        en: "The games for adults and teens in the catalog. The age range is on each product.",
+        fr: "Les jeux pour adultes et ados du catalogue. L’âge est indiqué sur chaque produit.",
+        de: "Die Spiele für Erwachsene und Jugendliche im Katalog. Die Altersangabe steht auf jedem Produkt.",
       },
     },
     {
@@ -216,10 +260,10 @@ async function main() {
         de: "Familienpakete",
       },
       summary: {
-        nl: "Kinderspel en detectivewandeling van dezelfde stad, in één download.",
-        en: "The children’s game and the detective walk for the same city, in one download.",
-        fr: "Le jeu pour enfants et l’enquête de la même ville, en un téléchargement.",
-        de: "Kinderspiel und Detektivrundgang derselben Stadt, in einem Download.",
+        nl: "De bundels uit de catalogus. Brugge heeft in de bronnen geen bundel.",
+        en: "The bundles in the catalog. The sources have no Bruges bundle.",
+        fr: "Les lots du catalogue. Les sources n’ont pas de lot pour Bruges.",
+        de: "Die Pakete im Katalog. Die Quellen haben kein Brügge-Paket.",
       },
     },
   ];
@@ -231,7 +275,7 @@ async function main() {
       data: {
         slug: collection.slug,
         sort: collection.sort,
-        isExample: true,
+        isExample: false,
         translations: {
           create: (["nl", "en", "fr", "de"] as const).map((locale) => ({
             locale,
@@ -253,7 +297,7 @@ async function main() {
     orders: await prisma.order.count(),
     commissions: await prisma.commission.count(),
   };
-  console.log("Seeded example catalog", counts);
+  console.log("Seeded catalog", counts);
 }
 
 main()

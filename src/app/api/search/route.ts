@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { pickLocale } from "@/lib/catalog";
 import { isLocale } from "@/lib/locales";
+import { countrySlug } from "@/lib/places";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -23,7 +24,7 @@ export async function GET(request: Request) {
   for (const destination of destinations) {
     const copy = pickLocale(destination.translations, safeLocale);
     if (copy.name.toLowerCase().includes(q)) {
-      const country = destination.countryCode === "US" ? "united-states" : destination.countryCode === "FR" ? "france" : destination.countryCode.toLowerCase();
+      const country = countrySlug(destination.countryCode);
       results.push({
         type: "destination",
         label: copy.name,

@@ -16,13 +16,30 @@ export function pickLocale<T extends { locale: string }>(rows: T[], locale: stri
 const productInclude = {
   translations: true,
   files: true,
+  etsyListings: true,
   destination: { include: { translations: true } },
 } as const;
+
+export function routeCaption(
+  product: { routeFrom: string; routeTo: string; distanceKm: number; durationMin: number; durationMax: number },
+  locale: string,
+  hoursWord: string,
+): string {
+  const parts: string[] = [];
+  if (product.routeFrom && product.routeFrom !== "not stated") {
+    parts.push(`${product.routeFrom} → ${product.routeTo}`);
+  }
+  if (product.distanceKm > 0) parts.push(distanceLabel(product.distanceKm, locale));
+  if (product.durationMin > 0 || product.durationMax > 0) {
+    parts.push(`${formatHours(product.durationMin, product.durationMax, locale)} ${hoursWord}`);
+  }
+  return parts.join(" · ");
+}
 
 export async function getDestinations(locale: string) {
   const rows = await prisma.destination.findMany({
     include: { translations: true, products: { where: { published: true } } },
-    orderBy: { slug: "asc" },
+    orderBy: [{ sortOrder: "asc" }, { slug: "asc" }],
   });
   return rows
     .map((row) => {
@@ -79,6 +96,10 @@ function presentProduct(
     routeFrom: string;
     routeTo: string;
     isExample: boolean;
+    filesAreSample?: boolean;
+    priceUsdCents?: number;
+    priceNote?: string;
+    etsyListings?: { locale: string; etsyListingId: string; idStatus: string; note: string }[];
     translations: { locale: string; name: string; subtitle: string; summary: string; detail: string; includes: unknown }[];
     destination: { slug: string; countryCode: string; translations: { locale: string; name: string }[] };
     files?: { id: string; locale: string; role: string; filename: string; bytes: number }[];
@@ -106,6 +127,15 @@ function presentProduct(
     routeFrom: row.routeFrom,
     routeTo: row.routeTo,
     isExample: row.isExample,
+    filesAreSample: row.filesAreSample ?? true,
+    priceUsdCents: row.priceUsdCents ?? 0,
+    priceNote: row.priceNote ?? "",
+    etsyListings: (row.etsyListings ?? []).map((item) => ({
+      locale: item.locale,
+      etsyListingId: item.etsyListingId,
+      idStatus: item.idStatus,
+      note: item.note,
+    })),
     name: copy.name,
     subtitle: copy.subtitle,
     summary: copy.summary,

@@ -13,16 +13,21 @@ export function AddToCart({
   name,
   priceGrossBeCents,
   defaultLocale,
+  fileLocales,
 }: {
   slug: string;
   name: string;
   priceGrossBeCents: number;
   defaultLocale: string;
+  fileLocales: string[];
 }) {
   const t = useTranslations("product");
   const cart = useCart();
+  const choices = (fileLocales.length ? fileLocales : ["en"]).filter((code) =>
+    locales.includes(code as (typeof locales)[number]),
+  );
   const [fileLocale, setFileLocale] = useState(
-    locales.includes(defaultLocale as (typeof locales)[number]) ? defaultLocale : "en",
+    choices.includes(defaultLocale) ? defaultLocale : choices[0],
   );
   const [added, setAdded] = useState(false);
 
@@ -30,7 +35,7 @@ export function AddToCart({
     <div className="rounded-3xl border border-line bg-foam p-5">
       <p className="text-sm font-medium">{t("fileLanguage")}</p>
       <div className="mt-3 grid grid-cols-4 gap-2">
-        {locales.map((code) => (
+        {choices.map((code) => (
           <button
             key={code}
             type="button"

@@ -3,8 +3,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AddToCart } from "@/components/add-to-cart";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
-import { distanceLabel, formatHours, getProduct, listProducts } from "@/lib/catalog";
+import { distanceLabel, getProduct, listProducts } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
+import { destinationPath } from "@/lib/places";
 
 export default async function AdventurePage({
   params,
@@ -29,13 +30,13 @@ export default async function AdventurePage({
           {catalog("title")}
         </Link>
         {" / "}
-        <Link href={`/destinations/${product.destinationSlug}`} className="underline decoration-brass underline-offset-4">
+        <Link href={destinationPath(product.countryCode, product.destinationSlug)} className="underline decoration-brass underline-offset-4">
           {product.destinationName}
         </Link>
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Badge tone="ink">{catalog(product.kind as "bundle")}</Badge>
-        <Badge>{home("exampleBadge")}</Badge>
+        {product.filesAreSample ? <Badge>{t("sampleFlag")}</Badge> : null}
         <span className="text-xs uppercase tracking-[0.14em] text-ink/45">{product.sku}</span>
       </div>
       <div className="mt-4 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
@@ -44,19 +45,14 @@ export default async function AdventurePage({
           <p className="mt-3 text-lg text-ink/70">{product.subtitle}</p>
           <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Fact label={t("stops")} value={String(product.stops)} />
-            <Fact label={t("distance")} value={distanceLabel(product.distanceKm, locale)} />
-            <Fact
-              label={t("time")}
-              value={`${formatHours(product.durationMin, product.durationMax, locale)} ${home("hours")}`}
-            />
-            <Fact
-              label={t("ages")}
-              value={product.ageMax ? `${product.ageMin}–${product.ageMax}` : `${product.ageMin}+`}
-            />
+            {product.distanceKm > 0 ? <Fact label={t("distance")} value={distanceLabel(product.distanceKm, locale)} /> : null}
+            <Fact label={t("ages")} value={product.subtitle} />
           </dl>
-          <p className="mt-4 text-sm text-ink/60">
-            {product.playersMin}–{product.playersMax} {t("players")} · {product.routeFrom} → {product.routeTo}
-          </p>
+          {product.routeFrom !== "not stated" ? (
+            <p className="mt-2 text-sm text-ink/60">
+              {product.routeFrom} → {product.routeTo}
+            </p>
+          ) : null}
           {product.shorterDistanceKm && product.shorterFromStop && product.shorterToStop ? (
             <p className="mt-2 text-sm text-sea-deep">
               {t("shorter", {
@@ -78,8 +74,18 @@ export default async function AdventurePage({
             ))}
           </ul>
           <div className="mt-8 rounded-3xl border border-line bg-paper p-5">
-            <h2 className="font-serif text-2xl">{t("honestyTitle")}</h2>
-            <p className="mt-2 text-sm leading-6 text-ink/75">{t("honesty")}</p>
+            <h2 className="font-serif text-2xl">{t("sourceTitle")}</h2>
+            <p className="mt-2 text-sm leading-6 text-ink/75">{t("priceNote")}</p>
+            <p className="mt-2 text-sm leading-6">
+              USD {(product.priceUsdCents / 100).toFixed(2)} · {t("sampleFlag")}
+            </p>
+            <ul className="mt-3 space-y-2 text-sm leading-6">
+              {product.etsyListings.map((item) => (
+                <li key={`${item.locale}-${item.etsyListingId}`}>
+                  Etsy {item.locale.toUpperCase()}: {item.etsyListingId || t("etsyMissing")} ({item.idStatus})
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="mt-6 text-sm leading-6 text-ink/70">{t("licence")}</p>
           <p className="mt-3 text-sm leading-6 text-stamp">{t("sample")}</p>
@@ -94,6 +100,7 @@ export default async function AdventurePage({
             name={product.name}
             priceGrossBeCents={product.priceGrossBeCents}
             defaultLocale={locale}
+            fileLocales={[...new Set(product.files.map((file) => file.locale))]}
           />
         </div>
       </div>

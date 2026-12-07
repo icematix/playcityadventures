@@ -2,6 +2,9 @@ export const COUNTRY_SLUG: Record<string, string> = {
   US: "united-states",
   FR: "france",
   BE: "belgium",
+  GB: "united-kingdom",
+  IT: "italy",
+  NL: "netherlands",
 };
 
 export function countrySlug(code: string): string {
