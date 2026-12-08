@@ -17,7 +17,7 @@ export async function POST(
     const password = `stay-${randomToken(9)}`;
     await prisma.partner.update({
       where: { id },
-      data: { status: "active", passwordHash: hashPassword(password) },
+      data: { status: "active", passwordHash: await hashPassword(password) },
     });
     return NextResponse.json({ password, code: partner.code });
   } catch {

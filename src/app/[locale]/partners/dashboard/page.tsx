@@ -9,6 +9,8 @@ import { LogoutButton } from "@/components/logout-button";
 import { KIT_PIECES } from "@/content/kit";
 import { PLACEMENTS } from "@/lib/places";
 
+export const dynamic = "force-dynamic";
+
 function maskEmail(email: string) {
   const [user, domain] = email.split("@");
   if (!user || !domain) return "—";

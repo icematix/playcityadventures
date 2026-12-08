@@ -129,7 +129,7 @@
   "catalog": {
     "eyebrow": "Catalogus",
     "title": "Avonturen",
-    "lead": "Brugge, Amsterdam, Parijs, New York, Londen en Rome. Titels, bestandstalen en prijzen in dollar komen uit de Etsy-catalogus. De euro-prijs op elk product is een aangenomen omrekening. De download is een voorbeeld tot de echte pdf geüpload is.",
+    "lead": "Brugge, Amsterdam, Parijs, New York, Londen en Rome. De Belgische prijs is inclusief btw: €9,95 voor kinderen, €14,95 voor volwassenen, €19,95 voor een bundel. De download is een voorbeeld tot de echte pdf geüpload is.",
     "allCities": "Alle steden",
     "allKinds": "Alles",
     "bundle": "Bundel",
@@ -160,8 +160,7 @@
     "included": "Wat je downloadt",
     "licence": "Privégebruik door één gezin of één groep. Niet doorverkopen en niet publiek verspreiden.",
     "sample": "Het bestand dat je hier downloadt is een voorbeeldblad van één pagina. Het bevat de route niet.",
-    "sourceTitle": "Prijs en Etsy-listing",
-    "priceNote": "Etsy-prijs in USD, uit PRODUCTS.json (catalogus bijgewerkt op 2026-12-05; shopvaluta genoteerd op 2026-11-21). Het eurobedrag is die USD-prijs × 0,92, afgerond op de cent. 0,92 is een aanname, geen dagkoers en niet de euro-prijs die Etsy aan een Belgische koper toont, inclusief 21% btw.",
+    "sourceTitle": "Etsy-listing",
     "sampleFlag": "Voorbeeldbestand. De echte pdf is nog niet geüpload.",
     "etsyMissing": "geen listing-ID in de bron",
     "also": "Ook in deze stad"

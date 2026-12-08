@@ -3,19 +3,10 @@
  * infosite-data.py (the SmartFormKit info site). Nothing here says a route
  * was or was not walked.
  *
- * Euro shelf price: PRODUCTS.json records the Etsy price in USD
- * (shop_currency note, 2026-11-21). The euro amount is USD × 0.92, rounded
- * to the cent. 0.92 is an assumption. It is not a market rate and it is not
- * the euro price Etsy shows to a Belgian buyer, which includes 21% VAT.
+ * Belgian shelf price, VAT included, the same in every city:
+ * kids €9.95, adult €14.95, bundle €19.95.
  */
-export const EUR_PER_USD_ASSUMPTION = 0.92;
-
-export const PRICE_NOTE =
-  "Etsy list price in USD, from PRODUCTS.json (catalog updated 2026-12-05; shop currency note 2026-11-21). The euro amount is that USD price × 0.92, rounded to the cent. 0.92 is an assumption, not a live rate and not Etsy’s euro price including Belgian VAT.";
-
-export function eurCentsFromUsdCents(usdCents: number): number {
-  return Math.round(usdCents * EUR_PER_USD_ASSUMPTION);
-}
+export const SHELF_CENTS = { kids: 995, adult: 1495, bundle: 1995 } as const;
 
 type Lang = "nl" | "en" | "fr" | "de";
 type Texts = { en: string } & Partial<Record<"nl" | "fr" | "de", string>>;
@@ -41,7 +32,6 @@ export type GameProduct = {
   sku: string;
   destinationSlug: string;
   kind: "kids" | "adult" | "bundle";
-  priceUsdCents: number;
   stops: number;
   distanceKm: number;
   routeFrom: string;
@@ -59,9 +49,6 @@ export type GameProduct = {
   facts: string;
   summary: Texts;
 };
-
-const brugesIdNote =
-  "PRODUCTS.json (2026-12-05) lists live Bruges listing IDs 4626791603 and 4626801882 and says which ID is the kids game and which is the adult game is not in that file. The info site assigns this ID. Stored as reported, not as verified.";
 
 export const destinations: GameDestination[] = [
   {
@@ -127,15 +114,12 @@ function listing(locale: Lang, id: string, status: "verified" | "reported", note
   return { locale, etsyListingId: String(id), idStatus: status, note };
 }
 
-const usd = { kids: 995, adult: 1495, bundle: 1995 };
-
 export const products: GameProduct[] = [
   {
     slug: "bruges-kids",
     sku: "CA-BRU-KID",
     destinationSlug: "bruges",
     kind: "kids",
-    priceUsdCents: usd.kids,
     stops: 12,
     distanceKm: 1.8,
     routeFrom: "Markt",
@@ -145,7 +129,7 @@ export const products: GameProduct[] = [
     playersMin: 2,
     playersMax: 6,
     fileLocales: ["en"],
-    listings: [listing("en", "4626791603", "reported", brugesIdNote)],
+    listings: [listing("en", "4626791603", "verified", "Owner confirmed 2026-12-07: kids game The Secret of the Golden Dragon.")],
     name: "The Secret of the Golden Dragon",
     ages: "6–12 with a grown-up",
     facts: "12 checkpoints · about 1.8 km (1.1 miles) · 60–90 minutes. Info site: 2–6 players.",
@@ -159,7 +143,6 @@ export const products: GameProduct[] = [
     sku: "CA-BRU-ADT",
     destinationSlug: "bruges",
     kind: "adult",
-    priceUsdCents: usd.adult,
     stops: 12,
     distanceKm: 2.1,
     routeFrom: "not stated",
@@ -169,7 +152,7 @@ export const products: GameProduct[] = [
     playersMin: 1,
     playersMax: 6,
     fileLocales: ["en"],
-    listings: [listing("en", "4626801882", "reported", brugesIdNote)],
+    listings: [listing("en", "4626801882", "verified", "Owner confirmed 2026-12-07: adult game The Mystery of the Missing Merchant.")],
     name: "The Mystery of the Missing Merchant",
     ages: "adults and teens (written for 16+)",
     facts: "12 checkpoints plus a prologue · about 2.1 km (1.3 miles) · 90–150 minutes.",
@@ -183,7 +166,6 @@ export const products: GameProduct[] = [
     sku: "CA-AMS-KID",
     destinationSlug: "amsterdam",
     kind: "kids",
-    priceUsdCents: usd.kids,
     stops: 7,
     distanceKm: 2.2,
     routeFrom: "Dam Square",
@@ -207,7 +189,6 @@ export const products: GameProduct[] = [
     sku: "CA-AMS-ADT",
     destinationSlug: "amsterdam",
     kind: "adult",
-    priceUsdCents: usd.adult,
     stops: 8,
     distanceKm: 3,
     routeFrom: "Centraal Station",
@@ -231,7 +212,6 @@ export const products: GameProduct[] = [
     sku: "CA-AMS-BND",
     destinationSlug: "amsterdam",
     kind: "bundle",
-    priceUsdCents: usd.bundle,
     stops: 15,
     distanceKm: 0,
     routeFrom: "not stated",
@@ -255,7 +235,6 @@ export const products: GameProduct[] = [
     sku: "CA-PAR-KID",
     destinationSlug: "paris",
     kind: "kids",
-    priceUsdCents: usd.kids,
     stops: 12,
     distanceKm: 3.9,
     routeFrom: "Notre-Dame",
@@ -278,7 +257,6 @@ export const products: GameProduct[] = [
     sku: "CA-PAR-ADT",
     destinationSlug: "paris",
     kind: "adult",
-    priceUsdCents: usd.adult,
     stops: 12,
     distanceKm: 5.8,
     routeFrom: "Pont Alexandre III",
@@ -301,7 +279,6 @@ export const products: GameProduct[] = [
     sku: "CA-PAR-BND",
     destinationSlug: "paris",
     kind: "bundle",
-    priceUsdCents: usd.bundle,
     stops: 24,
     distanceKm: 0,
     routeFrom: "not stated",
@@ -322,7 +299,6 @@ export const products: GameProduct[] = [
     sku: "CA-NYC-KID",
     destinationSlug: "new-york",
     kind: "kids",
-    priceUsdCents: usd.kids,
     stops: 12,
     distanceKm: 3.2,
     routeFrom: "Battery Park",
@@ -345,7 +321,6 @@ export const products: GameProduct[] = [
     sku: "CA-NYC-ADT",
     destinationSlug: "new-york",
     kind: "adult",
-    priceUsdCents: usd.adult,
     stops: 12,
     distanceKm: 5.8,
     routeFrom: "not stated",
@@ -368,7 +343,6 @@ export const products: GameProduct[] = [
     sku: "CA-NYC-BND",
     destinationSlug: "new-york",
     kind: "bundle",
-    priceUsdCents: usd.bundle,
     stops: 24,
     distanceKm: 0,
     routeFrom: "not stated",
@@ -389,7 +363,6 @@ export const products: GameProduct[] = [
     sku: "CA-LON-KID",
     destinationSlug: "london",
     kind: "kids",
-    priceUsdCents: usd.kids,
     stops: 7,
     distanceKm: 2.6,
     routeFrom: "Trafalgar Square",
@@ -417,7 +390,6 @@ export const products: GameProduct[] = [
     sku: "CA-LON-ADT",
     destinationSlug: "london",
     kind: "adult",
-    priceUsdCents: usd.adult,
     stops: 11,
     distanceKm: 4.4,
     routeFrom: "not stated",
@@ -445,7 +417,6 @@ export const products: GameProduct[] = [
     sku: "CA-LON-BND",
     destinationSlug: "london",
     kind: "bundle",
-    priceUsdCents: usd.bundle,
     stops: 18,
     distanceKm: 0,
     routeFrom: "not stated",
@@ -471,7 +442,6 @@ export const products: GameProduct[] = [
     sku: "CA-ROM-KID",
     destinationSlug: "rome",
     kind: "kids",
-    priceUsdCents: usd.kids,
     stops: 6,
     distanceKm: 1.9,
     routeFrom: "Piazza Navona",
@@ -500,7 +470,6 @@ export const products: GameProduct[] = [
     sku: "CA-ROM-ADT",
     destinationSlug: "rome",
     kind: "adult",
-    priceUsdCents: usd.adult,
     stops: 9,
     distanceKm: 2.7,
     routeFrom: "not stated",
@@ -528,7 +497,6 @@ export const products: GameProduct[] = [
     sku: "CA-ROM-BND",
     destinationSlug: "rome",
     kind: "bundle",
-    priceUsdCents: usd.bundle,
     stops: 15,
     distanceKm: 0,
     routeFrom: "not stated",

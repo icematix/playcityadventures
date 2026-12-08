@@ -129,7 +129,7 @@
   "catalog": {
     "eyebrow": "Katalog",
     "title": "Abenteuer",
-    "lead": "Brügge, Amsterdam, Paris, New York, London und Rom. Titel, Dateisprachen und Dollarpreise kommen aus dem Etsy-Katalog. Der Euro-Preis auf jedem Produkt ist eine angenommene Umrechnung. Der Download ist ein Muster, bis das echte PDF hochgeladen ist.",
+    "lead": "Brügge, Amsterdam, Paris, New York, London und Rom. Der belgische Preis enthält die MwSt.: 9,95 € für Kinder, 14,95 € für Erwachsene, 19,95 € für ein Paket. Der Download ist ein Muster, bis das echte PDF hochgeladen ist.",
     "allCities": "Alle Städte",
     "allKinds": "Alles",
     "bundle": "Paket",
@@ -160,8 +160,7 @@
     "included": "Was ihr herunterladet",
     "licence": "Privater Gebrauch durch einen Haushalt oder eine Gruppe. Dateien nicht weiterverkaufen und nicht öffentlich teilen.",
     "sample": "Die Datei, die ihr hier ladet, ist ein einseitiges Muster. Sie enthält die Route nicht.",
-    "sourceTitle": "Preis und Etsy-Angebot",
-    "priceNote": "Etsy-Preis in USD, aus PRODUCTS.json (Katalog aktualisiert am 2026-12-05; Shop-Währung notiert am 2026-11-21). Der Euro-Betrag ist dieser USD-Preis × 0,92, auf den Cent gerundet. 0,92 ist eine Annahme, kein Tageskurs und nicht der Euro-Preis, den Etsy einem Käufer in Belgien zeigt, inklusive 21 % MwSt.",
+    "sourceTitle": "Etsy-Angebot",
     "sampleFlag": "Musterdatei. Das echte PDF ist noch nicht hochgeladen.",
     "etsyMissing": "keine Angebots-ID in der Quelle",
     "also": "Auch in dieser Stadt"

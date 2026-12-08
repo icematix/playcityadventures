@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     if (!partner || partner.status !== "active" || !partner.passwordHash) {
       return NextResponse.json({ error: "bad_login" }, { status: 401 });
     }
-    if (!verifyPassword(parsed.data.password, partner.passwordHash)) {
+    if (!(await verifyPassword(parsed.data.password, partner.passwordHash))) {
       return NextResponse.json({ error: "bad_login" }, { status: 401 });
     }
     await setPartnerSession(partner.id);

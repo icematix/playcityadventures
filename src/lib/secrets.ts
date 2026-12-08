@@ -25,19 +25,59 @@ export function randomToken(bytes = 32): string {
   return randomBytes(bytes).toString("base64url");
 }
 
-export function hashPassword(password: string): string {
-  const salt = randomBytes(16).toString("hex");
-  const hash = scryptSync(password, salt, 32).toString("hex");
-  return `${salt}:${hash}`;
+export async function hashPassword(password: string): Promise<string> {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const hash = await derivePbkdf2(password, salt, PBKDF2_ITERATIONS);
+  return `pbkdf2:${PBKDF2_ITERATIONS}:${toBase64Url(salt)}:${toBase64Url(hash)}`;
 }
 
-export function verifyPassword(password: string, stored: string): boolean {
+export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+  if (stored.startsWith("pbkdf2:")) return verifyPbkdf2(password, stored);
+  return verifyLegacyScrypt(password, stored);
+}
+
+const PBKDF2_ITERATIONS = 100_000;
+
+function toBase64Url(bytes: Uint8Array): string {
+  return Buffer.from(bytes).toString("base64url");
+}
+
+function fromBase64Url(value: string): Uint8Array {
+  return new Uint8Array(Buffer.from(value, "base64url"));
+}
+
+async function derivePbkdf2(password: string, salt: Uint8Array, iterations: number): Promise<Uint8Array> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations },
+    key,
+    256,
+  );
+  return new Uint8Array(bits);
+}
+
+async function verifyPbkdf2(password: string, stored: string): Promise<boolean> {
+  const [, iterationsRaw, saltRaw, hashRaw] = stored.split(":");
+  const iterations = Number(iterationsRaw);
+  if (!iterations || !saltRaw || !hashRaw) return false;
+  const salt = fromBase64Url(saltRaw);
+  const expected = fromBase64Url(hashRaw);
+  const actual = await derivePbkdf2(password, salt, iterations);
+  if (actual.length !== expected.length) return false;
+  return timingSafeEqual(Buffer.from(actual), Buffer.from(expected));
+}
+
+function verifyLegacyScrypt(password: string, stored: string): boolean {
   const [salt, hash] = stored.split(":");
   if (!salt || !hash) return false;
-  const next = scryptSync(password, salt, 32);
-  const prev = Buffer.from(hash, "hex");
-  if (next.length !== prev.length) return false;
-  return timingSafeEqual(next, prev);
+  try {
+    const next = scryptSync(password, salt, 32);
+    const prev = Buffer.from(hash, "hex");
+    if (next.length !== prev.length) return false;
+    return timingSafeEqual(next, prev);
+  } catch {
+    return false;
+  }
 }
 
 export function seal(value: string): string {

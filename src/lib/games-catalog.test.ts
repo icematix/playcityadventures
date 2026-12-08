@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { destinations, eurCentsFromUsdCents, products } from "../../prisma/games";
+import { destinations, products, SHELF_CENTS } from "../../prisma/games";
 
 test("six cities, Bruges first", () => {
   assert.deepEqual(
@@ -13,27 +13,25 @@ test("six cities, Bruges first", () => {
   );
 });
 
-test("euro shelf price is the assumed USD conversion", () => {
-  assert.equal(eurCentsFromUsdCents(995), 915);
-  assert.equal(eurCentsFromUsdCents(1495), 1375);
-  assert.equal(eurCentsFromUsdCents(1995), 1835);
+test("shelf prices are the round Belgian amounts", () => {
+  assert.deepEqual(SHELF_CENTS, { kids: 995, adult: 1495, bundle: 1995 });
   for (const product of products) {
-    assert.ok([995, 1495, 1995].includes(product.priceUsdCents));
+    assert.equal(SHELF_CENTS[product.kind] > 0, true);
     assert.equal(product.facts.toLowerCase().includes("walked"), false);
     assert.equal(product.summary.en.toLowerCase().includes("walked"), false);
   }
 });
 
-test("Bruges has two reported listings and no bundle", () => {
+test("Bruges listings are confirmed and there is no bundle", () => {
   const bruges = products.filter((product) => product.destinationSlug === "bruges");
   assert.deepEqual(
     bruges.map((product) => product.kind),
     ["kids", "adult"],
   );
   assert.equal(bruges[0]?.listings[0]?.etsyListingId, "4626791603");
-  assert.equal(bruges[0]?.listings[0]?.idStatus, "reported");
+  assert.equal(bruges[0]?.listings[0]?.idStatus, "verified");
   assert.equal(bruges[1]?.listings[0]?.etsyListingId, "4626801882");
-  assert.equal(bruges[1]?.listings[0]?.idStatus, "reported");
+  assert.equal(bruges[1]?.listings[0]?.idStatus, "verified");
   assert.deepEqual(bruges[0]?.fileLocales, ["en"]);
 });
 

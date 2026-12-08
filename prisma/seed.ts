@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { destinations, eurCentsFromUsdCents, PRICE_NOTE, products } from "./games";
+import { destinations, products, SHELF_CENTS } from "./games";
 import { LOCALES, rolesForKind } from "../src/lib/locales";
 import { writeSamplePdf } from "../src/lib/sample-pdf";
 import { hashPassword } from "../src/lib/secrets";
@@ -109,9 +109,7 @@ async function main() {
         sku: product.sku,
         destinationId: destination.id,
         kind: product.kind,
-        priceGrossBeCents: eurCentsFromUsdCents(product.priceUsdCents),
-        priceUsdCents: product.priceUsdCents,
-        priceNote: PRICE_NOTE,
+        priceGrossBeCents: SHELF_CENTS[product.kind],
         stops: product.stops,
         distanceKm: product.distanceKm,
         durationMin: 0,
@@ -189,7 +187,7 @@ async function main() {
       countryCode: "BE",
       contactName: "Demo reception",
       email: "partner@example.com",
-      passwordHash: hashPassword("example-partner"),
+      passwordHash: await hashPassword("example-partner"),
       status: "active",
       commissionBps: 3000,
       isExample: true,

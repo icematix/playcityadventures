@@ -56,7 +56,9 @@ Set these before taking real payments. Do not invent an enterprise or VAT number
 | `SITE_INDEXABLE` | `true` only when the example catalog is gone. `public/robots.txt` also disallows indexing until you change it |
 | `DATABASE_URL` | `file:./dev.db` locally. Point this at Postgres and change the Prisma datasource before more than one server process writes orders |
 
-Replace the files under `storage/samples/` with the real print PDFs and set `filesAreSample` to false on that product. Shelf prices in euros are the Etsy USD list price from PRODUCTS.json times 0.92, rounded to the cent. 0.92 is an assumption, recorded on each product as `priceNote`. It is not a live rate and it is not the euro price Etsy shows a Belgian buyer. Checkout charges euros. USD and GBP in the header are a separate illustrative preview.
+Real PDFs go in with `npx tsx scripts/ingest-pdfs.ts <folder>`. The expected layout is in that script and in DEPLOY.md. Shelf prices include Belgian VAT and are the same in every city: children €9.95, adult €14.95, bundle €19.95. Checkout charges euros. USD and GBP in the header are a separate illustrative preview.
+
+Local development uses SQLite and `storage/`. The Cloudflare Worker build is `npm run cf:build`. The production origin is `https://playcityadventures.com`. Deploy steps, the move off the Pages project, Resend DNS, and the go-live checklist are in DEPLOY.md. Nothing in this repo creates a Cloudflare account, database, or bucket.
 
 Accounts you need: Stripe (Belgium, cards, webhooks), Resend or another mailer, a host that can store the SQLite file or Postgres, and a Belgian bookkeeper to confirm OSS VAT and the withdrawal waiver for digital content.
 

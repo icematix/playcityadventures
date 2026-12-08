@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { CollectionDetail } from "../page";
+import { CollectionDetail } from "@/components/collection-detail";
 
 export default async function Page({
   params,

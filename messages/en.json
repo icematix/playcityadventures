@@ -129,7 +129,7 @@
   "catalog": {
     "eyebrow": "Catalog",
     "title": "Adventures",
-    "lead": "Bruges, Amsterdam, Paris, New York, London and Rome. Titles, file languages and US dollar prices come from the Etsy catalog. The euro price on each product is an assumed conversion. The download is a sample until the real PDF is uploaded.",
+    "lead": "Bruges, Amsterdam, Paris, New York, London and Rome. The Belgian price includes VAT: €9.95 for children, €14.95 for adults, €19.95 for a bundle. The download is a sample until the real PDF is uploaded.",
     "allCities": "All cities",
     "allKinds": "All",
     "bundle": "Bundle",
@@ -160,8 +160,7 @@
     "included": "What you download",
     "licence": "Private use by one household or one group. Do not resell the files or share them publicly.",
     "sample": "The file you download here is a one-page sample. It does not contain the route.",
-    "sourceTitle": "Price and Etsy listing",
-    "priceNote": "Etsy list price in USD, from PRODUCTS.json (catalog updated 2026-12-05; shop currency note 2026-11-21). The euro amount is that USD price × 0.92, rounded to the cent. 0.92 is an assumption, not a live rate and not Etsy’s euro price including Belgian VAT.",
+    "sourceTitle": "Etsy listing",
     "sampleFlag": "Sample file. The real PDF is not uploaded yet.",
     "etsyMissing": "no listing ID in the source",
     "also": "Also in this city"

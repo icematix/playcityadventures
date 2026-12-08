@@ -1,6 +1,7 @@
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { shopBindings } from "./cloudflare";
 
 export function storageRoot(): string {
   return path.resolve(process.cwd(), "storage");
@@ -21,4 +22,15 @@ export async function openStorageFile(relative: string) {
   const info = await stat(full);
   if (!info.isFile()) throw new Error("Not a file.");
   return { stream: createReadStream(full), size: info.size, full };
+}
+
+/** Local disk in dev and during `next build`. R2 binding FILES on the Worker. */
+export async function readStoredBytes(relative: string): Promise<Uint8Array> {
+  const bucket = shopBindings()?.FILES;
+  if (bucket) {
+    const object = await bucket.get(relative);
+    if (!object) throw new Error("Not a file.");
+    return new Uint8Array(await object.arrayBuffer());
+  }
+  return new Uint8Array(await readFile(resolveStoragePath(relative)));
 }

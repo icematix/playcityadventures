@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 4317",
     "lint": "eslint",
-    "test": "tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts src/lib/kit-digital.test.ts src/lib/games-catalog.test.ts",
+    "test": "tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts src/lib/kit-digital.test.ts src/lib/games-catalog.test.ts src/lib/password.test.ts src/lib/ingest-pdfs.test.ts",
+    "cf:build": "opennextjs-cloudflare build",
     "db:setup": "prisma db push && tsx prisma/seed.ts"
   },
   "prisma": {
@@ -15,6 +16,7 @@
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",
+    "@prisma/adapter-d1": "^6.19.0",
     "@prisma/client": "^6.19.0",
     "@radix-ui/react-checkbox": "^1.4.1",
     "@radix-ui/react-label": "^2.1.17",
@@ -34,6 +36,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/qrcode": "^1.5.6",
@@ -44,6 +47,7 @@
     "prisma": "^6.19.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.171.1"
   }
 }

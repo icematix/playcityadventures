@@ -7,8 +7,6 @@ import { SiteHeader } from "@/components/site-header";
 import { routing } from "@/i18n/routing";
 import { HtmlLang } from "@/components/html-lang";
 
-export const dynamic = "force-dynamic";
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

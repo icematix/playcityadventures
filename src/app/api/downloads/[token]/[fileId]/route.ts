@@ -1,9 +1,8 @@
-import { readFile } from "node:fs/promises";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { allow, clientIp } from "@/lib/rate-limit";
 import { sha256 } from "@/lib/secrets";
-import { resolveStoragePath } from "@/lib/storage";
+import { readStoredBytes } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -32,19 +31,18 @@ export async function GET(
   );
   if (!entitled) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-  let full: string;
+  let bytes: Uint8Array;
   try {
-    full = resolveStoragePath(file.storagePath);
+    bytes = await readStoredBytes(file.storagePath);
   } catch {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
-  const bytes = await readFile(full);
   await prisma.downloadGrant.update({
     where: { id: grant.id },
     data: { downloads: { increment: 1 } },
   });
   const filename = file.filename.replace(/[^A-Za-z0-9._-]/g, "_");
-  return new NextResponse(new Uint8Array(bytes), {
+  return new NextResponse(Buffer.from(bytes), {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${filename}"`,

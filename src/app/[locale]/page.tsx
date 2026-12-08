@@ -10,6 +10,8 @@ import { pickLocale } from "@/lib/catalog";
 import { formatMoney, illustrativeCents, isCurrency } from "@/lib/money";
 import { destinationPath } from "@/lib/places";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);

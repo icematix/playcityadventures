@@ -129,7 +129,7 @@
   "catalog": {
     "eyebrow": "Catalogue",
     "title": "Aventures",
-    "lead": "Bruges, Amsterdam, Paris, New York, Londres et Rome. Titres, langues des fichiers et prix en dollars viennent du catalogue Etsy. Le prix en euros sur chaque produit est une conversion supposée. Le téléchargement est un exemple jusqu’à ce que le vrai PDF soit téléversé.",
+    "lead": "Bruges, Amsterdam, Paris, New York, Londres et Rome. Le prix belge comprend la TVA : 9,95 € pour les enfants, 14,95 € pour les adultes, 19,95 € pour un lot. Le téléchargement est un exemple jusqu’à ce que le vrai PDF soit téléversé.",
     "allCities": "Toutes les villes",
     "allKinds": "Tout",
     "bundle": "Lot",
@@ -160,8 +160,7 @@
     "included": "Ce que vous téléchargez",
     "licence": "Usage privé par un foyer ou un groupe. Ne revendez pas les fichiers et ne les diffusez pas publiquement.",
     "sample": "Le fichier téléchargé ici est un spécimen d’une page. Il ne contient pas le parcours.",
-    "sourceTitle": "Prix et annonce Etsy",
-    "priceNote": "Prix Etsy en USD, d’après PRODUCTS.json (catalogue mis à jour le 2026-12-05 ; devise de la boutique notée le 2026-11-21). Le montant en euros est ce prix USD × 0,92, arrondi au centime. 0,92 est une hypothèse, pas un cours du jour et pas le prix en euros qu’Etsy montre à un acheteur belge, TVA belge comprise.",
+    "sourceTitle": "Annonce Etsy",
     "sampleFlag": "Fichier d’exemple. Le vrai PDF n’est pas encore téléversé.",
     "etsyMissing": "pas d’identifiant d’annonce dans la source",
     "also": "Aussi dans cette ville"

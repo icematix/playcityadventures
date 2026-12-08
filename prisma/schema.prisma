@@ -72,9 +72,9 @@ model Product {
   isExample         Boolean              @default(true)
   /// True until the real print PDFs are stored. The download is a labelled sample.
   filesAreSample    Boolean              @default(true)
-  /// Etsy list price in US cents. Source: PRODUCTS.json. Shop currency is USD.
+  /// Etsy list price in US cents, kept for reference. The shelf price is priceGrossBeCents.
   priceUsdCents     Int                  @default(0)
-  /// How the euro shelf price was derived. Empty when there is no assumption.
+  /// Unused. Shelf prices are the fixed Belgian amounts, not a conversion.
   priceNote         String               @default("")
   destination       Destination          @relation(fields: [destinationId], references: [id], onDelete: Cascade)
   translations      ProductTranslation[]
@@ -124,6 +124,8 @@ model ProductFile {
   /// Path relative to the storage directory.
   storagePath String
   bytes       Int
+  /// SHA-256 of the stored bytes. Empty for the generated one-page samples.
+  sha256      String  @default("")
   product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@unique([productId, locale, role])

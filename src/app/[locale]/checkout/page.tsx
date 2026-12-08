@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckoutForm } from "@/components/checkout-form";
 
+export const dynamic = "force-dynamic";
+
 export default async function CheckoutPage({
   params,
   searchParams,

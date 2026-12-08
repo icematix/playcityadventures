@@ -9,6 +9,8 @@ import { draftStatement } from "@/lib/settlement";
 import { holdingDays, minimumPayoutCents, statementOrders } from "@/lib/settlements";
 import { isAdmin } from "@/lib/session";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);

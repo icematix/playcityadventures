@@ -3,8 +3,22 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { getDestination, listProducts, routeCaption } from "@/lib/catalog";
+import { prisma } from "@/lib/db";
+import { LOCALES } from "@/lib/locales";
 import { countryName, formatMoney } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
+
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const rows = await prisma.destination.findMany({
+    where: { status: "ready" },
+    select: { slug: true, countryCode: true },
+  });
+  return LOCALES.flatMap((locale) =>
+    rows.map((row) => ({ locale, slug: countrySlug(row.countryCode), city: row.slug })),
+  );
+}
 
 export default async function CityPage({
   params,

@@ -66,7 +66,7 @@ export async function POST(request: Request) {
         countryCode: parsed.data.countryCode.toUpperCase(),
         contactName: parsed.data.contactName.trim(),
         email: parsed.data.email.toLowerCase(),
-        passwordHash: hashPassword(password),
+        passwordHash: await hashPassword(password),
         status: "active",
         commissionBps: 3000,
         isExample: false,

@@ -4,8 +4,20 @@ import { AddToCart } from "@/components/add-to-cart";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, getProduct, listProducts } from "@/lib/catalog";
+import { prisma } from "@/lib/db";
+import { LOCALES } from "@/lib/locales";
 import { formatMoney } from "@/lib/money";
 import { destinationPath } from "@/lib/places";
+
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const rows = await prisma.product.findMany({
+    where: { published: true },
+    select: { slug: true },
+  });
+  return LOCALES.flatMap((locale) => rows.map((row) => ({ locale, slug: row.slug })));
+}
 
 export default async function AdventurePage({
   params,
@@ -75,10 +87,7 @@ export default async function AdventurePage({
           </ul>
           <div className="mt-8 rounded-3xl border border-line bg-paper p-5">
             <h2 className="font-serif text-2xl">{t("sourceTitle")}</h2>
-            <p className="mt-2 text-sm leading-6 text-ink/75">{t("priceNote")}</p>
-            <p className="mt-2 text-sm leading-6">
-              USD {(product.priceUsdCents / 100).toFixed(2)} · {t("sampleFlag")}
-            </p>
+            {product.filesAreSample ? <p className="mt-2 text-sm leading-6">{t("sampleFlag")}</p> : null}
             <ul className="mt-3 space-y-2 text-sm leading-6">
               {product.etsyListings.map((item) => (
                 <li key={`${item.locale}-${item.etsyListingId}`}>
