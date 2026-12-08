@@ -6,6 +6,10 @@ Workers Paid is $5 per month (USD, before any VAT on the invoice). The free plan
 
 The production origin is `https://playcityadventures.com`. `npm run cf:build` reads it from `.env.production`. `npm run dev` keeps `http://127.0.0.1:4317` from `.env`. The info site that is on the Pages project `smartformkit` moves to `https://info.playcityadventures.com`. It is not a route on this Worker.
 
+## Quick start
+
+`bash scripts/deploy-cloudflare.sh` runs sections 1, 3, 5 (the first secrets) and 8 on your own computer, with payments in simulate mode. Do section 6 (move the info site) first, and enable R2 in the dashboard. Section 2 (Workers Paid) is optional for a first try: the Worker fits the free plan's 3 MB limit, but pages may fail on its 10 ms CPU limit.
+
 ## What the Worker expects
 
 | Binding | Name | Purpose |
