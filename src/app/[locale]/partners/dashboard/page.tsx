@@ -7,6 +7,7 @@ import { siteUrl } from "@/lib/company";
 import { partnerIdFromSession } from "@/lib/session";
 import { LogoutButton } from "@/components/logout-button";
 import { KIT_PIECES } from "@/content/kit";
+import { summariseGuestCode } from "@/lib/guest-code";
 import { PLACEMENTS } from "@/lib/places";
 
 export const dynamic = "force-dynamic";
@@ -85,6 +86,24 @@ export default async function PartnerDashboard({
   const payable = openRows
     .filter((row) => !row.order.isTest)
     .reduce((sum, row) => sum + (row.entryType === "reversal" ? -row.amountCents : row.amountCents), 0);
+  const guestOrders = await prisma.order.findMany({
+    where: { partnerId: id, discountCode: partner.guestCode, ...(createdAt ? { createdAt } : {}) },
+    include: { commissions: true },
+  });
+  const guestSummary = summariseGuestCode(
+    guestOrders.map((order) => ({
+      status: order.status,
+      isTest: order.isTest,
+      grossCents: order.grossCents,
+      netCents: order.netCents,
+      discountCode: order.discountCode,
+      commissionCents: order.commissions.reduce(
+        (sum, entry) => sum + (entry.entryType === "reversal" ? -entry.amountCents : entry.amountCents),
+        0,
+      ),
+    })),
+    partner.guestCode,
+  );
   const link = `${siteUrl()}/${uiLocale}?ref=${partner.code}`;
   const places = [...PLACEMENTS];
 
@@ -125,6 +144,16 @@ export default async function PartnerDashboard({
           <p className="text-xs text-foam/60">{t("payableNote")}</p>
         </article>
       </div>
+      <article className="mt-4 rounded-3xl border border-line bg-foam p-5">
+        <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t("guestCode")}</p>
+        <p className="mt-2 font-serif text-3xl">{partner.guestCode || "—"}</p>
+        <p className="text-sm text-ink/70">
+          {partner.guestCodeActive ? t("guestOn", { percent: Math.round(partner.guestDiscountBps / 100) }) : t("guestOff")}
+        </p>
+        <p className="mt-2 text-sm">
+          {t("guestUses", { count: guestSummary.uses })} · {t("guestOrders", { count: guestSummary.orders })} · {formatMoney(guestSummary.grossCents, uiLocale)} · {formatMoney(guestSummary.netCents, uiLocale)} · {formatMoney(guestSummary.commissionCents, uiLocale)}
+        </p>
+      </article>
       <p className="mt-4 flex flex-wrap gap-4 text-sm">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="underline decoration-brass underline-offset-4" href="/api/partners/export">{t("csvLedger")}</a>

@@ -146,6 +146,11 @@ model Partner {
   status        String
   /// Commission in basis points of the net (ex-VAT) order amount.
   commissionBps Int
+  /// Guest checkout code, stored uppercase. One per partner.
+  guestCode        String   @unique @default("")
+  /// Discount in basis points of the VAT-inclusive shelf price. 1500 is 15%.
+  guestDiscountBps Int      @default(1500)
+  guestCodeActive  Boolean  @default(true)
   isExample     Boolean      @default(false)
   note          String       @default("")
   createdAt     DateTime     @default(now())
@@ -180,6 +185,10 @@ model Order {
   partnerId          String?
   referralSessionId  String?
   refundedCents      Int             @default(0)
+  /// Guest discount code used on this order, uppercase. Empty when none.
+  discountCode       String          @default("")
+  /// Basis points taken off the VAT-inclusive shelf price before VAT is recomputed.
+  discountBps        Int             @default(0)
   locale             String
   /// Simulated or Stripe-test checkouts are not revenue.
   isTest             Boolean         @default(true)
@@ -192,6 +201,7 @@ model Order {
   refunds            Refund[]
 
   @@index([email])
+  @@index([discountCode])
 }
 
 model OrderItem {

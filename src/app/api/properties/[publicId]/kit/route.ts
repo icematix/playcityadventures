@@ -27,7 +27,11 @@ export async function GET(
   const locale = isLocale(url.searchParams.get("locale") ?? "") ? (url.searchParams.get("locale") as Locale) : "en";
   if (!isKitPiece(piece)) return NextResponse.json({ error: "validation" }, { status: 400 });
   const place = PIECE_PLACEMENT[piece];
-  const target = `${siteUrl()}/${locale}/go/${property.publicId}?place=${place}`;
+  const code =
+    property.partner.guestCodeActive && property.partner.guestCode
+      ? `&code=${encodeURIComponent(property.partner.guestCode)}`
+      : "";
+  const target = `${siteUrl()}/${locale}/go/${property.publicId}?place=${place}${code}`;
   const filename = `${property.slug}-${piece}-${locale}`;
 
   if (piece === "widget") {

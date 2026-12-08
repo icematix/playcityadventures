@@ -17,7 +17,11 @@ export async function createStripeCheckout(orderNumber: string, locale: string) 
     mode: "payment",
     customer_email: order.email,
     client_reference_id: order.number,
-    metadata: { orderNumber: order.number },
+    metadata: {
+      orderNumber: order.number,
+      discountCode: order.discountCode,
+      discountBps: String(order.discountBps),
+    },
     line_items: [
       {
         quantity: 1,
@@ -26,7 +30,9 @@ export async function createStripeCheckout(orderNumber: string, locale: string) 
           unit_amount: order.grossCents,
           product_data: {
             name: `City Adventures ${order.number}`,
-            description: "Digital city games. VAT is included in the amount.",
+            description: order.discountCode
+              ? `Digital city games. Guest code ${order.discountCode} is included in this amount.`
+              : "Digital city games. VAT is included in the amount.",
           },
         },
       },

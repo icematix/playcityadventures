@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { destinations, products, SHELF_CENTS } from "./games";
+import { suggestGuestCode } from "../src/lib/guest-code";
 import { LOCALES, rolesForKind } from "../src/lib/locales";
 import { writeSamplePdf } from "../src/lib/sample-pdf";
 import { hashPassword } from "../src/lib/secrets";
@@ -190,6 +191,9 @@ async function main() {
       passwordHash: await hashPassword("example-partner"),
       status: "active",
       commissionBps: 3000,
+      guestCode: suggestGuestCode("Knokke-Heist", "Strandpaviljoen Demo", 15),
+      guestDiscountBps: 1500,
+      guestCodeActive: true,
       isExample: true,
       note: "Seeded demonstration partner. No real guests, no revenue. Commission 30% of net.",
       properties: {

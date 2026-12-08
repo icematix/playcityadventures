@@ -35,5 +35,8 @@ export async function GET(request: Request) {
   };
   response.cookies.set("ca_sid", session.id, cookie);
   response.cookies.set("ca_ref", property.partner.code, cookie);
+  if (property.partner.guestCodeActive && property.partner.guestCode) {
+    response.cookies.set("ca_guest", property.partner.guestCode, cookie);
+  }
   return response;
 }

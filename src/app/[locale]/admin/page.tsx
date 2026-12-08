@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AdminLogin, ApprovePartner } from "@/components/admin-panel";
+import { AdminLogin, ApprovePartner, GuestCodeEditor } from "@/components/admin-panel";
+import { summariseGuestCode } from "@/lib/guest-code";
 import { ConfirmSettlement } from "@/components/confirm-settlement";
 import { LogoutButton } from "@/components/logout-button";
 import { readiness } from "@/lib/company";
@@ -11,17 +12,31 @@ import { isAdmin } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AdminPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ from?: string; to?: string }>;
+}) {
   const { locale } = await params;
+  const query = await searchParams;
   setRequestLocale(locale);
   if (!(await isAdmin())) return <AdminLogin />;
   const t = await getTranslations("admin");
+  const from = parseDay(query.from, false);
+  const to = parseDay(query.to, true);
+  const createdAt = from || to ? { gte: from, lte: to } : undefined;
   const orders = await prisma.order.findMany({
     include: { partner: true },
     orderBy: { createdAt: "desc" },
     take: 50,
   });
   const partners = await prisma.partner.findMany({ orderBy: { createdAt: "desc" } });
+  const coded = await prisma.order.findMany({
+    where: { discountCode: { not: "" }, ...(createdAt ? { createdAt } : {}) },
+    include: { commissions: true },
+  });
   const checks = readiness();
 
   return (
@@ -72,19 +87,66 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
       </p>
       <SettlementTable locale={locale} />
       <h2 className="mt-10 font-serif text-3xl">{t("partners")}</h2>
+      <form className="mt-4 flex flex-wrap items-end gap-3 text-sm" action="">
+        <label>
+          {t("dateFrom")}
+          <input className="mt-1 block h-10 rounded-xl border border-line bg-foam px-3" type="date" name="from" defaultValue={query.from ?? ""} />
+        </label>
+        <label>
+          {t("dateTo")}
+          <input className="mt-1 block h-10 rounded-xl border border-line bg-foam px-3" type="date" name="to" defaultValue={query.to ?? ""} />
+        </label>
+        <button className="h-10 rounded-xl border border-line px-3" type="submit">{t("applyFilter")}</button>
+      </form>
       <ul className="mt-4 divide-y divide-line rounded-3xl border border-line text-sm">
-        {partners.map((partner) => (
-          <li key={partner.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <span>
-              {partner.name} · {partner.city} · {partner.code} · {partner.status}
-              {partner.isExample ? ` · ${t("example")}` : ""}
-            </span>
-            {partner.status === "pending" ? <ApprovePartner id={partner.id} /> : null}
-          </li>
-        ))}
+        {partners.map((partner) => {
+          const summary = summariseGuestCode(
+            coded
+              .filter((order) => order.partnerId === partner.id && order.discountCode === partner.guestCode)
+              .map((order) => ({
+                status: order.status,
+                isTest: order.isTest,
+                grossCents: order.grossCents,
+                netCents: order.netCents,
+                discountCode: order.discountCode,
+                commissionCents: order.commissions.reduce(
+                  (sum, entry) => sum + (entry.entryType === "reversal" ? -entry.amountCents : entry.amountCents),
+                  0,
+                ),
+              })),
+            partner.guestCode,
+          );
+          return (
+            <li key={partner.id} className="px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span>
+                  {partner.name} · {partner.city} · {partner.code} · {partner.status}
+                  {partner.isExample ? ` · ${t("example")}` : ""}
+                </span>
+                {partner.status === "pending" ? <ApprovePartner id={partner.id} /> : null}
+              </div>
+              <GuestCodeEditor
+                id={partner.id}
+                code={partner.guestCode}
+                percent={Math.round(partner.guestDiscountBps / 100)}
+                active={partner.guestCodeActive}
+                uses={summary.uses}
+                orders={summary.orders}
+                gross={formatMoney(summary.grossCents, locale)}
+                net={formatMoney(summary.netCents, locale)}
+                commission={formatMoney(summary.commissionCents, locale)}
+              />
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
+}
+
+function parseDay(value: string | undefined, end: boolean): Date | undefined {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  return new Date(`${value}T${end ? "23:59:59.999" : "00:00:00.000"}Z`);
 }
 
 async function SettlementTable({ locale }: { locale: string }) {

@@ -67,6 +67,12 @@ npx wrangler d1 execute city-adventures --remote --file=prisma/d1/seed.sql
 
 `prisma/d1/` is generated on the machine that deploys. It is not required in git. The seed includes the example partner. Delete that partner in D1 before real guests use the shop.
 
+If the database was created before guest codes, apply the extra migration after the base schema. A brand-new schema exported after this change already contains the columns, and this file would then fail on `ADD COLUMN`.
+
+```bash
+npx wrangler d1 execute city-adventures --remote --file=prisma/d1/0002_guest_codes.sql
+```
+
 ## 4. API token for a non-interactive deploy
 
 Create one account API token in the Cloudflare dashboard (My Profile → API Tokens → Create Custom Token). Do not put it in git.

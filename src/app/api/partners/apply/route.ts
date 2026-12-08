@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { sendPartnerWelcome } from "@/lib/mail";
 import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
+import { allocateGuestCode } from "@/lib/guest-code";
 import { hashPassword, randomToken } from "@/lib/secrets";
 
 const schema = z.object({
@@ -57,6 +58,7 @@ export async function POST(request: Request) {
 
     const password = `stay-${randomToken(9)}`;
     const code = `STAY-${randomToken(4).replace(/[^A-Za-z0-9]/g, "X").slice(0, 4).toUpperCase()}`;
+    const guestCode = await allocateGuestCode(city, parsed.data.name.trim(), 15);
     const partner = await prisma.partner.create({
       data: {
         code,
@@ -69,6 +71,9 @@ export async function POST(request: Request) {
         passwordHash: await hashPassword(password),
         status: "active",
         commissionBps: 3000,
+        guestCode,
+        guestDiscountBps: 1500,
+        guestCodeActive: true,
         isExample: false,
         note: parsed.data.note?.trim() || "",
         properties: {

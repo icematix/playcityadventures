@@ -11,13 +11,20 @@ export async function GET(
   context: { params: Promise<{ publicId: string }> },
 ) {
   const { publicId } = await context.params;
-  const property = await prisma.property.findUnique({ where: { publicId } });
+  const property = await prisma.property.findUnique({
+    where: { publicId },
+    include: { partner: true },
+  });
   if (!property) return NextResponse.json({ error: "not_found" }, { status: 404 });
   const url = new URL(request.url);
   const place = url.searchParams.get("place") ?? "website";
   const locale = url.searchParams.get("locale") ?? "en";
   if (!isPlacement(place)) return NextResponse.json({ error: "validation" }, { status: 400 });
-  const target = `${siteUrl()}/${locale}/go/${property.publicId}?place=${place}`;
+  const code =
+    property.partner.guestCodeActive && property.partner.guestCode
+      ? `&code=${encodeURIComponent(property.partner.guestCode)}`
+      : "";
+  const target = `${siteUrl()}/${locale}/go/${property.publicId}?place=${place}${code}`;
   const format = url.searchParams.get("format") === "png" ? "png" : "svg";
   if (format === "png") {
     const png = await QRCode.toBuffer(target, { type: "png", width: 1024, margin: 1 });

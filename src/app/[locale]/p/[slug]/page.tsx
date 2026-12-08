@@ -44,6 +44,11 @@ export default async function GuestPage({
       <p className="mt-3 text-xs uppercase tracking-[0.16em] text-sea">{property.city}</p>
       <h1 className="mt-2 font-serif text-5xl">{property.name}</h1>
       <p className="mt-4 text-lg leading-8">{welcome}</p>
+      {property.partner.guestCodeActive && property.partner.guestCode ? (
+        <p className="mt-4 text-sm">
+          {t("guestOn", { percent: Math.round(property.partner.guestDiscountBps / 100) })} {property.partner.guestCode}
+        </p>
+      ) : null}
       {adventures.length === 0 ? (
         <p className="mt-8 text-sm text-ink/70">{t("noLocalGames")}</p>
       ) : (
@@ -57,7 +62,15 @@ export default async function GuestPage({
               <div className="flex items-center gap-3">
                 <span className="font-medium">{formatMoney(product.priceGrossBeCents, locale)}</span>
                 <Button asChild>
-                  <Link href={`/adventures/${product.slug}`}>{t("start")}</Link>
+                  <Link
+                    href={
+                      property.partner.guestCodeActive && property.partner.guestCode
+                        ? `/adventures/${product.slug}?code=${property.partner.guestCode}`
+                        : `/adventures/${product.slug}`
+                    }
+                  >
+                    {t("start")}
+                  </Link>
                 </Button>
               </div>
             </div>

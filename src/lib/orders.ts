@@ -1,6 +1,7 @@
 import { prisma } from "./db";
 import { isLocale, type Locale } from "./locales";
 import { commissionOnNet, reversalAmount } from "./finance";
+import { discountGross, findGuestCode } from "./guest-code";
 import { sendOrderMail } from "./mail";
 import { paymentsMode, stripeIsTestKey } from "./company";
 import { randomToken, seal, sha256, unseal } from "./secrets";
@@ -46,11 +47,14 @@ export async function priceLines(input: {
   countryCode: string;
   vatNumber?: string;
   shopLocale: string;
-}): Promise<{ lines: PricedLine[]; treatment: VatTreatment; totals: PricedAmount }> {
+  discountBps?: number;
+}): Promise<{ lines: PricedLine[]; treatment: VatTreatment; totals: PricedAmount; listGrossCents: number }> {
   if (input.lines.length === 0) throw new OrderError("empty_cart", 400);
   if (input.lines.length > 12) throw new OrderError("too_many_lines", 400);
+  const discountBps = input.discountBps ?? 0;
 
   const priced: PricedLine[] = [];
+  let listGrossCents = 0;
   for (const line of input.lines) {
     if (!isLocale(line.fileLocale)) throw new OrderError("bad_locale", 400);
     if (!Number.isInteger(line.qty) || line.qty < 1 || line.qty > 3) {
@@ -70,8 +74,10 @@ export async function priceLines(input: {
       product.translations[0];
     if (!translation) throw new OrderError("missing_translation", 500);
 
+    const listUnit = priceFromBelgianGross(product.priceGrossBeCents, input.countryCode, input.vatNumber);
+    listGrossCents += listUnit.grossCents * line.qty;
     const unit = priceFromBelgianGross(
-      product.priceGrossBeCents,
+      discountGross(product.priceGrossBeCents, discountBps),
       input.countryCode,
       input.vatNumber,
     );
@@ -99,6 +105,7 @@ export async function priceLines(input: {
   return {
     lines: priced,
     treatment,
+    listGrossCents,
     totals: {
       ...priced[0]!.unit,
       ...totals,
@@ -125,11 +132,19 @@ export async function createPendingOrder(input: {
   shopLocale: string;
   partnerCode?: string | null;
   referralSessionId?: string | null;
+  guestCode?: string | null;
 }): Promise<{ orderNumber: string; paymentNonce: string; grossCents: number; mode: "simulate" | "stripe" }> {
-  const priced = await priceLines(input);
+  const guest = await findGuestCode(input.guestCode);
+  if (!guest.ok) throw new OrderError(guest.error, 400);
+  const priced = await priceLines({
+    ...input,
+    discountBps: guest.empty ? 0 : guest.discountBps,
+  });
   const mode = paymentsMode();
   let partnerId: string | null = null;
-  if (input.referralSessionId) {
+  if (!guest.empty) {
+    partnerId = guest.partnerId;
+  } else if (input.referralSessionId) {
     const session = await prisma.referralSession.findUnique({
       where: { id: input.referralSessionId },
     });
@@ -138,7 +153,7 @@ export async function createPendingOrder(input: {
       if (partner && partner.status === "active") partnerId = partner.id;
     }
   }
-  if (!partnerId && input.partnerCode) {
+  if (guest.empty && !partnerId && input.partnerCode) {
     const partner = await prisma.partner.findUnique({
       where: { code: input.partnerCode.toUpperCase() },
     });
@@ -168,6 +183,8 @@ export async function createPendingOrder(input: {
       withdrawalConsent: true,
       partnerId,
       referralSessionId: input.referralSessionId || null,
+      discountCode: guest.empty ? "" : guest.code,
+      discountBps: guest.empty ? 0 : guest.discountBps,
       locale: input.shopLocale,
       isTest,
       items: {

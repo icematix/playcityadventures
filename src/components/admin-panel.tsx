@@ -42,6 +42,75 @@ export function AdminLogin() {
   );
 }
 
+export function GuestCodeEditor({
+  id,
+  code,
+  percent,
+  active,
+  uses,
+  orders,
+  gross,
+  net,
+  commission,
+}: {
+  id: string;
+  code: string;
+  percent: number;
+  active: boolean;
+  uses: number;
+  orders: number;
+  gross: string;
+  net: string;
+  commission: string;
+}) {
+  const t = useTranslations("admin");
+  const router = useRouter();
+  const [value, setValue] = useState(code);
+  const [rate, setRate] = useState(String(percent));
+  const [message, setMessage] = useState("");
+
+  async function send(action: "save" | "deactivate" | "regenerate") {
+    setMessage("");
+    const response = await fetch(`/api/admin/partners/${id}/guest-code`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, code: value, percent: Number(rate) }),
+    });
+    const body = await response.json();
+    if (!response.ok) {
+      setMessage(body.error === "code_taken" ? t("codeTaken") : t("badLogin"));
+      return;
+    }
+    setMessage(t("codeSaved"));
+    router.refresh();
+  }
+
+  return (
+    <div className="mt-2 space-y-2 text-xs">
+      <p>
+        {code} · {percent}% · {active ? t("codeOn") : t("codeOff")}
+      </p>
+      <p>
+        {t("guestUses", { count: uses })} · {t("guestOrders", { count: orders })} · {gross} · {net} · {commission}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Input value={value} onChange={(event) => setValue(event.target.value)} className="h-9 max-w-56" />
+        <Input value={rate} onChange={(event) => setRate(event.target.value)} className="h-9 w-16" inputMode="numeric" />
+        <button type="button" className="underline decoration-brass underline-offset-4" onClick={() => send("save")}>
+          {t("saveCode")}
+        </button>
+        <button type="button" className="underline decoration-brass underline-offset-4" onClick={() => send("deactivate")}>
+          {t("deactivateCode")}
+        </button>
+        <button type="button" className="underline decoration-brass underline-offset-4" onClick={() => send("regenerate")}>
+          {t("regenerateCode")}
+        </button>
+      </div>
+      {message ? <p>{message}</p> : null}
+    </div>
+  );
+}
+
 export function ApprovePartner({ id }: { id: string }) {
   const t = useTranslations("admin");
   const [password, setPassword] = useState("");

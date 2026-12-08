@@ -15,13 +15,16 @@ type Quote = {
   netCents: number;
   vatCents: number;
   grossCents: number;
+  listGrossCents: number;
+  discountBps: number;
+  discountCode: string;
   rateBps: number;
   treatment: "standard" | "reverse_charge" | "non_eu";
   vatFormatRecognised: boolean;
   vatNumber: string;
 };
 
-export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
+export function CheckoutForm({ cancelled, initialCode = "" }: { cancelled?: boolean; initialCode?: string }) {
   const t = useTranslations("checkout");
   const locale = useLocale();
   const router = useRouter();
@@ -32,6 +35,7 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
   const [companyName, setCompanyName] = useState("");
   const [vatNumber, setVatNumber] = useState("");
   const [consent, setConsent] = useState(false);
+  const [guestCode, setGuestCode] = useState(initialCode);
   const [quote, setQuote] = useState<Quote | null>(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -46,6 +50,7 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
           locale,
           countryCode,
           vatNumber,
+          guestCode,
           lines: cart.lines.map((line) => ({
             slug: line.slug,
             fileLocale: line.fileLocale,
@@ -53,14 +58,22 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
           })),
         }),
       })
-        .then((response) => response.json())
-        .then((body) => {
-          if (body.quote) setQuote(body.quote);
+        .then((response) => response.json().then((body) => ({ ok: response.ok, body })))
+        .then(({ ok, body }) => {
+          if (ok && body.quote) {
+            setQuote(body.quote);
+            if (body.quote.discountCode) setError("");
+            return;
+          }
+          setQuote(null);
+          if (body.error === "invalid_code" || body.error === "inactive_code") {
+            setError(t(`errors.${body.error}` as "errors.generic"));
+          }
         })
         .catch(() => undefined);
     }, 250);
     return () => clearTimeout(handle);
-  }, [cart.ready, cart.lines, countryCode, vatNumber, locale]);
+  }, [cart.ready, cart.lines, countryCode, vatNumber, locale, guestCode, t]);
 
   if (!cart.ready) return <p className="text-sm text-ink/60">{t("loading")}</p>;
   if (cart.lines.length === 0) return <p>{t("empty")}</p>;
@@ -80,6 +93,7 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
           countryCode,
           companyName,
           vatNumber,
+          guestCode,
           withdrawalConsent: consent,
           lines: cart.lines.map((line) => ({
             slug: line.slug,
@@ -152,6 +166,17 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
         {quote && vatNumber && !quote.vatFormatRecognised && quote.treatment === "standard" ? (
           <p className="text-sm text-ink/70">{t("vatWarn")}</p>
         ) : null}
+        <div className="space-y-2">
+          <Label htmlFor="guest-code">{t("guestCode")}</Label>
+          <Input
+            id="guest-code"
+            value={guestCode}
+            onChange={(event) => setGuestCode(event.target.value)}
+            autoComplete="off"
+            spellCheck={false}
+            placeholder={t("guestCodePlaceholder")}
+          />
+        </div>
         <label className="flex items-start gap-3 text-sm leading-6">
           <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5" />
           <span>{t("consent")}</span>
@@ -180,6 +205,12 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
               <dt>{t("net")}</dt>
               <dd className="tabular-nums">{formatMoney(quote.netCents, locale)}</dd>
             </div>
+            {quote.discountBps > 0 ? (
+              <div className="flex justify-between">
+                <dt>{t("discount", { code: quote.discountCode, percent: quote.discountBps / 100 })}</dt>
+                <dd className="tabular-nums">−{formatMoney(quote.listGrossCents - quote.grossCents, locale)}</dd>
+              </div>
+            ) : null}
             <div className="flex justify-between">
               <dt>
                 {t("vatLabel")}

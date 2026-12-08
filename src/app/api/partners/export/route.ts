@@ -33,10 +33,11 @@ export async function GET(request: Request) {
     orderBy: { createdAt: "asc" },
   });
   const csv = toCsv(
-    ["createdAt", "order", "type", "status", "cents", "test"],
+    ["createdAt", "order", "discountCode", "type", "status", "cents", "test"],
     rows.map((row) => [
       row.createdAt.toISOString(),
       row.order.number,
+      row.order.discountCode,
       row.entryType,
       row.status,
       row.entryType === "reversal" ? -row.amountCents : row.amountCents,

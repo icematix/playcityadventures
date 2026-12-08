@@ -24,11 +24,12 @@ export async function GET(request: Request) {
       orderBy: { createdAt: "asc" },
     });
     const csv = toCsv(
-      ["createdAt", "partner", "code", "order", "type", "status", "cents", "test"],
+      ["createdAt", "partner", "code", "discountCode", "order", "type", "status", "cents", "test"],
       rows.map((row) => [
         row.createdAt.toISOString(),
         row.partner.name,
         row.partner.code,
+        row.order.discountCode,
         row.order.number,
         row.entryType,
         row.status,

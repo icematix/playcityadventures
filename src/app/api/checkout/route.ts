@@ -14,6 +14,7 @@ const schema = z.object({
   countryCode: z.string().regex(/^[A-Za-z]{2}$/),
   companyName: z.string().max(160).optional(),
   vatNumber: z.string().max(24).optional(),
+  guestCode: z.string().max(40).optional(),
   withdrawalConsent: z.literal(true),
   lines: z
     .array(
@@ -51,6 +52,7 @@ export async function POST(request: Request) {
       shopLocale: parsed.data.locale,
       referralSessionId: sessionId,
       partnerCode,
+      guestCode: parsed.data.guestCode,
     });
     if (paymentsMode() === "stripe") {
       const url = await createStripeCheckout(order.orderNumber, parsed.data.locale);
