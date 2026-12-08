@@ -12,7 +12,19 @@ export type PlannedPdf = {
   sourcePath: string;
   bytes: number;
   sha256: string;
+  /** Customer-facing download name (original Etsy file name when given in the manifest). */
+  downloadName: string;
 };
+
+/** ".zip" when the bytes are a ZIP archive, otherwise ".pdf". */
+export function extensionForBytes(bytes: Buffer): ".zip" | ".pdf" {
+  const zip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04;
+  return zip ? ".zip" : ".pdf";
+}
+
+export function contentTypeForExtension(ext: string): string {
+  return ext === ".zip" ? "application/zip" : "application/pdf";
+}
 
 export function storageKey(slug: string, locale: string, role: string): string {
   return path.posix.join("catalog", slug, locale, `${role}.pdf`);
@@ -28,7 +40,7 @@ function inside(root: string, target: string): boolean {
   return full === base || full.startsWith(base + path.sep);
 }
 
-type ManifestFile = { slug?: string; locale?: string; role?: string; file?: string };
+type ManifestFile = { slug?: string; locale?: string; role?: string; file?: string; download_name?: string };
 
 /**
  * Prefer `manifest.json` when it is present. Otherwise read
@@ -102,6 +114,10 @@ async function planFromManifest(root: string): Promise<{ files: PlannedPdf[]; er
       sourcePath,
       bytes: bytes.length,
       sha256: createHash("sha256").update(bytes).digest("hex"),
+      downloadName: (entry.download_name ?? `${product.sku}_${locale}_${role}${extensionForBytes(bytes)}`).replace(
+        /[^A-Za-z0-9._+-]/g,
+        "_",
+      ),
     });
   }
   return { files, errors, complete: completeSlugs(files) };
@@ -168,6 +184,7 @@ async function planFromTree(root: string): Promise<{ files: PlannedPdf[]; errors
           sourcePath,
           bytes: bytes.length,
           sha256: createHash("sha256").update(bytes).digest("hex"),
+          downloadName: `${product.sku}_${localeEntry.name}_${role}${extensionForBytes(bytes)}`,
         });
       }
     }

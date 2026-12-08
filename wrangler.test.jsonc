@@ -1,0 +1,39 @@
+// Test deploy only. Does not attach playcityadventures.com.
+// D1 database city-adventures-test on workers.dev.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "city-adventures-test",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "city-adventures-test"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "city-adventures-test",
+      "database_id": "ac5a0dc6-9650-4c1c-b511-4bf1cecd031e"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "city-adventures-files"
+    },
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "city-adventures-cache"
+    }
+  ],
+  "routes": []
+}

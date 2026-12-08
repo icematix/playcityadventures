@@ -62,8 +62,8 @@
       },
       "three": {
         "kicker": "Dateien",
-        "title": "Das echte PDF ist noch nicht im Shop",
-        "text": "Jedes Abenteuer kommt aus dem Etsy-Katalog. Der Download hier ist ein einseitiges Muster, bis das echte PDF hochgeladen ist."
+        "title": "Zip oder Muster",
+        "text": "Ein Produkt mit dem Hinweis Musterdatei ist eine Seite. Sonst ist der Download eine Zip-Datei mit Farbversion, druckerfreundlicher Version und einem Handy-PDF. Entpackt sie."
       }
     },
     "cities": "Städte",
@@ -118,18 +118,18 @@
       },
       "3": {
         "q": "Ist der Download das ganze Spiel?",
-        "a": "Nein. Dieser Shop liefert ein einseitiges Muster. Das echte PDF jedes Abenteuers ist noch nicht hochgeladen."
+        "a": "Wenn das Produkt als Musterdatei markiert ist, nein: das ist eine Seite. Sonst bekommt ihr eine Zip-Datei mit Farbversion, druckerfreundlicher Version und einem Handy-PDF. Entpackt sie."
       },
       "4": {
-        "q": "Was lade ich in diesem Beispiel herunter?",
-        "a": "Ein einseitiges Blatt, klar als Beispiel markiert. Nicht das spielbare Spiel."
+        "q": "Was ist im Download?",
+        "a": "Ein fertiges Spiel ist eine Zip-Datei: Farbe und druckerfreundlich, plus ein Handy-PDF. Ein Produkt mit dem Hinweis Musterdatei ist eine Seite und nicht das spielbare Spiel."
       }
     }
   },
   "catalog": {
     "eyebrow": "Katalog",
     "title": "Abenteuer",
-    "lead": "Brügge, Amsterdam, Paris, New York, London und Rom. Der belgische Preis enthält die MwSt.: 9,95 € für Kinder, 14,95 € für Erwachsene, 19,95 € für ein Paket. Der Download ist ein Muster, bis das echte PDF hochgeladen ist.",
+    "lead": "Brügge, Amsterdam, Paris, New York, London und Rom. Der belgische Preis enthält die MwSt.: 9,95 € für Kinder, 14,95 € für Erwachsene, 19,95 € für ein Paket. Ein Produkt mit dem Hinweis Musterdatei ist eine Seite. Ein fertiger Download ist eine Zip-Datei: entpackt sie für die Farbversion, die druckerfreundliche Version und das Handy-PDF.",
     "allCities": "Alle Städte",
     "allKinds": "Alles",
     "bundle": "Paket",
@@ -160,6 +160,7 @@
     "included": "Was ihr herunterladet",
     "licence": "Privater Gebrauch durch einen Haushalt oder eine Gruppe. Dateien nicht weiterverkaufen und nicht öffentlich teilen.",
     "sample": "Die Datei, die ihr hier ladet, ist ein einseitiges Muster. Sie enthält die Route nicht.",
+    "realDownload": "Ihr ladet eine Zip-Datei herunter. Darin sind die Farbversion, die druckerfreundliche Version und ein Handy-PDF. Entpackt sie, bevor ihr druckt oder öffnet.",
     "sourceTitle": "Etsy-Angebot",
     "sampleFlag": "Musterdatei. Das echte PDF ist noch nicht hochgeladen.",
     "etsyMissing": "keine Angebots-ID in der Quelle",
@@ -237,6 +238,7 @@
     "treatment": "MwSt.-Behandlung",
     "downloads": "Downloads",
     "sampleNote": "Musterdateien. Sieben Tage, begrenzte Anzahl.",
+    "realNote": "Zip-Dateien. Entpackt sie für die Farbversion, die druckerfreundliche Version und das Handy-PDF. Sieben Tage, begrenzte Anzahl.",
     "needEmail": "Trag unten die E-Mail der Bestellung ein, um einen neuen Download-Link zu bekommen.",
     "notReady": "Die Dateien werden nach der Zahlung freigegeben.",
     "lookupTitle": "Bestellung suchen",

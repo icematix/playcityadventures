@@ -62,8 +62,8 @@
       },
       "three": {
         "kicker": "Files",
-        "title": "The real PDF is not in the shop yet",
-        "text": "Each adventure is listed from the Etsy catalog. The download here is a one-page sample until the real PDF is uploaded."
+        "title": "Zip or sample",
+        "text": "A product marked as a sample file is one page. Otherwise the download is a zip with the colour version, the printer-friendly version and a phone PDF. Unzip it."
       }
     },
     "cities": "Cities",
@@ -118,18 +118,18 @@
       },
       "3": {
         "q": "Is the download the full game?",
-        "a": "No. This shop delivers a one-page sample. The real PDF for each adventure is not uploaded yet."
+        "a": "When the product is marked as a sample file, no: that download is one page. Otherwise you get a zip with the colour version, the printer-friendly version and a phone PDF. Unzip it."
       },
       "4": {
-        "q": "What do I download in this example?",
-        "a": "A one-page sheet, clearly marked as a sample. Not the playable game."
+        "q": "What is in the download?",
+        "a": "A finished game is a zip: colour and printer-friendly print files, plus a phone PDF. A product marked sample file is one page and is not the playable game."
       }
     }
   },
   "catalog": {
     "eyebrow": "Catalog",
     "title": "Adventures",
-    "lead": "Bruges, Amsterdam, Paris, New York, London and Rome. The Belgian price includes VAT: €9.95 for children, €14.95 for adults, €19.95 for a bundle. The download is a sample until the real PDF is uploaded.",
+    "lead": "Bruges, Amsterdam, Paris, New York, London and Rome. The Belgian price includes VAT: €9.95 for children, €14.95 for adults, €19.95 for a bundle. A product marked sample file is one page. A finished download is a zip: unzip it for the colour version, the printer-friendly version and the phone PDF.",
     "allCities": "All cities",
     "allKinds": "All",
     "bundle": "Bundle",
@@ -160,6 +160,7 @@
     "included": "What you download",
     "licence": "Private use by one household or one group. Do not resell the files or share them publicly.",
     "sample": "The file you download here is a one-page sample. It does not contain the route.",
+    "realDownload": "You download a zip file. It contains the colour version, the printer-friendly version and a phone PDF. Unzip it before you print or open the game.",
     "sourceTitle": "Etsy listing",
     "sampleFlag": "Sample file. The real PDF is not uploaded yet.",
     "etsyMissing": "no listing ID in the source",
@@ -237,6 +238,7 @@
     "treatment": "VAT treatment",
     "downloads": "Downloads",
     "sampleNote": "Sample files. Seven days, a limited number of downloads.",
+    "realNote": "Zip files. Unzip to get the colour version, the printer-friendly version and the phone PDF. Seven days, a limited number of downloads.",
     "needEmail": "Enter the email used on the order below to get a fresh download link.",
     "notReady": "The files are released after payment.",
     "lookupTitle": "Find an order",

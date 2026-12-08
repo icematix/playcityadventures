@@ -62,8 +62,8 @@
       },
       "three": {
         "kicker": "Fichiers",
-        "title": "Le vrai PDF n’est pas encore dans la boutique",
-        "text": "Chaque aventure vient du catalogue Etsy. Le téléchargement ici est une page d’exemple jusqu’à ce que le vrai PDF soit téléversé."
+        "title": "Zip ou exemple",
+        "text": "Un produit marqué fichier d’exemple fait une page. Sinon le téléchargement est un zip avec la version couleur, la version économe en encre et un PDF téléphone. Décompressez-le."
       }
     },
     "cities": "Villes",
@@ -118,18 +118,18 @@
       },
       "3": {
         "q": "Le téléchargement est-il le jeu complet ?",
-        "a": "Non. Cette boutique livre un exemple d’une page. Le vrai PDF de chaque aventure n’est pas encore téléversé."
+        "a": "Si le produit est marqué fichier d’exemple, non : c’est une page. Sinon vous recevez un zip avec la version couleur, la version économe en encre et un PDF téléphone. Décompressez-le."
       },
       "4": {
-        "q": "Que télécharge-t-on dans cet exemple ?",
-        "a": "Une feuille d’une page, clairement marquée comme exemple. Pas le jeu jouable."
+        "q": "Que contient le téléchargement ?",
+        "a": "Un jeu fini est un zip : couleur et version économe en encre, plus un PDF téléphone. Un produit marqué fichier d’exemple fait une page et n’est pas le jeu jouable."
       }
     }
   },
   "catalog": {
     "eyebrow": "Catalogue",
     "title": "Aventures",
-    "lead": "Bruges, Amsterdam, Paris, New York, Londres et Rome. Le prix belge comprend la TVA : 9,95 € pour les enfants, 14,95 € pour les adultes, 19,95 € pour un lot. Le téléchargement est un exemple jusqu’à ce que le vrai PDF soit téléversé.",
+    "lead": "Bruges, Amsterdam, Paris, New York, Londres et Rome. Le prix belge comprend la TVA : 9,95 € pour les enfants, 14,95 € pour les adultes, 19,95 € pour un lot. Un produit marqué fichier d’exemple fait une page. Un téléchargement fini est un zip : décompressez-le pour la version couleur, la version économe en encre et le PDF téléphone.",
     "allCities": "Toutes les villes",
     "allKinds": "Tout",
     "bundle": "Lot",
@@ -160,6 +160,7 @@
     "included": "Ce que vous téléchargez",
     "licence": "Usage privé par un foyer ou un groupe. Ne revendez pas les fichiers et ne les diffusez pas publiquement.",
     "sample": "Le fichier téléchargé ici est un spécimen d’une page. Il ne contient pas le parcours.",
+    "realDownload": "Vous téléchargez un zip. Il contient la version couleur, la version économe en encre et un PDF téléphone. Décompressez-le avant d’imprimer ou d’ouvrir.",
     "sourceTitle": "Annonce Etsy",
     "sampleFlag": "Fichier d’exemple. Le vrai PDF n’est pas encore téléversé.",
     "etsyMissing": "pas d’identifiant d’annonce dans la source",
@@ -237,6 +238,7 @@
     "treatment": "Régime de TVA",
     "downloads": "Téléchargements",
     "sampleNote": "Fichiers d’exemple. Sept jours, un nombre limité de téléchargements.",
+    "realNote": "Fichiers zip. Décompressez pour la version couleur, la version économe en encre et le PDF téléphone. Sept jours, un nombre limité de téléchargements.",
     "needEmail": "Indiquez ci-dessous l’e-mail de la commande pour obtenir un nouveau lien.",
     "notReady": "Les fichiers sont libérés après le paiement.",
     "lookupTitle": "Retrouver une commande",

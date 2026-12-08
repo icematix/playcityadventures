@@ -72,9 +72,12 @@ If the database was created before guest codes, apply the extra migration after 
 ```bash
 npx wrangler d1 execute city-adventures --remote --file=prisma/d1/0002_guest_codes.sql
 npx wrangler d1 execute city-adventures --remote --file=prisma/d1/0003_commission_off.sql
+npx wrangler d1 execute city-adventures --remote --file=prisma/d1/0004_one_accrual.sql
 ```
 
 `0003_commission_off.sql` sets every existing partner to 0% and adds the on/off flag, default off. Skip it if the full schema export already contains `commissionEnabled`.
+
+`0004_one_accrual.sql` adds a partial unique index so a payment webhook retry cannot insert a second commission accrual for the same order. Prisma’s schema export does not emit that index. Run this file on every database, including a brand-new one. It is safe to run again (`IF NOT EXISTS`). The test database is `city-adventures-test`; do not point that command at production by habit. `prisma/d1/reset_catalog_test.sql` clears catalog rows on the test database only.
 
 ## 4. API token for a non-interactive deploy
 

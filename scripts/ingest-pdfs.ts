@@ -34,12 +34,12 @@
  * CLOUDFLARE_DATABASE_ID and CLOUDFLARE_D1_TOKEN are set, and wrangler is logged in.
  */
 import { execFile } from "node:child_process";
-import { copyFile, mkdir } from "node:fs/promises";
+import { copyFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import { PrismaD1 } from "@prisma/adapter-d1";
 import { PrismaClient } from "@prisma/client";
-import { planIngest, storageKey } from "../src/lib/ingest-pdfs";
+import { contentTypeForExtension, extensionForBytes, planIngest, storageKey } from "../src/lib/ingest-pdfs";
 import { resolveStoragePath } from "../src/lib/storage";
 
 const exec = promisify(execFile);
@@ -61,10 +61,10 @@ function client(): PrismaClient {
   return new PrismaClient();
 }
 
-async function putR2(key: string, file: string) {
+async function putR2(key: string, file: string, contentType: string) {
   await exec(
     "npx",
-    ["wrangler", "r2", "object", "put", `${FILES_BUCKET}/${key}`, "--file", file, "--remote", "--content-type", "application/pdf", "-y"],
+    ["wrangler", "r2", "object", "put", `${FILES_BUCKET}/${key}`, "--file", file, "--remote", "--content-type", contentType, "-y"],
     { cwd: process.cwd() },
   );
 }
@@ -103,7 +103,8 @@ async function main() {
     for (const file of plan.files) {
       const key = storageKey(file.slug, file.locale, file.role);
       if (target === "r2") {
-        await putR2(key, file.sourcePath);
+        const ext = extensionForBytes(await readFile(file.sourcePath));
+        await putR2(key, file.sourcePath, contentTypeForExtension(ext));
       } else {
         const full = resolveStoragePath(key);
         await mkdir(path.dirname(full), { recursive: true });
@@ -120,13 +121,13 @@ async function main() {
           productId: product.id,
           locale: file.locale,
           role: file.role,
-          filename: `${file.sku}_${file.locale}_${file.role}.pdf`,
+          filename: file.downloadName,
           storagePath: key,
           bytes: file.bytes,
           sha256: file.sha256,
         },
         update: {
-          filename: `${file.sku}_${file.locale}_${file.role}.pdf`,
+          filename: file.downloadName,
           storagePath: key,
           bytes: file.bytes,
           sha256: file.sha256,

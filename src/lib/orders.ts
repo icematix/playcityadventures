@@ -209,33 +209,41 @@ export async function createPendingOrder(input: {
   };
 }
 
+function isUniqueConflict(error: unknown): boolean {
+  return typeof error === "object" && error !== null && "code" in error && (error as { code?: string }).code === "P2002";
+}
+
 export async function fulfillOrder(orderId: string): Promise<{ token: string; already: boolean }> {
-  const existing = await prisma.downloadGrant.findFirst({
-    where: { orderId },
-    orderBy: { createdAt: "desc" },
-  });
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: { partner: true },
   });
   if (!order) throw new OrderError("missing_order", 404);
-  if (order.status === "paid" && existing) {
-    const token = unseal(existing.sealedToken);
-    if (!token) throw new OrderError("token_unreadable", 500);
-    return { token, already: true };
-  }
-  if (order.status !== "pending") throw new OrderError("not_pending", 409);
+  if (order.status !== "pending" && order.status !== "paid") throw new OrderError("not_pending", 409);
 
   const token = randomToken(32);
   const expiresAt = new Date(Date.now() + GRANT_DAYS * 24 * 60 * 60 * 1000);
 
-  await prisma.$transaction(async (tx) => {
-    const updated = await tx.order.updateMany({
-      where: { id: order.id, status: "pending" },
-      data: { status: "paid", paidAt: new Date() },
-    });
-    if (updated.count === 0) return;
-    await tx.downloadGrant.create({
+  // D1 rejects Prisma interactive transactions, so these writes are sequential.
+  // updateMany on status=pending is the lock: a webhook retry loses the race and
+  // continues below so a crash after "paid" can still create the grant and accrual.
+  const claimed = await prisma.order.updateMany({
+    where: { id: order.id, status: "pending" },
+    data: { status: "paid", paidAt: new Date() },
+  });
+
+  if (claimed.count === 0) {
+    const current = await prisma.order.findUnique({ where: { id: orderId } });
+    if (current?.status !== "paid") throw new OrderError("not_pending", 409);
+  }
+
+  const prior = await prisma.downloadGrant.findFirst({
+    where: { orderId },
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+  });
+  let createdGrant = false;
+  if (!prior) {
+    const created = await prisma.downloadGrant.create({
       data: {
         orderId: order.id,
         tokenHash: sha256(token),
@@ -243,44 +251,67 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
         expiresAt,
       },
     });
-    if (order.partner && order.partner.status === "active") {
-      const amountCents = partnerCommissionCents(
-        order.netCents,
-        order.partner.commissionBps,
-        order.partner.commissionEnabled,
-      );
-      const existing = await tx.commission.findFirst({
-        where: { orderId: order.id, entryType: "accrual" },
-      });
-      if (!existing && amountCents > 0) {
-        await tx.commission.create({
-          data: {
-            partnerId: order.partner.id,
-            orderId: order.id,
-            basisCents: order.netCents,
-            amountCents,
-            status: "accrued",
-            entryType: "accrual",
-          },
-        });
-      }
+    const oldest = await prisma.downloadGrant.findFirst({
+      where: { orderId },
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+    });
+    if (oldest && oldest.id !== created.id) {
+      await prisma.downloadGrant.delete({ where: { id: created.id } }).catch(() => undefined);
+    } else {
+      createdGrant = true;
     }
-  });
-
-  const paid = await prisma.order.findUnique({ where: { id: order.id } });
-  if (paid?.status !== "paid") {
-    return fulfillOrder(orderId);
   }
 
-  await sendOrderMail({
-    to: order.email,
-    orderNumber: order.number,
-    locale: order.locale,
-    token,
-    grossCents: order.grossCents,
-  }).catch(() => undefined);
+  if (order.partner && order.partner.status === "active") {
+    const amountCents = partnerCommissionCents(
+      order.netCents,
+      order.partner.commissionBps,
+      order.partner.commissionEnabled,
+    );
+    if (amountCents > 0) {
+      const existingAccrual = await prisma.commission.findFirst({
+        where: { orderId: order.id, entryType: "accrual" },
+      });
+      if (!existingAccrual) {
+        try {
+          await prisma.commission.create({
+            data: {
+              partnerId: order.partner.id,
+              orderId: order.id,
+              basisCents: order.netCents,
+              amountCents,
+              status: "accrued",
+              entryType: "accrual",
+            },
+          });
+        } catch (error) {
+          // Partial unique index Commission_one_accrual_per_order. The other retry won.
+          if (!isUniqueConflict(error)) throw error;
+        }
+      }
+    }
+  }
 
-  return { token, already: false };
+  const savedGrant = await prisma.downloadGrant.findFirst({
+    where: { orderId },
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+  });
+  if (!savedGrant) throw new OrderError("not_pending", 409);
+  const savedToken = unseal(savedGrant.sealedToken);
+  if (!savedToken) throw new OrderError("token_unreadable", 500);
+
+  const firstCompletion = claimed.count === 1 || createdGrant;
+  if (firstCompletion) {
+    await sendOrderMail({
+      to: order.email,
+      orderNumber: order.number,
+      locale: order.locale,
+      token: savedToken,
+      grossCents: order.grossCents,
+    }).catch(() => undefined);
+  }
+
+  return { token: savedToken, already: !firstCompletion };
 }
 
 export async function fulfillByNonce(orderNumber: string, nonce: string) {

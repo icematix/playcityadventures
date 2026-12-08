@@ -59,7 +59,10 @@ export default async function OrderPage({
           {unlocked && query.t ? (
             <div className="mt-6">
               <h2 className="font-serif text-2xl">{t("downloads")}</h2>
-              <p className="mt-1 text-xs text-ink/55">{t("sampleNote")}</p>
+              <div className="mt-1 space-y-1 text-xs text-ink/55">
+                {order.items.some((item) => item.product.filesAreSample) ? <p>{t("sampleNote")}</p> : null}
+                {order.items.some((item) => !item.product.filesAreSample) ? <p>{t("realNote")}</p> : null}
+              </div>
               <ul className="mt-4 space-y-2">
                 {order.items.flatMap((item) =>
                   item.product.files

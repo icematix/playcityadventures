@@ -78,7 +78,7 @@ export default async function AdventurePage({
           <p className="mt-4 leading-7 text-ink/80">{product.detail}</p>
           <h2 className="mt-10 font-serif text-3xl">{t("included")}</h2>
           <ul className="mt-4 space-y-2 text-sm leading-6">
-            {product.includes.map((item) => (
+            {product.includes.filter((item) => !isSampleDisclaimer(item)).map((item) => (
               <li key={item} className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
                 <span>{item}</span>
@@ -97,7 +97,9 @@ export default async function AdventurePage({
             </ul>
           </div>
           <p className="mt-6 text-sm leading-6 text-ink/70">{t("licence")}</p>
-          <p className="mt-3 text-sm leading-6 text-stamp">{t("sample")}</p>
+          <p className={`mt-3 text-sm leading-6 ${product.filesAreSample ? "text-stamp" : "text-ink/70"}`}>
+            {product.filesAreSample ? t("sample") : t("realDownload")}
+          </p>
         </div>
         <div className="sticky bottom-4 z-30 space-y-4 self-start lg:top-24">
           <div>
@@ -129,6 +131,10 @@ export default async function AdventurePage({
       ) : null}
     </div>
   );
+}
+
+function isSampleDisclaimer(text: string): boolean {
+  return /one-page sample|voorbeeld van één pagina|exemple d.une page|einseitiges Muster/i.test(text);
 }
 
 function Fact({ label, value }: { label: string; value: string }) {

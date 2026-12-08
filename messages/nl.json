@@ -62,8 +62,8 @@
       },
       "three": {
         "kicker": "Bestanden",
-        "title": "De echte pdf staat hier nog niet",
-        "text": "Elk avontuur komt uit de Etsy-catalogus. De download hier is een blad van één pagina tot de echte pdf geüpload is."
+        "title": "Zip of voorbeeld",
+        "text": "Een product met het label voorbeeldbestand is één pagina. Anders is de download een zip met de kleurversie, de printvriendelijke versie en een telefoon-pdf. Pak die uit."
       }
     },
     "cities": "Steden",
@@ -118,18 +118,18 @@
       },
       "3": {
         "q": "Is de download het volledige spel?",
-        "a": "Nee. Deze winkel levert een voorbeeld van één pagina. De echte pdf van elk avontuur is nog niet geüpload."
+        "a": "Als het product als voorbeeldbestand gemarkeerd is, nee: dat is één pagina. Anders krijg je een zip met de kleurversie, de printvriendelijke versie en een telefoon-pdf. Pak die uit."
       },
       "4": {
-        "q": "Wat download ik in dit voorbeeld?",
-        "a": "Een blad van één pagina, duidelijk als voorbeeld gemarkeerd. Niet het speelbare spel."
+        "q": "Wat zit er in de download?",
+        "a": "Een afgewerkt spel is een zip: kleur en printvriendelijk, plus een telefoon-pdf. Een product met het label voorbeeldbestand is één pagina en is niet het speelbare spel."
       }
     }
   },
   "catalog": {
     "eyebrow": "Catalogus",
     "title": "Avonturen",
-    "lead": "Brugge, Amsterdam, Parijs, New York, Londen en Rome. De Belgische prijs is inclusief btw: €9,95 voor kinderen, €14,95 voor volwassenen, €19,95 voor een bundel. De download is een voorbeeld tot de echte pdf geüpload is.",
+    "lead": "Brugge, Amsterdam, Parijs, New York, Londen en Rome. De Belgische prijs is inclusief btw: €9,95 voor kinderen, €14,95 voor volwassenen, €19,95 voor een bundel. Een product met het label voorbeeldbestand is één pagina. Een afgewerkte download is een zip: pak uit voor de kleurversie, de printvriendelijke versie en de telefoon-pdf.",
     "allCities": "Alle steden",
     "allKinds": "Alles",
     "bundle": "Bundel",
@@ -160,6 +160,7 @@
     "included": "Wat je downloadt",
     "licence": "Privégebruik door één gezin of één groep. Niet doorverkopen en niet publiek verspreiden.",
     "sample": "Het bestand dat je hier downloadt is een voorbeeldblad van één pagina. Het bevat de route niet.",
+    "realDownload": "Je downloadt een zip. Daarin zitten de kleurversie, de printvriendelijke versie en een telefoon-pdf. Pak het bestand uit voor je print of opent.",
     "sourceTitle": "Etsy-listing",
     "sampleFlag": "Voorbeeldbestand. De echte pdf is nog niet geüpload.",
     "etsyMissing": "geen listing-ID in de bron",
@@ -237,6 +238,7 @@
     "treatment": "Btw-regime",
     "downloads": "Downloads",
     "sampleNote": "Voorbeeldbestanden. Zeven dagen, beperkt aantal keer.",
+    "realNote": "Zip-bestanden. Pak uit voor de kleurversie, de printvriendelijke versie en de telefoon-pdf. Zeven dagen, beperkt aantal keer.",
     "needEmail": "Vul hieronder het e-mailadres van de bestelling in om een nieuwe downloadlink te krijgen.",
     "notReady": "De bestanden komen vrij na betaling.",
     "lookupTitle": "Bestelling opzoeken",

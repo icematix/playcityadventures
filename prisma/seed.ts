@@ -26,22 +26,18 @@ const includesByLocale: Record<string, string[]> = {
   en: [
     "Printable PDF, A4 and US Letter, where the Etsy listing says so.",
     "A phone edition, where the listing says so.",
-    "The file in this shop is a one-page sample. The real PDF is not uploaded yet.",
   ],
   nl: [
     "Printbare pdf, A4 en US Letter, waar de Etsy-listing dat zegt.",
     "Een telefooneditie, waar de listing dat zegt.",
-    "Het bestand in deze winkel is een voorbeeld van één pagina. De echte pdf is nog niet geüpload.",
   ],
   fr: [
     "PDF imprimable, A4 et US Letter, là où l’annonce Etsy le dit.",
     "Une édition téléphone, là où l’annonce le dit.",
-    "Le fichier de cette boutique est un exemple d’une page. Le vrai PDF n’est pas encore téléversé.",
   ],
   de: [
     "Druckbares PDF, A4 und US Letter, wo das Etsy-Angebot das sagt.",
     "Eine Handy-Ausgabe, wo das Angebot das sagt.",
-    "Die Datei in diesem Shop ist ein einseitiges Muster. Das echte PDF ist noch nicht hochgeladen.",
   ],
 };
 
@@ -263,10 +259,10 @@ async function main() {
         de: "Familienpakete",
       },
       summary: {
-        nl: "De bundels uit de catalogus. Brugge heeft in de bronnen geen bundel.",
-        en: "The bundles in the catalog. The sources have no Bruges bundle.",
-        fr: "Les lots du catalogue. Les sources n’ont pas de lot pour Bruges.",
-        de: "Die Pakete im Katalog. Die Quellen haben kein Brügge-Paket.",
+        nl: "De bundels uit de catalogus.",
+        en: "The bundles in the catalog.",
+        fr: "Les lots du catalogue.",
+        de: "Die Pakete im Katalog.",
       },
     },
   ];
