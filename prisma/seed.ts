@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { destinations, products, SHELF_CENTS } from "./games";
+import { ageTexts, destinationSummaries, productTexts } from "./translations";
 import { LOCALES, rolesForKind } from "../src/lib/locales";
 import { writeSamplePdf } from "../src/lib/sample-pdf";
 import { hashPassword } from "../src/lib/secrets";
@@ -92,7 +93,7 @@ async function main() {
             locale,
             name: textFor(destination.name, locale),
             tagline: textFor(destination.name, locale),
-            summary: textFor(destination.summary, locale),
+            summary: textFor({ ...destinationSummaries[destination.slug], ...destination.summary }, locale),
           })),
         },
       },
@@ -132,9 +133,9 @@ async function main() {
           create: LOCALES.map((locale) => ({
             locale,
             name: product.name,
-            subtitle: locale === "en" ? product.ages : `${product.ages} (${sourceNote[locale] ?? "English source"})`,
-            summary: textFor(product.summary, locale),
-            detail: locale === "en" ? product.facts : `${product.facts} (${sourceNote[locale] ?? "English source"})`,
+            subtitle: textFor({ en: product.ages, ...ageTexts[product.ages] }, locale),
+            summary: textFor({ ...productTexts[product.slug]?.summary, ...product.summary }, locale),
+            detail: textFor({ en: product.facts, ...productTexts[product.slug]?.facts }, locale),
             includes: includesByLocale[locale] ?? includesByLocale.en,
           })),
         },
