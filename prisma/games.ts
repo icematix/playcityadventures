@@ -95,7 +95,7 @@ export const destinations: GameDestination[] = [
     sortOrder: 5,
     name: { en: "London", nl: "Londen", fr: "Londres", de: "London" },
     summary: {
-      en: "A short, practical family guide to a classic walk through Westminster, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Trafalgar Square to the London Eye. Dutch, French and German editions of the games are separate Etsy listings.",
+      en: "A short, practical family guide to a classic walk through Westminster, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Trafalgar Square to the London Eye. The games are available in English, Dutch, French and German.",
     },
   },
   {
@@ -104,8 +104,8 @@ export const destinations: GameDestination[] = [
     sortOrder: 6,
     name: { en: "Rome", nl: "Rome", fr: "Rome", de: "Rom" },
     summary: {
-      en: "A short, practical family guide to a walk through the historic centre of Rome, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Piazza Navona to the Trevi Fountain. Dutch, French and German editions are separate Etsy listings.",
-      nl: "De info-site heeft een Nederlandse pagina voor Rome. De Rome-spellen zijn ook in het Nederlands, en er zijn Franse, Duitse en Engelse edities. De Engelstalige routebeschrijving loopt van Piazza Navona tot de Trevifontein.",
+      en: "A short, practical family guide to a walk through the historic centre of Rome, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Piazza Navona to the Trevi Fountain. The games are available in English, Dutch, French and German.",
+      nl: "Een korte, praktische gezinsgids voor een wandeling door het historische centrum van Rome, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van Piazza Navona tot de Trevifontein. De spellen bestaan in het Nederlands, Engels, Frans en Duits.",
     },
   },
 ];
@@ -132,7 +132,7 @@ export const products: GameProduct[] = [
     listings: [listing("en", "4626791603", "verified", "Owner confirmed 2026-12-07: kids game The Secret of the Golden Dragon.")],
     name: "The Secret of the Golden Dragon",
     ages: "6–12 with a grown-up",
-    facts: "12 checkpoints · about 1.8 km (1.1 miles) · 60–90 minutes. Info site: 2–6 players.",
+    facts: "12 checkpoints · about 1.8 km (1.1 miles) · 60–90 minutes. For 2–6 players.",
     summary: {
       en: "A printable treasure hunt for children aged 6–12 and their grown-ups. A golden dragon egg has been hidden somewhere in Bruges. Young dragon keeper Fien, the tiny golden dragon Glinster and Ekster the magpie follow 12 outdoor clues from the Markt to the Minnewater. The game files are in English.",
       nl: "Een printbare schattenjacht voor kinderen van 6–12 jaar en hun volwassenen. Ergens in Brugge ligt een gouden drakenei verstopt. Fien, het draakje Glinster en de ekster Ekster volgen 12 aanwijzingen buiten, van de Markt tot het Minnewater. De spellen zelf zijn in het Engels.",
@@ -224,7 +224,7 @@ export const products: GameProduct[] = [
     listings: [listing("en", "4632613194", "verified", "PRODUCTS.json id, language English.")],
     name: "Amsterdam bundle",
     ages: "families with older kids, teens and adults",
-    facts: "Both games: 15 stops in two walks. The info site gives 2.2 km for the kids’ game and 3.0 km for the adult game. A combined distance is not in the source.",
+    facts: "Two walks, 15 stops in total: 2.2 km for the kids’ game and 3.0 km for the adult game.",
     summary: {
       en: "The Canal Map Makers and The Pen-Name Society. English files only.",
       nl: "The Canal Map Makers en The Pen-Name Society. Alleen Engelstalige bestanden.",
@@ -249,7 +249,7 @@ export const products: GameProduct[] = [
     ages: "6–12 with a grown-up",
     facts: "12 checkpoints · about 3.9 km (2.4 miles) · 2–3 hours with breaks. A shorter trail, checkpoints 7–12, is about 1.9 km and 1 to 1½ hours.",
     summary: {
-      en: "A printable scavenger hunt for children aged 6–12 and their grown-ups. Bijou the pigeon has stolen the golden star. Gus, the little stone gargoyle of Notre-Dame, follows 12 outdoor clues from the cathedral square to the Tuileries Garden. The info site is in English only.",
+      en: "A printable scavenger hunt for children aged 6–12 and their grown-ups. Bijou the pigeon has stolen the golden star. Gus, the little stone gargoyle of Notre-Dame, follows 12 outdoor clues from the cathedral square to the Tuileries Garden. The game files are in English.",
     },
   },
   {
@@ -271,7 +271,7 @@ export const products: GameProduct[] = [
     ages: "adults and teens (written for 16+)",
     facts: "12 stops · about 5.8 km (3.6 miles) · 3–3½ hours with breaks.",
     summary: {
-      en: "A self-guided detective game from the Pont Alexandre III to Notre-Dame. A rare map has been swapped for a fake. Written for ages 16 and up. The info site is in English only.",
+      en: "A self-guided detective game from the Pont Alexandre III to Notre-Dame. A rare map has been swapped for a fake. Written for ages 16 and up. The game files are in English.",
     },
   },
   {
@@ -291,8 +291,8 @@ export const products: GameProduct[] = [
     listings: [listing("en", "4627434738", "verified", "PRODUCTS.json id.")],
     name: "Paris bundle",
     ages: "families with older kids, teens and adults",
-    facts: "24 stops in two walks. The info site gives 3.9 km for the kids’ game and 5.8 km for the adult game. A combined distance is not in the source.",
-    summary: { en: "The Gargoyle and the Golden Star and The Case of the Vanished Map." },
+    facts: "Two walks, 24 stops in total: 3.9 km for the kids’ game and 5.8 km for the adult game.",
+    summary: { en: "The Gargoyle and the Golden Star and The Case of the Vanished Map. Game files in English." },
   },
   {
     slug: "new-york-kids",
@@ -313,7 +313,7 @@ export const products: GameProduct[] = [
     ages: "6–12 with a grown-up",
     facts: "12 checkpoints · about 3.2 km (2.0 miles) · 2–3 hours with breaks. A shorter trail of about 1.3 miles, about 1½ hours, is included.",
     summary: {
-      en: "A printable self-guided scavenger hunt from Battery Park to the Brooklyn Bridge, for children aged 6–12 and a grown-up. The info site is in English only.",
+      en: "A printable self-guided scavenger hunt from Battery Park to the Brooklyn Bridge, for children aged 6–12 and a grown-up. The game files are in English.",
     },
   },
   {
@@ -335,7 +335,7 @@ export const products: GameProduct[] = [
     ages: "adults and teens (written for 16+)",
     facts: "12 stops · about 5.8 km (3.6 miles) · 3–3½ hours with breaks.",
     summary: {
-      en: "A self-guided detective game for ages 16 and up. The info-site kids’ guide is the Lower Manhattan walk; this adult listing is a separate 12-stop, 5.8 km game. The info site is in English only.",
+      en: "A self-guided detective game for ages 16 and up: a separate 12-stop, 5.8 km walk, apart from the kids’ route through Lower Manhattan. The game files are in English.",
     },
   },
   {
@@ -355,8 +355,8 @@ export const products: GameProduct[] = [
     listings: [listing("en", "4628764916", "verified", "PRODUCTS.json id.")],
     name: "New York bundle",
     ages: "families with older kids, teens and adults",
-    facts: "24 stops in two walks. The info site gives 3.2 km for the kids’ game and 5.8 km for the adult game. A combined distance is not in the source.",
-    summary: { en: "The Squirrel and the Golden Apple and The Hudson Overture Rendezvous." },
+    facts: "Two walks, 24 stops in total: 3.2 km for the kids’ game and 5.8 km for the adult game.",
+    summary: { en: "The Squirrel and the Golden Apple and The Hudson Overture Rendezvous. Game files in English." },
   },
   {
     slug: "london-kids",
@@ -382,7 +382,7 @@ export const products: GameProduct[] = [
     ages: "5–12 with a grown-up",
     facts: "7 stops · about 2.6 km (1.6 miles) · 2–3 hours with breaks.",
     summary: {
-      en: "A printable self-guided scavenger hunt from Trafalgar Square to the London Eye, for children aged 5–12 and a grown-up. Dutch, French and German editions are separate Etsy listings.",
+      en: "A printable self-guided scavenger hunt from Trafalgar Square to the London Eye, for children aged 5–12 and a grown-up. Available in English, Dutch, French and German.",
     },
   },
   {
@@ -409,7 +409,7 @@ export const products: GameProduct[] = [
     ages: "adults and teens from 14",
     facts: "11 stops · about 4.4 km (2.7 miles) · 3–4 hours with breaks.",
     summary: {
-      en: "A self-guided spy mystery. The Etsy title in PRODUCTS.json places it in the City of London. Dutch, French and German editions are separate listings. The info-site family guide follows the kids’ Westminster walk, not this route.",
+      en: "A self-guided spy mystery in the City of London, on a different route from the kids’ Westminster walk. Available in English, Dutch, French and German.",
     },
   },
   {
@@ -434,8 +434,8 @@ export const products: GameProduct[] = [
     ],
     name: "London bundle",
     ages: "families with older kids, teens and adults",
-    facts: "18 stops in two walks. The info site gives 2.6 km for the kids’ game and 4.4 km for the adult game. A combined distance is not in the source.",
-    summary: { en: "The Broken Time Machine and The Canary Trap." },
+    facts: "Two walks, 18 stops in total: 2.6 km for the kids’ game and 4.4 km for the adult game.",
+    summary: { en: "The Broken Time Machine and The Canary Trap. Available in English, Dutch, French and German." },
   },
   {
     slug: "rome-kids",
@@ -461,7 +461,7 @@ export const products: GameProduct[] = [
     ages: "5–12 with a grown-up",
     facts: "6 stops · about 1.9 km (1.2 miles) · about 2 hours with breaks.",
     summary: {
-      en: "A printable self-guided scavenger hunt from Piazza Navona to the Trevi Fountain, for children aged 5–12 and a grown-up. Dutch, French and German editions are separate Etsy listings.",
+      en: "A printable self-guided scavenger hunt from Piazza Navona to the Trevi Fountain, for children aged 5–12 and a grown-up. Available in English, Dutch, French and German.",
       nl: "Een printbare speurtocht van Piazza Navona tot de Trevifontein, voor kinderen van 5–12 jaar met een volwassene. Er is een Nederlandse editie, en ook Franse, Duitse en Engelse edities.",
     },
   },
@@ -489,7 +489,7 @@ export const products: GameProduct[] = [
     ages: "adults and teens from 14",
     facts: "9 stops · about 2.7 km (1.7 miles) · 2½–3½ hours with breaks.",
     summary: {
-      en: "A self-guided history puzzle hunt for adults and teens from 14. The info-site family guide describes the kids’ walk, not a stop-by-stop adult route.",
+      en: "A self-guided history puzzle hunt for adults and teens from 14. Available in English, Dutch, French and German.",
     },
   },
   {
@@ -514,7 +514,7 @@ export const products: GameProduct[] = [
     ],
     name: "Rome bundle",
     ages: "families with older kids, teens and adults",
-    facts: "15 stops in two walks. The info site gives 1.9 km for the kids’ game and 2.7 km for the adult game. A combined distance is not in the source.",
-    summary: { en: "The Stone Parade and The Broken Medallion." },
+    facts: "Two walks, 15 stops in total: 1.9 km for the kids’ game and 2.7 km for the adult game.",
+    summary: { en: "The Stone Parade and The Broken Medallion. Available in English, Dutch, French and German." },
   },
 ];

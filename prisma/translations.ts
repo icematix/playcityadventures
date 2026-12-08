@@ -1,8 +1,7 @@
 /**
  * Shop translations of the English source texts in games.ts.
  * games.ts stays the source of truth: a language written there wins over this file.
- * Internal source notes in the English text (info site, PRODUCTS.json) are left out here,
- * because shoppers cannot see those sources. Facts (stops, distance, time, file language) are kept.
+ * Texts are written for shoppers: facts (stops, distance, time, file language) match games.ts.
  */
 
 type Lang3 = { nl: string; fr: string; de: string };
