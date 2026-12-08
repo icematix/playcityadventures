@@ -6,8 +6,8 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations("cart");
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="font-serif text-5xl tracking-tight">{t("title")}</h1>
+    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+      <h1 className="font-serif text-5xl font-semibold tracking-[-0.025em] text-sea-night">{t("title")}</h1>
       <div className="mt-8">
         <CartView />
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { MapPin, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
@@ -28,28 +29,34 @@ export function DestinationSearch() {
   }, [q, locale]);
 
   return (
-    <div className="relative mt-8 max-w-xl">
-      <label htmlFor="where" className="text-sm font-medium">
+    <div className="relative w-full">
+      <label htmlFor="where" className="sr-only">
         {t("searchLabel")}
       </label>
-      <input
-        id="where"
-        value={q}
-        onChange={(event) => setQ(event.target.value)}
-        placeholder={t("searchPlaceholder")}
-        className="mt-2 h-14 w-full rounded-2xl border border-line bg-foam px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-sea"
-        autoComplete="off"
-      />
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-sea/60" aria-hidden />
+        <input
+          id="where"
+          value={q}
+          onChange={(event) => setQ(event.target.value)}
+          placeholder={`${t("searchLabel")} ${t("searchPlaceholder")}`}
+          className="h-14 w-full rounded-full border border-line bg-white pl-13 pr-5 text-base shadow-[var(--shadow-card)] outline-none transition placeholder:text-ink/45 focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
+          autoComplete="off"
+        />
+      </div>
       {results.length > 0 ? (
-        <ul className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-paper shadow-lg">
+        <ul className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-lift)]">
           {results.map((result) => (
             <li key={result.href}>
               <button
                 type="button"
-                className="flex w-full items-center justify-between px-4 py-3 text-left hover:bg-foam"
+                className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left hover:bg-foam"
                 onClick={() => router.push(result.href.replace(`/${locale}`, "") || "/")}
               >
-                <span>{result.label}</span>
+                <span className="flex items-center gap-2.5">
+                  <MapPin className="h-4 w-4 text-brass-deep" aria-hidden />
+                  {result.label}
+                </span>
                 <span className="text-xs uppercase tracking-wider text-ink/45">{result.type}</span>
               </button>
             </li>

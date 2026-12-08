@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-08
+
+- Visual redesign of the public shop: new homepage (hero with case-file visual, kind chooser, city cards, featured adventures, how-it-works, FAQ), single-row header with a language/currency menu, richer footer.
+- Product cards and covers use generated route artwork (`src/components/route-art.tsx`): an abstract trail drawn from each game's stop count. No photos and no pictures of real places.
+- Product page: large cover with start and finish, fact tiles, sticky buy box with trust points, mobile buy bar.
+- Adventures list with sticky filters, destination and city pages with a shared page hero, restyled cart, checkout, how-it-works, about, partners and 404.
+- City names are translated in all four languages. The "English source" note is no longer appended to names and ages; a small line under the description says when it is in English.
+
 ## 2026-12-02
 
 - Shop foundation: catalog, four languages, simulate checkout, sample delivery, partner application.

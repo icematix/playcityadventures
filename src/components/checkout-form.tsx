@@ -112,7 +112,7 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
 
   return (
     <form onSubmit={submit} className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-      <div className="space-y-5 rounded-3xl border border-line bg-foam p-5 sm:p-7">
+      <div className="space-y-5 rounded-[1.75rem] border border-line bg-white/70 p-6 shadow-[var(--shadow-card)] sm:p-8">
         {cancelled ? <p className="rounded-xl bg-stamp/10 px-3 py-2 text-sm text-stamp">{t("cancelled")}</p> : null}
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
@@ -128,7 +128,7 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
           <Label htmlFor="country">{t("country")}</Label>
           <select
             id="country"
-            className="h-11 w-full rounded-xl border border-line bg-paper px-3 text-sm"
+            className="h-12 w-full rounded-xl border border-line bg-white px-4 text-sm outline-none focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
             value={countryCode}
             onChange={(event) => setCountryCode(event.target.value)}
           >
@@ -157,11 +157,11 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
           <span>{t("consent")}</span>
         </label>
         {error ? <p className="text-sm text-stamp">{error}</p> : null}
-        <Button type="submit" size="lg" disabled={pending || !consent}>
+        <Button type="submit" size="lg" className="h-14 w-full rounded-full text-base shadow-[var(--shadow-lift)]" disabled={pending || !consent}>
           {pending ? t("sending") : quote ? t("pay", { amount: formatMoney(quote.grossCents, locale) }) : t("payPending")}
         </Button>
       </div>
-      <aside className="h-fit rounded-3xl border border-line bg-paper p-6">
+      <aside className="h-fit rounded-[1.75rem] border border-line bg-sand p-6 sm:p-7 lg:sticky lg:top-24">
         <ul className="space-y-3 text-sm">
           {cart.lines.map((line) => (
             <li key={line.slug} className="flex justify-between gap-4">
@@ -187,7 +187,7 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
               </dt>
               <dd className="tabular-nums">{formatMoney(quote.vatCents, locale)}</dd>
             </div>
-            <div className="flex justify-between font-serif text-2xl">
+            <div className="flex justify-between border-t border-line pt-3 font-serif text-2xl font-semibold">
               <dt>{t("total")}</dt>
               <dd className="tabular-nums">{formatMoney(quote.grossCents, locale)}</dd>
             </div>

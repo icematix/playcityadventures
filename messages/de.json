@@ -29,13 +29,17 @@
     "families": "Familien",
     "indoor": "Drinnen",
     "hosts": "Für Gastgeber",
-    "myAdventures": "Meine Abenteuer"
+    "myAdventures": "Meine Abenteuer",
+    "settings": "Sprache und Währung",
+    "currency": "Währung"
   },
   "footer": {
     "note": "Selbstgeführte Stadtspiele zum Drucken oder Öffnen auf dem Handy. Von SmartFormKit in Knokke-Heist.",
     "shop": "Shop",
     "legal": "Rechtliches",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Beispielshop, noch nicht live."
+    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Beispielshop, noch nicht live.",
+    "explore": "Entdecken",
+    "tagline": "Jede Stadt hat ein Geheimnis. Wir machen ein Spiel daraus."
   },
   "home": {
     "eyebrow": "Jede Stadt hat ein Geheimnis",
@@ -124,7 +128,45 @@
         "q": "Was lade ich in diesem Beispiel herunter?",
         "a": "Ein einseitiges Blatt, klar als Beispiel markiert. Nicht das spielbare Spiel."
       }
-    }
+    },
+    "ctaExplore": "Stadt wählen",
+    "fromPrice": "ab {price}",
+    "citiesLead": "Sechs Städte. In jeder: eine Schatzsuche für Kinder, ein Detektivfall für Erwachsene und ein günstiges Bundle.",
+    "adventuresCount": "{count} Abenteuer",
+    "trust": {
+      "1": "Sofort herunterladen",
+      "2": "Ausdrucken oder am Handy",
+      "3": "Ein Preis für die ganze Gruppe",
+      "4": "Keine App, kein Ticket"
+    },
+    "chooseTitle": "Welches Abenteuer passt zu euch?",
+    "chooseLead": "Jede Stadt lässt sich auf drei Arten spielen. Gleicher Preis in jeder Stadt.",
+    "choose": {
+      "kids": {
+        "title": "Schatzsuche für Kinder",
+        "text": "Eine Geschichte mit Held, Schatz und zwölf Hinweisen. Für Kinder von 5 bis 12, mit einem Erwachsenen."
+      },
+      "adult": {
+        "title": "Detektivfall für Erwachsene",
+        "text": "Ein rätselhafter Fall, echte Details auf der Straße und eine Auflösung am Ende. Für Jugendliche und Erwachsene."
+      },
+      "bundle": {
+        "title": "Familien-Bundle",
+        "text": "Das Kinderspiel und der Detektivfall zusammen, günstiger. Ideal, wenn die Kinder unterschiedlich alt sind."
+      },
+      "cta": "Alle ansehen"
+    },
+    "featuredTitle": "Ausgewählte Abenteuer",
+    "viewAll": "Alle ansehen",
+    "dayLead": "Vom Download bis zur Auflösung in vier Schritten.",
+    "whyLead": "Gemacht für draußen, wo die Stadt selbst das Spielbrett ist.",
+    "finalTitle": "Bereit loszulegen?",
+    "finalText": "Stadt wählen, Abenteuer herunterladen und noch heute mit dem ersten Hinweis starten.",
+    "mockClue": "Hinweis 04",
+    "mockClueText": "Finde das Detail über der alten Tür. Die Zahl ist die erste Ziffer des Codes.",
+    "mockCase": "Akte",
+    "mockStops": "12 Stationen",
+    "faqLead": "Deine Frage ist nicht dabei? Schreib uns einfach."
   },
   "catalog": {
     "eyebrow": "Katalog",
@@ -143,7 +185,10 @@
     "collections": "Kollektionen",
     "collectionsLead": "Gruppen von Abenteuern, die es schon gibt. Eine Stadt kann mehr als zwei haben.",
     "indoorTitle": "Indoor-Abenteuer",
-    "indoorEmpty": "Es ist noch kein Indoor-Abenteuer veröffentlicht. Diese Seite ist absichtlich leer und wird nicht indexiert."
+    "indoorEmpty": "Es ist noch kein Indoor-Abenteuer veröffentlicht. Diese Seite ist absichtlich leer und wird nicht indexiert.",
+    "cityLead": "Wähle dein Abenteuer in {city}.",
+    "filterCity": "Stadt",
+    "filterKind": "Art"
   },
   "product": {
     "fileLanguage": "Sprache der Dateien",
@@ -163,7 +208,24 @@
     "sourceTitle": "Etsy-Angebot",
     "sampleFlag": "Musterdatei. Das echte PDF ist noch nicht hochgeladen.",
     "etsyMissing": "keine Angebots-ID in der Quelle",
-    "also": "Auch in dieser Stadt"
+    "also": "Auch in dieser Stadt",
+    "ageKids": "{min}–{max} Jahre, mit einem Erwachsenen",
+    "ageAdult": "Ab {min} Jahren",
+    "ageFamily": "Die ganze Familie",
+    "playersRange": "{min}–{max} Spieler",
+    "view": "Ansehen",
+    "trust": {
+      "1": "Sofortiger Download nach der Zahlung",
+      "2": "Druck auf A4 oder US Letter, oder am Handy spielen",
+      "3": "Ein Kauf für die ganze Gruppe",
+      "4": "Sicher bezahlen"
+    },
+    "englishText": "Diese Beschreibung ist auf Englisch.",
+    "story": "Das Abenteuer",
+    "route": "Die Route",
+    "start": "Start",
+    "finish": "Ziel",
+    "practical": "Gut zu wissen"
   },
   "cart": {
     "title": "Korb",

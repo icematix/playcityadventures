@@ -13,6 +13,13 @@ export function pickLocale<T extends { locale: string }>(rows: T[], locale: stri
   return found;
 }
 
+const SOURCE_NOTE = / \((?:Brontekst Engels\.|Texte source en anglais\.|Quelltext auf Englisch\.|English source)\)$/;
+
+/** Seeded text in a missing language carries an "English source" note. Split it off for display. */
+export function splitSource(text: string): { text: string; english: boolean } {
+  return SOURCE_NOTE.test(text) ? { text: text.replace(SOURCE_NOTE, ""), english: true } : { text, english: false };
+}
+
 const productInclude = {
   translations: true,
   files: true,
@@ -52,7 +59,8 @@ export async function getDestinations(locale: string) {
         productCount: row.products.length,
         name: copy.name,
         tagline: copy.tagline,
-        summary: copy.summary,
+        summary: splitSource(copy.summary).text,
+        summaryInEnglish: splitSource(copy.summary).english,
       };
     })
     .sort((a, b) => Number(a.status === "planned") - Number(b.status === "planned"));
@@ -72,7 +80,8 @@ export async function getDestination(slug: string, locale: string) {
     isExample: row.isExample,
     name: copy.name,
     tagline: copy.tagline,
-    summary: copy.summary,
+    summary: splitSource(copy.summary).text,
+    summaryInEnglish: splitSource(copy.summary).english,
   };
 }
 
@@ -137,9 +146,10 @@ function presentProduct(
       note: item.note,
     })),
     name: copy.name,
-    subtitle: copy.subtitle,
-    summary: copy.summary,
-    detail: copy.detail,
+    subtitle: splitSource(copy.subtitle).text,
+    summary: splitSource(copy.summary).text,
+    detail: splitSource(copy.detail).text,
+    textInEnglish: splitSource(copy.summary).english || splitSource(copy.detail).english,
     includes: asList(copy.includes),
     destinationSlug: row.destination.slug,
     destinationName: city.name,

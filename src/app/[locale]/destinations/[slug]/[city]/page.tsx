@@ -1,11 +1,14 @@
+import { ChevronRight, Info } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Badge } from "@/components/ui/badge";
+import { cookies } from "next/headers";
+import { PageHero } from "@/components/page-hero";
+import { ProductCard } from "@/components/product-card";
 import { Link } from "@/i18n/navigation";
-import { getDestination, listProducts, routeCaption } from "@/lib/catalog";
+import { getDestination, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
 import { LOCALES } from "@/lib/locales";
-import { countryName, formatMoney } from "@/lib/money";
+import { countryName, isCurrency } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
 
 export const revalidate = 3600;
@@ -20,6 +23,13 @@ export async function generateStaticParams() {
   );
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; city: string }> }) {
+  const { locale, city } = await params;
+  const destination = await getDestination(city, locale);
+  if (!destination) return {};
+  return { title: destination.name, description: destination.summary.slice(0, 160) };
+}
+
 export default async function CityPage({
   params,
 }: {
@@ -32,43 +42,50 @@ export default async function CityPage({
     notFound();
   }
   const t = await getTranslations("catalog");
-  const home = await getTranslations("home");
-  const products = (await listProducts(locale)).filter((product) => product.destinationSlug === city);
+  const product = await getTranslations("product");
+  const jar = await cookies();
+  const rawCurrency = jar.get("ca_cur")?.value;
+  const currency = isCurrency(rawCurrency) ? rawCurrency : "EUR";
+  const order = { kids: 0, adult: 1, bundle: 2 } as Record<string, number>;
+  const products = (await listProducts(locale))
+    .filter((item) => item.destinationSlug === city)
+    .sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <p className="text-sm text-ink/60">
-        <Link href="/destinations" className="underline decoration-brass underline-offset-4">
-          {t("destinations")}
-        </Link>
-        {" / "}
-        <Link href={`/destinations/${slug}`} className="underline decoration-brass underline-offset-4">
-          {countryName(destination.countryCode, locale)}
-        </Link>
-      </p>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <h1 className="font-serif text-5xl tracking-tight">{destination.name}</h1>
-        {products.some((product) => product.filesAreSample) ? <Badge>{home("sampleBadge")}</Badge> : null}
-      </div>
-      {destination.tagline && destination.tagline !== destination.name ? (
-        <p className="mt-3 text-lg text-ink/70">{destination.tagline}</p>
-      ) : null}
-      <p className="mt-4 max-w-2xl leading-7">{destination.summary}</p>
-      <div className="mt-10 grid gap-4">
-        {products.map((product) => (
-          <Link
-            key={product.slug}
-            href={`/adventures/${product.slug}`}
-            className="grid gap-3 rounded-2xl border border-line bg-foam p-5 md:grid-cols-[1fr_auto] md:items-center"
-          >
-            <div>
-              <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t(product.kind as "bundle")}</p>
-              <h2 className="mt-1 font-serif text-3xl">{product.name}</h2>
-              <p className="mt-2 text-sm text-ink/70">{routeCaption(product, locale, home("hours"))}</p>
-            </div>
-            <p className="font-serif text-3xl">{formatMoney(product.priceGrossBeCents, locale)}</p>
-          </Link>
-        ))}
+    <div>
+      <PageHero
+        tone="dark"
+        seed={`city-hero-${city}`}
+        eyebrow={
+          <span className="flex flex-wrap items-center gap-1.5">
+            <Link href="/destinations" className="hover:underline">
+              {t("destinations")}
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+            <Link href={`/destinations/${slug}`} className="hover:underline">
+              {countryName(destination.countryCode, locale)}
+            </Link>
+          </span>
+        }
+        title={destination.name}
+        lead={destination.summary}
+      >
+        {destination.summaryInEnglish ? (
+          <p className="mt-3 inline-flex items-center gap-2 text-xs text-paper/50">
+            <Info className="h-3.5 w-3.5" aria-hidden />
+            {product("englishText")}
+          </p>
+        ) : null}
+      </PageHero>
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <h2 className="font-serif text-3xl font-semibold tracking-tight text-sea-night sm:text-4xl">
+          {t("cityLead", { city: destination.name })}
+        </h2>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((item) => (
+            <ProductCard key={item.slug} product={item} locale={locale} currency={currency} showCity={false} />
+          ))}
+        </div>
       </div>
     </div>
   );

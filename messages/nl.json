@@ -29,13 +29,17 @@
     "families": "Gezinnen",
     "indoor": "Binnen",
     "hosts": "Voor logies",
-    "myAdventures": "Mijn avonturen"
+    "myAdventures": "Mijn avonturen",
+    "settings": "Taal en munt",
+    "currency": "Munt"
   },
   "footer": {
     "note": "Zelfgeleide stadsspellen om te printen of op je telefoon te openen. Gemaakt door SmartFormKit in Knokke-Heist.",
     "shop": "Winkel",
     "legal": "Juridisch",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Voorbeeldshop, nog niet live."
+    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Voorbeeldshop, nog niet live.",
+    "explore": "Ontdek",
+    "tagline": "Elke stad heeft een geheim. Wij maken er een spel van."
   },
   "home": {
     "eyebrow": "Elke stad heeft een geheim",
@@ -124,7 +128,45 @@
         "q": "Wat download ik in dit voorbeeld?",
         "a": "Een blad van één pagina, duidelijk als voorbeeld gemarkeerd. Niet het speelbare spel."
       }
-    }
+    },
+    "ctaExplore": "Kies je stad",
+    "fromPrice": "vanaf {price}",
+    "citiesLead": "Zes steden. In elke stad een speurtocht voor kinderen, een detectivezaak voor volwassenen en een voordelige bundel.",
+    "adventuresCount": "{count} avonturen",
+    "trust": {
+      "1": "Meteen downloaden",
+      "2": "Printen of op je telefoon",
+      "3": "Eén prijs voor de hele groep",
+      "4": "Geen app, geen ticket"
+    },
+    "chooseTitle": "Welk avontuur past bij jullie?",
+    "chooseLead": "Elke stad heeft drie manieren om te spelen. Dezelfde prijs in elke stad.",
+    "choose": {
+      "kids": {
+        "title": "Speurtocht voor kinderen",
+        "text": "Een verhaal met een held, een schat en twaalf aanwijzingen. Voor kinderen van 5 tot 12, met een volwassene erbij."
+      },
+      "adult": {
+        "title": "Detectivezaak voor volwassenen",
+        "text": "Een raadselachtige zaak, echte details in de straat en een ontknoping op het eind. Voor tieners en volwassenen."
+      },
+      "bundle": {
+        "title": "Gezinsbundel",
+        "text": "Het kinderspel en de detectivezaak samen, voordeliger. Ideaal als de kinderen verschillende leeftijden hebben."
+      },
+      "cta": "Bekijk alle"
+    },
+    "featuredTitle": "Uitgelichte avonturen",
+    "viewAll": "Alles bekijken",
+    "dayLead": "Van downloaden tot ontknoping in vier stappen.",
+    "whyLead": "Gemaakt om buiten te spelen, waar de stad zelf het speelbord is.",
+    "finalTitle": "Klaar om op pad te gaan?",
+    "finalText": "Kies een stad, download het avontuur en begin vandaag nog aan de eerste aanwijzing.",
+    "mockClue": "Aanwijzing 04",
+    "mockClueText": "Zoek het detail boven de oude deur. Het aantal is het eerste cijfer van de code.",
+    "mockCase": "Dossier",
+    "mockStops": "12 haltes",
+    "faqLead": "Staat je vraag er niet bij? Stuur ons gerust een mail."
   },
   "catalog": {
     "eyebrow": "Catalogus",
@@ -143,7 +185,10 @@
     "collections": "Collecties",
     "collectionsLead": "Groepen van bestaande avonturen. Een stad kan er meer dan twee hebben.",
     "indoorTitle": "Binnenavonturen",
-    "indoorEmpty": "Er is nog geen binnenavontuur gepubliceerd. Deze pagina is bewust leeg en wordt niet geïndexeerd."
+    "indoorEmpty": "Er is nog geen binnenavontuur gepubliceerd. Deze pagina is bewust leeg en wordt niet geïndexeerd.",
+    "cityLead": "Kies je avontuur in {city}.",
+    "filterCity": "Stad",
+    "filterKind": "Soort"
   },
   "product": {
     "fileLanguage": "Taal van de bestanden",
@@ -163,7 +208,24 @@
     "sourceTitle": "Etsy-listing",
     "sampleFlag": "Voorbeeldbestand. De echte pdf is nog niet geüpload.",
     "etsyMissing": "geen listing-ID in de bron",
-    "also": "Ook in deze stad"
+    "also": "Ook in deze stad",
+    "ageKids": "{min}–{max} jaar, met een volwassene",
+    "ageAdult": "Vanaf {min} jaar",
+    "ageFamily": "Het hele gezin",
+    "playersRange": "{min}–{max} spelers",
+    "view": "Bekijk",
+    "trust": {
+      "1": "Meteen downloaden na betaling",
+      "2": "Print op A4 of US Letter, of speel op je telefoon",
+      "3": "Eén aankoop voor je hele groep",
+      "4": "Veilig afrekenen"
+    },
+    "englishText": "Deze beschrijving is in het Engels.",
+    "story": "Het avontuur",
+    "route": "De route",
+    "start": "Start",
+    "finish": "Finish",
+    "practical": "Praktisch"
   },
   "cart": {
     "title": "Mandje",

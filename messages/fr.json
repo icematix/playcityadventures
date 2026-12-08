@@ -29,13 +29,17 @@
     "families": "Familles",
     "indoor": "Intérieur",
     "hosts": "Pour les hébergements",
-    "myAdventures": "Mes aventures"
+    "myAdventures": "Mes aventures",
+    "settings": "Langue et devise",
+    "currency": "Devise"
   },
   "footer": {
     "note": "Jeux de ville autonomes à imprimer ou à ouvrir sur votre téléphone. Préparés par SmartFormKit à Knokke-Heist.",
     "shop": "Boutique",
     "legal": "Mentions",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Boutique d’exemple, pas encore en ligne."
+    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Boutique d’exemple, pas encore en ligne.",
+    "explore": "Découvrir",
+    "tagline": "Chaque ville a un secret. Nous en faisons un jeu."
   },
   "home": {
     "eyebrow": "Chaque ville a un secret",
@@ -124,7 +128,45 @@
         "q": "Que télécharge-t-on dans cet exemple ?",
         "a": "Une feuille d’une page, clairement marquée comme exemple. Pas le jeu jouable."
       }
-    }
+    },
+    "ctaExplore": "Choisir ma ville",
+    "fromPrice": "dès {price}",
+    "citiesLead": "Six villes. Dans chacune : une chasse au trésor pour les enfants, une enquête pour les adultes et un pack avantageux.",
+    "adventuresCount": "{count} aventures",
+    "trust": {
+      "1": "Téléchargement immédiat",
+      "2": "À imprimer ou sur téléphone",
+      "3": "Un prix pour tout le groupe",
+      "4": "Pas d’appli, pas de billet"
+    },
+    "chooseTitle": "Quelle aventure vous ressemble ?",
+    "chooseLead": "Chaque ville se joue de trois façons. Le même prix dans chaque ville.",
+    "choose": {
+      "kids": {
+        "title": "Chasse au trésor pour enfants",
+        "text": "Une histoire avec un héros, un trésor et douze indices. Pour les 5 à 12 ans, accompagnés d’un adulte."
+      },
+      "adult": {
+        "title": "Enquête pour adultes",
+        "text": "Une affaire mystérieuse, de vrais détails dans la rue et un dénouement final. Pour ados et adultes."
+      },
+      "bundle": {
+        "title": "Pack famille",
+        "text": "Le jeu enfants et l’enquête ensemble, moins cher. Idéal quand les enfants ont des âges différents."
+      },
+      "cta": "Tout voir"
+    },
+    "featuredTitle": "Aventures à la une",
+    "viewAll": "Tout voir",
+    "dayLead": "Du téléchargement au dénouement en quatre étapes.",
+    "whyLead": "Conçu pour jouer dehors, là où la ville elle-même est le plateau de jeu.",
+    "finalTitle": "Prêts à partir ?",
+    "finalText": "Choisissez une ville, téléchargez l’aventure et lancez-vous sur le premier indice dès aujourd’hui.",
+    "mockClue": "Indice 04",
+    "mockClueText": "Trouvez le détail au-dessus de la vieille porte. Le nombre est le premier chiffre du code.",
+    "mockCase": "Dossier",
+    "mockStops": "12 étapes",
+    "faqLead": "Votre question n’y est pas ? Écrivez-nous."
   },
   "catalog": {
     "eyebrow": "Catalogue",
@@ -143,7 +185,10 @@
     "collections": "Collections",
     "collectionsLead": "Des groupes d’aventures qui existent déjà. Une ville peut en avoir plus de deux.",
     "indoorTitle": "Aventures d’intérieur",
-    "indoorEmpty": "Aucune aventure d’intérieur n’est publiée. Cette page est volontairement vide et n’est pas indexée."
+    "indoorEmpty": "Aucune aventure d’intérieur n’est publiée. Cette page est volontairement vide et n’est pas indexée.",
+    "cityLead": "Choisissez votre aventure à {city}.",
+    "filterCity": "Ville",
+    "filterKind": "Type"
   },
   "product": {
     "fileLanguage": "Langue des fichiers",
@@ -163,7 +208,24 @@
     "sourceTitle": "Annonce Etsy",
     "sampleFlag": "Fichier d’exemple. Le vrai PDF n’est pas encore téléversé.",
     "etsyMissing": "pas d’identifiant d’annonce dans la source",
-    "also": "Aussi dans cette ville"
+    "also": "Aussi dans cette ville",
+    "ageKids": "{min}–{max} ans, avec un adulte",
+    "ageAdult": "Dès {min} ans",
+    "ageFamily": "Toute la famille",
+    "playersRange": "{min}–{max} joueurs",
+    "view": "Voir",
+    "trust": {
+      "1": "Téléchargement immédiat après paiement",
+      "2": "À imprimer en A4 ou US Letter, ou à jouer sur téléphone",
+      "3": "Un achat pour tout votre groupe",
+      "4": "Paiement sécurisé"
+    },
+    "englishText": "Cette description est en anglais.",
+    "story": "L’aventure",
+    "route": "Le parcours",
+    "start": "Départ",
+    "finish": "Arrivée",
+    "practical": "Infos pratiques"
   },
   "cart": {
     "title": "Panier",

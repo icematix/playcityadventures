@@ -55,7 +55,7 @@ export const destinations: GameDestination[] = [
     slug: "bruges",
     countryCode: "BE",
     sortOrder: 1,
-    name: { en: "Bruges", nl: "Brugge" },
+    name: { en: "Bruges", nl: "Brugge", fr: "Bruges", de: "Brügge" },
     summary: {
       en: "A short, practical family guide to the medieval centre of Bruges, plus a printable self-guided treasure hunt that turns the walk into a story. The guide follows the route of the kids’ game, from the Markt to the Minnewater.",
       nl: "Een korte, praktische gids voor het middeleeuwse centrum van Brugge, plus een printbare schattenjacht die de wandeling in een verhaal verandert. De gids volgt de route van het kinderspel, van de Markt tot het Minnewater.",
@@ -65,7 +65,7 @@ export const destinations: GameDestination[] = [
     slug: "amsterdam",
     countryCode: "NL",
     sortOrder: 2,
-    name: { en: "Amsterdam", nl: "Amsterdam" },
+    name: { en: "Amsterdam", nl: "Amsterdam", fr: "Amsterdam", de: "Amsterdam" },
     summary: {
       en: "A short, practical family guide to the old centre of Amsterdam, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Dam Square to the Skinny Bridge over the Amstel.",
       nl: "Een korte, praktische gids voor het oude centrum van Amsterdam, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van de Dam tot de Magere Brug over de Amstel. De spellen zelf zijn in het Engels. Er is geen Nederlandse editie.",
@@ -75,7 +75,7 @@ export const destinations: GameDestination[] = [
     slug: "paris",
     countryCode: "FR",
     sortOrder: 3,
-    name: { en: "Paris" },
+    name: { en: "Paris", nl: "Parijs", fr: "Paris", de: "Paris" },
     summary: {
       en: "A short, practical family guide to a classic walk through central Paris, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Notre-Dame to the Tuileries Garden.",
     },
@@ -84,7 +84,7 @@ export const destinations: GameDestination[] = [
     slug: "new-york",
     countryCode: "US",
     sortOrder: 4,
-    name: { en: "New York" },
+    name: { en: "New York", nl: "New York", fr: "New York", de: "New York" },
     summary: {
       en: "A short, practical family guide to a walk through Lower Manhattan, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Battery Park to the Brooklyn Bridge.",
     },
@@ -93,7 +93,7 @@ export const destinations: GameDestination[] = [
     slug: "london",
     countryCode: "GB",
     sortOrder: 5,
-    name: { en: "London" },
+    name: { en: "London", nl: "Londen", fr: "Londres", de: "London" },
     summary: {
       en: "A short, practical family guide to a classic walk through Westminster, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Trafalgar Square to the London Eye. Dutch, French and German editions of the games are separate Etsy listings.",
     },
@@ -102,7 +102,7 @@ export const destinations: GameDestination[] = [
     slug: "rome",
     countryCode: "IT",
     sortOrder: 6,
-    name: { en: "Rome", nl: "Rome" },
+    name: { en: "Rome", nl: "Rome", fr: "Rome", de: "Rom" },
     summary: {
       en: "A short, practical family guide to a walk through the historic centre of Rome, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Piazza Navona to the Trevi Fountain. Dutch, French and German editions are separate Etsy listings.",
       nl: "De info-site heeft een Nederlandse pagina voor Rome. De Rome-spellen zijn ook in het Nederlands, en er zijn Franse, Duitse en Engelse edities. De Engelstalige routebeschrijving loopt van Piazza Navona tot de Trevifontein.",

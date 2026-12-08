@@ -29,13 +29,17 @@
     "families": "Families",
     "indoor": "Indoor",
     "hosts": "For hotels & hosts",
-    "myAdventures": "My adventures"
+    "myAdventures": "My adventures",
+    "settings": "Language and currency",
+    "currency": "Currency"
   },
   "footer": {
     "note": "Self-guided city games to print or open on your phone. Made by SmartFormKit in Knokke-Heist.",
     "shop": "Shop",
     "legal": "Legal",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Example shop, not live yet."
+    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Example shop, not live yet.",
+    "explore": "Explore",
+    "tagline": "Every city has a secret. We turn it into a game."
   },
   "home": {
     "eyebrow": "Every city has a secret",
@@ -124,7 +128,45 @@
         "q": "What do I download in this example?",
         "a": "A one-page sheet, clearly marked as a sample. Not the playable game."
       }
-    }
+    },
+    "ctaExplore": "Choose your city",
+    "fromPrice": "from {price}",
+    "citiesLead": "Six cities. In each one: a treasure hunt for kids, a detective case for grown-ups and a money-saving bundle.",
+    "adventuresCount": "{count} adventures",
+    "trust": {
+      "1": "Instant download",
+      "2": "Print it or play on your phone",
+      "3": "One price for the whole group",
+      "4": "No app, no ticket"
+    },
+    "chooseTitle": "Which adventure suits you?",
+    "chooseLead": "Every city has three ways to play. The same price in every city.",
+    "choose": {
+      "kids": {
+        "title": "Treasure hunt for kids",
+        "text": "A story with a hero, a treasure and twelve clues. For children aged 5 to 12, with a grown-up along."
+      },
+      "adult": {
+        "title": "Detective case for grown-ups",
+        "text": "A puzzling case, real details in the street and a reveal at the end. For teens and adults."
+      },
+      "bundle": {
+        "title": "Family bundle",
+        "text": "The kids’ game and the detective case together, for less. Ideal when the children are different ages."
+      },
+      "cta": "See all"
+    },
+    "featuredTitle": "Featured adventures",
+    "viewAll": "View all",
+    "dayLead": "From download to the final reveal in four steps.",
+    "whyLead": "Made to play outdoors, where the city itself is the game board.",
+    "finalTitle": "Ready to set off?",
+    "finalText": "Pick a city, download the adventure and start on the first clue today.",
+    "mockClue": "Clue 04",
+    "mockClueText": "Find the detail above the old door. The number is the first digit of the code.",
+    "mockCase": "Case file",
+    "mockStops": "12 stops",
+    "faqLead": "Question not here? Just send us an email."
   },
   "catalog": {
     "eyebrow": "Catalog",
@@ -143,7 +185,10 @@
     "collections": "Collections",
     "collectionsLead": "Groups of adventures that already exist. A city can have more than two.",
     "indoorTitle": "Indoor adventures",
-    "indoorEmpty": "No indoor adventure is published yet. This page is deliberately empty and is not indexed."
+    "indoorEmpty": "No indoor adventure is published yet. This page is deliberately empty and is not indexed.",
+    "cityLead": "Choose your adventure in {city}.",
+    "filterCity": "City",
+    "filterKind": "Type"
   },
   "product": {
     "fileLanguage": "Language of the files",
@@ -163,7 +208,24 @@
     "sourceTitle": "Etsy listing",
     "sampleFlag": "Sample file. The real PDF is not uploaded yet.",
     "etsyMissing": "no listing ID in the source",
-    "also": "Also in this city"
+    "also": "Also in this city",
+    "ageKids": "Ages {min}–{max}, with a grown-up",
+    "ageAdult": "Ages {min}+",
+    "ageFamily": "The whole family",
+    "playersRange": "{min}–{max} players",
+    "view": "View",
+    "trust": {
+      "1": "Instant download after payment",
+      "2": "Print on A4 or US Letter, or play on your phone",
+      "3": "One purchase for your whole group",
+      "4": "Secure checkout"
+    },
+    "englishText": "This description is in English.",
+    "story": "The adventure",
+    "route": "The route",
+    "start": "Start",
+    "finish": "Finish",
+    "practical": "Good to know"
   },
   "cart": {
     "title": "Basket",

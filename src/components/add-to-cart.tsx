@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -32,9 +33,9 @@ export function AddToCart({
   const [added, setAdded] = useState(false);
 
   return (
-    <div className="rounded-3xl border border-line bg-foam p-5">
-      <p className="text-sm font-medium">{t("fileLanguage")}</p>
-      <div className="mt-3 grid grid-cols-4 gap-2">
+    <div>
+      <p className="text-sm font-semibold text-sea-night">{t("fileLanguage")}</p>
+      <div className="mt-2.5 grid grid-cols-4 gap-2">
         {choices.map((code) => (
           <button
             key={code}
@@ -43,32 +44,34 @@ export function AddToCart({
               setFileLocale(code);
               setAdded(false);
             }}
-            className={`rounded-xl border px-2 py-2 text-xs font-semibold uppercase tracking-wider ${
-              fileLocale === code ? "border-sea bg-sea text-foam" : "border-line bg-paper"
+            aria-pressed={fileLocale === code}
+            className={`rounded-xl border px-2 py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
+              fileLocale === code ? "border-sea bg-sea text-paper" : "border-line bg-paper hover:border-sea/40"
             }`}
           >
             {code}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-xs leading-5 text-ink/60">{t("fileNote")}</p>
+      <p className="mt-2.5 text-xs leading-5 text-ink/55">{t("fileNote")}</p>
       <Button
-        className="mt-4 w-full"
+        className="mt-5 h-14 w-full rounded-full text-base shadow-[var(--shadow-lift)]"
         size="lg"
         onClick={() => {
           cart.add({ slug, fileLocale, qty: 1, name, priceGrossBeCents });
           setAdded(true);
         }}
       >
-        {t("add")}
+        {added ? <Check className="h-5 w-5" aria-hidden /> : <ShoppingBag className="h-5 w-5" aria-hidden />}
+        {added ? t("inCart") : t("add")}
       </Button>
       {added ? (
-        <p className="mt-3 text-sm">
-          {t("inCart")}{" "}
-          <Link href="/cart" className="underline decoration-brass underline-offset-4">
-            {t("viewCart")}
-          </Link>
-        </p>
+        <Link
+          href="/cart"
+          className="mt-3 flex h-12 w-full items-center justify-center rounded-full border border-sea text-sm font-semibold text-sea transition hover:bg-sea hover:text-paper"
+        >
+          {t("viewCart")}
+        </Link>
       ) : null}
     </div>
   );

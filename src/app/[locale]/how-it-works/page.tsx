@@ -1,6 +1,10 @@
+import { ArrowRight, Clock, Compass, KeyRound, Printer, Users } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { PageHero } from "@/components/page-hero";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+
+const icons = [Users, Printer, Compass, KeyRound, Clock];
 
 export default async function HowPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -8,22 +12,35 @@ export default async function HowPage({ params }: { params: Promise<{ locale: st
   const t = await getTranslations("how");
   const steps = ["1", "2", "3", "4", "5"] as const;
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sea">{t("eyebrow")}</p>
-      <h1 className="mt-2 font-serif text-5xl tracking-tight">{t("title")}</h1>
-      <p className="mt-4 text-lg leading-8 text-ink/75">{t("lead")}</p>
-      <ol className="mt-10 space-y-6">
-        {steps.map((step) => (
-          <li key={step} className="rounded-3xl border border-line bg-foam p-5">
-            <p className="font-serif text-3xl text-brass">0{step}</p>
-            <h2 className="mt-2 font-serif text-2xl">{t(`steps.${step}.title`)}</h2>
-            <p className="mt-2 text-sm leading-6 text-ink/75">{t(`steps.${step}.text`)}</p>
-          </li>
-        ))}
-      </ol>
-      <Button asChild className="mt-8">
-        <Link href="/adventures">{t("cta")}</Link>
-      </Button>
+    <div>
+      <PageHero eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} seed="how" />
+      <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8">
+        <ol className="relative space-y-6 before:absolute before:bottom-8 before:left-7 before:top-8 before:w-px before:border-l-2 before:border-dashed before:border-brass/60">
+          {steps.map((step, index) => {
+            const Icon = icons[index];
+            return (
+              <li key={step} className="relative flex gap-6">
+                <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-sea text-brass shadow-[var(--shadow-lift)]">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </span>
+                <div className="flex-1 rounded-3xl border border-line bg-white/70 p-6 shadow-[var(--shadow-card)]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stamp">0{step}</p>
+                  <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-sea-night">{t(`steps.${step}.title`)}</h2>
+                  <p className="mt-2 leading-7 text-ink/70">{t(`steps.${step}.text`)}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="mt-12 text-center">
+          <Button asChild size="lg" className="rounded-full px-8">
+            <Link href="/destinations">
+              {t("cta")}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,9 @@
+import { Check, ChevronRight, Clock, Download, Flag, Footprints, Info, Languages, Lock, MapPin, Printer, Users } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AddToCart } from "@/components/add-to-cart";
-import { Badge } from "@/components/ui/badge";
+import { ageLabel, ProductCard } from "@/components/product-card";
+import { RouteArt } from "@/components/route-art";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, getProduct, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
@@ -19,6 +21,13 @@ export async function generateStaticParams() {
   return LOCALES.flatMap((locale) => rows.map((row) => ({ locale, slug: row.slug })));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  const product = await getProduct(slug, locale);
+  if (!product) return {};
+  return { title: `${product.name} · ${product.destinationName}`, description: product.summary.slice(0, 160) };
+}
+
 export default async function AdventurePage({
   params,
 }: {
@@ -34,108 +43,215 @@ export default async function AdventurePage({
   const related = (await listProducts(locale)).filter(
     (item) => item.destinationSlug === product.destinationSlug && item.slug !== product.slug,
   );
+  const kind = product.kind as "kids" | "adult" | "bundle";
+  const age = await ageLabel(product);
+  const hasRoute = product.routeFrom && product.routeFrom !== "not stated";
+  const fileLocales = [...new Set(product.files.map((file) => file.locale))];
+
+  const facts = [
+    { icon: MapPin, label: t("stops"), value: String(product.stops) },
+    product.distanceKm > 0 ? { icon: Footprints, label: t("distance"), value: distanceLabel(product.distanceKm, locale) } : null,
+    { icon: Users, label: t("ages"), value: age },
+    product.playersMax > 0
+      ? { icon: Users, label: t("players"), value: t("playersRange", { min: product.playersMin, max: product.playersMax }) }
+      : null,
+    { icon: Languages, label: t("fileLanguage"), value: fileLocales.map((code) => code.toUpperCase()).join(" · ") || "EN" },
+  ].filter(Boolean) as { icon: typeof MapPin; label: string; value: string }[];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <p className="text-sm text-ink/60">
-        <Link href="/adventures" className="underline decoration-brass underline-offset-4">
-          {catalog("title")}
-        </Link>
-        {" / "}
-        <Link href={destinationPath(product.countryCode, product.destinationSlug)} className="underline decoration-brass underline-offset-4">
-          {product.destinationName}
-        </Link>
-      </p>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <Badge tone="ink">{catalog(product.kind as "bundle")}</Badge>
-        {product.filesAreSample ? <Badge>{t("sampleFlag")}</Badge> : null}
-        <span className="text-xs uppercase tracking-[0.14em] text-ink/45">{product.sku}</span>
+    <div className="pb-20 lg:pb-0">
+      <div className="border-b border-line bg-sand/60">
+        <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-5 py-3.5 text-sm text-ink/55 sm:px-8" aria-label="Breadcrumb">
+          <Link href="/adventures" className="hover:text-ink">
+            {catalog("title")}
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+          <Link href={destinationPath(product.countryCode, product.destinationSlug)} className="hover:text-ink">
+            {product.destinationName}
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+          <span className="text-ink/80">{product.name}</span>
+        </nav>
       </div>
-      <div className="mt-4 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
-          <h1 className="font-serif text-5xl leading-[1.02] tracking-tight">{product.name}</h1>
-          <p className="mt-3 text-lg text-ink/70">{product.subtitle}</p>
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Fact label={t("stops")} value={String(product.stops)} />
-            {product.distanceKm > 0 ? <Fact label={t("distance")} value={distanceLabel(product.distanceKm, locale)} /> : null}
-            <Fact label={t("ages")} value={product.subtitle} />
-          </dl>
-          {product.routeFrom !== "not stated" ? (
-            <p className="mt-2 text-sm text-ink/60">
-              {product.routeFrom} → {product.routeTo}
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14 lg:py-14">
+        <div className="min-w-0">
+          {/* Cover */}
+          <div className="relative overflow-hidden rounded-[2rem] border border-line shadow-[var(--shadow-lift)]">
+            <RouteArt seed={product.slug} stops={product.stops} variant={kind} className="aspect-[4/3.4] w-full sm:aspect-[16/10]" label={product.name} />
+            <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+              <span className="rounded-full bg-paper/95 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-sea-deep shadow-sm">
+                {catalog(kind)}
+              </span>
+              {product.filesAreSample ? (
+                <span className="rounded-full bg-ink/75 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-paper backdrop-blur">
+                  {home("sampleBadge")}
+                </span>
+              ) : null}
+            </div>
+            {hasRoute ? (
+              <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center gap-2 text-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1.5 font-medium text-sea-deep shadow-sm">
+                  <Flag className="h-3.5 w-3.5 text-stamp" aria-hidden />
+                  {t("start")}: {product.routeFrom}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1.5 font-medium text-sea-deep shadow-sm">
+                  <MapPin className="h-3.5 w-3.5 text-stamp" aria-hidden />
+                  {t("finish")}: {product.routeTo}
+                </span>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Title block (mobile shows the buy box right after) */}
+          <div className="mt-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-stamp">
+              {product.destinationName} · {catalog(kind)}
             </p>
-          ) : null}
-          {product.shorterDistanceKm && product.shorterFromStop && product.shorterToStop ? (
-            <p className="mt-2 text-sm text-sea-deep">
-              {t("shorter", {
-                from: product.shorterFromStop,
-                to: product.shorterToStop,
-                km: distanceLabel(product.shorterDistanceKm, locale),
-              })}
-            </p>
-          ) : null}
-          <p className="mt-8 text-lg leading-8">{product.summary}</p>
-          <p className="mt-4 leading-7 text-ink/80">{product.detail}</p>
-          <h2 className="mt-10 font-serif text-3xl">{t("included")}</h2>
-          <ul className="mt-4 space-y-2 text-sm leading-6">
-            {product.includes.map((item) => (
-              <li key={item} className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
-                <span>{item}</span>
-              </li>
+            <h1 className="mt-3 font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-sea-night sm:text-5xl lg:text-6xl">
+              {product.name}
+            </h1>
+          </div>
+
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {facts.map((fact) => (
+              <div key={fact.label} className="rounded-2xl border border-line bg-white/60 p-4">
+                <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">
+                  <fact.icon className="h-4 w-4 text-brass-deep" aria-hidden />
+                  {fact.label}
+                </dt>
+                <dd className="mt-2 font-medium leading-snug text-sea-night">{fact.value}</dd>
+              </div>
             ))}
-          </ul>
-          <div className="mt-8 rounded-3xl border border-line bg-paper p-5">
-            <h2 className="font-serif text-2xl">{t("sourceTitle")}</h2>
-            {product.filesAreSample ? <p className="mt-2 text-sm leading-6">{t("sampleFlag")}</p> : null}
-            <ul className="mt-3 space-y-2 text-sm leading-6">
+          </dl>
+
+          <section className="mt-12">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight">{t("story")}</h2>
+            <p className="mt-4 text-lg leading-8 text-ink/80">{product.summary}</p>
+            {product.textInEnglish ? (
+              <p className="mt-3 inline-flex items-center gap-2 text-xs text-ink/50">
+                <Info className="h-3.5 w-3.5" aria-hidden />
+                {t("englishText")}
+              </p>
+            ) : null}
+          </section>
+
+          <section className="mt-12 rounded-3xl border border-line bg-white/60 p-6 sm:p-8">
+            <h2 className="flex items-center gap-2.5 font-serif text-2xl font-semibold tracking-tight">
+              <Clock className="h-5 w-5 text-brass-deep" aria-hidden />
+              {t("practical")}
+            </h2>
+            <p className="mt-3 leading-7 text-ink/75">{product.detail}</p>
+            {product.shorterDistanceKm && product.shorterFromStop && product.shorterToStop ? (
+              <p className="mt-3 rounded-xl bg-sea/5 px-4 py-3 text-sm text-sea-deep">
+                {t("shorter", {
+                  from: product.shorterFromStop,
+                  to: product.shorterToStop,
+                  km: distanceLabel(product.shorterDistanceKm, locale),
+                })}
+              </p>
+            ) : null}
+          </section>
+
+          <section className="mt-12">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight">{t("included")}</h2>
+            <ul className="mt-5 grid gap-3">
+              {product.includes.map((item) => (
+                <li key={item} className="flex gap-3 leading-6">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sea text-paper">
+                    <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+                  </span>
+                  <span className="text-ink/80">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm leading-6 text-ink/60">{t("licence")}</p>
+            {product.filesAreSample ? <p className="mt-2 text-sm leading-6 text-stamp">{t("sample")}</p> : null}
+          </section>
+
+          <details className="group mt-10 rounded-2xl border border-line px-5 py-4 text-sm">
+            <summary className="flex cursor-pointer items-center justify-between font-medium text-ink/70">
+              {t("sourceTitle")} · {product.sku}
+              <ChevronRight className="h-4 w-4 transition group-open:rotate-90" aria-hidden />
+            </summary>
+            <ul className="mt-3 space-y-1.5 text-ink/65">
+              {product.filesAreSample ? <li>{t("sampleFlag")}</li> : null}
               {product.etsyListings.map((item) => (
                 <li key={`${item.locale}-${item.etsyListingId}`}>
                   Etsy {item.locale.toUpperCase()}: {item.etsyListingId || t("etsyMissing")} ({item.idStatus})
                 </li>
               ))}
             </ul>
-          </div>
-          <p className="mt-6 text-sm leading-6 text-ink/70">{t("licence")}</p>
-          <p className="mt-3 text-sm leading-6 text-stamp">{t("sample")}</p>
+          </details>
         </div>
-        <div className="sticky bottom-4 z-30 space-y-4 self-start lg:top-24">
-          <div>
-            <p className="font-serif text-4xl">{formatMoney(product.priceGrossBeCents, locale)}</p>
-            <p className="text-xs text-ink/50">{home("inclBe")}</p>
+
+        {/* Buy box */}
+        <aside id="buy" className="scroll-mt-24 lg:col-start-2 lg:row-start-1">
+          <div className="space-y-4 lg:sticky lg:top-24">
+            <div className="rounded-[1.75rem] border border-line bg-white p-6 shadow-[var(--shadow-lift)] sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stamp">{product.destinationName}</p>
+              <p className="mt-2 font-serif text-2xl font-semibold leading-tight tracking-tight text-sea-night">{product.name}</p>
+              <div className="mt-5 flex items-baseline gap-2">
+                <p className="font-serif text-5xl font-semibold tracking-tight text-sea-night">
+                  {formatMoney(product.priceGrossBeCents, locale)}
+                </p>
+                <p className="text-xs text-ink/50">{home("inclBe")}</p>
+              </div>
+              <div className="mt-6">
+                <AddToCart
+                  slug={product.slug}
+                  name={product.name}
+                  priceGrossBeCents={product.priceGrossBeCents}
+                  defaultLocale={locale}
+                  fileLocales={fileLocales}
+                />
+              </div>
+              <ul className="mt-6 space-y-3 border-t border-line pt-5 text-sm text-ink/70">
+                {[
+                  [Download, t("trust.1")],
+                  [Printer, t("trust.2")],
+                  [Users, t("trust.3")],
+                  [Lock, t("trust.4")],
+                ].map(([Icon, label], index) => {
+                  const I = Icon as typeof Download;
+                  return (
+                    <li key={index} className="flex items-center gap-3">
+                      <I className="h-4 w-4 shrink-0 text-sea" aria-hidden />
+                      {label as string}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
-          <AddToCart
-            slug={product.slug}
-            name={product.name}
-            priceGrossBeCents={product.priceGrossBeCents}
-            defaultLocale={locale}
-            fileLocales={[...new Set(product.files.map((file) => file.locale))]}
-          />
+        </aside>
+      </div>
+
+      {/* Mobile buy bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-5 py-3 backdrop-blur lg:hidden">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="truncate text-xs text-ink/60">{product.name}</p>
+            <p className="font-serif text-xl font-semibold text-sea-night">{formatMoney(product.priceGrossBeCents, locale)}</p>
+          </div>
+          <a href="#buy" className="inline-flex h-11 shrink-0 items-center rounded-full bg-sea px-6 text-sm font-semibold text-paper">
+            {t("add")}
+          </a>
         </div>
       </div>
-      {related.length > 0 ? (
-        <div className="mt-14">
-          <h2 className="font-serif text-3xl">{t("also")}</h2>
-          <div className="mt-4 grid gap-3 md:grid-cols-2">
-            {related.map((item) => (
-              <Link key={item.slug} href={`/adventures/${item.slug}`} className="rounded-2xl border border-line p-4 hover:border-sea/40">
-                <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{catalog(item.kind as "bundle")}</p>
-                <p className="mt-1 font-serif text-2xl">{item.name}</p>
-                <p className="mt-2 text-sm">{formatMoney(item.priceGrossBeCents, locale)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      ) : null}
-    </div>
-  );
-}
 
-function Fact({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-line bg-foam px-3 py-3">
-      <dt className="text-[11px] uppercase tracking-[0.14em] text-ink/45">{label}</dt>
-      <dd className="mt-1 font-medium">{value}</dd>
+      {related.length > 0 ? (
+        <section className="border-t border-line bg-sand/50">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{t("also")}</h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => (
+                <ProductCard key={item.slug} product={item} locale={locale} showCity={false} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

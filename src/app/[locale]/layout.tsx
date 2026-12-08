@@ -32,7 +32,10 @@ export default async function LocaleLayout({
           <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-3 focus:py-2 focus:text-foam">
             {t("skip")}
           </a>
-          <p className="bg-ink px-4 py-2 text-center text-xs leading-5 text-foam sm:text-sm">{t("example")}</p>
+          <p className="bg-sea-night px-4 py-2 text-center text-[11px] leading-5 text-paper/75 sm:text-xs">
+            <span className="mr-2 inline-block rounded-full bg-brass px-2 py-px text-[10px] font-bold uppercase tracking-[0.14em] text-sea-night">Demo</span>
+            {t("example")}
+          </p>
           <SiteHeader />
           <main id="content" className="flex-1">
             {children}

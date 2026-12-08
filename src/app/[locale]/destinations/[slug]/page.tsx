@@ -1,7 +1,9 @@
 import { redirect } from "@/i18n/navigation";
-import { getDestination, getDestinations } from "@/lib/catalog";
+import { getDestination, getDestinations, listProducts } from "@/lib/catalog";
 import { countryCodeFromSlug, destinationPath } from "@/lib/places";
-import { countryName } from "@/lib/money";
+import { countryName, formatMoney } from "@/lib/money";
+import { CityCard } from "@/components/city-card";
+import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 
@@ -24,21 +26,26 @@ export default async function CountryPage({
   const cities = (await getDestinations(locale)).filter(
     (item) => item.countryCode === code && item.status === "ready",
   );
+  const products = await listProducts(locale);
+  const lowest = (citySlug: string) =>
+    Math.min(...products.filter((product) => product.destinationSlug === citySlug).map((product) => product.priceGrossBeCents));
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sea">{t("eyebrow")}</p>
-      <h1 className="mt-2 font-serif text-5xl">{countryName(code!, locale)}</h1>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {cities.map((item) => (
-          <Link
-            key={item.slug}
-            href={destinationPath(item.countryCode, item.slug)}
-            className="rounded-2xl border border-line bg-foam p-6"
-          >
-            <h2 className="font-serif text-3xl">{item.name}</h2>
-            <p className="mt-2 text-sm leading-6 text-ink/75">{item.summary}</p>
+    <div>
+      <PageHero
+        eyebrow={
+          <Link href="/destinations" className="hover:underline">
+            {t("destinations")}
           </Link>
-        ))}
+        }
+        title={countryName(code!, locale)}
+        seed={`country-${slug}`}
+      />
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {cities.map((item) => (
+            <CityCard key={item.slug} city={item} locale={locale} size="large" fromPrice={formatMoney(lowest(item.slug), locale)} />
+          ))}
+        </div>
       </div>
     </div>
   );
