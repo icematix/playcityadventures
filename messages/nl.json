@@ -90,7 +90,7 @@
     },
     "hotelKicker": "Hospitality",
     "hotelTitle": "Maak van elk verblijf een avontuur.",
-    "hotelText": "Bied je gasten een lokaal avontuur aan en ontvang commissie op elke in aanmerking komende aankoop. Voorbeeldcijfers worden niet verzonnen: een nieuwe partner begint op nul.",
+    "hotelText": "Bied je gasten een lokaal avontuur aan. Een samenwerking wordt apart afgesproken. Voorbeeldcijfers worden niet verzonnen: een nieuwe partner begint op nul.",
     "searchLabel": "Waar ga je naartoe?",
     "searchPlaceholder": "Stad of land",
     "currencyNote": "Andere munten zijn een illustratieve omrekening, geen marktkoers. Je betaalt in euro.",
@@ -293,19 +293,19 @@
   "partners": {
     "eyebrow": "Voor logies",
     "title": "Maak van elk verblijf een avontuur.",
-    "lead": "Bied onvergetelijke lokale ervaringen aan je gasten en verdien commissie op elke in aanmerking komende aankoop.",
+    "lead": "Bied je gasten een lokaal avontuur aan. Een samenwerking, inclusief een eventuele vergoeding, wordt apart afgesproken.",
     "points": {
       "one": {
         "title": "Eigen code",
         "text": "Een link zoals ?ref=STAY-EXAMPLE blijft 30 dagen gelden. Een nieuw bezoek met een andere code vervangt de vorige."
       },
       "two": {
-        "title": "30% van het netto",
-        "text": "De basiscommissie is 30% van het bedrag zonder btw. Testbetalingen worden apart getoond en zijn niet uitbetaalbaar."
+        "title": "Apart afgesproken",
+        "text": "Een samenwerking, inclusief een eventuele vergoeding, wordt apart afgesproken. Deze pagina belooft geen percentage."
       },
       "three": {
         "title": "Meteen online",
-        "text": "Je krijgt meteen een gastpagina, een QR-code en de digitale bestanden. Commissie wordt pas uitbetaald als de beheerder een maand bevestigt."
+        "text": "Je krijgt meteen een gastpagina, een QR-code en de digitale bestanden."
       }
     },
     "applyTitle": "Aanvragen",
@@ -326,7 +326,7 @@
     "sent": "Je bent meteen online. Code: {code}",
     "applyError": "De aanvraag lukte niet. Gebruik een ander e-mailadres als dit al bestaat.",
     "loginTitle": "Partnerportaal",
-    "loginLead": "Alleen actieve partners. De voorbeeldpartner heeft nog geen commissie.",
+    "loginLead": "Alleen actieve partners.",
     "password": "Wachtwoord",
     "enter": "Binnen",
     "badLogin": "Geen actieve partner met dat wachtwoord.",
@@ -341,6 +341,9 @@
     "guestOff": "Deze gastcode staat uit.",
     "guestUses": "{count} keer gebruikt",
     "guestOrders": "{count} betaalde bestellingen",
+    "guestRevenue": "Omzet",
+    "csvActivity": "Code-CSV",
+    "testOrder": "test",
     "payable": "Uitbetaalbaar",
     "payableNote": "Alleen echte, niet-testbestellingen. Uitbetalen bestaat nog niet.",
     "link": "Link",
@@ -385,9 +388,9 @@
     "guestLink": "Gastpagina",
     "qrImage": "QR-code (PNG)",
     "noLocalGames": "Voor deze stad staat nog geen avontuur online. De pagina en de link werken wel.",
-    "savePassword": "Bewaar dit wachtwoord. Het wordt niet opnieuw getoond. Uitbetalingen gebeuren nooit automatisch.",
+    "savePassword": "Bewaar dit wachtwoord. Het wordt niet opnieuw getoond.",
     "pointTitle": "Meteen online",
-    "pointText": "Je krijgt meteen een gastpagina, een QR-code en de digitale bestanden. Commissie wordt pas uitbetaald als de beheerder een maand bevestigt."
+    "pointText": "Je krijgt meteen een gastpagina, een QR-code en de digitale bestanden."
   },
   "admin": {
     "title": "Beheer",
@@ -424,6 +427,8 @@
     "regenerateCode": "Nieuwe code",
     "codeSaved": "Bewaard.",
     "codeTaken": "Die code is al in gebruik.",
+    "commissionLabel": "Commissie",
+    "commissionOff": "uit",
     "approve": "Activeren",
     "approved": "Eenmalig wachtwoord: {password}",
     "test": "test",

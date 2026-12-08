@@ -111,6 +111,51 @@ export function GuestCodeEditor({
   );
 }
 
+export function CommissionEditor({
+  id,
+  enabled,
+  percent,
+}: {
+  id: string;
+  enabled: boolean;
+  percent: number;
+}) {
+  const t = useTranslations("admin");
+  const router = useRouter();
+  const [on, setOn] = useState(enabled && percent > 0);
+  const [rate, setRate] = useState(String(percent));
+  const [message, setMessage] = useState("");
+
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+      <span>{t("commissionLabel")}</span>
+      <Input value={rate} onChange={(event) => setRate(event.target.value)} className="h-9 w-16" inputMode="numeric" />
+      <span>%</span>
+      <label className="flex items-center gap-1">
+        <input type="checkbox" checked={on} onChange={(event) => setOn(event.target.checked)} />
+        {on && Number(rate) > 0 ? t("codeOn") : t("commissionOff")}
+      </label>
+      <button
+        type="button"
+        className="underline decoration-brass underline-offset-4"
+        onClick={async () => {
+          const percentValue = Math.min(100, Math.max(0, Math.round(Number(rate) || 0)));
+          const response = await fetch(`/api/admin/partners/${id}/commission`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ enabled: on && percentValue > 0, percent: percentValue }),
+          });
+          setMessage(response.ok ? t("codeSaved") : t("badLogin"));
+          if (response.ok) router.refresh();
+        }}
+      >
+        {t("saveCode")}
+      </button>
+      {message ? <span>{message}</span> : null}
+    </div>
+  );
+}
+
 export function ApprovePartner({ id }: { id: string }) {
   const t = useTranslations("admin");
   const [password, setPassword] = useState("");

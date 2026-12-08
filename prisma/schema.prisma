@@ -144,8 +144,10 @@ model Partner {
   passwordHash  String?
   /// pending | active | suspended
   status        String
-  /// Commission in basis points of the net (ex-VAT) order amount.
-  commissionBps Int
+  /// Commission in basis points of the net after any guest discount. 0 means no commission.
+  commissionBps Int          @default(0)
+  /// When false, no accrual is created and the partner portal hides commission.
+  commissionEnabled Boolean  @default(false)
   /// Guest checkout code, stored uppercase. One per partner.
   guestCode        String   @unique @default("")
   /// Discount in basis points of the VAT-inclusive shelf price. 1500 is 15%.

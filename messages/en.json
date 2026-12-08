@@ -90,7 +90,7 @@
     },
     "hotelKicker": "Hospitality",
     "hotelTitle": "Make every stay an adventure.",
-    "hotelText": "Offer your guests a local adventure and earn commission on every eligible purchase. Example figures are not invented: a new partner starts at zero.",
+    "hotelText": "Offer your guests a local adventure. Any partnership is agreed separately. Example figures are not invented: a new partner starts at zero.",
     "searchLabel": "Where are you going?",
     "searchPlaceholder": "City or country",
     "currencyNote": "Other currencies are an illustrative conversion, not a market rate. You pay in euros.",
@@ -293,19 +293,19 @@
   "partners": {
     "eyebrow": "For places to stay",
     "title": "Make every stay an adventure.",
-    "lead": "Offer unforgettable local experiences to your guests and earn commission on every eligible purchase.",
+    "lead": "Offer your guests a local adventure. A partnership, including any fee, is agreed separately.",
     "points": {
       "one": {
         "title": "Your own code",
         "text": "A link such as ?ref=STAY-EXAMPLE lasts 30 days. A new visit with another code replaces the previous one."
       },
       "two": {
-        "title": "30% of the net",
-        "text": "The base commission is 30% of the amount excluding VAT. Test payments are shown separately and are not payable."
+        "title": "Agreed separately",
+        "text": "A partnership, including any fee, is agreed separately. This page does not promise a percentage."
       },
       "three": {
         "title": "Live immediately",
-        "text": "You get a guest page, a QR code and the digital files at once. Commission is paid only after an admin confirms a month."
+        "text": "You get a guest page, a QR code and the digital files at once."
       }
     },
     "applyTitle": "Apply",
@@ -326,7 +326,7 @@
     "sent": "You are live. Code: {code}",
     "applyError": "The application did not go through. Use another email if this one already exists.",
     "loginTitle": "Partner portal",
-    "loginLead": "Active partners only. The example partner has no commission yet.",
+    "loginLead": "Active partners only.",
     "password": "Password",
     "enter": "Enter",
     "badLogin": "No active partner with that password.",
@@ -341,6 +341,9 @@
     "guestOff": "This guest code is switched off.",
     "guestUses": "{count} uses",
     "guestOrders": "{count} paid orders",
+    "guestRevenue": "Revenue",
+    "csvActivity": "Code CSV",
+    "testOrder": "test",
     "payable": "Payable",
     "payableNote": "Real, non-test orders only. Payout does not exist yet.",
     "link": "Link",
@@ -385,9 +388,9 @@
     "guestLink": "Guest page",
     "qrImage": "QR code (PNG)",
     "noLocalGames": "No adventure is online for this city yet. The page and the link still work.",
-    "savePassword": "Save this password. It is not shown again. Payouts are never automatic.",
+    "savePassword": "Save this password. It is not shown again.",
     "pointTitle": "Live immediately",
-    "pointText": "You get a guest page, a QR code and the digital files at once. Commission is paid only after an admin confirms a month."
+    "pointText": "You get a guest page, a QR code and the digital files at once."
   },
   "admin": {
     "title": "Admin",
@@ -424,6 +427,8 @@
     "regenerateCode": "Regenerate",
     "codeSaved": "Saved.",
     "codeTaken": "That code is already in use.",
+    "commissionLabel": "Commission",
+    "commissionOff": "off",
     "approve": "Activate",
     "approved": "One-time password: {password}",
     "test": "test",

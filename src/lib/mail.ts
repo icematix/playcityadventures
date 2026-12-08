@@ -77,7 +77,7 @@ export async function sendPartnerWelcome(input: {
         `Password: ${input.password}`,
         `Code: ${input.code}`,
         ``,
-        `Commission is 30% of the net amount. Payouts are manual and never automatic.`,
+        `Any partnership, including any fee, is agreed separately. This message does not promise a commission.`,
         `Save this password. It is not shown again.`,
       ].join("\n"),
     }),

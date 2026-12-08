@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AdminLogin, ApprovePartner, GuestCodeEditor } from "@/components/admin-panel";
+import { AdminLogin, ApprovePartner, CommissionEditor, GuestCodeEditor } from "@/components/admin-panel";
 import { summariseGuestCode } from "@/lib/guest-code";
 import { ConfirmSettlement } from "@/components/confirm-settlement";
 import { LogoutButton } from "@/components/logout-button";
@@ -134,7 +134,16 @@ export default async function AdminPage({
                 orders={summary.orders}
                 gross={formatMoney(summary.grossCents, locale)}
                 net={formatMoney(summary.netCents, locale)}
-                commission={formatMoney(summary.commissionCents, locale)}
+                commission={
+                  partner.commissionEnabled && partner.commissionBps > 0
+                    ? formatMoney(summary.commissionCents, locale)
+                    : `${formatMoney(0, locale)} · ${t("commissionOff")}`
+                }
+              />
+              <CommissionEditor
+                id={partner.id}
+                enabled={partner.commissionEnabled}
+                percent={Math.round(partner.commissionBps / 100)}
               />
             </li>
           );

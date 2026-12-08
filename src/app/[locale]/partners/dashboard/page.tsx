@@ -106,6 +106,7 @@ export default async function PartnerDashboard({
   );
   const link = `${siteUrl()}/${uiLocale}?ref=${partner.code}`;
   const places = [...PLACEMENTS];
+  const commissionOn = partner.commissionEnabled && partner.commissionBps > 0;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
@@ -133,16 +134,20 @@ export default async function PartnerDashboard({
           <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t("code")}</p>
           <p className="mt-2 font-serif text-3xl">{partner.code}</p>
         </article>
-        <article className="rounded-3xl border border-line bg-foam p-5">
-          <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t("rate")}</p>
-          <p className="mt-2 font-serif text-3xl">{partner.commissionBps / 100}%</p>
-          <p className="text-xs text-ink/55">{t("rateNote")}</p>
-        </article>
-        <article className="rounded-3xl border border-line bg-ink p-5 text-foam">
-          <p className="text-xs uppercase tracking-[0.14em] text-brass">{t("payable")}</p>
-          <p className="mt-2 font-serif text-3xl">{formatMoney(payable, uiLocale)}</p>
-          <p className="text-xs text-foam/60">{t("payableNote")}</p>
-        </article>
+        {commissionOn ? (
+          <>
+            <article className="rounded-3xl border border-line bg-foam p-5">
+              <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t("rate")}</p>
+              <p className="mt-2 font-serif text-3xl">{partner.commissionBps / 100}%</p>
+              <p className="text-xs text-ink/55">{t("rateNote")}</p>
+            </article>
+            <article className="rounded-3xl border border-line bg-ink p-5 text-foam">
+              <p className="text-xs uppercase tracking-[0.14em] text-brass">{t("payable")}</p>
+              <p className="mt-2 font-serif text-3xl">{formatMoney(payable, uiLocale)}</p>
+              <p className="text-xs text-foam/60">{t("payableNote")}</p>
+            </article>
+          </>
+        ) : null}
       </div>
       <article className="mt-4 rounded-3xl border border-line bg-foam p-5">
         <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t("guestCode")}</p>
@@ -151,15 +156,23 @@ export default async function PartnerDashboard({
           {partner.guestCodeActive ? t("guestOn", { percent: Math.round(partner.guestDiscountBps / 100) }) : t("guestOff")}
         </p>
         <p className="mt-2 text-sm">
-          {t("guestUses", { count: guestSummary.uses })} · {t("guestOrders", { count: guestSummary.orders })} · {formatMoney(guestSummary.grossCents, uiLocale)} · {formatMoney(guestSummary.netCents, uiLocale)} · {formatMoney(guestSummary.commissionCents, uiLocale)}
+          {t("guestUses", { count: guestSummary.uses })} · {t("guestOrders", { count: guestSummary.orders })} · {t("guestRevenue")} {formatMoney(guestSummary.grossCents, uiLocale)} · {formatMoney(guestSummary.netCents, uiLocale)}
+          {commissionOn ? ` · ${formatMoney(guestSummary.commissionCents, uiLocale)}` : ""}
         </p>
       </article>
-      <p className="mt-4 flex flex-wrap gap-4 text-sm">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="underline decoration-brass underline-offset-4" href="/api/partners/export">{t("csvLedger")}</a>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="underline decoration-brass underline-offset-4" href="/api/partners/export?kind=statement">{t("csvStatement")}</a>
-      </p>
+      {commissionOn ? (
+        <p className="mt-4 flex flex-wrap gap-4 text-sm">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="underline decoration-brass underline-offset-4" href="/api/partners/export">{t("csvLedger")}</a>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="underline decoration-brass underline-offset-4" href="/api/partners/export?kind=statement">{t("csvStatement")}</a>
+        </p>
+      ) : (
+        <p className="mt-4 text-sm">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="underline decoration-brass underline-offset-4" href="/api/partners/export?kind=activity">{t("csvActivity")}</a>
+        </p>
+      )}
       <h2 className="mt-10 font-serif text-3xl">{t("placements")}</h2>
       <p className="mt-2 text-sm text-ink/60">{t("placementLead")}</p>
       <table className="mt-4 w-full text-left text-sm">
@@ -212,22 +225,26 @@ export default async function PartnerDashboard({
           ))}
         </div>
       ) : null}
-      <h2 className="mt-10 font-serif text-3xl">{t("ledger")}</h2>
-      {partner.commissions.length === 0 ? (
-        <p className="mt-3 rounded-3xl border border-dashed border-line px-5 py-10 text-sm text-ink/70">{t("ledgerEmpty")}</p>
-      ) : (
-        <ul className="mt-4 divide-y divide-line rounded-3xl border border-line">
-          {partner.commissions.map((row) => (
-            <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
-              <span>
-                {row.order.number}
-                <span className="ml-2 text-ink/50">{row.order.isTest ? t("testAccrual") : row.status === "paid" ? t("settled") : t("liveAccrual")}</span>
-              </span>
-              <span className="tabular-nums">{formatMoney(row.entryType === "reversal" ? -row.amountCents : row.amountCents, uiLocale)}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      {commissionOn ? (
+        <>
+          <h2 className="mt-10 font-serif text-3xl">{t("ledger")}</h2>
+          {partner.commissions.length === 0 ? (
+            <p className="mt-3 rounded-3xl border border-dashed border-line px-5 py-10 text-sm text-ink/70">{t("ledgerEmpty")}</p>
+          ) : (
+            <ul className="mt-4 divide-y divide-line rounded-3xl border border-line">
+              {partner.commissions.map((row) => (
+                <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
+                  <span>
+                    {row.order.number}
+                    <span className="ml-2 text-ink/50">{row.order.isTest ? t("testAccrual") : row.status === "paid" ? t("settled") : t("liveAccrual")}</span>
+                  </span>
+                  <span className="tabular-nums">{formatMoney(row.entryType === "reversal" ? -row.amountCents : row.amountCents, uiLocale)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ) : null}
       <h2 className="mt-10 font-serif text-3xl">{t("orders")}</h2>
       {partner.orders.length === 0 ? (
         <p className="mt-3 text-sm text-ink/70">{t("noOrders")}</p>
@@ -237,7 +254,7 @@ export default async function PartnerDashboard({
             <li key={order.id} className="flex justify-between gap-3 rounded-2xl border border-line px-4 py-3">
               <span>
                 {order.number} · {maskEmail(order.email)} · {order.countryCode}
-                {order.isTest ? ` · ${t("testAccrual")}` : ""}
+                {order.isTest ? ` · ${commissionOn ? t("testAccrual") : t("testOrder")}` : ""}
               </span>
               <span>{formatMoney(order.netCents, uiLocale)}</span>
             </li>

@@ -90,7 +90,7 @@
     },
     "hotelKicker": "Hospitality",
     "hotelTitle": "Mach aus jedem Aufenthalt ein Abenteuer.",
-    "hotelText": "Biete deinen Gästen ein lokales Abenteuer und verdiene Provision auf jeden berechtigten Kauf. Beispielzahlen werden nicht erfunden: ein neuer Partner startet bei null.",
+    "hotelText": "Biete deinen Gästen ein lokales Abenteuer. Eine Partnerschaft wird getrennt vereinbart. Beispielzahlen werden nicht erfunden: ein neuer Partner startet bei null.",
     "searchLabel": "Wohin geht die Reise?",
     "searchPlaceholder": "Stadt oder Land",
     "currencyNote": "Andere Währungen sind eine illustrative Umrechnung, kein Marktkurs. Du zahlst in Euro.",
@@ -293,19 +293,19 @@
   "partners": {
     "eyebrow": "Für Unterkünfte",
     "title": "Mach aus jedem Aufenthalt ein Abenteuer.",
-    "lead": "Biete deinen Gästen unvergessliche lokale Erlebnisse und verdiene Provision auf jeden berechtigten Kauf.",
+    "lead": "Biete deinen Gästen ein lokales Abenteuer. Eine Partnerschaft, einschließlich einer möglichen Vergütung, wird getrennt vereinbart.",
     "points": {
       "one": {
         "title": "Eigener Code",
         "text": "Ein Link wie ?ref=STAY-EXAMPLE gilt 30 Tage. Ein neuer Besuch mit einem anderen Code ersetzt den vorigen."
       },
       "two": {
-        "title": "30 % vom Netto",
-        "text": "Die Basisprovision beträgt 30 % des Betrags ohne MwSt. Testzahlungen werden getrennt gezeigt und sind nicht auszahlbar."
+        "title": "Getrennt vereinbart",
+        "text": "Eine Partnerschaft, einschließlich einer möglichen Vergütung, wird getrennt vereinbart. Diese Seite verspricht keinen Prozentsatz."
       },
       "three": {
         "title": "Sofort online",
-        "text": "Du bekommst sofort eine Gästeseite, einen QR-Code und die digitalen Dateien. Provision wird erst ausgezahlt, wenn ein Monat bestätigt wird."
+        "text": "Du bekommst sofort eine Gästeseite, einen QR-Code und die digitalen Dateien."
       }
     },
     "applyTitle": "Anfragen",
@@ -326,7 +326,7 @@
     "sent": "Du bist sofort online. Code: {code}",
     "applyError": "Die Anfrage ist nicht durchgegangen. Nimm eine andere E-Mail, wenn diese schon existiert.",
     "loginTitle": "Partnerportal",
-    "loginLead": "Nur aktive Partner. Der Beispielpartner hat noch keine Provision.",
+    "loginLead": "Nur aktive Partner.",
     "password": "Passwort",
     "enter": "Rein",
     "badLogin": "Kein aktiver Partner mit diesem Passwort.",
@@ -341,6 +341,9 @@
     "guestOff": "Dieser Gästecode ist ausgeschaltet.",
     "guestUses": "{count} Verwendungen",
     "guestOrders": "{count} bezahlte Bestellungen",
+    "guestRevenue": "Umsatz",
+    "csvActivity": "Code-CSV",
+    "testOrder": "Test",
     "payable": "Auszahlbar",
     "payableNote": "Nur echte Bestellungen, keine Tests. Eine Auszahlung gibt es noch nicht.",
     "link": "Link",
@@ -385,9 +388,9 @@
     "guestLink": "Gästeseite",
     "qrImage": "QR-Code (PNG)",
     "noLocalGames": "Für diese Stadt ist noch kein Abenteuer online. Seite und Link funktionieren trotzdem.",
-    "savePassword": "Bewahre dieses Passwort. Es wird nicht noch einmal gezeigt. Auszahlungen laufen nie automatisch.",
+    "savePassword": "Bewahre dieses Passwort. Es wird nicht noch einmal gezeigt.",
     "pointTitle": "Sofort online",
-    "pointText": "Du bekommst sofort eine Gästeseite, einen QR-Code und die digitalen Dateien. Provision wird erst ausgezahlt, wenn ein Monat bestätigt wird."
+    "pointText": "Du bekommst sofort eine Gästeseite, einen QR-Code und die digitalen Dateien."
   },
   "admin": {
     "title": "Verwaltung",
@@ -424,6 +427,8 @@
     "regenerateCode": "Neuer Code",
     "codeSaved": "Gespeichert.",
     "codeTaken": "Dieser Code wird schon verwendet.",
+    "commissionLabel": "Provision",
+    "commissionOff": "aus",
     "approve": "Aktivieren",
     "approved": "Einmalpasswort: {password}",
     "test": "Test",

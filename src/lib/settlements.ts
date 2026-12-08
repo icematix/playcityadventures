@@ -5,6 +5,7 @@ import {
   draftStatement,
   type StatementOrder,
 } from "./settlement";
+import { settlementAllowed } from "./finance";
 
 export function holdingDays(): number {
   const value = Number(process.env.SETTLEMENT_HOLDING_DAYS);
@@ -70,7 +71,8 @@ export async function confirmMonth(input: {
     holdingDays(),
     minimumPayoutCents(),
   );
-  if (draft.amountCents <= 0 || draft.commissionIds.length === 0) {
+  const partner = await prisma.partner.findUnique({ where: { id: input.partnerId } });
+  if (!partner || !settlementAllowed(partner.commissionEnabled, partner.commissionBps, draft.amountCents)) {
     return { error: "nothing_to_settle" as const };
   }
   if (!draft.meetsMinimum && !input.belowThreshold) {

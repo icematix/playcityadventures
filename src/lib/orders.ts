@@ -1,6 +1,6 @@
 import { prisma } from "./db";
 import { isLocale, type Locale } from "./locales";
-import { commissionOnNet, reversalAmount } from "./finance";
+import { partnerCommissionCents, reversalAmount } from "./finance";
 import { discountGross, findGuestCode } from "./guest-code";
 import { sendOrderMail } from "./mail";
 import { paymentsMode, stripeIsTestKey } from "./company";
@@ -244,16 +244,21 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
       },
     });
     if (order.partner && order.partner.status === "active") {
+      const amountCents = partnerCommissionCents(
+        order.netCents,
+        order.partner.commissionBps,
+        order.partner.commissionEnabled,
+      );
       const existing = await tx.commission.findFirst({
         where: { orderId: order.id, entryType: "accrual" },
       });
-      if (!existing) {
+      if (!existing && amountCents > 0) {
         await tx.commission.create({
           data: {
             partnerId: order.partner.id,
             orderId: order.id,
             basisCents: order.netCents,
-            amountCents: commissionOnNet(order.netCents, order.partner.commissionBps),
+            amountCents,
             status: "accrued",
             entryType: "accrual",
           },

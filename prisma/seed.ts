@@ -190,12 +190,13 @@ async function main() {
       email: "partner@example.com",
       passwordHash: await hashPassword("example-partner"),
       status: "active",
-      commissionBps: 3000,
+      commissionBps: 0,
+      commissionEnabled: false,
       guestCode: suggestGuestCode("Knokke-Heist", "Strandpaviljoen Demo", 15),
       guestDiscountBps: 1500,
       guestCodeActive: true,
       isExample: true,
-      note: "Seeded demonstration partner. No real guests, no revenue. Commission 30% of net.",
+      note: "Seeded demonstration partner. No real guests, no revenue. Commission is off until an admin sets a rate.",
       properties: {
         create: {
           publicId: "prp_example_paris",

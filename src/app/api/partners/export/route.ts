@@ -12,6 +12,9 @@ export async function GET(request: Request) {
   const partner = await prisma.partner.findUnique({ where: { id: partnerId } });
   if (!partner) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   if (url.searchParams.get("kind") === "statement") {
+    if (!partner.commissionEnabled || partner.commissionBps <= 0) {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
     const now = new Date();
     const year = Number(url.searchParams.get("year") ?? now.getUTCFullYear());
     const month = Number(url.searchParams.get("month") ?? now.getUTCMonth() + 1);
@@ -24,6 +27,29 @@ export async function GET(request: Request) {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": `attachment; filename="statement-${year}-${month}.csv"`,
+      },
+    });
+  }
+  if (url.searchParams.get("kind") === "activity") {
+    const orders = await prisma.order.findMany({
+      where: { partnerId, discountCode: partner.guestCode },
+      orderBy: { createdAt: "asc" },
+    });
+    const csv = toCsv(
+      ["createdAt", "order", "discountCode", "grossCents", "netCents", "commissionCents"],
+      orders.map((order) => [
+        order.createdAt.toISOString(),
+        order.number,
+        order.discountCode,
+        order.isTest || order.status !== "paid" ? 0 : order.grossCents,
+        order.isTest || order.status !== "paid" ? 0 : order.netCents,
+        0,
+      ]),
+    );
+    return new NextResponse(csv, {
+      headers: {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": 'attachment; filename="guest-code.csv"',
       },
     });
   }

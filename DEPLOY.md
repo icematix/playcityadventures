@@ -71,7 +71,10 @@ If the database was created before guest codes, apply the extra migration after 
 
 ```bash
 npx wrangler d1 execute city-adventures --remote --file=prisma/d1/0002_guest_codes.sql
+npx wrangler d1 execute city-adventures --remote --file=prisma/d1/0003_commission_off.sql
 ```
+
+`0003_commission_off.sql` sets every existing partner to 0% and adds the on/off flag, default off. Skip it if the full schema export already contains `commissionEnabled`.
 
 ## 4. API token for a non-interactive deploy
 

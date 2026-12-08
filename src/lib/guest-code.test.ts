@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { commissionOnNet, DEFAULT_COMMISSION_BPS } from "./finance";
+import { commissionOnNet } from "./finance";
 import {
   discountGross,
   interpretGuestCode,
@@ -10,11 +10,11 @@ import {
 } from "./guest-code";
 import { splitBelgianGross } from "./vat";
 
-test("€19.95 with a 15% guest code is €16.96, then VAT, net, and 30% commission", () => {
+test("€19.95 with a 15% guest code is €16.96, then VAT and net; a configured 30% rate is €4.21", () => {
   const shelf = 1995;
   const grossCents = discountGross(shelf, 1500);
   const { netCents, vatCents } = splitBelgianGross(grossCents);
-  const commissionCents = commissionOnNet(netCents, DEFAULT_COMMISSION_BPS);
+  const commissionCents = commissionOnNet(netCents, 3000);
   assert.equal(grossCents, 1696);
   assert.equal(vatCents, 294);
   assert.equal(netCents, 1402);

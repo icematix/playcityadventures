@@ -90,7 +90,7 @@
     },
     "hotelKicker": "Hospitality",
     "hotelTitle": "Faites de chaque séjour une aventure.",
-    "hotelText": "Proposez une aventure locale à vos hôtes et touchez une commission sur chaque achat éligible. Aucun chiffre d’exemple n’est inventé : un nouveau partenaire part de zéro.",
+    "hotelText": "Proposez une aventure locale à vos hôtes. Un partenariat se convient à part. Aucun chiffre d’exemple n’est inventé : un nouveau partenaire part de zéro.",
     "searchLabel": "Où allez-vous ?",
     "searchPlaceholder": "Ville ou pays",
     "currencyNote": "Les autres devises sont une conversion illustrative, pas un cours du marché. Vous payez en euros.",
@@ -293,19 +293,19 @@
   "partners": {
     "eyebrow": "Pour les hébergements",
     "title": "Faites de chaque séjour une aventure.",
-    "lead": "Offrez des expériences locales inoubliables à vos hôtes et touchez une commission sur chaque achat éligible.",
+    "lead": "Proposez une aventure locale à vos hôtes. Un partenariat, y compris une éventuelle rémunération, se convient à part.",
     "points": {
       "one": {
         "title": "Un code à vous",
         "text": "Un lien comme ?ref=STAY-EXAMPLE dure 30 jours. Une nouvelle visite avec un autre code remplace le précédent."
       },
       "two": {
-        "title": "30 % du net",
-        "text": "La commission de base est de 30 % du montant hors TVA. Les paiements test sont affichés à part et ne sont pas payables."
+        "title": "Convenu à part",
+        "text": "Un partenariat, y compris une éventuelle rémunération, se convient à part. Cette page ne promet aucun pourcentage."
       },
       "three": {
         "title": "En ligne tout de suite",
-        "text": "Vous recevez tout de suite une page hôte, un QR et les fichiers numériques. La commission n’est versée qu’après confirmation d’un mois."
+        "text": "Vous recevez tout de suite une page hôte, un QR et les fichiers numériques."
       }
     },
     "applyTitle": "Demander",
@@ -326,7 +326,7 @@
     "sent": "Vous êtes en ligne. Code : {code}",
     "applyError": "La demande n’est pas passée. Utilisez un autre e-mail s’il existe déjà.",
     "loginTitle": "Portail partenaire",
-    "loginLead": "Partenaires actifs seulement. Le partenaire d’exemple n’a pas encore de commission.",
+    "loginLead": "Partenaires actifs seulement.",
     "password": "Mot de passe",
     "enter": "Entrer",
     "badLogin": "Aucun partenaire actif avec ce mot de passe.",
@@ -341,6 +341,9 @@
     "guestOff": "Ce code invité est désactivé.",
     "guestUses": "{count} utilisations",
     "guestOrders": "{count} commandes payées",
+    "guestRevenue": "Chiffre",
+    "csvActivity": "CSV du code",
+    "testOrder": "test",
     "payable": "Payable",
     "payableNote": "Uniquement les vraies commandes, hors test. Le versement n’existe pas encore.",
     "link": "Lien",
@@ -385,9 +388,9 @@
     "guestLink": "Page hôte",
     "qrImage": "Code QR (PNG)",
     "noLocalGames": "Aucune aventure n’est en ligne pour cette ville. La page et le lien fonctionnent quand même.",
-    "savePassword": "Conservez ce mot de passe. Il ne sera plus affiché. Les virements ne sont jamais automatiques.",
+    "savePassword": "Conservez ce mot de passe. Il ne sera plus affiché.",
     "pointTitle": "En ligne tout de suite",
-    "pointText": "Vous recevez tout de suite une page hôte, un QR et les fichiers numériques. La commission n’est versée qu’après confirmation d’un mois."
+    "pointText": "Vous recevez tout de suite une page hôte, un QR et les fichiers numériques."
   },
   "admin": {
     "title": "Administration",
@@ -424,6 +427,8 @@
     "regenerateCode": "Nouveau code",
     "codeSaved": "Enregistré.",
     "codeTaken": "Ce code est déjà utilisé.",
+    "commissionLabel": "Commission",
+    "commissionOff": "arrêt",
     "approve": "Activer",
     "approved": "Mot de passe à usage unique : {password}",
     "test": "test",
