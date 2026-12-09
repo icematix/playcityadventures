@@ -45,7 +45,7 @@ export function LookupForm({ defaultNumber = "" }: { defaultNumber?: string }) {
         <Input id="lookup-number" required value={orderNumber} onChange={(event) => setOrderNumber(event.target.value)} />
       </div>
       {error ? <p className="text-sm text-stamp">{error}</p> : null}
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" size="lg" className="h-12 w-full rounded-full" disabled={pending}>
         {pending ? t("working") : t("lookupButton")}
       </Button>
     </form>

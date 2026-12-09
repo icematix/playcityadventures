@@ -1,15 +1,19 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LookupForm } from "@/components/lookup-form";
+import { PageHero } from "@/components/page-hero";
 
 export default async function LookupPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("order");
   return (
-    <div className="mx-auto max-w-xl px-4 py-12">
-      <h1 className="font-serif text-5xl tracking-tight">{t("lookupTitle")}</h1>
-      <p className="mt-3 text-ink/70">{t("lookupLead")}</p>
-      <LookupForm />
-    </div>
+    <>
+      <PageHero eyebrow={t("title")} title={t("lookupTitle")} lead={t("lookupLead")} seed="order-lookup" />
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
+        <div className="max-w-xl rounded-[28px] border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <LookupForm />
+        </div>
+      </div>
+    </>
   );
 }

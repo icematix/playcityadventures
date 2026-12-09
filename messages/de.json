@@ -302,7 +302,14 @@
     "email": "E-Mail",
     "number": "Bestellnummer",
     "working": "Bitte warten…",
-    "lookupButton": "Link erzeugen"
+    "lookupButton": "Link erzeugen",
+    "items": "Deine Bestellung",
+    "total": "Gesamt",
+    "download": "Herunterladen",
+    "browse": "Weitere Abenteuer ansehen",
+    "statusPaid": "Bereit zum Spielen. Lade die Dateien herunter, drucke sie aus und los geht’s.",
+    "statusPending": "Wir warten noch auf die Zahlung. Danach werden die Dateien freigeschaltet.",
+    "language": "Sprache"
   },
   "destination": {
     "planned": "Geplant",

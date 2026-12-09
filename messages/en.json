@@ -302,7 +302,14 @@
     "email": "Email",
     "number": "Order number",
     "working": "Working…",
-    "lookupButton": "Create link"
+    "lookupButton": "Create link",
+    "items": "Your order",
+    "total": "Total",
+    "download": "Download",
+    "browse": "Browse more adventures",
+    "statusPaid": "Ready to play. Download the files, print them and head out.",
+    "statusPending": "We are still waiting for the payment. The files unlock after that.",
+    "language": "Language"
   },
   "destination": {
     "planned": "Planned",

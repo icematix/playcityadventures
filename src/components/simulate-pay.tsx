@@ -32,7 +32,7 @@ export function SimulatePay({ orderNumber, nonce }: { orderNumber: string; nonce
         router.push(`/orders/${orderNumber}?t=${encodeURIComponent(body.token)}`);
       }}
     >
-      <Button type="submit" variant="stamp" size="lg" className="w-full" disabled={pending}>
+      <Button type="submit" variant="stamp" size="lg" className="h-14 w-full rounded-full text-base" disabled={pending}>
         {pending ? t("working") : t("button")}
       </Button>
       {error ? <p className="mt-3 text-sm text-stamp">{error}</p> : null}

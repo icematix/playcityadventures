@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09
+
+- Order page, order lookup and test payment page restyled in the new design: status badges, download cards, order summary with route art, lookup form in a side panel. Copy added in nl, en, fr and de.
+
 ## 2026-12-08
 
 - Visual redesign of the public shop: new homepage (hero with case-file visual, kind chooser, city cards, featured adventures, how-it-works, FAQ), single-row header with a language/currency menu, richer footer.

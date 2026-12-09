@@ -1,5 +1,9 @@
+import { ArrowRight, CheckCircle2, Clock, Download, FileText, FlaskConical, Mail } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LookupForm } from "@/components/lookup-form";
+import { PageHero } from "@/components/page-hero";
+import { RouteArt } from "@/components/route-art";
+import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { sha256 } from "@/lib/secrets";
@@ -28,66 +32,156 @@ export default async function OrderPage({
     ? await prisma.downloadGrant.findUnique({ where: { tokenHash: sha256(query.t) } })
     : null;
   const unlocked = Boolean(order && grant && grant.orderId === order.id && grant.expiresAt > new Date());
+  const paid = order?.status === "paid";
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="font-serif text-5xl tracking-tight">{t("title")}</h1>
-      {!order ? (
-        <p className="mt-4">{t("missing")}</p>
-      ) : (
-        <div className="mt-6 rounded-3xl border border-line bg-foam p-5">
-          <p className="text-sm text-ink/60">{order.number}</p>
-          <p className="mt-1 font-serif text-4xl">{formatMoney(order.grossCents, locale)}</p>
-          <p className="mt-2 text-sm">
-            {order.status === "paid" ? t("paid") : t("pending")}
-            {order.isTest ? ` · ${t("test")}` : ""}
-          </p>
-          <dl className="mt-4 grid gap-1 text-sm text-ink/75">
-            <div className="flex justify-between">
-              <dt>{t("net")}</dt>
-              <dd>{formatMoney(order.netCents, locale)}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt>{t("vat")}</dt>
-              <dd>{formatMoney(order.vatCents, locale)}</dd>
-            </div>
-            <div>
-              <dt className="text-ink/50">{t("treatment")}</dt>
-              <dd>{order.vatTreatment}{order.vatNumber ? ` · ${order.vatNumber}` : ""}</dd>
-            </div>
-          </dl>
-          {unlocked && query.t ? (
-            <div className="mt-6">
-              <h2 className="font-serif text-2xl">{t("downloads")}</h2>
-              <p className="mt-1 text-xs text-ink/55">{t("sampleNote")}</p>
-              <ul className="mt-4 space-y-2">
-                {order.items.flatMap((item) =>
-                  item.product.files
-                    .filter((file) => file.locale === item.locale)
-                    .map((file) => (
-                      <li key={file.id}>
-                        <a
-                          className="inline-flex rounded-full border border-line bg-paper px-3 py-2 text-sm hover:border-sea"
-                          href={`/api/downloads/${encodeURIComponent(query.t!)}/${file.id}`}
-                        >
-                          {file.filename}
-                        </a>
-                      </li>
-                    )),
-                )}
-              </ul>
-            </div>
-          ) : (
-            <p className="mt-4 text-sm text-ink/70">{order.status === "paid" ? t("needEmail") : t("notReady")}</p>
-          )}
+    <>
+      <PageHero
+        eyebrow={order ? order.number : number}
+        title={t("title")}
+        lead={!order ? t("missing") : paid ? t("statusPaid") : t("statusPending")}
+        seed={`order-${number}`}
+      >
+        {order ? (
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold ${
+                paid ? "bg-sea text-paper" : "bg-brass/30 text-sea-night"
+              }`}
+            >
+              {paid ? <CheckCircle2 className="size-4" aria-hidden /> : <Clock className="size-4" aria-hidden />}
+              {paid ? t("paid") : t("pending")}
+            </span>
+            {order.isTest ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-stamp/30 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-stamp">
+                <FlaskConical className="size-4" aria-hidden />
+                {t("test")}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+      </PageHero>
+
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:py-16">
+        <div className="min-w-0 space-y-8">
+          {order ? (
+            <>
+              {unlocked && query.t ? (
+                <section className="rounded-[28px] border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+                  <div className="flex items-start gap-4">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sea text-paper">
+                      <Download className="size-5" aria-hidden />
+                    </span>
+                    <div>
+                      <h2 className="font-serif text-2xl font-semibold tracking-tight text-sea-night">{t("downloads")}</h2>
+                      <p className="mt-1 text-sm text-ink/60">{t("sampleNote")}</p>
+                    </div>
+                  </div>
+                  <ul className="mt-6 space-y-3">
+                    {order.items.flatMap((item) =>
+                      item.product.files
+                        .filter((file) => file.locale === item.locale)
+                        .map((file) => (
+                          <li key={file.id} className="min-w-0">
+                            <a
+                              className="group flex items-center gap-4 rounded-2xl border border-line bg-paper p-3 pr-4 transition hover:-translate-y-0.5 hover:border-sea/40 hover:shadow-[var(--shadow-card)]"
+                              href={`/api/downloads/${encodeURIComponent(query.t!)}/${file.id}`}
+                            >
+                              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-sand text-sea">
+                                <FileText className="size-5" aria-hidden />
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate font-semibold text-sea-night">{file.filename}</span>
+                                <span className="block text-xs text-ink/55">
+                                  {item.name} · {item.locale.toUpperCase()}
+                                </span>
+                              </span>
+                              <span className="hidden items-center gap-1.5 rounded-full bg-sea px-4 py-2 text-sm font-semibold text-paper transition group-hover:bg-sea-night sm:inline-flex">
+                                <Download className="size-4" aria-hidden />
+                                {t("download")}
+                              </span>
+                              <Download className="size-5 text-sea sm:hidden" aria-hidden />
+                            </a>
+                          </li>
+                        )),
+                    )}
+                  </ul>
+                </section>
+              ) : (
+                <section className="flex items-start gap-4 rounded-[28px] border border-line bg-sand/70 p-6 sm:p-8">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-sea shadow-[var(--shadow-card)]">
+                    {paid ? <Mail className="size-5" aria-hidden /> : <Clock className="size-5" aria-hidden />}
+                  </span>
+                  <p className="pt-2 leading-7 text-ink/75">{paid ? t("needEmail") : t("notReady")}</p>
+                </section>
+              )}
+
+              <section className="rounded-[28px] border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+                <h2 className="font-serif text-2xl font-semibold tracking-tight text-sea-night">{t("items")}</h2>
+                <ul className="mt-5 divide-y divide-line">
+                  {order.items.map((item) => (
+                    <li key={item.id} className="flex items-center gap-4 py-4 first:pt-0">
+                      <RouteArt
+                        seed={item.product.slug}
+                        variant={item.product.kind as "kids" | "adult" | "bundle"}
+                        stops={8}
+                        showNumbers={false}
+                        className="h-16 w-20 shrink-0 overflow-hidden rounded-xl"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold text-sea-night">{item.name}</p>
+                        <p className="mt-0.5 text-sm text-ink/55">
+                          {t("language")}: {item.locale.toUpperCase()} · × {item.quantity}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <dl className="mt-4 space-y-2 border-t border-line pt-5 text-sm">
+                  <div className="flex justify-between text-ink/70">
+                    <dt>{t("net")}</dt>
+                    <dd className="tabular-nums">{formatMoney(order.netCents, locale)}</dd>
+                  </div>
+                  <div className="flex justify-between text-ink/70">
+                    <dt>{t("vat")}</dt>
+                    <dd className="tabular-nums">{formatMoney(order.vatCents, locale)}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between pt-2">
+                    <dt className="font-semibold text-sea-night">{t("total")}</dt>
+                    <dd className="font-serif text-3xl font-semibold tabular-nums text-sea-night">
+                      {formatMoney(order.grossCents, locale)}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-4 pt-2 text-xs text-ink/50">
+                    <dt>{t("treatment")}</dt>
+                    <dd className="text-right">
+                      {order.vatTreatment}
+                      {order.vatNumber ? ` · ${order.vatNumber}` : ""}
+                    </dd>
+                  </div>
+                </dl>
+              </section>
+            </>
+          ) : null}
+
+          <Link
+            href="/adventures"
+            className="inline-flex items-center gap-2 font-semibold text-sea underline-offset-4 hover:underline"
+          >
+            {t("browse")}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
-      )}
-      <div className="mt-8">
-        <h2 className="font-serif text-3xl">{t("lookupTitle")}</h2>
-        <p className="mt-2 text-sm text-ink/70">{t("lookupLead")}</p>
-        <LookupForm defaultNumber={number} />
+
+        <aside className="lg:sticky lg:top-24 lg:self-start">
+          <div className="rounded-[28px] border border-line bg-sand/60 p-6 sm:p-7">
+            <h2 className="font-serif text-xl font-semibold tracking-tight text-sea-night">{t("lookupTitle")}</h2>
+            <p className="mt-2 text-sm leading-6 text-ink/65">{t("lookupLead")}</p>
+            <LookupForm defaultNumber={number} />
+          </div>
+        </aside>
       </div>
-    </div>
+    </>
   );
 }
 

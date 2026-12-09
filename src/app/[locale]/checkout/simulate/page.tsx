@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import { FlaskConical } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageHero } from "@/components/page-hero";
 import { SimulatePay } from "@/components/simulate-pay";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
@@ -24,26 +26,43 @@ export default async function SimulatePage({
   const t = await getTranslations("simulate");
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stamp">{t("kicker")}</p>
-      <h1 className="mt-2 font-serif text-4xl">{t("title")}</h1>
-      <p className="mt-3 text-sm leading-6 text-ink/75">{t("warning")}</p>
-      <div className="mt-6 rounded-3xl border border-line bg-foam p-5">
-        <p className="text-sm text-ink/60">{order.number}</p>
-        <p className="mt-1 font-serif text-4xl">{formatMoney(order.grossCents, locale)}</p>
-        <ul className="mt-4 space-y-1 text-sm">
-          {order.items.map((item) => (
-            <li key={item.id}>
-              {item.name} · {item.locale.toUpperCase()} · × {item.quantity}
-            </li>
-          ))}
-        </ul>
-        {order.status === "paid" ? (
-          <p className="mt-4 text-sm">{t("already")}</p>
-        ) : (
-          <SimulatePay orderNumber={order.number} nonce={query.n} />
-        )}
+    <>
+      <PageHero
+        eyebrow={
+          <span className="inline-flex items-center gap-1.5 text-stamp">
+            <FlaskConical className="size-4" aria-hidden />
+            {t("kicker")}
+          </span>
+        }
+        title={t("title")}
+        lead={t("warning")}
+        seed={`pay-${order.number}`}
+      />
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
+        <div className="max-w-xl rounded-[28px] border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <div className="flex items-baseline justify-between gap-4">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ink/50">{order.number}</p>
+            <p className="font-serif text-4xl font-semibold tabular-nums text-sea-night">
+              {formatMoney(order.grossCents, locale)}
+            </p>
+          </div>
+          <ul className="mt-5 divide-y divide-line border-y border-line">
+            {order.items.map((item) => (
+              <li key={item.id} className="flex justify-between gap-4 py-3 text-sm">
+                <span className="font-medium text-sea-night">{item.name}</span>
+                <span className="shrink-0 text-ink/55">
+                  {item.locale.toUpperCase()} · × {item.quantity}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {order.status === "paid" ? (
+            <p className="mt-5 rounded-2xl bg-sand/70 p-4 text-sm leading-6 text-ink/75">{t("already")}</p>
+          ) : (
+            <SimulatePay orderNumber={order.number} nonce={query.n} />
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

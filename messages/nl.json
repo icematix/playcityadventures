@@ -302,7 +302,14 @@
     "email": "E-mail",
     "number": "Ordernummer",
     "working": "Bezig…",
-    "lookupButton": "Link maken"
+    "lookupButton": "Link maken",
+    "items": "Je bestelling",
+    "total": "Totaal",
+    "download": "Downloaden",
+    "browse": "Meer avonturen bekijken",
+    "statusPaid": "Klaar om te spelen. Download de bestanden, print ze en ga op pad.",
+    "statusPending": "We wachten nog op de betaling. Daarna komen de bestanden vrij.",
+    "language": "Taal"
   },
   "destination": {
     "planned": "Gepland",
