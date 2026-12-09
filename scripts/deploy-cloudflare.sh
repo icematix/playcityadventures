@@ -32,7 +32,9 @@ if [ ! -f .env ]; then
 fi
 
 step "Seed the local catalog (the source for the online database)"
-npm run db:setup
+# Real game packs from R2 for the online database. Run `npm run db:setup`
+# afterwards to get the local samples back for development.
+SEED_CATALOG_FILES=r2 npm run db:setup
 
 step "Log in to Cloudflare (a browser window opens)"
 $WRANGLER whoami >/dev/null 2>&1 || $WRANGLER login

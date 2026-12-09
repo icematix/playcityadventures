@@ -4,6 +4,7 @@ import path from "node:path";
 import { destinations, products, SHELF_CENTS } from "./games";
 import { ageTexts, destinationSummaries, productTexts } from "./translations";
 import { LOCALES, rolesForKind } from "../src/lib/locales";
+import { planCatalogLink, readCatalogFiles } from "../src/lib/catalog-files";
 import { writeSamplePdf } from "../src/lib/sample-pdf";
 import { hashPassword } from "../src/lib/secrets";
 
@@ -177,6 +178,20 @@ async function main() {
         });
       }
     }
+  }
+
+  // The Worker build and the D1 seed use the real packs in R2. Local dev keeps
+  // the one-page samples, because the packs are not on this disk.
+  if (process.env.SEED_CATALOG_FILES === "r2") {
+    const plan = planCatalogLink(readCatalogFiles());
+    for (const file of plan.linked) {
+      const product = await prisma.product.findUniqueOrThrow({ where: { slug: file.slug } });
+      await prisma.productFile.update({
+        where: { productId_locale_role: { productId: product.id, locale: file.locale, role: file.role } },
+        data: { storagePath: file.storagePath, filename: file.filename, bytes: file.bytes, sha256: file.sha256 },
+      });
+    }
+    await prisma.product.updateMany({ where: { slug: { in: plan.complete } }, data: { filesAreSample: false } });
   }
 
   await prisma.partner.create({

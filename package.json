@@ -10,7 +10,7 @@
     "test": "tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts src/lib/kit-digital.test.ts src/lib/games-catalog.test.ts src/lib/password.test.ts src/lib/ingest-pdfs.test.ts",
     "cf:build": "opennextjs-cloudflare build",
     "db:setup": "prisma db push && tsx prisma/seed.ts",
-    "cf:ci": "DATABASE_URL=${DATABASE_URL:-file:./dev.db} npm run db:setup && DATABASE_URL=${DATABASE_URL:-file:./dev.db} npm run cf:build"
+    "cf:ci": "SEED_CATALOG_FILES=r2 DATABASE_URL=${DATABASE_URL:-file:./dev.db} npm run db:setup && DATABASE_URL=${DATABASE_URL:-file:./dev.db} npm run cf:build"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

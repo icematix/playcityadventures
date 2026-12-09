@@ -252,7 +252,7 @@ Each file stores its SHA-256. `filesAreSample` turns off only for a product whos
 
 The real game packs are already in `city-adventures-files` under `catalog/<slug>/<locale>/<role>.pdf`. Many of them are ZIP archives despite the `.pdf` key (131 ZIP, 29 PDF). Every A4 or Letter pack starts with a file whose name begins with `00`. `companions` is the phone edition: a PDF, or a ZIP that also holds guides and extras. `prisma/catalog-files.json` records each object's size, SHA-256 and real format, checked on 9 Dec 2026.
 
-To point D1 at them (after a fresh seed too, since the seed only writes samples):
+The Worker build (`npm run cf:ci`) and `scripts/deploy-cloudflare.sh` seed with `SEED_CATALOG_FILES=r2`, so prebuilt pages and a fresh D1 already use these files. Local development keeps the one-page samples. To point an existing D1 at them:
 
 ```bash
 npx tsx scripts/link-r2-catalog.ts > prisma/d1/link-catalog.sql
