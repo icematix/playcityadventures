@@ -169,7 +169,8 @@ export default async function AdventurePage({
             {product.filesAreSample ? <p className="mt-2 text-sm leading-6 text-stamp">{t("sample")}</p> : null}
           </section>
 
-          <details className="group mt-10 rounded-2xl border border-line px-5 py-4 text-sm">
+          {product.filesAreSample || product.etsyListings.length > 0 ? (
+            <details className="group mt-10 rounded-2xl border border-line px-5 py-4 text-sm">
             <summary className="flex cursor-pointer items-center justify-between font-medium text-ink/70">
               {t("sourceTitle")} · {product.sku}
               <ChevronRight className="h-4 w-4 transition group-open:rotate-90" aria-hidden />
@@ -182,7 +183,8 @@ export default async function AdventurePage({
                 </li>
               ))}
             </ul>
-          </details>
+            </details>
+          ) : null}
         </div>
 
         {/* Buy box */}

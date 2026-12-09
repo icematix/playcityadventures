@@ -230,7 +230,7 @@ incoming/
 }
 ```
 
-Roles: `kids-a4`, `kids-letter`, `adult-a4`, `adult-letter`, `companions`. A kids or adult game needs the three roles for its kind. A bundle needs all five. Bruges, Amsterdam, Paris, and New York are English only. London and Rome need `en`, `nl`, `fr`, and `de`.
+Roles: `kids-a4`, `kids-letter`, `adult-a4`, `adult-letter`, `companions`. A kids or adult game needs the three roles for its kind. A bundle needs all five. Amsterdam, Paris, and New York are English only. Bruges kids and adult, London and Rome need `en`, `nl`, `fr`, and `de`. The Bruges bundle needs `nl`, `fr`, and `de` (there is no English bundle pack).
 
 A folder with no `manifest.json` is still read from that same layout.
 
@@ -259,7 +259,7 @@ npx tsx scripts/link-r2-catalog.ts > prisma/d1/link-catalog.sql
 npx wrangler d1 execute city-adventures --remote --file=prisma/d1/link-catalog.sql
 ```
 
-Customers get `City-Adventures_<slug>_<locale>_<role>.zip` or `.pdf`, with the matching content type. Downloads stream from R2 and are not held in memory. Files for languages a product does not sell (Bruges in nl, fr, de, and the Bruges bundle) stay in R2 unused.
+Customers get `City-Adventures_<slug>_<locale>_<role>.zip` or `.pdf`, with the matching content type. Downloads stream from R2 and are not held in memory. Every object under `catalog/` is now sold (160 files, 18 products).
 
 ## 10. Go-live checklist
 
@@ -269,7 +269,7 @@ Blocker means a real customer should not pay, or should not be sent here as the 
 | --- | --- | --- |
 | Workers Paid, spending limit at $0 over the included usage, D1 id filled in, buckets created, schema and seed applied | Blocker | Section 2 and 3. The placeholder database id must not be deployed. |
 | Apex moved off Pages `smartformkit`, info site live on `info.playcityadventures.com`, Worker serving `https://playcityadventures.com` | Blocker | Section 6. |
-| Real PDFs ingested and `filesAreSample` off for every product you sell | Done for all 17 products on 9 Dec 2026 | Section 9, “The packs already in R2”. |
+| Real PDFs ingested and `filesAreSample` off for every product you sell | Done for all 18 products on 9 Dec 2026 | Section 9, “The packs already in R2”. |
 | Remove the demonstration banner and the seeded example partner (`partner@example.com`, property `maison-demo`) from the production database | Blocker | The banner says the catalog is a demonstration. The seed partner is not a real host. |
 | `AUTH_SECRET` and `ADMIN_PASSWORD` set to new production values | Blocker | |
 | Stripe live secret, publishable key, and webhook signing secret. Webhook URL `https://playcityadventures.com/api/webhooks/stripe`, event `checkout.session.completed`. `PAYMENTS_MODE=stripe` | Blocker for taking real money | `sk_test_` keys are enough for a closed trial and are not enough to charge a customer. |

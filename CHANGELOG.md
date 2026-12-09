@@ -7,6 +7,7 @@
 - Refunds on D1: a conditional update books the amount first, so simultaneous refunds cannot exceed what was paid. A settlement confirmation that loses a race returns `already_confirmed` instead of an error.
 - Real game packs: all 17 products now deliver the files already in R2 under `catalog/` (127 files, checked by size and SHA-256). Downloads stream from R2 with the right type (`.zip` or `.pdf`). The order page labels each file (game, paper size, phone edition) with its size.
 - Sample wording removed: banner, footer, FAQ, home facts, about page and each product’s “what’s included” now describe the real packs. Worker builds seed with `SEED_CATALOG_FILES=r2`, so prebuilt pages match production right after a deploy.
+- Bruges in every language: the kids and adult games now sell in nl, en, fr and de, and a new Bruges bundle (€19.95) sells in nl, fr and de. All 160 files in R2 are in use.
 
 ## 2026-12-08
 

@@ -39,8 +39,8 @@ export const destinationSummaries: Record<string, Partial<Lang3>> = {
 export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang3 }> = {
   "bruges-kids": {
     summary: {
-      fr: "Une chasse au trésor à imprimer pour les enfants de 6 à 12 ans et leurs adultes. Un œuf de dragon doré est caché quelque part dans Bruges. Fien, jeune gardienne de dragons, le petit dragon doré Glinster et la pie Ekster suivent 12 indices en plein air, du Markt au Minnewater. Les fichiers du jeu sont en anglais.",
-      de: "Eine Schatzsuche zum Ausdrucken für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Irgendwo in Brügge ist ein goldenes Drachenei versteckt. Die junge Drachenhüterin Fien, der kleine goldene Drache Glinster und die Elster Ekster folgen 12 Hinweisen im Freien, vom Markt bis zum Minnewater. Die Spieldateien sind auf Englisch.",
+      fr: "Une chasse au trésor à imprimer pour les enfants de 6 à 12 ans et leurs adultes. Un œuf de dragon doré est caché quelque part dans Bruges. Fien, jeune gardienne de dragons, le petit dragon doré Glinster et la pie Ekster suivent 12 indices en plein air, du Markt au Minnewater. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Eine Schatzsuche zum Ausdrucken für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Irgendwo in Brügge ist ein goldenes Drachenei versteckt. Die junge Drachenhüterin Fien, der kleine goldene Drache Glinster und die Elster Ekster folgen 12 Hinweisen im Freien, vom Markt bis zum Minnewater. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "12 haltes · ongeveer 1,8 km · 60–90 minuten. Voor 2 tot 6 spelers.",
@@ -50,8 +50,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "bruges-adult": {
     summary: {
-      fr: "Une enquête en autonomie dans l’ancien quartier des marchands. Un antiquaire a disparu et son registre a été remplacé par un faux. Écrit pour les 16 ans et plus. Les fichiers du jeu sont en anglais.",
-      de: "Ein Detektivspiel auf eigene Faust durch das alte Kaufmannsviertel. Ein Antiquitätenhändler ist verschwunden, und sein Geschäftsbuch wurde gegen eine Fälschung getauscht. Geschrieben ab 16 Jahren. Die Spieldateien sind auf Englisch.",
+      fr: "Une enquête en autonomie dans l’ancien quartier des marchands. Un antiquaire a disparu et son registre a été remplacé par un faux. Écrit pour les 16 ans et plus. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Ein Detektivspiel auf eigene Faust durch das alte Kaufmannsviertel. Ein Antiquitätenhändler ist verschwunden, und sein Geschäftsbuch wurde gegen eine Fälschung getauscht. Geschrieben ab 16 Jahren. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "12 haltes plus een proloog · ongeveer 2,1 km · 90–150 minuten.",
@@ -221,6 +221,17 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       nl: "9 haltes · ongeveer 2,7 km · 2½–3½ uur met pauzes.",
       fr: "9 étapes · environ 2,7 km · 2 h 30 à 3 h 30 avec les pauses.",
       de: "9 Stationen · etwa 2,7 km · 2½–3½ Stunden mit Pausen.",
+    },
+  },
+  "bruges-bundle": {
+    summary: {
+      fr: "The Secret of the Golden Dragon et The Mystery of the Missing Merchant ensemble. Disponible en français, néerlandais et allemand.",
+      de: "The Secret of the Golden Dragon und The Mystery of the Missing Merchant zusammen. Erhältlich auf Deutsch, Niederländisch und Französisch.",
+    },
+    facts: {
+      nl: "Twee wandelingen met samen 24 haltes: 1,8 km voor het kinderspel en 2,1 km voor het spel voor volwassenen.",
+      fr: "Deux balades, 24 étapes au total : 1,8 km pour le jeu enfants et 2,1 km pour le jeu adultes.",
+      de: "Zwei Spaziergänge mit zusammen 24 Stationen: 1,8 km für das Kinderspiel und 2,1 km für das Spiel für Erwachsene.",
     },
   },
   "rome-bundle": {

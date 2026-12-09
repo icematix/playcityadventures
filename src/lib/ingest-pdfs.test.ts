@@ -8,9 +8,9 @@ import { planIngest, storageKey } from "./ingest-pdfs";
 test("a complete kids folder is planned and checksummed", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "ca-pdfs-"));
   try {
-    const dir = path.join(root, "bruges-kids", "en");
+    const dir = path.join(root, "amsterdam-kids", "en");
     await mkdir(dir, { recursive: true });
-    const body = Buffer.from("%PDF-1.4 bruges kids sample bytes");
+    const body = Buffer.from("%PDF-1.4 amsterdam kids sample bytes");
     for (const name of ["kids-a4.pdf", "kids-letter.pdf", "companions.pdf"]) {
       await writeFile(path.join(dir, name), body);
     }
@@ -18,10 +18,10 @@ test("a complete kids folder is planned and checksummed", async () => {
     await writeFile(path.join(root, "not-a-city", "en", "kids-a4.pdf"), body);
     const plan = await planIngest(root);
     assert.equal(plan.files.length, 3);
-    assert.equal(plan.complete.includes("bruges-kids"), true);
-    assert.equal(plan.complete.includes("bruges-adult"), false);
+    assert.equal(plan.complete.includes("amsterdam-kids"), true);
+    assert.equal(plan.complete.includes("amsterdam-adult"), false);
     assert.equal(plan.files[0]?.sha256.length, 64);
-    assert.equal(storageKey("bruges-kids", "en", "kids-a4"), "catalog/bruges-kids/en/kids-a4.pdf");
+    assert.equal(storageKey("amsterdam-kids", "en", "kids-a4"), "catalog/amsterdam-kids/en/kids-a4.pdf");
     assert.equal(plan.errors.some((error) => error.includes("Unknown product")), true);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -31,7 +31,7 @@ test("a complete kids folder is planned and checksummed", async () => {
 test("manifest.json lists the files and ignores a path outside the folder", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "ca-pdfs-"));
   try {
-    const dir = path.join(root, "bruges-kids", "en");
+    const dir = path.join(root, "amsterdam-kids", "en");
     await mkdir(dir, { recursive: true });
     const body = Buffer.from("%PDF-1.4 manifest bytes");
     for (const name of ["kids-a4.pdf", "kids-letter.pdf", "companions.pdf"]) {
@@ -41,9 +41,9 @@ test("manifest.json lists the files and ignores a path outside the folder", asyn
       path.join(root, "manifest.json"),
       JSON.stringify({
         files: [
-          { slug: "bruges-kids", locale: "en", role: "kids-letter" },
-          { slug: "bruges-kids", locale: "en", role: "companions" },
-          { slug: "bruges-kids", locale: "en", role: "kids-a4", file: "../outside.pdf" },
+          { slug: "amsterdam-kids", locale: "en", role: "kids-letter" },
+          { slug: "amsterdam-kids", locale: "en", role: "companions" },
+          { slug: "amsterdam-kids", locale: "en", role: "kids-a4", file: "../outside.pdf" },
         ],
       }),
     );
@@ -59,7 +59,7 @@ test("manifest.json lists the files and ignores a path outside the folder", asyn
 test("a partial folder does not mark the product complete", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "ca-pdfs-"));
   try {
-    const dir = path.join(root, "bruges-kids", "en");
+    const dir = path.join(root, "amsterdam-kids", "en");
     await mkdir(dir, { recursive: true });
     await writeFile(path.join(dir, "kids-a4.pdf"), Buffer.from("%PDF-1.4 only one"));
     const plan = await planIngest(root);

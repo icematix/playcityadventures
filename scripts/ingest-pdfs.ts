@@ -20,7 +20,7 @@
  *
  * Roles: kids-a4, kids-letter, adult-a4, adult-letter, companions.
  * A bundle needs all five. Kids and adult games need the three that match their kind.
- * Languages are only the ones that product sells (English only for Bruges, Amsterdam, Paris and New York).
+ * Languages are only the ones that product sells (English only for Amsterdam, Paris and New York).
  * Without manifest.json the same folder layout is read directly.
  *
  * The product stays a sample until every required file is listed and present.
