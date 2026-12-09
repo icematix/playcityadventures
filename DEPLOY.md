@@ -138,7 +138,7 @@ Still required before charging real buyers, same names as `.env.example`:
 - `INGEST_API_KEY` (only if something calls `POST /api/ingest`)
 - `SETTLEMENT_HOLDING_DAYS` (`14`)
 - `SETTLEMENT_MINIMUM_CENTS` (`2500`)
-- `SITE_INDEXABLE` (`true` only when the demo banner and sample files are gone)
+- `SITE_INDEXABLE` (`true` only when the demo banner and sample files are gone). It opens `/robots.txt` and removes the noindex tag. `/sitemap.xml` lists every public page in the four languages.
 
 For the PDF ingest against D1, the same API token can be `CLOUDFLARE_D1_TOKEN` if it includes D1 Edit. Also set:
 
@@ -263,7 +263,7 @@ Blocker means a real customer should not pay, or should not be sent here as the 
 | Resend domain verified, `RESEND_API_KEY`, `EMAIL_FROM=orders@playcityadventures.com` | Blocker | Otherwise the buyer does not receive the download mail. |
 | Full postal address, Belgian enterprise number, and VAT number in the Worker env. A person reviews the terms, privacy, cookies, and partner terms | Blocker | The legal pages say they are a working text. Do not invent the VAT number. |
 | OSS registration before selling digital goods to consumers in other EU countries | Blocker for non-Belgian EU buyers | Belgium-only sales can start once the Belgian VAT number is on the receipt. Intra-EU VAT numbers are format-checked only. A live VIES lookup is not connected. |
-| `SITE_INDEXABLE=true` and replace `public/robots.txt` (`Disallow: /`) | Blocker for a public launch | Leave both in place until the samples and the demo banner are gone. |
+| `SITE_INDEXABLE=true` on the Worker (opens `robots.txt`, removes noindex, sitemap at `/sitemap.xml`) | Blocker for a public launch | Leave it off until the samples and the demo banner are gone. |
 | Email Routing for `info@playcityadventures.com` | Nice-to-have | The address is the public contact. The shop can send from `orders@` without it. |
 | Invoice or receipt PDF, credit note, and a refund that also revokes the download | Nice-to-have for the first Belgian sale if you record the sale in the books another way | Needed before the bookkeeping is left only to this shop. |
 | Customer accounts, payout files to a bank, stronger rate limiting | Nice-to-have | Settlement stays a manual confirmation. No money is sent automatically. |

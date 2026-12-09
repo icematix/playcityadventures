@@ -317,14 +317,17 @@ export async function refundOrder(orderNumber: string, amountCents: number, reas
       )
     : 0;
 
-  // Sequential writes: D1 has no interactive transactions.
+  // Sequential writes: D1 has no interactive transactions. The conditional
+  // update is the lock: it only books the refund while enough is left, so two
+  // refunds at the same moment cannot together exceed what was paid.
   {
+    const booked = await prisma.order.updateMany({
+      where: { id: order.id, status: "paid", refundedCents: { lte: order.grossCents - amountCents } },
+      data: { refundedCents: { increment: amountCents } },
+    });
+    if (booked.count === 0) throw new OrderError("too_much", 400);
     const refund = await prisma.refund.create({
       data: { orderId: order.id, amountCents, reason: reason.slice(0, 240) },
-    });
-    await prisma.order.update({
-      where: { id: order.id },
-      data: { refundedCents: { increment: amountCents } },
     });
     if (accrual && reversal > 0) {
       await prisma.commission.create({

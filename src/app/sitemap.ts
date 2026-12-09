@@ -1,0 +1,43 @@
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/company";
+import { prisma } from "@/lib/db";
+import { LOCALES } from "@/lib/locales";
+import { countrySlug } from "@/lib/places";
+
+export const dynamic = "force-dynamic";
+
+const STATIC_PATHS = [
+  "",
+  "/adventures",
+  "/destinations",
+  "/how-it-works",
+  "/about",
+  "/partners",
+  "/legal/terms",
+  "/legal/privacy",
+  "/legal/cookies",
+  "/legal/partners",
+];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = siteUrl();
+  const [products, destinations] = await Promise.all([
+    prisma.product.findMany({ where: { published: true }, select: { slug: true } }),
+    prisma.destination.findMany({ where: { status: "ready" }, select: { slug: true, countryCode: true } }),
+  ]);
+
+  const paths: { path: string; lastModified?: Date }[] = [
+    ...STATIC_PATHS.map((path) => ({ path })),
+    ...[...new Set(destinations.map((d) => countrySlug(d.countryCode)))].map((slug) => ({ path: `/destinations/${slug}` })),
+    ...destinations.map((d) => ({ path: `/destinations/${countrySlug(d.countryCode)}/${d.slug}` })),
+    ...products.map((p) => ({ path: `/adventures/${p.slug}` })),
+  ];
+
+  return paths.flatMap(({ path, lastModified }) =>
+    LOCALES.map((locale) => ({
+      url: `${base}/${locale}${path}`,
+      lastModified,
+      alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `${base}/${l}${path}`])) },
+    })),
+  );
+}

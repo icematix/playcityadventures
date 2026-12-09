@@ -79,16 +79,23 @@ export async function confirmMonth(input: {
   // Sequential writes: D1 has no interactive transactions. The unique
   // (partner, year, month) settlement row stops a second confirmation.
   const settlement = await (async () => {
-    const created = await prisma.settlement.create({
-      data: {
-        partnerId: input.partnerId,
-        year: input.year,
-        month: input.month,
-        amountCents: draft.amountCents,
-        belowThreshold: !draft.meetsMinimum,
-        note: input.note.slice(0, 240),
-      },
-    });
+    const created = await prisma.settlement
+      .create({
+        data: {
+          partnerId: input.partnerId,
+          year: input.year,
+          month: input.month,
+          amountCents: draft.amountCents,
+          belowThreshold: !draft.meetsMinimum,
+          note: input.note.slice(0, 240),
+        },
+      })
+      .catch((error: unknown) => {
+        // A confirmation that raced this one already holds the unique row.
+        if ((error as { code?: string })?.code === "P2002") return null;
+        throw error;
+      });
+    if (!created) return null;
     for (const commissionId of draft.commissionIds) {
       const row = await prisma.commission.findUnique({ where: { id: commissionId } });
       if (!row) continue;
@@ -103,5 +110,6 @@ export async function confirmMonth(input: {
     }
     return created;
   })();
+  if (!settlement) return { error: "already_confirmed" as const };
   return { settlement };
 }

@@ -53,7 +53,7 @@ Set these before taking real payments. Do not invent an enterprise or VAT number
 | `COMPANY_ENTERPRISE_NUMBER` | Belgian enterprise number |
 | `COMPANY_VAT_NUMBER` | Belgian VAT number |
 | `COMPANY_EMAIL` | Contact address for buyers and partner applications |
-| `SITE_INDEXABLE` | `true` only when the example catalog is gone. `public/robots.txt` also disallows indexing until you change it |
+| `SITE_INDEXABLE` | `true` only when the example catalog is gone. Without it `/robots.txt` disallows everything and pages carry noindex |
 | `DATABASE_URL` | `file:./dev.db` locally. Point this at Postgres and change the Prisma datasource before more than one server process writes orders |
 
 Real PDFs go in with `npx tsx scripts/ingest-pdfs.ts <folder>`. The expected layout is in that script and in DEPLOY.md. Shelf prices include Belgian VAT and are the same in every city: children €9.95, adult €14.95, bundle €19.95. Checkout charges euros. USD and GBP in the header are a separate illustrative preview.
