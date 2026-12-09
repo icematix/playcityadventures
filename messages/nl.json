@@ -309,7 +309,16 @@
     "browse": "Meer avonturen bekijken",
     "statusPaid": "Klaar om te spelen. Download de bestanden, print ze en ga op pad.",
     "statusPending": "We wachten nog op de betaling. Daarna komen de bestanden vrij.",
-    "language": "Taal"
+    "language": "Taal",
+    "roles": {
+      "kids-a4": "Kinderspel · A4",
+      "kids-letter": "Kinderspel · US Letter",
+      "adult-a4": "Spel voor volwassenen · A4",
+      "adult-letter": "Spel voor volwassenen · US Letter",
+      "companions": "Gsm-versie",
+      "companionsBundle": "Gsm-versies en gids voor volwassenen"
+    },
+    "validNote": "Zeven dagen geldig, tot 30 downloads. Pak ZIP-bestanden eerst uit: je vindt er een kleurversie en een printvriendelijke versie in."
   },
   "destination": {
     "planned": "Gepland",

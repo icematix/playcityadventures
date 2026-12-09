@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Clock, Download, FileText, FlaskConical, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Download, FileArchive, FileText, FlaskConical, Mail } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LookupForm } from "@/components/lookup-form";
 import { PageHero } from "@/components/page-hero";
@@ -6,7 +6,10 @@ import { RouteArt } from "@/components/route-art";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
+import { FILE_ROLES } from "@/lib/locales";
 import { sha256 } from "@/lib/secrets";
+
+const ROLE_ORDER: readonly string[] = FILE_ROLES;
 
 export default async function OrderPage({
   params,
@@ -33,6 +36,10 @@ export default async function OrderPage({
     : null;
   const unlocked = Boolean(order && grant && grant.orderId === order.id && grant.expiresAt > new Date());
   const paid = order?.status === "paid";
+  const anySample = order?.items.some((item) => item.product.filesAreSample) ?? false;
+  const sizeFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const fileLabel = (role: string, kind: string) =>
+    t(`roles.${role === "companions" && kind === "bundle" ? "companionsBundle" : role}` as "roles.companions");
 
   return (
     <>
@@ -74,13 +81,14 @@ export default async function OrderPage({
                     </span>
                     <div>
                       <h2 className="font-serif text-2xl font-semibold tracking-tight text-sea-night">{t("downloads")}</h2>
-                      <p className="mt-1 text-sm text-ink/60">{t("sampleNote")}</p>
+                      <p className="mt-1 text-sm text-ink/60">{anySample ? t("sampleNote") : t("validNote")}</p>
                     </div>
                   </div>
                   <ul className="mt-6 space-y-3">
                     {order.items.flatMap((item) =>
                       item.product.files
                         .filter((file) => file.locale === item.locale)
+                        .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role))
                         .map((file) => (
                           <li key={file.id} className="min-w-0">
                             <a
@@ -88,12 +96,22 @@ export default async function OrderPage({
                               href={`/api/downloads/${encodeURIComponent(query.t!)}/${file.id}`}
                             >
                               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-sand text-sea">
-                                <FileText className="size-5" aria-hidden />
+                                {file.filename.toLowerCase().endsWith(".zip") ? (
+                                  <FileArchive className="size-5" aria-hidden />
+                                ) : (
+                                  <FileText className="size-5" aria-hidden />
+                                )}
                               </span>
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate font-semibold text-sea-night">{file.filename}</span>
-                                <span className="block text-xs text-ink/55">
-                                  {item.name} · {item.locale.toUpperCase()}
+                                <span className="block truncate font-semibold text-sea-night">
+                                  {fileLabel(file.role, item.product.kind)}
+                                </span>
+                                <span className="block truncate text-xs text-ink/55">
+                                  {item.name} · {item.locale.toUpperCase()} ·{" "}
+                                  {file.filename.toLowerCase().endsWith(".zip") ? "ZIP" : "PDF"} ·{" "}
+                                  {file.bytes >= 1_000_000
+                                    ? `${sizeFormat.format(file.bytes / 1_000_000)} MB`
+                                    : `${Math.max(1, Math.round(file.bytes / 1000))} KB`}
                                 </span>
                               </span>
                               <span className="hidden items-center gap-1.5 rounded-full bg-sea px-4 py-2 text-sm font-semibold text-paper transition group-hover:bg-sea-night sm:inline-flex">

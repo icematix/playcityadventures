@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { allow, clientIp } from "@/lib/rate-limit";
 import { sha256 } from "@/lib/secrets";
-import { readStoredBytes } from "@/lib/storage";
+import { contentTypeFor, openStoredStream } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -31,9 +31,9 @@ export async function GET(
   );
   if (!entitled) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-  let bytes: Uint8Array;
+  let stored: { body: ReadableStream; size: number };
   try {
-    bytes = await readStoredBytes(file.storagePath);
+    stored = await openStoredStream(file.storagePath);
   } catch {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
@@ -42,11 +42,11 @@ export async function GET(
     data: { downloads: { increment: 1 } },
   });
   const filename = file.filename.replace(/[^A-Za-z0-9._-]/g, "_");
-  return new NextResponse(Buffer.from(bytes), {
+  return new NextResponse(stored.body, {
     headers: {
-      "Content-Type": "application/pdf",
+      "Content-Type": contentTypeFor(filename),
       "Content-Disposition": `attachment; filename="${filename}"`,
-      "Content-Length": String(bytes.length),
+      "Content-Length": String(stored.size),
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
     },

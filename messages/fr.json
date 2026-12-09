@@ -309,7 +309,16 @@
     "browse": "Voir d’autres aventures",
     "statusPaid": "Prêt à jouer. Téléchargez les fichiers, imprimez-les et partez.",
     "statusPending": "Nous attendons encore le paiement. Les fichiers seront ensuite disponibles.",
-    "language": "Langue"
+    "language": "Langue",
+    "roles": {
+      "kids-a4": "Jeu enfants · A4",
+      "kids-letter": "Jeu enfants · US Letter",
+      "adult-a4": "Jeu adultes · A4",
+      "adult-letter": "Jeu adultes · US Letter",
+      "companions": "Version mobile",
+      "companionsBundle": "Versions mobiles et guide pour adultes"
+    },
+    "validNote": "Valable sept jours, jusqu’à 30 téléchargements. Décompressez d’abord les fichiers ZIP : chacun contient une version couleur et une version économe en encre."
   },
   "destination": {
     "planned": "Prévu",

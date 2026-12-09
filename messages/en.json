@@ -309,7 +309,16 @@
     "browse": "Browse more adventures",
     "statusPaid": "Ready to play. Download the files, print them and head out.",
     "statusPending": "We are still waiting for the payment. The files unlock after that.",
-    "language": "Language"
+    "language": "Language",
+    "roles": {
+      "kids-a4": "Kids’ game · A4",
+      "kids-letter": "Kids’ game · US Letter",
+      "adult-a4": "Adult game · A4",
+      "adult-letter": "Adult game · US Letter",
+      "companions": "Phone edition",
+      "companionsBundle": "Phone editions and grown-up guide"
+    },
+    "validNote": "Valid for seven days, up to 30 downloads. Unzip ZIP files first: each holds a colour version and a printer-friendly version."
   },
   "destination": {
     "planned": "Planned",
