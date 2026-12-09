@@ -46,6 +46,29 @@ const includesByLocale: Record<string, string[]> = {
   ],
 };
 
+const includesReal: Record<string, string[]> = {
+  en: [
+    "The full game as ZIP and PDF files, in A4 and US Letter.",
+    "Colour and printer-friendly versions, hints and solutions.",
+    "A phone edition to play from your phone.",
+  ],
+  nl: [
+    "Het volledige spel als ZIP- en pdf-bestanden, in A4 en US Letter.",
+    "Een kleurversie en een printvriendelijke versie, hints en oplossingen.",
+    "Een gsm-versie om vanaf je telefoon te spelen.",
+  ],
+  fr: [
+    "Le jeu complet en fichiers ZIP et PDF, en A4 et US Letter.",
+    "Versions couleur et économe en encre, indices et solutions.",
+    "Une version mobile pour jouer depuis votre téléphone.",
+  ],
+  de: [
+    "Das komplette Spiel als ZIP- und PDF-Dateien, in A4 und US Letter.",
+    "Farb- und druckerfreundliche Versionen, Hinweise und Lösungen.",
+    "Eine Handy-Version zum Spielen auf dem Telefon.",
+  ],
+};
+
 const roleFile: Record<string, string> = {
   "kids-a4": "kids-A4-colour-and-ink-saver",
   "kids-letter": "kids-US-Letter-colour-and-ink-saver",
@@ -53,6 +76,8 @@ const roleFile: Record<string, string> = {
   "adult-letter": "adult-US-Letter-colour-and-ink-saver",
   companions: "guides-and-mobile",
 };
+
+const realFiles = process.env.SEED_CATALOG_FILES === "r2";
 
 async function main() {
   if (process.env.NODE_ENV === "production" && process.env.ALLOW_RESEED !== "true") {
@@ -137,7 +162,9 @@ async function main() {
             subtitle: textFor({ en: product.ages, ...ageTexts[product.ages] }, locale),
             summary: textFor({ ...productTexts[product.slug]?.summary, ...product.summary }, locale),
             detail: textFor({ en: product.facts, ...productTexts[product.slug]?.facts }, locale),
-            includes: includesByLocale[locale] ?? includesByLocale.en,
+            includes: realFiles
+              ? (includesReal[locale] ?? includesReal.en)
+              : (includesByLocale[locale] ?? includesByLocale.en),
           })),
         },
         etsyListings: {
@@ -182,7 +209,7 @@ async function main() {
 
   // The Worker build and the D1 seed use the real packs in R2. Local dev keeps
   // the one-page samples, because the packs are not on this disk.
-  if (process.env.SEED_CATALOG_FILES === "r2") {
+  if (realFiles) {
     const plan = planCatalogLink(readCatalogFiles());
     for (const file of plan.linked) {
       const product = await prisma.product.findUniqueOrThrow({ where: { slug: file.slug } });
