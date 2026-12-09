@@ -76,8 +76,10 @@ export async function confirmMonth(input: {
   if (!draft.meetsMinimum && !input.belowThreshold) {
     return { error: "below_minimum" as const, amountCents: draft.amountCents };
   }
-  const settlement = await prisma.$transaction(async (tx) => {
-    const created = await tx.settlement.create({
+  // Sequential writes: D1 has no interactive transactions. The unique
+  // (partner, year, month) settlement row stops a second confirmation.
+  const settlement = await (async () => {
+    const created = await prisma.settlement.create({
       data: {
         partnerId: input.partnerId,
         year: input.year,
@@ -88,18 +90,18 @@ export async function confirmMonth(input: {
       },
     });
     for (const commissionId of draft.commissionIds) {
-      const row = await tx.commission.findUnique({ where: { id: commissionId } });
+      const row = await prisma.commission.findUnique({ where: { id: commissionId } });
       if (!row) continue;
       const signed = row.entryType === "reversal" ? -row.amountCents : row.amountCents;
-      await tx.settlementItem.create({
+      await prisma.settlementItem.create({
         data: { settlementId: created.id, commissionId, amountCents: signed },
       });
-      await tx.commission.update({
+      await prisma.commission.update({
         where: { id: commissionId },
         data: { status: "paid" },
       });
     }
     return created;
-  });
+  })();
   return { settlement };
 }

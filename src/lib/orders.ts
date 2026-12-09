@@ -207,47 +207,46 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
     if (!token) throw new OrderError("token_unreadable", 500);
     return { token, already: true };
   }
-  if (order.status !== "pending") throw new OrderError("not_pending", 409);
+  // A paid order without a grant means an earlier run stopped half way: finish it below.
+  const resuming = order.status === "paid" && !existing;
+  if (order.status !== "pending" && !resuming) throw new OrderError("not_pending", 409);
 
   const token = randomToken(32);
   const expiresAt = new Date(Date.now() + GRANT_DAYS * 24 * 60 * 60 * 1000);
 
-  await prisma.$transaction(async (tx) => {
-    const updated = await tx.order.updateMany({
+  // D1 has no interactive transactions. The conditional update is the lock: only the
+  // request that moves the order from pending to paid writes the grant and commission.
+  if (!resuming) {
+    const claimed = await prisma.order.updateMany({
       where: { id: order.id, status: "pending" },
       data: { status: "paid", paidAt: new Date() },
     });
-    if (updated.count === 0) return;
-    await tx.downloadGrant.create({
-      data: {
-        orderId: order.id,
-        tokenHash: sha256(token),
-        sealedToken: seal(token),
-        expiresAt,
-      },
-    });
-    if (order.partner && order.partner.status === "active") {
-      const existing = await tx.commission.findFirst({
-        where: { orderId: order.id, entryType: "accrual" },
-      });
-      if (!existing) {
-        await tx.commission.create({
-          data: {
-            partnerId: order.partner.id,
-            orderId: order.id,
-            basisCents: order.netCents,
-            amountCents: commissionOnNet(order.netCents, order.partner.commissionBps),
-            status: "accrued",
-            entryType: "accrual",
-          },
-        });
-      }
-    }
+    if (claimed.count === 0) return fulfillOrder(orderId);
+  }
+  await prisma.downloadGrant.create({
+    data: {
+      orderId: order.id,
+      tokenHash: sha256(token),
+      sealedToken: seal(token),
+      expiresAt,
+    },
   });
-
-  const paid = await prisma.order.findUnique({ where: { id: order.id } });
-  if (paid?.status !== "paid") {
-    return fulfillOrder(orderId);
+  if (order.partner && order.partner.status === "active") {
+    const accrued = await prisma.commission.findFirst({
+      where: { orderId: order.id, entryType: "accrual" },
+    });
+    if (!accrued) {
+      await prisma.commission.create({
+        data: {
+          partnerId: order.partner.id,
+          orderId: order.id,
+          basisCents: order.netCents,
+          amountCents: commissionOnNet(order.netCents, order.partner.commissionBps),
+          status: "accrued",
+          entryType: "accrual",
+        },
+      });
+    }
   }
 
   await sendOrderMail({
@@ -318,16 +317,17 @@ export async function refundOrder(orderNumber: string, amountCents: number, reas
       )
     : 0;
 
-  return prisma.$transaction(async (tx) => {
-    const refund = await tx.refund.create({
+  // Sequential writes: D1 has no interactive transactions.
+  {
+    const refund = await prisma.refund.create({
       data: { orderId: order.id, amountCents, reason: reason.slice(0, 240) },
     });
-    await tx.order.update({
+    await prisma.order.update({
       where: { id: order.id },
       data: { refundedCents: { increment: amountCents } },
     });
     if (accrual && reversal > 0) {
-      await tx.commission.create({
+      await prisma.commission.create({
         data: {
           partnerId: accrual.partnerId,
           orderId: order.id,
@@ -340,5 +340,5 @@ export async function refundOrder(orderNumber: string, amountCents: number, reas
       });
     }
     return { refundId: refund.id, reversalCents: reversal };
-  });
+  }
 }
