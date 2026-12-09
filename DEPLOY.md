@@ -250,7 +250,7 @@ Each file stores its SHA-256. `filesAreSample` turns off only for a product whos
 
 ### The packs already in R2
 
-The real game packs are already in `city-adventures-files` under `catalog/<slug>/<locale>/<role>.pdf`. Many of them are ZIP archives despite the `.pdf` key: an A4 or Letter pack holds a colour and a printer-friendly set, and a bundle's `companions` holds the phone editions and the grown-up guide. `prisma/catalog-files.json` records each object's size, SHA-256 and real format, checked on 9 Dec 2026.
+The real game packs are already in `city-adventures-files` under `catalog/<slug>/<locale>/<role>.pdf`. Many of them are ZIP archives despite the `.pdf` key (131 ZIP, 29 PDF). Every A4 or Letter pack starts with a file whose name begins with `00`. `companions` is the phone edition: a PDF, or a ZIP that also holds guides and extras. `prisma/catalog-files.json` records each object's size, SHA-256 and real format, checked on 9 Dec 2026.
 
 To point D1 at them (after a fresh seed too, since the seed only writes samples):
 
@@ -269,7 +269,7 @@ Blocker means a real customer should not pay, or should not be sent here as the 
 | --- | --- | --- |
 | Workers Paid, spending limit at $0 over the included usage, D1 id filled in, buckets created, schema and seed applied | Blocker | Section 2 and 3. The placeholder database id must not be deployed. |
 | Apex moved off Pages `smartformkit`, info site live on `info.playcityadventures.com`, Worker serving `https://playcityadventures.com` | Blocker | Section 6. |
-| Real PDFs ingested and `filesAreSample` off for every product you sell | Blocker | Section 9, “The packs already in R2”. |
+| Real PDFs ingested and `filesAreSample` off for every product you sell | Done for all 17 products on 9 Dec 2026 | Section 9, “The packs already in R2”. |
 | Remove the demonstration banner and the seeded example partner (`partner@example.com`, property `maison-demo`) from the production database | Blocker | The banner says the catalog is a demonstration. The seed partner is not a real host. |
 | `AUTH_SECRET` and `ADMIN_PASSWORD` set to new production values | Blocker | |
 | Stripe live secret, publishable key, and webhook signing secret. Webhook URL `https://playcityadventures.com/api/webhooks/stripe`, event `checkout.session.completed`. `PAYMENTS_MODE=stripe` | Blocker for taking real money | `sk_test_` keys are enough for a closed trial and are not enough to charge a customer. |

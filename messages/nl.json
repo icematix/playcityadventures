@@ -1,7 +1,7 @@
 {
   "common": {
     "skip": "Naar de inhoud",
-    "example": "Voorbeeldcatalogus. De avonturen en bestanden zijn een demonstratie, geen afgewerkte spellen. In simulatiemodus wordt geen echt geld geïnd en er is geen verzonnen omzet.",
+    "example": "Testwinkel. Betalingen staan nog in simulatiemodus: er wordt geen echt geld geïnd en een bestelling telt niet als omzet.",
     "notFound": "Deze pagina bestaat niet",
     "notFoundLead": "De wandeling stopt hier. Ga terug naar de catalogus.",
     "backHome": "Naar de start",
@@ -37,7 +37,7 @@
     "note": "Zelfgeleide stadsspellen om te printen of op je telefoon te openen. Gemaakt door SmartFormKit in Knokke-Heist.",
     "shop": "Winkel",
     "legal": "Juridisch",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Voorbeeldshop, nog niet live.",
+    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Testwinkel, betalingen nog niet live.",
     "explore": "Ontdek",
     "tagline": "Elke stad heeft een geheim. Wij maken er een spel van."
   },
@@ -66,8 +66,8 @@
       },
       "three": {
         "kicker": "Bestanden",
-        "title": "De echte pdf staat hier nog niet",
-        "text": "Elk avontuur komt uit de Etsy-catalogus. De download hier is een blad van één pagina tot de echte pdf geüpload is."
+        "title": "Het volledige spel, meteen",
+        "text": "Spelersboek of dossier, hints, oplossingen en een gsm-versie. In A4 en US Letter, in kleur of printvriendelijk."
       }
     },
     "cities": "Steden",
@@ -122,11 +122,11 @@
       },
       "3": {
         "q": "Is de download het volledige spel?",
-        "a": "Nee. Deze winkel levert een voorbeeld van één pagina. De echte pdf van elk avontuur is nog niet geüpload."
+        "a": "Ja. Je krijgt het volledige spel: het spelersboek of dossier in A4 en US Letter, in kleur en printvriendelijk, plus de gsm-versie, de hints en de oplossingen."
       },
       "4": {
-        "q": "Wat download ik in dit voorbeeld?",
-        "a": "Een blad van één pagina, duidelijk als voorbeeld gemarkeerd. Niet het speelbare spel."
+        "q": "Hoe krijg ik de bestanden?",
+        "a": "Na betaling staan de downloads meteen op je bestelpagina. De link is zeven dagen geldig. Pak de ZIP-bestanden uit en begin met het bestand dat met 00 begint."
       }
     },
     "ctaExplore": "Kies je stad",
@@ -316,9 +316,9 @@
       "adult-a4": "Spel voor volwassenen · A4",
       "adult-letter": "Spel voor volwassenen · US Letter",
       "companions": "Gsm-versie",
-      "companionsBundle": "Gsm-versies en gids voor volwassenen"
+      "companionsZip": "Gsm-versie en extra's"
     },
-    "validNote": "Zeven dagen geldig, tot 30 downloads. Pak ZIP-bestanden eerst uit: je vindt er een kleurversie en een printvriendelijke versie in."
+    "validNote": "Zeven dagen geldig, tot 30 downloads. Pak ZIP-bestanden eerst uit en begin met het bestand dat met 00 begint."
   },
   "destination": {
     "planned": "Gepland",
@@ -357,7 +357,7 @@
     "title": "Gemaakt aan de Belgische kust",
     "p1": "City Adventures is de reeks zelfgeleide stadsspellen van SmartFormKit, de eenmanszaak van Matthias Tondeur in Knokke-Heist. Dezelfde spellen worden voorbereid als digitale downloads, ook voor de Etsy-winkel van SmartFormKit. Deze site is de eigen winkel.",
     "p2": "Een spel is een wandeling met een verhaal: een speurtocht voor kinderen of een onderzoeksdossier voor volwassenen. De aanwijzingen zitten in de stad zelf. Je koopt geen ticket en je volgt geen gids.",
-    "p3": "De New York- en Parijs-spellen in deze catalogus volgen de dossiers die al als ontwerp bestaan: titels, afstanden, haltes en wat er in de download zit. De bestanden in deze installatie zijn voorbeelden. Er zijn geen echte klanten en geen omzet ingeladen.",
+    "p3": "Elk spel in deze winkel is het volledige pakket. Titels, afstanden en haltes komen uit dezelfde dossiers als de Etsy-catalogus. Er zijn nog geen echte klanten en geen omzet ingeladen.",
     "p4": "Voor je live gaat, horen de ondernemingsgegevens, een nagekeken btw-tabel, Stripe in live-modus, een e-mailafzender en de echte pdf’s ingevuld te zijn. De juridische teksten zijn een werkbasis.",
     "missingEnterprise": "Ondernemingsnummer nog niet ingesteld.",
     "missingVat": "Btw-nummer nog niet ingesteld.",

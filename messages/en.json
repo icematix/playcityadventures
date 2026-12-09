@@ -1,7 +1,7 @@
 {
   "common": {
     "skip": "Skip to content",
-    "example": "Example catalog. The adventures and files are a demonstration, not finished games. Simulate mode takes no real money, and no revenue has been invented.",
+    "example": "Test shop. Payments are still in simulate mode: no real money is taken and orders do not count as revenue.",
     "notFound": "This page is not on the route",
     "notFoundLead": "The walk stops here. Go back to the catalog.",
     "backHome": "Back to the start",
@@ -37,7 +37,7 @@
     "note": "Self-guided city games to print or open on your phone. Made by SmartFormKit in Knokke-Heist.",
     "shop": "Shop",
     "legal": "Legal",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Example shop, not live yet.",
+    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Test shop, payments not live yet.",
     "explore": "Explore",
     "tagline": "Every city has a secret. We turn it into a game."
   },
@@ -66,8 +66,8 @@
       },
       "three": {
         "kicker": "Files",
-        "title": "The real PDF is not in the shop yet",
-        "text": "Each adventure is listed from the Etsy catalog. The download here is a one-page sample until the real PDF is uploaded."
+        "title": "The full game, right away",
+        "text": "Player booklet or case file, hints, solutions and a phone edition. In A4 and US Letter, in colour or printer-friendly."
       }
     },
     "cities": "Cities",
@@ -122,11 +122,11 @@
       },
       "3": {
         "q": "Is the download the full game?",
-        "a": "No. This shop delivers a one-page sample. The real PDF for each adventure is not uploaded yet."
+        "a": "Yes. You get the full game: the player booklet or case file in A4 and US Letter, in colour and printer-friendly, plus the phone edition, hints and solutions."
       },
       "4": {
-        "q": "What do I download in this example?",
-        "a": "A one-page sheet, clearly marked as a sample. Not the playable game."
+        "q": "How do I get the files?",
+        "a": "Right after payment the downloads are on your order page. The link is valid for seven days. Unzip the ZIP files and start with the file whose name begins with 00."
       }
     },
     "ctaExplore": "Choose your city",
@@ -316,9 +316,9 @@
       "adult-a4": "Adult game · A4",
       "adult-letter": "Adult game · US Letter",
       "companions": "Phone edition",
-      "companionsBundle": "Phone editions and grown-up guide"
+      "companionsZip": "Phone edition and extras"
     },
-    "validNote": "Valid for seven days, up to 30 downloads. Unzip ZIP files first: each holds a colour version and a printer-friendly version."
+    "validNote": "Valid for seven days, up to 30 downloads. Unzip ZIP files first and start with the file whose name begins with 00."
   },
   "destination": {
     "planned": "Planned",
@@ -357,7 +357,7 @@
     "title": "Made on the Belgian coast",
     "p1": "City Adventures is the series of self-guided city games from SmartFormKit, the sole proprietorship of Matthias Tondeur in Knokke-Heist. The same games are being prepared as digital downloads, including for SmartFormKit’s Etsy shop. This site is the own shop.",
     "p2": "A game is a walk with a story: a hunt for children or a case file for adults. The clues are in the city itself. You do not buy a ticket and you do not follow a guide.",
-    "p3": "The New York and Paris games in this catalog follow the dossiers that already exist as drafts: titles, distances, stops and what the download contains. The files in this installation are samples. No real customers and no revenue have been loaded.",
+    "p3": "Every game in this shop is the full pack. Titles, distances and stops come from the same dossiers as the Etsy catalog. No real customers and no revenue have been loaded yet.",
     "p4": "Before going live, the company details, a checked VAT table, Stripe in live mode, an email sender and the real PDFs need to be in place. The legal texts are a working base.",
     "missingEnterprise": "Enterprise number not set yet.",
     "missingVat": "VAT number not set yet.",

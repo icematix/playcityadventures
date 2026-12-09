@@ -1,7 +1,7 @@
 {
   "common": {
     "skip": "Zum Inhalt",
-    "example": "Beispielkatalog. Die Abenteuer und Dateien sind eine Demonstration, keine fertigen Spiele. Im Simulationsmodus wird kein echtes Geld eingezogen, und es wurde kein Umsatz erfunden.",
+    "example": "Testshop. Zahlungen laufen noch im Simulationsmodus: Es wird kein echtes Geld eingezogen, und Bestellungen zählen nicht als Umsatz.",
     "notFound": "Diese Seite liegt nicht auf der Route",
     "notFoundLead": "Der Rundgang endet hier. Zurück zum Katalog.",
     "backHome": "Zum Start",
@@ -37,7 +37,7 @@
     "note": "Selbstgeführte Stadtspiele zum Drucken oder Öffnen auf dem Handy. Von SmartFormKit in Knokke-Heist.",
     "shop": "Shop",
     "legal": "Rechtliches",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Beispielshop, noch nicht live.",
+    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Testshop, Zahlungen noch nicht live.",
     "explore": "Entdecken",
     "tagline": "Jede Stadt hat ein Geheimnis. Wir machen ein Spiel daraus."
   },
@@ -66,8 +66,8 @@
       },
       "three": {
         "kicker": "Dateien",
-        "title": "Das echte PDF ist noch nicht im Shop",
-        "text": "Jedes Abenteuer kommt aus dem Etsy-Katalog. Der Download hier ist ein einseitiges Muster, bis das echte PDF hochgeladen ist."
+        "title": "Das komplette Spiel, sofort",
+        "text": "Spielerheft oder Fallakte, Hinweise, Lösungen und eine Handy-Version. In A4 und US Letter, in Farbe oder druckerfreundlich."
       }
     },
     "cities": "Städte",
@@ -122,11 +122,11 @@
       },
       "3": {
         "q": "Ist der Download das ganze Spiel?",
-        "a": "Nein. Dieser Shop liefert ein einseitiges Muster. Das echte PDF jedes Abenteuers ist noch nicht hochgeladen."
+        "a": "Ja. Du bekommst das komplette Spiel: Spielerheft oder Fallakte in A4 und US Letter, in Farbe und druckerfreundlich, dazu die Handy-Version, Hinweise und Lösungen."
       },
       "4": {
-        "q": "Was lade ich in diesem Beispiel herunter?",
-        "a": "Ein einseitiges Blatt, klar als Beispiel markiert. Nicht das spielbare Spiel."
+        "q": "Wie bekomme ich die Dateien?",
+        "a": "Direkt nach der Zahlung stehen die Downloads auf deiner Bestellseite. Der Link ist sieben Tage gültig. Entpacke die ZIP-Dateien und beginne mit der Datei, deren Name mit 00 anfängt."
       }
     },
     "ctaExplore": "Stadt wählen",
@@ -316,9 +316,9 @@
       "adult-a4": "Spiel für Erwachsene · A4",
       "adult-letter": "Spiel für Erwachsene · US Letter",
       "companions": "Handy-Version",
-      "companionsBundle": "Handy-Versionen und Begleitheft für Erwachsene"
+      "companionsZip": "Handy-Version und Extras"
     },
-    "validNote": "Sieben Tage gültig, bis zu 30 Downloads. ZIP-Dateien zuerst entpacken: Darin findest du eine Farbversion und eine druckerfreundliche Version."
+    "validNote": "Sieben Tage gültig, bis zu 30 Downloads. ZIP-Dateien zuerst entpacken und mit der Datei beginnen, deren Name mit 00 anfängt."
   },
   "destination": {
     "planned": "Geplant",
@@ -357,7 +357,7 @@
     "title": "An der belgischen Küste gemacht",
     "p1": "City Adventures ist die Reihe selbstgeführter Stadtspiele von SmartFormKit, dem Einzelunternehmen von Matthias Tondeur in Knokke-Heist. Dieselben Spiele werden als digitale Downloads vorbereitet, auch für den Etsy-Shop von SmartFormKit. Diese Website ist der eigene Shop.",
     "p2": "Ein Spiel ist ein Spaziergang mit einer Geschichte: eine Schnitzeljagd für Kinder oder eine Ermittlungsakte für Erwachsene. Die Hinweise stecken in der Stadt. Du kaufst kein Ticket und folgst keiner Führung.",
-    "p3": "Die New-York- und Paris-Spiele in diesem Katalog folgen den Dossiers, die schon als Entwurf existieren: Titel, Strecken, Stationen und der Inhalt des Downloads. Die Dateien in dieser Installation sind Muster. Es wurden keine echten Kunden und kein Umsatz geladen.",
+    "p3": "Jedes Spiel in diesem Shop ist das komplette Paket. Titel, Strecken und Stationen stammen aus denselben Dossiers wie der Etsy-Katalog. Es wurden noch keine echten Kunden und kein Umsatz geladen.",
     "p4": "Vor dem Livegang gehören Unternehmensangaben, eine geprüfte MwSt.-Tabelle, Stripe im Live-Modus, ein E-Mail-Absender und die echten PDFs dazu. Die Rechtstexte sind eine Arbeitsgrundlage.",
     "missingEnterprise": "Unternehmensnummer noch nicht gesetzt.",
     "missingVat": "USt-Nummer noch nicht gesetzt.",

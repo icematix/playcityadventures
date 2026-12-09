@@ -1,7 +1,7 @@
 {
   "common": {
     "skip": "Aller au contenu",
-    "example": "Catalogue d’exemple. Les aventures et les fichiers sont une démonstration, pas des jeux finis. Le mode simulation n’encaisse pas d’argent réel, et aucun chiffre d’affaires n’a été inventé.",
+    "example": "Boutique de test. Les paiements sont encore en mode simulation : aucun argent réel n’est encaissé et les commandes ne comptent pas comme chiffre d’affaires.",
     "notFound": "Cette page n’est pas sur le parcours",
     "notFoundLead": "La promenade s’arrête ici. Retournez au catalogue.",
     "backHome": "Retour au départ",
@@ -37,7 +37,7 @@
     "note": "Jeux de ville autonomes à imprimer ou à ouvrir sur votre téléphone. Préparés par SmartFormKit à Knokke-Heist.",
     "shop": "Boutique",
     "legal": "Mentions",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Boutique d’exemple, pas encore en ligne.",
+    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Boutique de test, paiements pas encore actifs.",
     "explore": "Découvrir",
     "tagline": "Chaque ville a un secret. Nous en faisons un jeu."
   },
@@ -66,8 +66,8 @@
       },
       "three": {
         "kicker": "Fichiers",
-        "title": "Le vrai PDF n’est pas encore dans la boutique",
-        "text": "Chaque aventure vient du catalogue Etsy. Le téléchargement ici est une page d’exemple jusqu’à ce que le vrai PDF soit téléversé."
+        "title": "Le jeu complet, tout de suite",
+        "text": "Livret ou dossier, indices, solutions et version mobile. En A4 et US Letter, en couleur ou économe en encre."
       }
     },
     "cities": "Villes",
@@ -122,11 +122,11 @@
       },
       "3": {
         "q": "Le téléchargement est-il le jeu complet ?",
-        "a": "Non. Cette boutique livre un exemple d’une page. Le vrai PDF de chaque aventure n’est pas encore téléversé."
+        "a": "Oui. Vous recevez le jeu complet : le livret ou le dossier en A4 et US Letter, en couleur et en version économe en encre, avec la version mobile, les indices et les solutions."
       },
       "4": {
-        "q": "Que télécharge-t-on dans cet exemple ?",
-        "a": "Une feuille d’une page, clairement marquée comme exemple. Pas le jeu jouable."
+        "q": "Comment recevoir les fichiers ?",
+        "a": "Juste après le paiement, les téléchargements apparaissent sur la page de votre commande. Le lien est valable sept jours. Décompressez les fichiers ZIP et commencez par le fichier dont le nom commence par 00."
       }
     },
     "ctaExplore": "Choisir ma ville",
@@ -316,9 +316,9 @@
       "adult-a4": "Jeu adultes · A4",
       "adult-letter": "Jeu adultes · US Letter",
       "companions": "Version mobile",
-      "companionsBundle": "Versions mobiles et guide pour adultes"
+      "companionsZip": "Version mobile et compléments"
     },
-    "validNote": "Valable sept jours, jusqu’à 30 téléchargements. Décompressez d’abord les fichiers ZIP : chacun contient une version couleur et une version économe en encre."
+    "validNote": "Valable sept jours, jusqu’à 30 téléchargements. Décompressez d’abord les fichiers ZIP et commencez par le fichier dont le nom commence par 00."
   },
   "destination": {
     "planned": "Prévu",
@@ -357,7 +357,7 @@
     "title": "Préparé sur la côte belge",
     "p1": "City Adventures est la série de jeux de ville autonomes de SmartFormKit, l’entreprise individuelle de Matthias Tondeur à Knokke-Heist. Les mêmes jeux sont préparés comme téléchargements numériques, y compris pour la boutique Etsy de SmartFormKit. Ce site est la boutique propre.",
     "p2": "Un jeu est une promenade avec une histoire : une chasse pour les enfants ou un dossier d’enquête pour les adultes. Les indices sont dans la ville. Vous n’achetez pas de billet et vous ne suivez pas de guide.",
-    "p3": "Les jeux de New York et de Paris de ce catalogue suivent les dossiers qui existent déjà à l’état de brouillon : titres, distances, étapes et contenu du téléchargement. Les fichiers de cette installation sont des exemples. Aucun vrai client et aucun chiffre d’affaires n’ont été chargés.",
+    "p3": "Chaque jeu de cette boutique est le pack complet. Les titres, distances et étapes viennent des mêmes dossiers que le catalogue Etsy. Aucun vrai client et aucun chiffre d’affaires n’ont encore été chargés.",
     "p4": "Avant la mise en ligne, les données d’entreprise, une table de TVA vérifiée, Stripe en mode live, un expéditeur d’e-mail et les vrais PDF doivent être en place. Les textes juridiques sont une base de travail.",
     "missingEnterprise": "Numéro d’entreprise pas encore renseigné.",
     "missingVat": "Numéro de TVA pas encore renseigné.",

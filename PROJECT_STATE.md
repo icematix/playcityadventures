@@ -2,9 +2,9 @@
 
 Updated 9 December 2026.
 
-The catalog has six cities (Bruges, Amsterdam, Paris, New York, London, Rome) and 17 adventures, with shop copy in Dutch, English, French and German. Downloads are still one-page samples: the real PDFs are not ingested yet. Payments stay in simulate mode unless `PAYMENTS_MODE=stripe` and a key are set. Live payments are not approved.
+The catalog has six cities (Bruges, Amsterdam, Paris, New York, London, Rome) and 17 adventures, with shop copy in Dutch, English, French and German. Downloads are the real game packs from R2 (`catalog/`), linked on 9 Dec 2026 for all 17 products; see `prisma/catalog-files.json` and `scripts/link-r2-catalog.ts`. Bruges files in nl, fr, de and a Bruges bundle are in R2 but not sold. Payments stay in simulate mode unless `PAYMENTS_MODE=stripe` and a key are set. Live payments are not approved.
 
-Cloudflare: the D1 database `city-adventures` is created and seeded, the R2 buckets exist and hold the sample PDFs under `samples/`. Files under `catalog/` in `city-adventures-files` were there before and are not linked to products. The Worker `city-adventures` is connected to Workers Builds on branch `claude/magical-ptolemy-gdxer1` and serves `playcityadventures.com` and `www.playcityadventures.com` (custom domains). The workers.dev address is off. The info site is on `info.playcityadventures.com`. Worker secrets set: AUTH_SECRET, ADMIN_PASSWORD, PAYMENTS_MODE (simulate), COMPANY_EMAIL, EMAIL_FROM. Search engines stay blocked until `SITE_INDEXABLE=true`.
+Cloudflare: the D1 database `city-adventures` is created and seeded, the R2 buckets exist and hold the sample PDFs under `samples/`. The Worker `city-adventures` is connected to Workers Builds on branch `claude/magical-ptolemy-gdxer1` and serves `playcityadventures.com` and `www.playcityadventures.com` (custom domains). The workers.dev address is off. The info site is on `info.playcityadventures.com`. Worker secrets set: AUTH_SECRET, ADMIN_PASSWORD, PAYMENTS_MODE (simulate), COMPANY_EMAIL, EMAIL_FROM. Search engines stay blocked until `SITE_INDEXABLE=true`.
 
 Refunds and partner settlements were tested on a local D1 copy through the Worker build (partial refunds, commission reversal, simultaneous refunds and confirmations). A purchase with download works in nl, en, fr and de. Order e-mail is not sent yet: Resend is not configured.
 

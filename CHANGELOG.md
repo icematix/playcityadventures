@@ -5,6 +5,7 @@
 - Order page, order lookup and test payment page restyled in the new design: status badges, download cards, order summary with route art, lookup form in a side panel. Copy added in nl, en, fr and de.
 - `robots.txt` and a new `sitemap.xml` (all public pages, four languages, hreflang) follow `SITE_INDEXABLE`. The static `public/robots.txt` is gone.
 - Refunds on D1: a conditional update books the amount first, so simultaneous refunds cannot exceed what was paid. A settlement confirmation that loses a race returns `already_confirmed` instead of an error.
+- Real game packs: all 17 products now deliver the files already in R2 under `catalog/` (127 files, checked by size and SHA-256). Downloads stream from R2 with the right type (`.zip` or `.pdf`). The order page labels each file (game, paper size, phone edition) with its size.
 
 ## 2026-12-08
 

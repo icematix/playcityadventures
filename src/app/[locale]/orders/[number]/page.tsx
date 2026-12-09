@@ -38,8 +38,8 @@ export default async function OrderPage({
   const paid = order?.status === "paid";
   const anySample = order?.items.some((item) => item.product.filesAreSample) ?? false;
   const sizeFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  const fileLabel = (role: string, kind: string) =>
-    t(`roles.${role === "companions" && kind === "bundle" ? "companionsBundle" : role}` as "roles.companions");
+  const fileLabel = (role: string, filename: string) =>
+    t(`roles.${role === "companions" && filename.toLowerCase().endsWith(".zip") ? "companionsZip" : role}` as "roles.companions");
 
   return (
     <>
@@ -104,7 +104,7 @@ export default async function OrderPage({
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="block truncate font-semibold text-sea-night">
-                                  {fileLabel(file.role, item.product.kind)}
+                                  {fileLabel(file.role, file.filename)}
                                 </span>
                                 <span className="block truncate text-xs text-ink/55">
                                   {item.name} · {item.locale.toUpperCase()} ·{" "}
