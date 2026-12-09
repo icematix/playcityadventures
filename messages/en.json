@@ -297,7 +297,7 @@
     "needEmail": "Enter the email used on the order below to get a fresh download link.",
     "notReady": "The files are released after payment.",
     "lookupTitle": "Find an order",
-    "lookupLead": "Use the email address and the order number. We also email the link when email is configured.",
+    "lookupLead": "Use the email address and order number of your order. You get a new download link right away.",
     "lookupFailed": "No paid order with that combination.",
     "email": "Email",
     "number": "Order number",
@@ -493,5 +493,19 @@
     "confirmPay": "Mark as paid",
     "belowMin": "Confirm anyway, even under €25",
     "nothingToSettle": "Nothing to pay out"
+  },
+  "mail": {
+    "subject": "Your City Adventures order {number}",
+    "preheader": "Your games are ready to download.",
+    "heading": "Ready to play",
+    "intro": "Thank you for your order. Your games are ready to download.",
+    "button": "Go to your downloads",
+    "items": "Your order",
+    "total": "Total",
+    "validity": "The link is valid for seven days, up to 30 downloads. Unzip ZIP files first and start with the file whose name begins with 00.",
+    "lookup": "Link expired? Request a new one under “Find an order” on the website, with your email address and order number {number}.",
+    "test": "This was a test order: nothing was charged.",
+    "language": "language",
+    "order": "Order"
   }
 }

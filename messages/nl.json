@@ -297,7 +297,7 @@
     "needEmail": "Vul hieronder het e-mailadres van de bestelling in om een nieuwe downloadlink te krijgen.",
     "notReady": "De bestanden komen vrij na betaling.",
     "lookupTitle": "Bestelling opzoeken",
-    "lookupLead": "Gebruik het e-mailadres en het ordernummer. We mailen de link ook als e-mail ingesteld is.",
+    "lookupLead": "Gebruik het e-mailadres en het ordernummer van je bestelling. Je krijgt meteen een nieuwe downloadlink.",
     "lookupFailed": "Geen betaalde bestelling met die combinatie.",
     "email": "E-mail",
     "number": "Ordernummer",
@@ -493,5 +493,19 @@
     "confirmPay": "Markeer als betaald",
     "belowMin": "Toch bevestigen, ook onder € 25",
     "nothingToSettle": "Niets uit te betalen"
+  },
+  "mail": {
+    "subject": "Je City Adventures-bestelling {number}",
+    "preheader": "Je spellen staan klaar om te downloaden.",
+    "heading": "Klaar om te spelen",
+    "intro": "Bedankt voor je bestelling. Je spellen staan klaar om te downloaden.",
+    "button": "Naar je downloads",
+    "items": "Je bestelling",
+    "total": "Totaal",
+    "validity": "De link is zeven dagen geldig, tot 30 downloads. Pak ZIP-bestanden eerst uit en begin met het bestand dat met 00 begint.",
+    "lookup": "Link verlopen? Vraag een nieuwe aan via “Bestelling opzoeken” op de website, met je e-mailadres en ordernummer {number}.",
+    "test": "Dit was een testbestelling: er werd niets aangerekend.",
+    "language": "taal",
+    "order": "Bestelling"
   }
 }

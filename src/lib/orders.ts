@@ -249,12 +249,15 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
     }
   }
 
+  const mailItems = await prisma.orderItem.findMany({ where: { orderId: order.id } });
   await sendOrderMail({
     to: order.email,
     orderNumber: order.number,
     locale: order.locale,
     token,
     grossCents: order.grossCents,
+    isTest: order.isTest,
+    items: mailItems.map((item) => ({ name: item.name, locale: item.locale, quantity: item.quantity })),
   }).catch(() => undefined);
 
   return { token, already: false };

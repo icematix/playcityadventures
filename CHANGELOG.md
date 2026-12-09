@@ -8,6 +8,7 @@
 - Real game packs: all 17 products now deliver the files already in R2 under `catalog/` (127 files, checked by size and SHA-256). Downloads stream from R2 with the right type (`.zip` or `.pdf`). The order page labels each file (game, paper size, phone edition) with its size.
 - Sample wording removed: banner, footer, FAQ, home facts, about page and each product’s “what’s included” now describe the real packs. Worker builds seed with `SEED_CATALOG_FILES=r2`, so prebuilt pages match production right after a deploy.
 - Bruges in every language: the kids and adult games now sell in nl, en, fr and de, and a new Bruges bundle (€19.95) sells in nl, fr and de. All 160 files in R2 are in use.
+- Order e-mail: HTML and plain text in the order’s shop language (nl, en, fr, de), with the download button, items, total, validity, how to unzip, a test-order notice and the lookup link. Sent as “City Adventures <orders@…>” with reply-to the company address. It goes out once `RESEND_API_KEY` is set on the Worker and the domain is verified in Resend.
 
 ## 2026-12-08
 

@@ -195,7 +195,8 @@ _dmarc.playcityadventures.com   TXT   v=DMARC1; p=none; rua=mailto:info@playcity
 ```
 
 3. Wait until Resend marks the domain verified.
-4. `EMAIL_FROM` is `orders@playcityadventures.com`. That is the order and partner mail. `info@playcityadventures.com` stays the public contact and the inbox Email Routing delivers. The free plan has a daily cap; confirm the current number on Resend’s pricing page. It is enough while the shop has little traffic.
+4. Create an API key in Resend with “Sending access” for `playcityadventures.com` only, and set it on the Worker as the secret `RESEND_API_KEY` (dashboard: Workers → city-adventures → Settings → Variables and Secrets, type Secret). No redeploy is needed.
+5. `EMAIL_FROM` is `orders@playcityadventures.com`. That is the order and partner mail. `info@playcityadventures.com` stays the public contact and the inbox Email Routing delivers. The free plan has a daily cap; confirm the current number on Resend’s pricing page. It is enough while the shop has little traffic.
 
 ## 8. Deploy
 

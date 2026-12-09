@@ -1,4 +1,6 @@
 import { company, siteUrl } from "./company";
+import { isLocale } from "./locales";
+import { renderOrderMail, type OrderMailLine } from "./order-mail";
 
 export type OrderMail = {
   to: string;
@@ -6,6 +8,8 @@ export type OrderMail = {
   locale: string;
   token: string;
   grossCents: number;
+  isTest: boolean;
+  items: OrderMailLine[];
 };
 
 export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; reason?: string }> {
@@ -13,8 +17,18 @@ export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; r
   const from = process.env.EMAIL_FROM;
   if (!key || !from) return { sent: false, reason: "email_not_configured" };
 
-  const link = `${siteUrl()}/${mail.locale}/orders/${mail.orderNumber}?t=${encodeURIComponent(mail.token)}`;
+  const locale = isLocale(mail.locale) ? mail.locale : "en";
   const seller = company();
+  const message = renderOrderMail({
+    orderNumber: mail.orderNumber,
+    locale,
+    link: `${siteUrl()}/${locale}/orders/${mail.orderNumber}?t=${encodeURIComponent(mail.token)}`,
+    lookupLink: `${siteUrl()}/${locale}/orders/lookup`,
+    grossCents: mail.grossCents,
+    isTest: mail.isTest,
+    items: mail.items,
+    seller,
+  });
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -22,23 +36,12 @@ export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; r
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from,
+      from: from.includes("<") ? from : `City Adventures <${from}>`,
       to: [mail.to],
-      subject: `City Adventures ${mail.orderNumber}`,
-      text: [
-        `City Adventures — ${mail.orderNumber}`,
-        ``,
-        `Your download is ready:`,
-        link,
-        ``,
-        `The link works for 7 days. You can also look the order up with your email address and order number.`,
-        ``,
-        seller.legalName,
-        seller.address,
-        seller.email,
-      ]
-        .filter((line) => line !== undefined)
-        .join("\n"),
+      reply_to: seller.email || undefined,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
     }),
   });
 

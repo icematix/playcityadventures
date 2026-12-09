@@ -297,7 +297,7 @@
     "needEmail": "Indiquez ci-dessous l’e-mail de la commande pour obtenir un nouveau lien.",
     "notReady": "Les fichiers sont libérés après le paiement.",
     "lookupTitle": "Retrouver une commande",
-    "lookupLead": "Utilisez l’e-mail et le numéro de commande. Nous envoyons aussi le lien quand l’e-mail est configuré.",
+    "lookupLead": "Utilisez l’adresse e-mail et le numéro de votre commande. Vous recevez aussitôt un nouveau lien de téléchargement.",
     "lookupFailed": "Aucune commande payée avec cette combinaison.",
     "email": "E-mail",
     "number": "Numéro de commande",
@@ -493,5 +493,19 @@
     "confirmPay": "Marquer comme payé",
     "belowMin": "Confirmer quand même, même sous 25 €",
     "nothingToSettle": "Rien à verser"
+  },
+  "mail": {
+    "subject": "Votre commande City Adventures {number}",
+    "preheader": "Vos jeux sont prêts à être téléchargés.",
+    "heading": "Prêt à jouer",
+    "intro": "Merci pour votre commande. Vos jeux sont prêts à être téléchargés.",
+    "button": "Accéder à vos téléchargements",
+    "items": "Votre commande",
+    "total": "Total",
+    "validity": "Le lien est valable sept jours, jusqu’à 30 téléchargements. Décompressez d’abord les fichiers ZIP et commencez par le fichier dont le nom commence par 00.",
+    "lookup": "Lien expiré ? Demandez-en un nouveau via « Retrouver une commande » sur le site, avec votre adresse e-mail et le numéro de commande {number}.",
+    "test": "Ceci était une commande de test : rien n’a été facturé.",
+    "language": "langue",
+    "order": "Commande"
   }
 }

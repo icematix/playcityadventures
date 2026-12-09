@@ -297,7 +297,7 @@
     "needEmail": "Trag unten die E-Mail der Bestellung ein, um einen neuen Download-Link zu bekommen.",
     "notReady": "Die Dateien werden nach der Zahlung freigegeben.",
     "lookupTitle": "Bestellung suchen",
-    "lookupLead": "Nutze die E-Mail und die Bestellnummer. Den Link schicken wir auch, wenn E-Mail eingerichtet ist.",
+    "lookupLead": "Gib die E-Mail-Adresse und die Bestellnummer deiner Bestellung ein. Du bekommst sofort einen neuen Download-Link.",
     "lookupFailed": "Keine bezahlte Bestellung mit dieser Kombination.",
     "email": "E-Mail",
     "number": "Bestellnummer",
@@ -493,5 +493,19 @@
     "confirmPay": "Als bezahlt markieren",
     "belowMin": "Trotzdem bestätigen, auch unter 25 €",
     "nothingToSettle": "Nichts auszuzahlen"
+  },
+  "mail": {
+    "subject": "Deine City-Adventures-Bestellung {number}",
+    "preheader": "Deine Spiele stehen zum Download bereit.",
+    "heading": "Bereit zum Spielen",
+    "intro": "Danke für deine Bestellung. Deine Spiele stehen zum Download bereit.",
+    "button": "Zu deinen Downloads",
+    "items": "Deine Bestellung",
+    "total": "Gesamt",
+    "validity": "Der Link ist sieben Tage gültig, bis zu 30 Downloads. ZIP-Dateien zuerst entpacken und mit der Datei beginnen, deren Name mit 00 anfängt.",
+    "lookup": "Link abgelaufen? Fordere unter „Bestellung suchen“ auf der Website einen neuen an, mit deiner E-Mail-Adresse und der Bestellnummer {number}.",
+    "test": "Das war eine Testbestellung: Es wurde nichts berechnet.",
+    "language": "Sprache",
+    "order": "Bestellung"
   }
 }
