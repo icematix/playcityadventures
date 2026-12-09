@@ -10,6 +10,19 @@ The production origin is `https://playcityadventures.com`. `npm run cf:build` re
 
 `bash scripts/deploy-cloudflare.sh --preview` puts the shop on `city-adventures.<subdomain>.workers.dev` (config `wrangler.preview.jsonc`, no custom domains) and leaves the info site alone. Without `--preview`, `bash scripts/deploy-cloudflare.sh` runs sections 1, 3, 5 (the first secrets) and 8 on your own computer, with payments in simulate mode. Do section 6 (move the info site) first, and enable R2 in the dashboard. Section 2 (Workers Paid) is optional for a first try: the Worker fits the free plan's 3 MB limit, but pages may fail on its 10 ms CPU limit.
 
+### Workers Builds (Cloudflare builds from GitHub)
+
+Workers & Pages → Create → Import a repository → `icematix/playcityadventures`.
+
+| Field | Value |
+| --- | --- |
+| Worker name | `city-adventures` |
+| Build command | `npm run cf:ci` (seeds a throwaway SQLite catalog, then `cf:build`) |
+| Deploy command | `npx opennextjs-cloudflare deploy -c wrangler.preview.jsonc` for workers.dev, or `npx opennextjs-cloudflare deploy` once the apex has left Pages |
+| Build variable | `NEXT_PUBLIC_SITE_URL` = the public origin (workers.dev address for the preview) |
+
+Secrets (`AUTH_SECRET`, `ADMIN_PASSWORD`, `PAYMENTS_MODE`) are set on the Worker, not in the build.
+
 ## What the Worker expects
 
 | Binding | Name | Purpose |
