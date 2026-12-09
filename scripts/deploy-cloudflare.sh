@@ -4,9 +4,10 @@
 # if they are missing, loads the catalog, builds and deploys, then sets the secrets.
 # Payments stay in simulate mode. Safe to run again: existing resources are reused.
 #
-#   bash scripts/deploy-cloudflare.sh
+#   bash scripts/deploy-cloudflare.sh            # on playcityadventures.com (do the steps below first)
+#   bash scripts/deploy-cloudflare.sh --preview  # on city-adventures.<your-subdomain>.workers.dev; the info site is not touched
 #
-# Before you run it (see DEPLOY.md section 6):
+# Before a deploy on the domain (not needed for --preview), see DEPLOY.md section 6:
 #   1. Pages project "smartformkit" -> Custom domains -> add info.playcityadventures.com, wait for Active.
 #   2. Remove playcityadventures.com and www.playcityadventures.com from that Pages project.
 #   3. R2 is enabled on the account (Dashboard -> R2 -> Get started).
@@ -15,6 +16,9 @@ cd "$(dirname "$0")/.."
 
 DB_NAME="city-adventures"
 WRANGLER="npx wrangler"
+CONFIG="wrangler.jsonc"
+PREVIEW=0
+[ "${1:-}" = "--preview" ] && PREVIEW=1 && CONFIG="wrangler.preview.jsonc"
 
 step() { printf '\n\033[1;32m==> %s\033[0m\n' "$1"; }
 
@@ -43,8 +47,8 @@ if [ -z "$db_id" ]; then
 fi
 echo "database_id: $db_id"
 node -e "
-const fs=require('fs');const f='wrangler.jsonc';
-fs.writeFileSync(f, fs.readFileSync(f,'utf8').replace(/\"database_id\": \"[^\"]*\"/, '\"database_id\": \"$db_id\"'));"
+const fs=require('fs');for (const f of ['wrangler.jsonc','wrangler.preview.jsonc']) {
+fs.writeFileSync(f, fs.readFileSync(f,'utf8').replace(/\"database_id\": \"[^\"]*\"/, '\"database_id\": \"$db_id\"'));}"
 
 step "R2 buckets"
 buckets=$($WRANGLER r2 bucket list)
@@ -68,10 +72,17 @@ else
 fi
 
 step "Build and deploy"
+if [ "$PREVIEW" = 1 ]; then
+  sub=$(curl -s -H "Authorization: Bearer $($WRANGLER auth token 2>/dev/null | tail -1)" \
+    "https://api.cloudflare.com/client/v4/accounts/$($WRANGLER whoami 2>/dev/null | grep -oE '[0-9a-f]{32}' | head -1)/workers/subdomain" \
+    | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{process.stdout.write(JSON.parse(s).result.subdomain)}catch{}})")
+  if [ -n "$sub" ]; then export NEXT_PUBLIC_SITE_URL="https://city-adventures.$sub.workers.dev"; fi
+fi
 npm run cf:build
-npx opennextjs-cloudflare deploy
+npx opennextjs-cloudflare deploy -c "$CONFIG"
 
 step "Secrets"
+export WRANGLER="$WRANGLER --config $CONFIG"
 if ! $WRANGLER secret list 2>/dev/null | grep -q AUTH_SECRET; then
   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))" | $WRANGLER secret put AUTH_SECRET
 fi
@@ -84,5 +95,9 @@ echo info@playcityadventures.com | $WRANGLER secret put COMPANY_EMAIL
 echo orders@playcityadventures.com | $WRANGLER secret put EMAIL_FROM
 
 step "Done"
-echo "Open https://playcityadventures.com/nl (the domain can take a few minutes)."
+if [ "$PREVIEW" = 1 ]; then
+  echo "Open ${NEXT_PUBLIC_SITE_URL:-https://city-adventures.<your-subdomain>.workers.dev}/nl"
+else
+  echo "Open https://playcityadventures.com/nl (the domain can take a few minutes)."
+fi
 echo "Keep the change to wrangler.jsonc: it holds your database id."

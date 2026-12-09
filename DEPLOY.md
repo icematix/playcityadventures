@@ -8,7 +8,7 @@ The production origin is `https://playcityadventures.com`. `npm run cf:build` re
 
 ## Quick start
 
-`bash scripts/deploy-cloudflare.sh` runs sections 1, 3, 5 (the first secrets) and 8 on your own computer, with payments in simulate mode. Do section 6 (move the info site) first, and enable R2 in the dashboard. Section 2 (Workers Paid) is optional for a first try: the Worker fits the free plan's 3 MB limit, but pages may fail on its 10 ms CPU limit.
+`bash scripts/deploy-cloudflare.sh --preview` puts the shop on `city-adventures.<subdomain>.workers.dev` (config `wrangler.preview.jsonc`, no custom domains) and leaves the info site alone. Without `--preview`, `bash scripts/deploy-cloudflare.sh` runs sections 1, 3, 5 (the first secrets) and 8 on your own computer, with payments in simulate mode. Do section 6 (move the info site) first, and enable R2 in the dashboard. Section 2 (Workers Paid) is optional for a first try: the Worker fits the free plan's 3 MB limit, but pages may fail on its 10 ms CPU limit.
 
 ## What the Worker expects
 
