@@ -1,3 +1,4 @@
+import { paymentsMode } from "@/lib/company";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckoutForm } from "@/components/checkout-form";
 
@@ -19,7 +20,7 @@ export default async function CheckoutPage({
       <h1 className="font-serif text-5xl font-semibold tracking-[-0.025em] text-sea-night">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-ink/70">{t("lead")}</p>
       <div className="mt-8">
-        <CheckoutForm cancelled={query.cancelled === "1"} />
+        <CheckoutForm cancelled={query.cancelled === "1"} simulate={paymentsMode() === "simulate"} />
       </div>
     </div>
   );

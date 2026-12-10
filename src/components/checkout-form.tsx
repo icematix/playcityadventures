@@ -21,7 +21,7 @@ type Quote = {
   vatNumber: string;
 };
 
-export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
+export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; simulate?: boolean }) {
   const t = useTranslations("checkout");
   const locale = useLocale();
   const router = useRouter();
@@ -200,7 +200,7 @@ export function CheckoutForm({ cancelled }: { cancelled?: boolean }) {
               ? t("nonEu")
               : t("standardNote")}
         </p>
-        <p className="mt-3 text-xs leading-5 text-ink/60">{t("modeNote")}</p>
+        {simulate ? <p className="mt-3 text-xs leading-5 text-ink/60">{t("modeNote")}</p> : null}
       </aside>
     </form>
   );
