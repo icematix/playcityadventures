@@ -204,22 +204,6 @@ export default async function AdventurePage({
             {product.filesAreSample ? <p className="mt-2 text-sm leading-6 text-stamp">{t("sample")}</p> : null}
           </section>
 
-          {product.filesAreSample || product.etsyListings.length > 0 ? (
-            <details className="group mt-10 rounded-2xl border border-line px-5 py-4 text-sm">
-            <summary className="flex cursor-pointer items-center justify-between font-medium text-ink/70">
-              {t("sourceTitle")} · {product.sku}
-              <ChevronRight className="h-4 w-4 transition group-open:rotate-90" aria-hidden />
-            </summary>
-            <ul className="mt-3 space-y-1.5 text-ink/65">
-              {product.filesAreSample ? <li>{t("sampleFlag")}</li> : null}
-              {product.etsyListings.map((item) => (
-                <li key={`${item.locale}-${item.etsyListingId}`}>
-                  Etsy {item.locale.toUpperCase()}: {item.etsyListingId || t("etsyMissing")} ({item.idStatus})
-                </li>
-              ))}
-            </ul>
-            </details>
-          ) : null}
         </div>
 
         {/* Buy box */}

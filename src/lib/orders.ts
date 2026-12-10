@@ -1,3 +1,4 @@
+import { productName } from "@/content/product-names";
 import { prisma } from "./db";
 import { isLocale, type Locale } from "./locales";
 import { partnerSalesThisMonth } from "./commission";
@@ -62,6 +63,7 @@ export async function priceLines(input: {
       include: {
         translations: true,
         files: { where: { locale: line.fileLocale } },
+        destination: { include: { translations: true } },
       },
     });
     if (!product || product.files.length === 0) throw new OrderError("unknown_product", 400);
@@ -88,7 +90,14 @@ export async function priceLines(input: {
       sku: product.sku,
       kind: product.kind,
       fileLocale: line.fileLocale,
-      name: translation.name,
+      // A game is named as on the cover of the files bought; a bundle in the shop language.
+      name: productName(
+        product.slug,
+        product.kind,
+        product.kind === "bundle" ? input.shopLocale : line.fileLocale,
+        translation.name,
+        (product.destination.translations.find((item) => item.locale === input.shopLocale) ?? product.destination.translations[0])?.name ?? "",
+      ),
       quantity: line.qty,
       unit,
       line: lineAmount,

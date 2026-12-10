@@ -1,3 +1,4 @@
+import { productName } from "@/content/product-names";
 import { prisma } from "./db";
 import { formatKm } from "./money";
 import { localeTag } from "./locales";
@@ -138,14 +139,7 @@ function presentProduct(
     isExample: row.isExample,
     filesAreSample: row.filesAreSample ?? true,
     priceUsdCents: row.priceUsdCents ?? 0,
-    priceNote: row.priceNote ?? "",
-    etsyListings: (row.etsyListings ?? []).map((item) => ({
-      locale: item.locale,
-      etsyListingId: item.etsyListingId,
-      idStatus: item.idStatus,
-      note: item.note,
-    })),
-    name: copy.name,
+    name: productName(row.slug, row.kind, locale, copy.name, city.name),
     subtitle: splitSource(copy.subtitle).text,
     summary: splitSource(copy.summary).text,
     detail: splitSource(copy.detail).text,
