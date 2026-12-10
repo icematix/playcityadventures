@@ -570,5 +570,74 @@
     "tiers": "Commissie per kalendermaand: 20% op verkoop 1 tot 9, 25% vanaf de 10e verkoop, 30% vanaf de 25e verkoop, op het bedrag zonder btw. We betalen maandelijks uit, na 14 dagen wachttijd en vanaf € 25.",
     "savePassword": "Bewaar dit wachtwoord goed. Het wordt niet opnieuw getoond.",
     "terms": "Partnervoorwaarden"
+  },
+  "city": {
+    "factGames": "{count} spellen",
+    "factFrom": "Vanaf {price}",
+    "factLanguages": "Spelbestanden in het {langs}",
+    "factInstant": "Meteen downloaden",
+    "ctaChoose": "Kies je spel",
+    "ctaLook": "Kijk in de spellen",
+    "gamesTitle": "Spellen in {city}",
+    "gamesLead": "Een speurtocht voor kinderen, een detectivezaak voor volwassenen, of allebei in de voordelige bundel. Eén aankoop is voor je hele groep.",
+    "insideEyebrow": "Kijk binnen",
+    "insideTitle": "Zo ziet het spel eruit",
+    "insideLead": "Echte pagina’s uit de bestanden die je downloadt. Tik op een pagina om ze groot te bekijken.",
+    "insideLang": "Deze voorbeeldpagina’s zijn in het {lang}.",
+    "kidsTitle": "Speurtocht voor kinderen",
+    "adultTitle": "Detectivezaak voor volwassenen",
+    "kidsLead": "Een verhaal met een held, een routekaart en een opdracht bij elke halte. Kinderen lossen de puzzels op, een volwassene loopt mee met de gids.",
+    "adultLead": "Een mysterieuze brief, verdachten met een alibi en bewijs dat je buiten in de straat terugvindt. Op het einde ontmasker je de dader.",
+    "kidsItems": [
+      "Spelersboek met het verhaal, de routekaart en een puzzel bij elke halte",
+      "Gids voor volwassenen met hints en alle oplossingen",
+      "Puzzelkaarten en een antwoordblad",
+      "Certificaat om in te vullen na het avontuur",
+      "In kleur én printvriendelijk, op A4 en US Letter"
+    ],
+    "adultItems": [
+      "Dossier met de brief, de verdachten, de routekaart en een opdracht per locatie",
+      "Bewijsstukken en aanwijzingen die je onderweg combineert",
+      "Hints en oplossingen, stap voor stap, als je vastzit",
+      "De ontknoping om pas op het einde te openen",
+      "In kleur én inktzuinig, op A4 en US Letter"
+    ],
+    "pageRole": {
+      "cover": "Cover",
+      "story": "Het verhaal",
+      "brief": "De brief",
+      "map": "De routekaart",
+      "stop": "Een halte",
+      "tools": "Puzzelkaarten",
+      "suspects": "De verdachten",
+      "certificate": "Het certificaat"
+    },
+    "viewGame": "Bekijk dit spel",
+    "stepsTitle": "Zo werkt het",
+    "steps": [
+      {
+        "title": "Kies en betaal",
+        "text": "Kies je spel en de taal van de bestanden. Na de betaling download je alles meteen, ook via de link in je mail."
+      },
+      {
+        "title": "Print of open op je telefoon",
+        "text": "Print op A4 of US Letter, of open de bestanden op je telefoon. Neem een pen mee."
+      },
+      {
+        "title": "Ga op pad",
+        "text": "Loop van halte naar halte, zoek de details in de straat en los het mysterie op, in je eigen tempo."
+      }
+    ],
+    "bundleTitle": "Twee spellen, één prijs",
+    "bundleText": "Het kinderspel en de detectivezaak samen voor {price}. Ideaal als jullie met kinderen van verschillende leeftijden op pad gaan.",
+    "bundleCta": "Bekijk de bundel",
+    "gallery": {
+      "close": "Sluiten",
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "enlarge": "Vergroot",
+      "pageOf": "pagina {n} van {total}"
+    },
+    "faqTitle": "Vragen over {city}"
   }
 }

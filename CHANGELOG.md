@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- City pages redesigned to sell: a hero with the real game covers, facts (games, from-price, file languages, instant download), the games, a "look inside" section per game with real pages from the files (cover, story or letter, route map, a stop, puzzle cards or suspects, certificate) that open large with arrows and Escape, what each game holds, three steps, the bundle offer and questions.
+- Product cards and product pages show the real covers, and product pages get the same page gallery. The 30 preview sets (11 MB of webp in `public/previews/`) come from the A4 colour PDFs in R2, in the shop language where the game has it, else English.
 - Live: The Botanist BV is the seller (footer, about, privacy, partner terms). The demo banner and test wording are gone, search engines may index the shop, and Stripe runs with the live key and a live webhook.
 - After a Stripe payment the buyer lands straight on the order page with downloads; the Stripe session id is swapped for the download token.
 - The checkout only mentions simulate mode when payments are simulated.

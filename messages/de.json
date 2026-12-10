@@ -570,5 +570,74 @@
     "tiers": "Provision pro Kalendermonat: 20 % auf Verkauf 1 bis 9, 25 % ab dem 10. Verkauf, 30 % ab dem 25. Verkauf, auf den Betrag ohne MwSt. Wir zahlen monatlich aus, nach 14 Tagen Wartezeit und ab 25 €.",
     "savePassword": "Bewahre dieses Passwort gut auf. Es wird nicht erneut angezeigt.",
     "terms": "Partnerbedingungen"
+  },
+  "city": {
+    "factGames": "{count} Spiele",
+    "factFrom": "Ab {price}",
+    "factLanguages": "Spieldateien auf {langs}",
+    "factInstant": "Sofort herunterladen",
+    "ctaChoose": "Spiel wählen",
+    "ctaLook": "Ins Spiel schauen",
+    "gamesTitle": "Spiele in {city}",
+    "gamesLead": "Eine Schatzsuche für Kinder, ein Detektivfall für Erwachsene oder beides im günstigen Paket. Ein Kauf gilt für eure ganze Gruppe.",
+    "insideEyebrow": "Reinschauen",
+    "insideTitle": "So sieht das Spiel aus",
+    "insideLead": "Echte Seiten aus den Dateien, die du herunterlädst. Tippe auf eine Seite, um sie groß zu sehen.",
+    "insideLang": "Diese Beispielseiten sind auf {lang}.",
+    "kidsTitle": "Schatzsuche für Kinder",
+    "adultTitle": "Detektivfall für Erwachsene",
+    "kidsLead": "Eine Geschichte mit einem Helden, eine Routenkarte und eine Aufgabe an jeder Station. Kinder lösen die Rätsel, ein Erwachsener begleitet mit dem Begleitheft.",
+    "adultLead": "Ein rätselhafter Brief, Verdächtige mit Alibi und Beweise, die ihr draußen auf der Straße findet. Am Ende entlarvt ihr den Täter.",
+    "kidsItems": [
+      "Spielerheft mit Geschichte, Routenkarte und einem Rätsel an jeder Station",
+      "Begleitheft für Erwachsene mit Hinweisen und allen Lösungen",
+      "Rätselkarten und ein Lösungsblatt",
+      "Urkunde zum Ausfüllen nach dem Abenteuer",
+      "In Farbe und druckerfreundlich, auf A4 und US Letter"
+    ],
+    "adultItems": [
+      "Ermittlungsakte mit Brief, Verdächtigen, Routenkarte und einer Aufgabe pro Ort",
+      "Beweisstücke und Hinweise, die ihr unterwegs kombiniert",
+      "Hinweise und Lösungen Schritt für Schritt, falls ihr feststeckt",
+      "Die Auflösung, erst am Ende zu öffnen",
+      "In Farbe und druckerfreundlich, auf A4 und US Letter"
+    ],
+    "pageRole": {
+      "cover": "Titelseite",
+      "story": "Die Geschichte",
+      "brief": "Der Brief",
+      "map": "Die Routenkarte",
+      "stop": "Eine Station",
+      "tools": "Rätselkarten",
+      "suspects": "Die Verdächtigen",
+      "certificate": "Die Urkunde"
+    },
+    "viewGame": "Dieses Spiel ansehen",
+    "stepsTitle": "So funktioniert’s",
+    "steps": [
+      {
+        "title": "Wählen und bezahlen",
+        "text": "Wähle dein Spiel und die Sprache der Dateien. Nach der Zahlung lädst du alles sofort herunter, auch über den Link in deiner E-Mail."
+      },
+      {
+        "title": "Drucken oder am Handy öffnen",
+        "text": "Drucke auf A4 oder US Letter oder öffne die Dateien auf dem Handy. Nimm einen Stift mit."
+      },
+      {
+        "title": "Los geht’s",
+        "text": "Geht von Station zu Station, findet die Details in der Straße und löst das Rätsel in eurem Tempo."
+      }
+    ],
+    "bundleTitle": "Zwei Spiele, ein Preis",
+    "bundleText": "Das Kinderspiel und der Detektivfall zusammen für {price}. Ideal, wenn ihr mit Kindern verschiedenen Alters unterwegs seid.",
+    "bundleCta": "Paket ansehen",
+    "gallery": {
+      "close": "Schließen",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "enlarge": "Vergrößern",
+      "pageOf": "Seite {n} von {total}"
+    },
+    "faqTitle": "Fragen zu {city}"
   }
 }

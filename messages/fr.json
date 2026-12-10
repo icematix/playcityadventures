@@ -570,5 +570,74 @@
     "tiers": "Commission par mois civil : 20 % sur les ventes 1 à 9, 25 % dès la 10e vente, 30 % dès la 25e vente, sur le montant hors TVA. Nous versons chaque mois, après 14 jours d’attente et à partir de 25 €.",
     "savePassword": "Conservez ce mot de passe. Il ne sera plus affiché.",
     "terms": "Conditions partenaires"
+  },
+  "city": {
+    "factGames": "{count} jeux",
+    "factFrom": "Dès {price}",
+    "factLanguages": "Fichiers en {langs}",
+    "factInstant": "Téléchargement immédiat",
+    "ctaChoose": "Choisir mon jeu",
+    "ctaLook": "Voir l’intérieur",
+    "gamesTitle": "Jeux à {city}",
+    "gamesLead": "Une chasse au trésor pour enfants, une enquête pour adultes, ou les deux dans le pack avantageux. Un achat vaut pour tout votre groupe.",
+    "insideEyebrow": "À l’intérieur",
+    "insideTitle": "À quoi ressemble le jeu",
+    "insideLead": "De vraies pages des fichiers que vous téléchargez. Touchez une page pour l’agrandir.",
+    "insideLang": "Ces pages d’exemple sont en {lang}.",
+    "kidsTitle": "Chasse au trésor pour enfants",
+    "adultTitle": "Enquête pour adultes",
+    "kidsLead": "Une histoire avec un héros, un plan du parcours et un défi à chaque étape. Les enfants résolvent les énigmes, un adulte suit avec le guide.",
+    "adultLead": "Une lettre mystérieuse, des suspects avec un alibi et des indices à retrouver dans la rue. À la fin, vous démasquez le coupable.",
+    "kidsItems": [
+      "Livret du joueur avec l’histoire, le plan et une énigme à chaque étape",
+      "Guide pour adultes avec indices et toutes les solutions",
+      "Cartes énigmes et feuille de réponses",
+      "Diplôme à remplir après l’aventure",
+      "En couleur et en version économe en encre, en A4 et US Letter"
+    ],
+    "adultItems": [
+      "Dossier avec la lettre, les suspects, le plan et une mission par lieu",
+      "Pièces à conviction et indices à combiner en chemin",
+      "Indices et solutions pas à pas si vous bloquez",
+      "Le dénouement, à n’ouvrir qu’à la fin",
+      "En couleur et en version économe en encre, en A4 et US Letter"
+    ],
+    "pageRole": {
+      "cover": "Couverture",
+      "story": "L’histoire",
+      "brief": "La lettre",
+      "map": "Le plan",
+      "stop": "Une étape",
+      "tools": "Cartes énigmes",
+      "suspects": "Les suspects",
+      "certificate": "Le diplôme"
+    },
+    "viewGame": "Voir ce jeu",
+    "stepsTitle": "Comment ça marche",
+    "steps": [
+      {
+        "title": "Choisissez et payez",
+        "text": "Choisissez votre jeu et la langue des fichiers. Après le paiement, tout se télécharge tout de suite, aussi via le lien dans votre e-mail."
+      },
+      {
+        "title": "Imprimez ou ouvrez sur votre téléphone",
+        "text": "Imprimez en A4 ou US Letter, ou ouvrez les fichiers sur votre téléphone. Prenez un stylo."
+      },
+      {
+        "title": "En route",
+        "text": "Marchez d’étape en étape, trouvez les détails dans la rue et résolvez le mystère à votre rythme."
+      }
+    ],
+    "bundleTitle": "Deux jeux, un prix",
+    "bundleText": "Le jeu pour enfants et l’enquête ensemble pour {price}. Idéal avec des enfants d’âges différents.",
+    "bundleCta": "Voir le pack",
+    "gallery": {
+      "close": "Fermer",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "enlarge": "Agrandir",
+      "pageOf": "page {n} sur {total}"
+    },
+    "faqTitle": "Questions sur {city}"
   }
 }

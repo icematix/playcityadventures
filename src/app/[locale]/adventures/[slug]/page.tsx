@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AddToCart } from "@/components/add-to-cart";
 import { ageLabel, ProductCard } from "@/components/product-card";
+import { CoverStack } from "@/components/cover-stack";
+import { DocGallery } from "@/components/doc-gallery";
 import { RouteArt } from "@/components/route-art";
+import { kindsOf, previewPages, productCovers } from "@/content/previews";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, getProduct, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
@@ -47,6 +50,11 @@ export default async function AdventurePage({
   const age = await ageLabel(product);
   const hasRoute = product.routeFrom && product.routeFrom !== "not stated";
   const fileLocales = [...new Set(product.files.map((file) => file.locale))];
+  const city = await getTranslations("city");
+  const covers = productCovers(product.destinationSlug, kind, locale);
+  const roles = city.raw("pageRole") as Record<string, string>;
+  const galleryLabels = city.raw("gallery") as { close: string; previous: string; next: string; enlarge: string; pageOf: string };
+  const inside = kindsOf(kind).map((part) => ({ kind: part, pages: previewPages(product.destinationSlug, part, locale) })).filter((part) => part.pages.length > 0);
 
   const facts = [
     { icon: MapPin, label: t("stops"), value: String(product.stops) },
@@ -78,7 +86,14 @@ export default async function AdventurePage({
         <div className="min-w-0">
           {/* Cover */}
           <div className="relative overflow-hidden rounded-[2rem] border border-line shadow-[var(--shadow-lift)]">
-            <RouteArt seed={product.slug} stops={product.stops} variant={kind} className="aspect-[4/3.4] w-full sm:aspect-[16/10]" label={product.name} />
+            <RouteArt
+              seed={product.slug}
+              stops={product.stops}
+              variant={kind}
+              className={`aspect-[4/3.4] w-full sm:aspect-[16/10] ${covers.length > 0 ? "opacity-60" : ""}`}
+              label={product.name}
+            />
+            {covers.length > 0 ? <CoverStack covers={covers} alt={product.name} size="lg" className="absolute inset-0 pb-12 pt-14" /> : null}
             <div className="absolute left-4 top-4 flex flex-wrap gap-2">
               <span className="rounded-full bg-paper/95 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-sea-deep shadow-sm">
                 {catalog(kind)}
@@ -135,6 +150,26 @@ export default async function AdventurePage({
               </p>
             ) : null}
           </section>
+
+          {inside.length > 0 ? (
+            <section className="mt-12">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-stamp">{city("insideEyebrow")}</p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight">{city("insideTitle")}</h2>
+              <p className="mt-2 leading-7 text-ink/70">{city("insideLead")}</p>
+              {inside.map((part) => (
+                <div key={part.kind} className="mt-7">
+                  {inside.length > 1 ? (
+                    <h3 className="mb-4 font-serif text-xl font-semibold tracking-tight">{city(part.kind === "kids" ? "kidsTitle" : "adultTitle")}</h3>
+                  ) : null}
+                  <DocGallery
+                    pages={part.pages.map((page) => ({ src: page.src, caption: roles[page.role] ?? page.role }))}
+                    labels={galleryLabels}
+                    wide={false}
+                  />
+                </div>
+              ))}
+            </section>
+          ) : null}
 
           <section className="mt-12 rounded-3xl border border-line bg-white/60 p-6 sm:p-8">
             <h2 className="flex items-center gap-2.5 font-serif text-2xl font-semibold tracking-tight">

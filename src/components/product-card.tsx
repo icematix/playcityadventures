@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, type listProducts } from "@/lib/catalog";
 import { formatMoney, type Currency, illustrativeCents } from "@/lib/money";
+import { productCovers } from "@/content/previews";
+import { CoverStack } from "./cover-stack";
 import { RouteArt } from "./route-art";
 
 export type CardProduct = Awaited<ReturnType<typeof listProducts>>[number];
@@ -30,6 +32,7 @@ export async function ProductCard({
   const home = await getTranslations("home");
   const kind = product.kind as "kids" | "adult" | "bundle";
   const age = await ageLabel(product);
+  const covers = productCovers(product.destinationSlug, kind, locale);
 
   return (
     <Link
@@ -41,8 +44,16 @@ export async function ProductCard({
           seed={product.slug}
           stops={product.stops}
           variant={kind}
-          className="h-full w-full transition duration-700 group-hover:scale-[1.04]"
+          className={`h-full w-full transition duration-700 group-hover:scale-[1.04] ${covers.length > 0 ? "opacity-60" : ""}`}
         />
+        {covers.length > 0 ? (
+          <CoverStack
+            covers={covers}
+            alt={product.name}
+            size="sm"
+            className={`absolute inset-0 pt-6 transition duration-500 group-hover:-translate-y-1 ${showCity ? "pb-10" : "pb-2"}`}
+          />
+        ) : null}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
           <span
             className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur ${

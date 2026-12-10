@@ -570,5 +570,74 @@
     "tiers": "Commission per calendar month: 20% on sales 1 to 9, 25% from the 10th sale, 30% from the 25th sale, on the amount excluding VAT. We pay out monthly, after a 14-day holding period and from €25.",
     "savePassword": "Keep this password safe. It is not shown again.",
     "terms": "Partner terms"
+  },
+  "city": {
+    "factGames": "{count} games",
+    "factFrom": "From {price}",
+    "factLanguages": "Game files in {langs}",
+    "factInstant": "Instant download",
+    "ctaChoose": "Choose your game",
+    "ctaLook": "Look inside",
+    "gamesTitle": "Games in {city}",
+    "gamesLead": "A treasure hunt for kids, a detective case for adults, or both in the money-saving bundle. One purchase covers your whole group.",
+    "insideEyebrow": "Look inside",
+    "insideTitle": "What the game looks like",
+    "insideLead": "Real pages from the files you download. Tap a page to see it large.",
+    "insideLang": "These sample pages are in {lang}.",
+    "kidsTitle": "Treasure hunt for kids",
+    "adultTitle": "Detective case for adults",
+    "kidsLead": "A story with a hero, a route map and a challenge at every stop. Kids solve the puzzles while a grown-up follows along with the guide.",
+    "adultLead": "A mysterious letter, suspects with alibis and evidence you find out on the street. At the end you unmask the culprit.",
+    "kidsItems": [
+      "Player booklet with the story, the route map and a puzzle at every stop",
+      "Grown-up guide with hints and every solution",
+      "Puzzle cards and an answer sheet",
+      "Certificate to fill in after the adventure",
+      "Colour and printer-friendly, on A4 and US Letter"
+    ],
+    "adultItems": [
+      "Case file with the letter, the suspects, the route map and a task at each location",
+      "Exhibits and clues you combine along the way",
+      "Step-by-step hints and solutions for when you’re stuck",
+      "The case conclusion, to open only at the end",
+      "Colour and ink-saving, on A4 and US Letter"
+    ],
+    "pageRole": {
+      "cover": "Cover",
+      "story": "The story",
+      "brief": "The letter",
+      "map": "The route map",
+      "stop": "A stop",
+      "tools": "Puzzle cards",
+      "suspects": "The suspects",
+      "certificate": "The certificate"
+    },
+    "viewGame": "See this game",
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "title": "Choose and pay",
+        "text": "Pick your game and the language of the files. After payment you download everything right away, also from the link in your e-mail."
+      },
+      {
+        "title": "Print or open on your phone",
+        "text": "Print on A4 or US Letter, or open the files on your phone. Bring a pen."
+      },
+      {
+        "title": "Head out",
+        "text": "Walk from stop to stop, find the details in the street and crack the mystery at your own pace."
+      }
+    ],
+    "bundleTitle": "Two games, one price",
+    "bundleText": "The kids’ game and the detective case together for {price}. Ideal when you’re out with children of different ages.",
+    "bundleCta": "See the bundle",
+    "gallery": {
+      "close": "Close",
+      "previous": "Previous page",
+      "next": "Next page",
+      "enlarge": "Enlarge",
+      "pageOf": "page {n} of {total}"
+    },
+    "faqTitle": "Questions about {city}"
   }
 }
