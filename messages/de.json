@@ -458,7 +458,17 @@
     "pointTitle": "Kostenlos und digital",
     "pointText": "Nach der Freigabe bekommst du eine Gästeseite, einen QR-Code und fertige Texte. Kein Druck, keine Kosten.",
     "rateNext": "Noch {count} Verkäufe, dann {rate} %",
-    "rateMax": "Du bist auf der höchsten Stufe."
+    "rateMax": "Du bist auf der höchsten Stufe.",
+    "tiersEyebrow": "Provision",
+    "tiersTitle": "Je mehr deine Gäste spielen, desto mehr verdienst du",
+    "tiersLead": "Pro Kalendermonat, auf den Betrag ohne MwSt. Jeder Monat beginnt wieder bei 20 %. Ein Verkauf behält den Satz seines Platzes im Monat.",
+    "tierSales": "Verkäufe pro Monat",
+    "tierRange": {
+      "first": "1 – 9",
+      "second": "10 – 24",
+      "third": "25 und mehr"
+    },
+    "tierNote": "Monatliche Auszahlung per Überweisung, nach 14 Tagen Wartezeit und ab 25 €."
   },
   "admin": {
     "title": "Verwaltung",

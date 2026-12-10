@@ -458,7 +458,17 @@
     "pointTitle": "Gratis en digitaal",
     "pointText": "Na goedkeuring krijg je een gastpagina, een QR-code en kant-en-klare teksten. Geen drukwerk, geen kosten.",
     "rateNext": "Nog {count} verkopen, dan {rate}%",
-    "rateMax": "Je zit op het hoogste niveau."
+    "rateMax": "Je zit op het hoogste niveau.",
+    "tiersEyebrow": "Commissie",
+    "tiersTitle": "Hoe meer je gasten spelen, hoe meer je verdient",
+    "tiersLead": "Per kalendermaand, op het bedrag zonder btw. Elke maand begint opnieuw op 20%. Een verkoop houdt het percentage van zijn plaats in de maand.",
+    "tierSales": "verkopen per maand",
+    "tierRange": {
+      "first": "1 – 9",
+      "second": "10 – 24",
+      "third": "25 en meer"
+    },
+    "tierNote": "Uitbetaling maandelijks per overschrijving, na 14 dagen wachttijd en vanaf € 25."
   },
   "admin": {
     "title": "Beheer",

@@ -458,7 +458,17 @@
     "pointTitle": "Free and digital",
     "pointText": "Once approved, you get a guest page, a QR code and ready-made texts. No print, no costs.",
     "rateNext": "{count} more sales, then {rate}%",
-    "rateMax": "You are on the top level."
+    "rateMax": "You are on the top level.",
+    "tiersEyebrow": "Commission",
+    "tiersTitle": "The more your guests play, the more you earn",
+    "tiersLead": "Per calendar month, on the amount excluding VAT. Every month starts again at 20%. A sale keeps the rate of its place in the month.",
+    "tierSales": "sales per month",
+    "tierRange": {
+      "first": "1 – 9",
+      "second": "10 – 24",
+      "third": "25 or more"
+    },
+    "tierNote": "Paid monthly by bank transfer, after a 14-day holding period and from €25."
   },
   "admin": {
     "title": "Admin",

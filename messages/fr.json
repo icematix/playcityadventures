@@ -458,7 +458,17 @@
     "pointTitle": "Gratuit et numérique",
     "pointText": "Après approbation, vous recevez une page d’accueil, un code QR et des textes prêts à l’emploi. Pas d’impression, pas de frais.",
     "rateNext": "Encore {count} ventes, puis {rate} %",
-    "rateMax": "Vous êtes au niveau le plus élevé."
+    "rateMax": "Vous êtes au niveau le plus élevé.",
+    "tiersEyebrow": "Commission",
+    "tiersTitle": "Plus vos hôtes jouent, plus vous gagnez",
+    "tiersLead": "Par mois civil, sur le montant hors TVA. Chaque mois recommence à 20 %. Une vente garde le taux de sa place dans le mois.",
+    "tierSales": "ventes par mois",
+    "tierRange": {
+      "first": "1 – 9",
+      "second": "10 – 24",
+      "third": "25 et plus"
+    },
+    "tierNote": "Versement mensuel par virement, après 14 jours d’attente et à partir de 25 €."
   },
   "admin": {
     "title": "Administration",
