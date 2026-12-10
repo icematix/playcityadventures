@@ -33,3 +33,27 @@ test("order mail escapes names in HTML", () => {
   assert.match(mail.html, /&lt;b&gt;x&lt;\/b&gt; · language EN · × 2/);
   assert.doesNotMatch(mail.html, /<b>x<\/b>/);
 });
+
+test("partner welcome mail follows the partner's country and carries the login", async () => {
+  const { partnerLocale, renderPartnerWelcome } = await import("./partner-mail");
+  assert.equal(partnerLocale("be"), "nl");
+  assert.equal(partnerLocale("FR"), "fr");
+  assert.equal(partnerLocale("AT"), "de");
+  assert.equal(partnerLocale("US"), "en");
+  const mail = renderPartnerWelcome({
+    locale: "nl",
+    venue: "Hotel <Zee>",
+    email: "hotel@example.com",
+    password: "stay-abc",
+    code: "STAY-ABCD",
+    guestLink: "https://playcityadventures.com/nl/p/hotel-zee",
+    portalLink: "https://playcityadventures.com/nl/partners",
+    termsLink: "https://playcityadventures.com/nl/legal/partners",
+    seller: { legalName: "The Botanist BV", address: "Knokke-Heist", email: "info@playcityadventures.com" },
+  });
+  assert.equal(mail.subject, "Welkom als City Adventures-partner, Hotel <Zee>");
+  assert.match(mail.html, /Hotel &lt;Zee&gt;/);
+  assert.match(mail.text, /stay-abc/);
+  assert.match(mail.text, /STAY-ABCD/);
+  assert.match(mail.text, /20% op verkoop 1 tot 9/);
+});

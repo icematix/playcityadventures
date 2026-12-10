@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -9,9 +9,8 @@ import { Label } from "./ui/label";
 
 export function PartnerApplyForm() {
   const t = useTranslations("partners");
-  const locale = useLocale();
   const [pending, setPending] = useState(false);
-  const [done, setDone] = useState<{ code: string; password: string; slug: string } | null>(null);
+  const [done, setDone] = useState(false);
   const [error, setError] = useState("");
 
   return (
@@ -27,13 +26,12 @@ export function PartnerApplyForm() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(Object.fromEntries(form.entries())),
         });
-        const body = await response.json();
         setPending(false);
         if (!response.ok) {
           setError(t("applyError"));
           return;
         }
-        setDone({ code: body.code, password: body.password, slug: body.slug });
+        setDone(true);
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
@@ -59,17 +57,10 @@ export function PartnerApplyForm() {
       {error ? <p className="text-sm text-stamp">{error}</p> : null}
       {done ? (
         <div className="rounded-2xl bg-sea/10 px-3 py-3 text-sm leading-6">
-          <p>{t("sent", { code: done.code })}</p>
-          <p className="mt-2">
-            {t("password")}: <span className="font-medium">{done.password}</span>
-          </p>
-          <p>
-            {t("guestLink")}: /{locale}/p/{done.slug}
-          </p>
-          <p className="text-ink/70">{t("savePassword")}</p>
+          <p>{t("sent")}</p>
         </div>
       ) : null}
-      <Button type="submit" disabled={pending || Boolean(done)}>
+      <Button type="submit" disabled={pending || done}>
         {pending ? t("sending") : t("send")}
       </Button>
     </form>

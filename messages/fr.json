@@ -94,7 +94,7 @@
     },
     "hotelKicker": "Hospitality",
     "hotelTitle": "Faites de chaque séjour une aventure.",
-    "hotelText": "Proposez une aventure locale à vos hôtes et touchez une commission sur chaque achat éligible. Aucun chiffre d’exemple n’est inventé : un nouveau partenaire part de zéro.",
+    "hotelText": "Proposez une aventure locale à vos hôtes et touchez 20 à 30 % de commission sur chaque achat via votre lien.",
     "searchLabel": "Où allez-vous ?",
     "searchPlaceholder": "Ville ou pays",
     "currencyNote": "Les autres devises sont une conversion illustrative, pas un cours du marché. Vous payez en euros.",
@@ -372,19 +372,19 @@
     "points": {
       "one": {
         "title": "Un code à vous",
-        "text": "Un lien comme ?ref=STAY-EXAMPLE dure 30 jours. Une nouvelle visite avec un autre code remplace le précédent."
+        "text": "Vos hôtes achètent via votre lien ou votre code QR. Il reste valable 30 jours."
       },
       "two": {
-        "title": "30 % du net",
-        "text": "La commission de base est de 30 % du montant hors TVA. Les paiements test sont affichés à part et ne sont pas payables."
+        "title": "20 à 30 % de commission",
+        "text": "Chaque mois commence à 20 %. Dès la 10e vente vous touchez 25 %, dès la 25e vente 30 %, sur le montant hors TVA."
       },
       "three": {
-        "title": "En ligne tout de suite",
-        "text": "Vous recevez tout de suite une page hôte, un QR et les fichiers numériques. La commission n’est versée qu’après confirmation d’un mois."
+        "title": "Gratuit et numérique",
+        "text": "Après approbation, vous recevez une page d’accueil, un code QR et des textes prêts à l’emploi. Nous versons chaque mois."
       }
     },
     "applyTitle": "Demander",
-    "applyLead": "La page hôte est active dès l’envoi. Pas d’approbation manuelle. Aucun argent n’est viré.",
+    "applyLead": "Remplissez le formulaire. Nous examinons votre demande et vous envoyons vos accès par e-mail dès qu’elle est approuvée, en général sous deux jours ouvrables.",
     "venue": "Nom de l’établissement",
     "kind": "Type",
     "kindHotel": "Hôtel",
@@ -398,24 +398,23 @@
     "message": "Message",
     "send": "Envoyer la demande",
     "sending": "En cours…",
-    "sent": "Vous êtes en ligne. Code : {code}",
+    "sent": "Merci ! Nous avons bien reçu votre demande. Après approbation, vous recevez un e-mail avec vos accès, votre code et votre page d’accueil.",
     "applyError": "La demande n’est pas passée. Utilisez un autre e-mail s’il existe déjà.",
     "loginTitle": "Portail partenaire",
-    "loginLead": "Partenaires actifs seulement. Le partenaire d’exemple n’a pas encore de commission.",
+    "loginLead": "Pour les partenaires approuvés. Vos accès figurent dans l’e-mail de bienvenue.",
     "password": "Mot de passe",
     "enter": "Entrer",
     "badLogin": "Aucun partenaire actif avec ce mot de passe.",
-    "exampleLogin": "Exemple : partner@example.com · mot de passe example-partner · code STAY-EXAMPLE",
     "logout": "Se déconnecter",
     "exampleNote": "Ceci est le partenaire d’exemple. Le compteur part de zéro. Rien sur cet écran n’est un chiffre d’affaires historique.",
     "code": "Code",
-    "rate": "Commission",
-    "rateNote": "du montant hors TVA",
+    "rate": "Commission ce mois-ci",
+    "rateNote": "{sales} ventes ce mois-ci, sur le montant hors TVA",
     "payable": "Payable",
-    "payableNote": "Uniquement les vraies commandes, hors test. Le versement n’existe pas encore.",
+    "payableNote": "Après 14 jours d’attente, versé chaque mois à partir de 25 €.",
     "link": "Lien",
     "ledger": "Commissions",
-    "ledgerEmpty": "Pas encore de commissions. Une liste vide est juste : aucune vente n’a été inventée.",
+    "ledgerEmpty": "Pas encore de commissions. Dès qu’un hôte achète via votre lien, elle apparaît ici.",
     "testAccrual": "test, non payable",
     "liveAccrual": "réel",
     "orders": "Commandes attribuées",
@@ -431,7 +430,7 @@
     "csvLedger": "CSV du grand livre",
     "csvStatement": "CSV du relevé",
     "placements": "Emplacements",
-    "placementLead": "Chaque canal numérique est compté à part. Les visites test sont incluses. Les paiements test ne sont pas du chiffre d’affaires.",
+    "placementLead": "Chaque canal numérique est compté à part, pour voir d’où viennent vos hôtes.",
     "place": "Lieu",
     "visits": "Visites",
     "purchases": "Achats",
@@ -456,12 +455,14 @@
     "qrImage": "Code QR (PNG)",
     "noLocalGames": "Aucune aventure n’est en ligne pour cette ville. La page et le lien fonctionnent quand même.",
     "savePassword": "Conservez ce mot de passe. Il ne sera plus affiché. Les virements ne sont jamais automatiques.",
-    "pointTitle": "En ligne tout de suite",
-    "pointText": "Vous recevez tout de suite une page hôte, un QR et les fichiers numériques. La commission n’est versée qu’après confirmation d’un mois."
+    "pointTitle": "Gratuit et numérique",
+    "pointText": "Après approbation, vous recevez une page d’accueil, un code QR et des textes prêts à l’emploi. Pas d’impression, pas de frais.",
+    "rateNext": "Encore {count} ventes, puis {rate} %",
+    "rateMax": "Vous êtes au niveau le plus élevé."
   },
   "admin": {
     "title": "Administration",
-    "lead": "Commandes de cette installation. Les paiements test sont marqués et ne comptent pas comme chiffre d’affaires. Il n’y a pas de total, parce qu’il n’y a pas d’historique réel.",
+    "lead": "Toutes les commandes. Les commandes de test sont marquées et ne comptent pas comme chiffre d’affaires.",
     "password": "Mot de passe administrateur",
     "enter": "Entrer",
     "badLogin": "Ce mot de passe est faux, ou l’administration n’est pas encore configurée.",
@@ -494,7 +495,9 @@
     "held": "{count} encore dans le délai",
     "confirmPay": "Marquer comme payé",
     "belowMin": "Confirmer quand même, même sous 25 €",
-    "nothingToSettle": "Rien à verser"
+    "nothingToSettle": "Rien à verser",
+    "approvedMailed": "Activé, e-mail de bienvenue envoyé.",
+    "approvedNoMail": "Activé, mais l’e-mail a échoué. Transmettez les accès vous-même."
   },
   "mail": {
     "subject": "Votre commande City Adventures {number}",
@@ -509,5 +512,19 @@
     "test": "Ceci était une commande de test : rien n’a été facturé.",
     "language": "langue",
     "order": "Commande"
+  },
+  "partnerMail": {
+    "subject": "Bienvenue comme partenaire City Adventures, {venue}",
+    "badge": "PARTENAIRE",
+    "heading": "Bienvenue à bord",
+    "intro": "Votre demande pour {venue} est approuvée. Voici vos accès, votre code et votre page d’accueil.",
+    "login": "Identifiant",
+    "password": "Mot de passe",
+    "code": "Code partenaire",
+    "guestPage": "Page d’accueil",
+    "button": "Vers votre espace partenaire",
+    "tiers": "Commission par mois civil : 20 % sur les ventes 1 à 9, 25 % dès la 10e vente, 30 % dès la 25e vente, sur le montant hors TVA. Nous versons chaque mois, après 14 jours d’attente et à partir de 25 €.",
+    "savePassword": "Conservez ce mot de passe. Il ne sera plus affiché.",
+    "terms": "Conditions partenaires"
   }
 }

@@ -1,6 +1,7 @@
 import { prisma } from "./db";
 import { isLocale, type Locale } from "./locales";
-import { commissionOnNet, reversalAmount } from "./finance";
+import { partnerSalesThisMonth } from "./commission";
+import { commissionOnNet, reversalAmount, tierBpsForSale } from "./finance";
 import { sendOrderMail } from "./mail";
 import { paymentsMode, stripeIsTestKey } from "./company";
 import { randomToken, seal, sha256, unseal } from "./secrets";
@@ -231,17 +232,19 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
       expiresAt,
     },
   });
-  if (order.partner && order.partner.status === "active") {
+  // A partner buying through its own code earns nothing (partner terms).
+  if (order.partner && order.partner.status === "active" && order.partner.email !== order.email.toLowerCase()) {
     const accrued = await prisma.commission.findFirst({
       where: { orderId: order.id, entryType: "accrual" },
     });
     if (!accrued) {
+      const salesBefore = await partnerSalesThisMonth(order.partner.id);
       await prisma.commission.create({
         data: {
           partnerId: order.partner.id,
           orderId: order.id,
           basisCents: order.netCents,
-          amountCents: commissionOnNet(order.netCents, order.partner.commissionBps),
+          amountCents: commissionOnNet(order.netCents, tierBpsForSale(salesBefore + 1)),
           status: "accrued",
           entryType: "accrual",
         },

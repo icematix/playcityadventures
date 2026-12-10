@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10
+
+- Live: The Botanist BV is the seller (footer, about, privacy, partner terms). The demo banner and test wording are gone, search engines may index the shop, and Stripe runs with the live key and a live webhook.
+- After a Stripe payment the buyer lands straight on the order page with downloads; the Stripe session id is swapped for the download token.
+- The checkout only mentions simulate mode when payments are simulated.
+- A failed order or partner mail is logged on the Worker (`order_mail_rejected`, `order_mail_failed`, `partner_mail_rejected`). Worker logs are on.
+- Partner commission works in monthly steps: 20% on sales 1 to 9, 25% from the 10th sale, 30% from the 25th sale, per partner and calendar month (UTC). Test orders, fully refunded orders and purchases by the partner itself do not count, and a partner buying through its own code earns nothing. The dashboard shows this month's rate and the sales left to the next step.
+- Partner applications wait for approval. The shop gets a mail per application; approving in the admin sends the partner a branded welcome mail in its language (from the country code) with login, code, guest page and the steps. The public example login is gone. Partner texts and terms rewritten in four languages.
+
 ## 2026-12-09
 
 - Order page, order lookup and test payment page restyled in the new design: status badges, download cards, order summary with route art, lookup form in a side panel. Copy added in nl, en, fr and de.

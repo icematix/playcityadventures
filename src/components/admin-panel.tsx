@@ -44,7 +44,7 @@ export function AdminLogin() {
 
 export function ApprovePartner({ id }: { id: string }) {
   const t = useTranslations("admin");
-  const [password, setPassword] = useState("");
+  const [result, setResult] = useState<{ password: string; mailed: boolean } | null>(null);
   const [error, setError] = useState("");
 
   return (
@@ -58,12 +58,16 @@ export function ApprovePartner({ id }: { id: string }) {
             setError(t("badLogin"));
             return;
           }
-          setPassword(body.password);
+          setResult({ password: body.password, mailed: Boolean(body.mailed) });
         }}
       >
         {t("approve")}
       </button>
-      {password ? <p className="mt-1 text-xs">{t("approved", { password })}</p> : null}
+      {result ? (
+        <p className="mt-1 text-xs">
+          {result.mailed ? t("approvedMailed") : t("approvedNoMail")} {t("approved", { password: result.password })}
+        </p>
+      ) : null}
       {error ? <p className="text-xs text-stamp">{error}</p> : null}
     </div>
   );

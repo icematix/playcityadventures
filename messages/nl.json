@@ -94,7 +94,7 @@
     },
     "hotelKicker": "Hospitality",
     "hotelTitle": "Maak van elk verblijf een avontuur.",
-    "hotelText": "Bied je gasten een lokaal avontuur aan en ontvang commissie op elke in aanmerking komende aankoop. Voorbeeldcijfers worden niet verzonnen: een nieuwe partner begint op nul.",
+    "hotelText": "Bied je gasten een lokaal avontuur aan en verdien 20 tot 30% commissie op elke aankoop via jouw link.",
     "searchLabel": "Waar ga je naartoe?",
     "searchPlaceholder": "Stad of land",
     "currencyNote": "Andere munten zijn een illustratieve omrekening, geen marktkoers. Je betaalt in euro.",
@@ -372,19 +372,19 @@
     "points": {
       "one": {
         "title": "Eigen code",
-        "text": "Een link zoals ?ref=STAY-EXAMPLE blijft 30 dagen gelden. Een nieuw bezoek met een andere code vervangt de vorige."
+        "text": "Je gasten kopen via jouw link of QR-code. Die blijft 30 dagen gelden."
       },
       "two": {
-        "title": "30% van het netto",
-        "text": "De basiscommissie is 30% van het bedrag zonder btw. Testbetalingen worden apart getoond en zijn niet uitbetaalbaar."
+        "title": "20 tot 30% commissie",
+        "text": "Je begint elke maand op 20%. Vanaf de 10e verkoop krijg je 25%, vanaf de 25e verkoop 30%, op het bedrag zonder btw."
       },
       "three": {
-        "title": "Meteen online",
-        "text": "Je krijgt meteen een gastpagina, een QR-code en de digitale bestanden. Commissie wordt pas uitbetaald als de beheerder een maand bevestigt."
+        "title": "Gratis en digitaal",
+        "text": "Na goedkeuring krijg je een gastpagina, een QR-code en kant-en-klare teksten. We betalen maandelijks uit."
       }
     },
     "applyTitle": "Aanvragen",
-    "applyLead": "Na het versturen is de gastpagina meteen actief. Er is geen handmatige goedkeuring. Er wordt geen geld overgemaakt.",
+    "applyLead": "Vul het formulier in. We bekijken je aanvraag en mailen je de login zodra ze goedgekeurd is, meestal binnen twee werkdagen.",
     "venue": "Naam van de zaak",
     "kind": "Soort",
     "kindHotel": "Hotel",
@@ -398,24 +398,23 @@
     "message": "Bericht",
     "send": "Aanvraag versturen",
     "sending": "Bezig…",
-    "sent": "Je bent meteen online. Code: {code}",
+    "sent": "Bedankt! We hebben je aanvraag ontvangen. Na goedkeuring krijg je een mail met je login, je code en je gastpagina.",
     "applyError": "De aanvraag lukte niet. Gebruik een ander e-mailadres als dit al bestaat.",
     "loginTitle": "Partnerportaal",
-    "loginLead": "Alleen actieve partners. De voorbeeldpartner heeft nog geen commissie.",
+    "loginLead": "Voor goedgekeurde partners. Je login staat in de welkomstmail.",
     "password": "Wachtwoord",
     "enter": "Binnen",
     "badLogin": "Geen actieve partner met dat wachtwoord.",
-    "exampleLogin": "Voorbeeld: partner@example.com · wachtwoord example-partner · code STAY-EXAMPLE",
     "logout": "Afmelden",
     "exampleNote": "Dit is de voorbeeldpartner. De teller begint op nul. Niets op dit scherm is historische omzet.",
     "code": "Code",
-    "rate": "Commissie",
-    "rateNote": "van het nettobedrag",
+    "rate": "Commissie deze maand",
+    "rateNote": "{sales} verkopen deze maand, op het bedrag zonder btw",
     "payable": "Uitbetaalbaar",
-    "payableNote": "Alleen echte, niet-testbestellingen. Uitbetalen bestaat nog niet.",
+    "payableNote": "Na 14 dagen wachttijd, maandelijks uitbetaald vanaf € 25.",
     "link": "Link",
     "ledger": "Commissies",
-    "ledgerEmpty": "Nog geen commissies. Een lege lijst is juist: er zijn geen verzonnen verkopen.",
+    "ledgerEmpty": "Nog geen commissies. Zodra een gast via jouw link koopt, zie je die hier.",
     "testAccrual": "test, niet uitbetaalbaar",
     "liveAccrual": "echt",
     "orders": "Toegerekende bestellingen",
@@ -431,7 +430,7 @@
     "csvLedger": "CSV grootboek",
     "csvStatement": "CSV afrekening",
     "placements": "Plaatsingen",
-    "placementLead": "Elk digitaal kanaal telt apart. Testbezoeken zitten hierbij. Testbetalingen zijn geen omzet.",
+    "placementLead": "Elk digitaal kanaal telt apart, zodat je ziet waar je gasten vandaan komen.",
     "place": "Plaats",
     "visits": "Bezoeken",
     "purchases": "Aankopen",
@@ -456,12 +455,14 @@
     "qrImage": "QR-code (PNG)",
     "noLocalGames": "Voor deze stad staat nog geen avontuur online. De pagina en de link werken wel.",
     "savePassword": "Bewaar dit wachtwoord. Het wordt niet opnieuw getoond. Uitbetalingen gebeuren nooit automatisch.",
-    "pointTitle": "Meteen online",
-    "pointText": "Je krijgt meteen een gastpagina, een QR-code en de digitale bestanden. Commissie wordt pas uitbetaald als de beheerder een maand bevestigt."
+    "pointTitle": "Gratis en digitaal",
+    "pointText": "Na goedkeuring krijg je een gastpagina, een QR-code en kant-en-klare teksten. Geen drukwerk, geen kosten.",
+    "rateNext": "Nog {count} verkopen, dan {rate}%",
+    "rateMax": "Je zit op het hoogste niveau."
   },
   "admin": {
     "title": "Beheer",
-    "lead": "Bestellingen van deze installatie. Testbetalingen zijn gemarkeerd en tellen niet als omzet. Er is geen omzetcijfer omdat er geen echte historiek is.",
+    "lead": "Alle bestellingen. Testbestellingen zijn gemarkeerd en tellen niet mee als omzet.",
     "password": "Beheerderswachtwoord",
     "enter": "Binnen",
     "badLogin": "Dat wachtwoord klopt niet, of beheer is nog niet ingesteld.",
@@ -494,7 +495,9 @@
     "held": "{count} nog in de wachttijd",
     "confirmPay": "Markeer als betaald",
     "belowMin": "Toch bevestigen, ook onder € 25",
-    "nothingToSettle": "Niets uit te betalen"
+    "nothingToSettle": "Niets uit te betalen",
+    "approvedMailed": "Geactiveerd, welkomstmail verstuurd.",
+    "approvedNoMail": "Geactiveerd, maar de mail lukte niet. Bezorg de login zelf."
   },
   "mail": {
     "subject": "Je City Adventures-bestelling {number}",
@@ -509,5 +512,19 @@
     "test": "Dit was een testbestelling: er werd niets aangerekend.",
     "language": "taal",
     "order": "Bestelling"
+  },
+  "partnerMail": {
+    "subject": "Welkom als City Adventures-partner, {venue}",
+    "badge": "PARTNER",
+    "heading": "Welkom aan boord",
+    "intro": "Je aanvraag voor {venue} is goedgekeurd. Hieronder staan je login, je code en je gastpagina.",
+    "login": "Login",
+    "password": "Wachtwoord",
+    "code": "Partnercode",
+    "guestPage": "Gastpagina",
+    "button": "Naar je partnerportaal",
+    "tiers": "Commissie per kalendermaand: 20% op verkoop 1 tot 9, 25% vanaf de 10e verkoop, 30% vanaf de 25e verkoop, op het bedrag zonder btw. We betalen maandelijks uit, na 14 dagen wachttijd en vanaf € 25.",
+    "savePassword": "Bewaar dit wachtwoord goed. Het wordt niet opnieuw getoond.",
+    "terms": "Partnervoorwaarden"
   }
 }

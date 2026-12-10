@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { sendPartnerWelcome } from "@/lib/mail";
+import { sendPartnerApplicationNotice } from "@/lib/mail";
 import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
-import { hashPassword, randomToken } from "@/lib/secrets";
+import { randomToken } from "@/lib/secrets";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -55,7 +55,6 @@ export async function POST(request: Request) {
     const taken = await prisma.property.findUnique({ where: { slug } });
     if (taken) slug = `${slug}-${randomToken(3).replace(/[^a-z0-9]/gi, "x").slice(0, 4).toLowerCase()}`;
 
-    const password = `stay-${randomToken(9)}`;
     const code = `STAY-${randomToken(4).replace(/[^A-Za-z0-9]/g, "X").slice(0, 4).toUpperCase()}`;
     const partner = await prisma.partner.create({
       data: {
@@ -66,8 +65,8 @@ export async function POST(request: Request) {
         countryCode: parsed.data.countryCode.toUpperCase(),
         contactName: parsed.data.contactName.trim(),
         email: parsed.data.email.toLowerCase(),
-        passwordHash: await hashPassword(password),
-        status: "active",
+        passwordHash: null,
+        status: "pending",
         commissionBps: 3000,
         isExample: false,
         note: parsed.data.note?.trim() || "",
@@ -87,20 +86,13 @@ export async function POST(request: Request) {
       include: { properties: true },
     });
 
-    await sendPartnerWelcome({
-      to: partner.email,
+    await sendPartnerApplicationNotice({
       venue: partner.name,
+      email: partner.email,
       code: partner.code,
-      password,
-      slug,
     }).catch(() => undefined);
 
-    return NextResponse.json({
-      code: partner.code,
-      password,
-      slug,
-      active: true,
-    });
+    return NextResponse.json({ pending: true });
   } catch (error) {
     if (typeof error === "object" && error && "code" in error && error.code === "P2002") {
       return NextResponse.json({ error: "exists" }, { status: 409 });

@@ -33,7 +33,6 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
           <div className="mt-5 [&_input]:bg-foam [&_input]:text-ink [&_label]:text-foam">
             <PartnerLoginForm />
           </div>
-          <p className="mt-4 text-xs leading-5 text-foam/60">{t("exampleLogin")}</p>
         </section>
       </div>
       </div>

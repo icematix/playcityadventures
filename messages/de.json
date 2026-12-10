@@ -94,7 +94,7 @@
     },
     "hotelKicker": "Hospitality",
     "hotelTitle": "Mach aus jedem Aufenthalt ein Abenteuer.",
-    "hotelText": "Biete deinen Gästen ein lokales Abenteuer und verdiene Provision auf jeden berechtigten Kauf. Beispielzahlen werden nicht erfunden: ein neuer Partner startet bei null.",
+    "hotelText": "Biete deinen Gästen ein lokales Abenteuer und verdiene 20 bis 30 % Provision auf jeden Kauf über deinen Link.",
     "searchLabel": "Wohin geht die Reise?",
     "searchPlaceholder": "Stadt oder Land",
     "currencyNote": "Andere Währungen sind eine illustrative Umrechnung, kein Marktkurs. Du zahlst in Euro.",
@@ -372,19 +372,19 @@
     "points": {
       "one": {
         "title": "Eigener Code",
-        "text": "Ein Link wie ?ref=STAY-EXAMPLE gilt 30 Tage. Ein neuer Besuch mit einem anderen Code ersetzt den vorigen."
+        "text": "Deine Gäste kaufen über deinen Link oder QR-Code. Er bleibt 30 Tage gültig."
       },
       "two": {
-        "title": "30 % vom Netto",
-        "text": "Die Basisprovision beträgt 30 % des Betrags ohne MwSt. Testzahlungen werden getrennt gezeigt und sind nicht auszahlbar."
+        "title": "20 bis 30 % Provision",
+        "text": "Jeder Monat beginnt bei 20 %. Ab dem 10. Verkauf bekommst du 25 %, ab dem 25. Verkauf 30 %, auf den Betrag ohne MwSt."
       },
       "three": {
-        "title": "Sofort online",
-        "text": "Du bekommst sofort eine Gästeseite, einen QR-Code und die digitalen Dateien. Provision wird erst ausgezahlt, wenn ein Monat bestätigt wird."
+        "title": "Kostenlos und digital",
+        "text": "Nach der Freigabe bekommst du eine Gästeseite, einen QR-Code und fertige Texte. Wir zahlen monatlich aus."
       }
     },
     "applyTitle": "Anfragen",
-    "applyLead": "Die Gästeseite ist sofort aktiv. Keine manuelle Freigabe. Es wird kein Geld überwiesen.",
+    "applyLead": "Füll das Formular aus. Wir prüfen deine Anfrage und mailen dir die Zugangsdaten, sobald sie freigegeben ist, meist innerhalb von zwei Werktagen.",
     "venue": "Name des Betriebs",
     "kind": "Art",
     "kindHotel": "Hotel",
@@ -398,24 +398,23 @@
     "message": "Nachricht",
     "send": "Anfrage senden",
     "sending": "Bitte warten…",
-    "sent": "Du bist sofort online. Code: {code}",
+    "sent": "Danke! Wir haben deine Anfrage erhalten. Nach der Freigabe bekommst du eine Mail mit Zugang, Code und Gästeseite.",
     "applyError": "Die Anfrage ist nicht durchgegangen. Nimm eine andere E-Mail, wenn diese schon existiert.",
     "loginTitle": "Partnerportal",
-    "loginLead": "Nur aktive Partner. Der Beispielpartner hat noch keine Provision.",
+    "loginLead": "Für freigegebene Partner. Deine Zugangsdaten stehen in der Willkommensmail.",
     "password": "Passwort",
     "enter": "Rein",
     "badLogin": "Kein aktiver Partner mit diesem Passwort.",
-    "exampleLogin": "Beispiel: partner@example.com · Passwort example-partner · Code STAY-EXAMPLE",
     "logout": "Abmelden",
     "exampleNote": "Das ist der Beispielpartner. Der Zähler beginnt bei null. Nichts auf diesem Schirm ist historischer Umsatz.",
     "code": "Code",
-    "rate": "Provision",
-    "rateNote": "vom Nettobetrag",
+    "rate": "Provision diesen Monat",
+    "rateNote": "{sales} Verkäufe diesen Monat, auf den Betrag ohne MwSt.",
     "payable": "Auszahlbar",
-    "payableNote": "Nur echte Bestellungen, keine Tests. Eine Auszahlung gibt es noch nicht.",
+    "payableNote": "Nach 14 Tagen Wartezeit, monatlich ausgezahlt ab 25 €.",
     "link": "Link",
     "ledger": "Provisionen",
-    "ledgerEmpty": "Noch keine Provisionen. Eine leere Liste ist richtig: es wurden keine Verkäufe erfunden.",
+    "ledgerEmpty": "Noch keine Provisionen. Sobald ein Gast über deinen Link kauft, erscheint sie hier.",
     "testAccrual": "Test, nicht auszahlbar",
     "liveAccrual": "echt",
     "orders": "Zugeordnete Bestellungen",
@@ -431,7 +430,7 @@
     "csvLedger": "CSV-Buch",
     "csvStatement": "CSV-Abrechnung",
     "placements": "Platzierungen",
-    "placementLead": "Jeder digitale Kanal zählt für sich. Testbesuche sind dabei. Testzahlungen sind kein Umsatz.",
+    "placementLead": "Jeder digitale Kanal zählt einzeln, damit du siehst, woher deine Gäste kommen.",
     "place": "Ort",
     "visits": "Besuche",
     "purchases": "Käufe",
@@ -456,12 +455,14 @@
     "qrImage": "QR-Code (PNG)",
     "noLocalGames": "Für diese Stadt ist noch kein Abenteuer online. Seite und Link funktionieren trotzdem.",
     "savePassword": "Bewahre dieses Passwort. Es wird nicht noch einmal gezeigt. Auszahlungen laufen nie automatisch.",
-    "pointTitle": "Sofort online",
-    "pointText": "Du bekommst sofort eine Gästeseite, einen QR-Code und die digitalen Dateien. Provision wird erst ausgezahlt, wenn ein Monat bestätigt wird."
+    "pointTitle": "Kostenlos und digital",
+    "pointText": "Nach der Freigabe bekommst du eine Gästeseite, einen QR-Code und fertige Texte. Kein Druck, keine Kosten.",
+    "rateNext": "Noch {count} Verkäufe, dann {rate} %",
+    "rateMax": "Du bist auf der höchsten Stufe."
   },
   "admin": {
     "title": "Verwaltung",
-    "lead": "Bestellungen dieser Installation. Testzahlungen sind markiert und zählen nicht als Umsatz. Es gibt keine Umsatzzahl, weil es keine echte Historie gibt.",
+    "lead": "Alle Bestellungen. Testbestellungen sind markiert und zählen nicht als Umsatz.",
     "password": "Admin-Passwort",
     "enter": "Rein",
     "badLogin": "Das Passwort stimmt nicht, oder die Verwaltung ist noch nicht eingerichtet.",
@@ -494,7 +495,9 @@
     "held": "{count} noch in der Wartezeit",
     "confirmPay": "Als bezahlt markieren",
     "belowMin": "Trotzdem bestätigen, auch unter 25 €",
-    "nothingToSettle": "Nichts auszuzahlen"
+    "nothingToSettle": "Nichts auszuzahlen",
+    "approvedMailed": "Aktiviert, Willkommensmail verschickt.",
+    "approvedNoMail": "Aktiviert, aber die Mail ist fehlgeschlagen. Schick die Zugangsdaten selbst."
   },
   "mail": {
     "subject": "Deine City-Adventures-Bestellung {number}",
@@ -509,5 +512,19 @@
     "test": "Das war eine Testbestellung: Es wurde nichts berechnet.",
     "language": "Sprache",
     "order": "Bestellung"
+  },
+  "partnerMail": {
+    "subject": "Willkommen als City-Adventures-Partner, {venue}",
+    "badge": "PARTNER",
+    "heading": "Willkommen an Bord",
+    "intro": "Deine Anfrage für {venue} ist freigegeben. Hier sind Zugang, Code und Gästeseite.",
+    "login": "Login",
+    "password": "Passwort",
+    "code": "Partnercode",
+    "guestPage": "Gästeseite",
+    "button": "Zum Partnerportal",
+    "tiers": "Provision pro Kalendermonat: 20 % auf Verkauf 1 bis 9, 25 % ab dem 10. Verkauf, 30 % ab dem 25. Verkauf, auf den Betrag ohne MwSt. Wir zahlen monatlich aus, nach 14 Tagen Wartezeit und ab 25 €.",
+    "savePassword": "Bewahre dieses Passwort gut auf. Es wird nicht erneut angezeigt.",
+    "terms": "Partnerbedingungen"
   }
 }

@@ -1,7 +1,31 @@
 import { splitBelgianGross } from "./vat";
 
-/** 30% is the default hospitality rate. Partners can override it. */
+/** 30% is the top hospitality rate, used in the acceptance example. */
 export const DEFAULT_COMMISSION_BPS = 3000;
+
+/**
+ * Commission steps per partner and calendar month (UTC, like the monthly statements):
+ * sales 1 to 9 earn 20%, from the 10th sale 25%, from the 25th sale 30%.
+ * A sale earns the rate of its own rank in the month; earlier sales are not recalculated.
+ */
+export const COMMISSION_TIERS = [
+  { fromSale: 1, bps: 2000 },
+  { fromSale: 10, bps: 2500 },
+  { fromSale: 25, bps: 3000 },
+] as const;
+
+/** The rate for the sale with this rank in the month (1 = first sale). */
+export function tierBpsForSale(rank: number): number {
+  let bps: number = COMMISSION_TIERS[0].bps;
+  for (const tier of COMMISSION_TIERS) if (rank >= tier.fromSale) bps = tier.bps;
+  return bps;
+}
+
+/** After `salesSoFar` sales this month: the next step and how many sales are left before it. */
+export function nextTier(salesSoFar: number): { bps: number; salesLeft: number } | null {
+  const tier = COMMISSION_TIERS.find((item) => item.fromSale > salesSoFar + 1);
+  return tier ? { bps: tier.bps, salesLeft: tier.fromSale - 1 - salesSoFar } : null;
+}
 
 export function commissionOnNet(netCents: number, commissionBps: number): number {
   return Math.round((netCents * commissionBps) / 10000);

@@ -3,6 +3,8 @@ import { PartnerLoginForm } from "@/components/partner-forms";
 import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
+import { partnerSalesThisMonth } from "@/lib/commission";
+import { nextTier, tierBpsForSale } from "@/lib/finance";
 import { siteUrl } from "@/lib/company";
 import { partnerIdFromSession } from "@/lib/session";
 import { LogoutButton } from "@/components/logout-button";
@@ -78,6 +80,8 @@ export default async function PartnerDashboard({
   });
   const sessionById = new Map(orderSessions.map((session) => [session.id, session]));
   const uiLocale = await getLocale();
+  const salesThisMonth = await partnerSalesThisMonth(partner.id);
+  const upcoming = nextTier(salesThisMonth);
   const openRows = await prisma.commission.findMany({
     where: { partnerId: id, status: { not: "paid" } },
     include: { order: true },
@@ -116,8 +120,11 @@ export default async function PartnerDashboard({
         </article>
         <article className="rounded-3xl border border-line bg-foam p-5">
           <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t("rate")}</p>
-          <p className="mt-2 font-serif text-3xl">{partner.commissionBps / 100}%</p>
-          <p className="text-xs text-ink/55">{t("rateNote")}</p>
+          <p className="mt-2 font-serif text-3xl">{tierBpsForSale(salesThisMonth + 1) / 100}%</p>
+          <p className="text-xs text-ink/55">{t("rateNote", { sales: salesThisMonth })}</p>
+          <p className="mt-1 text-xs text-ink/55">
+            {upcoming ? t("rateNext", { count: upcoming.salesLeft, rate: upcoming.bps / 100 }) : t("rateMax")}
+          </p>
         </article>
         <article className="rounded-3xl border border-line bg-ink p-5 text-foam">
           <p className="text-xs uppercase tracking-[0.14em] text-brass">{t("payable")}</p>

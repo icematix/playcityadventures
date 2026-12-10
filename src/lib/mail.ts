@@ -1,6 +1,7 @@
 import { company, siteUrl } from "./company";
 import { isLocale } from "./locales";
 import { renderOrderMail, type OrderMailLine } from "./order-mail";
+import { partnerLocale, renderPartnerWelcome } from "./partner-mail";
 
 export type OrderMail = {
   to: string;
@@ -63,34 +64,41 @@ export async function sendPartnerWelcome(input: {
   code: string;
   password: string;
   slug: string;
-}): Promise<void> {
+  countryCode: string;
+}): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
-  if (!key || !from) return;
-  const link = `${siteUrl()}/en/p/${input.slug}`;
-  await fetch("https://api.resend.com/emails", {
+  if (!key || !from) return false;
+  const locale = partnerLocale(input.countryCode);
+  const seller = company();
+  const message = renderPartnerWelcome({
+    locale,
+    venue: input.venue,
+    email: input.to,
+    password: input.password,
+    code: input.code,
+    guestLink: `${siteUrl()}/${locale}/p/${input.slug}`,
+    portalLink: `${siteUrl()}/${locale}/partners`,
+    termsLink: `${siteUrl()}/${locale}/legal/partners`,
+    seller,
+  });
+  const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from,
+      from: from.includes("<") ? from : `City Adventures <${from}>`,
       to: [input.to],
-      subject: `City Adventures — ${input.venue}`,
-      text: [
-        `${input.venue} is live.`,
-        ``,
-        `Guest page: ${link}`,
-        `Partner login: ${input.to}`,
-        `Password: ${input.password}`,
-        `Code: ${input.code}`,
-        ``,
-        `Commission is 30% of the net amount. Payouts are manual and never automatic.`,
-        `Save this password. It is not shown again.`,
-      ].join("\n"),
+      reply_to: seller.email || undefined,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
     }),
   });
+  if (!response.ok) {
+    const detail = (await response.text().catch(() => "")).slice(0, 300);
+    console.error("partner_mail_rejected", { code: input.code, status: response.status, detail });
+  }
+  return response.ok;
 }
 
 export async function sendPartnerApplicationNotice(input: {
@@ -109,10 +117,14 @@ export async function sendPartnerApplicationNotice(input: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from,
+      from: from.includes("<") ? from : `City Adventures <${from}>`,
       to: [to],
-      subject: `Partner application ${input.code}`,
-      text: `${input.venue} (${input.email}) applied. Code ${input.code}. Review it in the shop admin.`,
+      subject: `Nieuwe partneraanvraag: ${input.venue}`,
+      text: [
+        `${input.venue} (${input.email}) vroeg een partnercode aan: ${input.code}.`,
+        "",
+        `Keur de aanvraag goed of laat ze liggen op ${siteUrl()}/nl/admin. Na goedkeuring krijgt de partner automatisch een welkomstmail met login.`,
+      ].join("\n"),
     }),
   }).catch(() => undefined);
 }

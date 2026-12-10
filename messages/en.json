@@ -94,7 +94,7 @@
     },
     "hotelKicker": "Hospitality",
     "hotelTitle": "Make every stay an adventure.",
-    "hotelText": "Offer your guests a local adventure and earn commission on every eligible purchase. Example figures are not invented: a new partner starts at zero.",
+    "hotelText": "Offer your guests a local adventure and earn 20 to 30% commission on every purchase through your link.",
     "searchLabel": "Where are you going?",
     "searchPlaceholder": "City or country",
     "currencyNote": "Other currencies are an illustrative conversion, not a market rate. You pay in euros.",
@@ -372,19 +372,19 @@
     "points": {
       "one": {
         "title": "Your own code",
-        "text": "A link such as ?ref=STAY-EXAMPLE lasts 30 days. A new visit with another code replaces the previous one."
+        "text": "Your guests buy through your link or QR code. It stays valid for 30 days."
       },
       "two": {
-        "title": "30% of the net",
-        "text": "The base commission is 30% of the amount excluding VAT. Test payments are shown separately and are not payable."
+        "title": "20 to 30% commission",
+        "text": "Every month starts at 20%. From the 10th sale you earn 25%, from the 25th sale 30%, on the amount excluding VAT."
       },
       "three": {
-        "title": "Live immediately",
-        "text": "You get a guest page, a QR code and the digital files at once. Commission is paid only after an admin confirms a month."
+        "title": "Free and digital",
+        "text": "Once approved, you get a guest page, a QR code and ready-made texts. We pay out monthly."
       }
     },
     "applyTitle": "Apply",
-    "applyLead": "The guest page is active as soon as you submit. There is no manual approval. No money is transferred.",
+    "applyLead": "Fill in the form. We review your application and email your login once it is approved, usually within two working days.",
     "venue": "Property name",
     "kind": "Kind",
     "kindHotel": "Hotel",
@@ -398,24 +398,23 @@
     "message": "Message",
     "send": "Send application",
     "sending": "Working…",
-    "sent": "You are live. Code: {code}",
+    "sent": "Thank you! We received your application. Once approved, you get an email with your login, your code and your guest page.",
     "applyError": "The application did not go through. Use another email if this one already exists.",
     "loginTitle": "Partner portal",
-    "loginLead": "Active partners only. The example partner has no commission yet.",
+    "loginLead": "For approved partners. Your login is in the welcome email.",
     "password": "Password",
     "enter": "Enter",
     "badLogin": "No active partner with that password.",
-    "exampleLogin": "Example: partner@example.com · password example-partner · code STAY-EXAMPLE",
     "logout": "Log out",
     "exampleNote": "This is the example partner. The counter starts at zero. Nothing on this screen is historical revenue.",
     "code": "Code",
-    "rate": "Commission",
-    "rateNote": "of the net amount",
+    "rate": "Commission this month",
+    "rateNote": "{sales} sales this month, on the amount excluding VAT",
     "payable": "Payable",
-    "payableNote": "Real, non-test orders only. Payout does not exist yet.",
+    "payableNote": "After a 14-day holding period, paid monthly from €25.",
     "link": "Link",
     "ledger": "Commissions",
-    "ledgerEmpty": "No commissions yet. An empty list is correct: no sales were invented.",
+    "ledgerEmpty": "No commissions yet. As soon as a guest buys through your link, it shows here.",
     "testAccrual": "test, not payable",
     "liveAccrual": "live",
     "orders": "Attributed orders",
@@ -431,7 +430,7 @@
     "csvLedger": "Ledger CSV",
     "csvStatement": "Statement CSV",
     "placements": "Placements",
-    "placementLead": "Each digital channel is counted on its own. Test visits are included. Test payments are not revenue.",
+    "placementLead": "Each digital channel counts separately, so you see where your guests come from.",
     "place": "Place",
     "visits": "Visits",
     "purchases": "Purchases",
@@ -456,12 +455,14 @@
     "qrImage": "QR code (PNG)",
     "noLocalGames": "No adventure is online for this city yet. The page and the link still work.",
     "savePassword": "Save this password. It is not shown again. Payouts are never automatic.",
-    "pointTitle": "Live immediately",
-    "pointText": "You get a guest page, a QR code and the digital files at once. Commission is paid only after an admin confirms a month."
+    "pointTitle": "Free and digital",
+    "pointText": "Once approved, you get a guest page, a QR code and ready-made texts. No print, no costs.",
+    "rateNext": "{count} more sales, then {rate}%",
+    "rateMax": "You are on the top level."
   },
   "admin": {
     "title": "Admin",
-    "lead": "Orders on this installation. Test payments are marked and do not count as revenue. There is no revenue figure because there is no real history.",
+    "lead": "All orders. Test orders are marked and do not count as revenue.",
     "password": "Admin password",
     "enter": "Enter",
     "badLogin": "That password is wrong, or admin is not configured yet.",
@@ -494,7 +495,9 @@
     "held": "{count} still in the holding period",
     "confirmPay": "Mark as paid",
     "belowMin": "Confirm anyway, even under €25",
-    "nothingToSettle": "Nothing to pay out"
+    "nothingToSettle": "Nothing to pay out",
+    "approvedMailed": "Activated, welcome email sent.",
+    "approvedNoMail": "Activated, but the email failed. Send the login yourself."
   },
   "mail": {
     "subject": "Your City Adventures order {number}",
@@ -509,5 +512,19 @@
     "test": "This was a test order: nothing was charged.",
     "language": "language",
     "order": "Order"
+  },
+  "partnerMail": {
+    "subject": "Welcome as a City Adventures partner, {venue}",
+    "badge": "PARTNER",
+    "heading": "Welcome aboard",
+    "intro": "Your application for {venue} is approved. Below are your login, your code and your guest page.",
+    "login": "Login",
+    "password": "Password",
+    "code": "Partner code",
+    "guestPage": "Guest page",
+    "button": "Go to your partner portal",
+    "tiers": "Commission per calendar month: 20% on sales 1 to 9, 25% from the 10th sale, 30% from the 25th sale, on the amount excluding VAT. We pay out monthly, after a 14-day holding period and from €25.",
+    "savePassword": "Keep this password safe. It is not shown again.",
+    "terms": "Partner terms"
   }
 }

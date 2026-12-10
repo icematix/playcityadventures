@@ -144,7 +144,7 @@ model Partner {
   passwordHash  String?
   /// pending | active | suspended
   status        String
-  /// Commission in basis points of the net (ex-VAT) order amount.
+  /// Not used for new sales: the monthly steps in src/lib/finance.ts set the rate. Kept for history.
   commissionBps Int
   isExample     Boolean      @default(false)
   note          String       @default("")
