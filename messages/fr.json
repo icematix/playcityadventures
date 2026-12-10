@@ -404,7 +404,7 @@
     "loginLead": "Pour les partenaires approuvés. Vos accès figurent dans l’e-mail de bienvenue.",
     "password": "Mot de passe",
     "enter": "Entrer",
-    "badLogin": "Aucun partenaire actif avec ce mot de passe.",
+    "badLogin": "Identifiant ou mot de passe incorrect. Reprenez-les exactement depuis votre e-mail de bienvenue.",
     "logout": "Se déconnecter",
     "exampleNote": "Ceci est le partenaire d’exemple. Le compteur part de zéro. Rien sur cet écran n’est un chiffre d’affaires historique.",
     "code": "Code",
@@ -468,7 +468,8 @@
       "second": "10 – 24",
       "third": "25 et plus"
     },
-    "tierNote": "Versement mensuel par virement, après 14 jours d’attente et à partir de 25 €."
+    "tierNote": "Versement mensuel par virement, après 14 jours d’attente et à partir de 25 €.",
+    "loginRate": "Trop de tentatives. Réessayez dans un quart d’heure."
   },
   "admin": {
     "title": "Administration",

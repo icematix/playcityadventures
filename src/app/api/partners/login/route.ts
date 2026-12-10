@@ -6,8 +6,9 @@ import { verifyPassword } from "@/lib/secrets";
 import { setPartnerSession } from "@/lib/session";
 
 const schema = z.object({
-  email: z.string().email(),
-  password: z.string().min(8).max(200),
+  // Copied from the welcome mail, a password often carries a space or line break.
+  email: z.string().trim().email(),
+  password: z.string().trim().min(8).max(200),
 });
 
 export async function POST(request: Request) {

@@ -404,7 +404,7 @@
     "loginLead": "Voor goedgekeurde partners. Je login staat in de welkomstmail.",
     "password": "Wachtwoord",
     "enter": "Binnen",
-    "badLogin": "Geen actieve partner met dat wachtwoord.",
+    "badLogin": "Login of wachtwoord klopt niet. Neem ze exact over uit je welkomstmail.",
     "logout": "Afmelden",
     "exampleNote": "Dit is de voorbeeldpartner. De teller begint op nul. Niets op dit scherm is historische omzet.",
     "code": "Code",
@@ -468,7 +468,8 @@
       "second": "10 – 24",
       "third": "25 en meer"
     },
-    "tierNote": "Uitbetaling maandelijks per overschrijving, na 14 dagen wachttijd en vanaf € 25."
+    "tierNote": "Uitbetaling maandelijks per overschrijving, na 14 dagen wachttijd en vanaf € 25.",
+    "loginRate": "Te veel pogingen. Probeer het over een kwartier opnieuw."
   },
   "admin": {
     "title": "Beheer",

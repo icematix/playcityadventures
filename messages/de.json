@@ -404,7 +404,7 @@
     "loginLead": "Für freigegebene Partner. Deine Zugangsdaten stehen in der Willkommensmail.",
     "password": "Passwort",
     "enter": "Rein",
-    "badLogin": "Kein aktiver Partner mit diesem Passwort.",
+    "badLogin": "Login oder Passwort stimmt nicht. Übernimm beides genau aus deiner Willkommensmail.",
     "logout": "Abmelden",
     "exampleNote": "Das ist der Beispielpartner. Der Zähler beginnt bei null. Nichts auf diesem Schirm ist historischer Umsatz.",
     "code": "Code",
@@ -468,7 +468,8 @@
       "second": "10 – 24",
       "third": "25 und mehr"
     },
-    "tierNote": "Monatliche Auszahlung per Überweisung, nach 14 Tagen Wartezeit und ab 25 €."
+    "tierNote": "Monatliche Auszahlung per Überweisung, nach 14 Tagen Wartezeit und ab 25 €.",
+    "loginRate": "Zu viele Versuche. Versuch es in einer Viertelstunde noch einmal."
   },
   "admin": {
     "title": "Verwaltung",

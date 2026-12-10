@@ -111,7 +111,7 @@ export function PartnerLoginForm() {
         });
         setPending(false);
         if (!response.ok) {
-          setError(t("badLogin"));
+          setError(response.status === 429 ? t("loginRate") : t("badLogin"));
           return;
         }
         router.push("/partners/dashboard");
@@ -120,11 +120,11 @@ export function PartnerLoginForm() {
     >
       <div className="space-y-2">
         <Label htmlFor="login-email">{t("email")}</Label>
-        <Input id="login-email" name="email" type="email" required />
+        <Input id="login-email" name="email" type="email" autoComplete="username" autoCapitalize="none" required />
       </div>
       <div className="space-y-2">
         <Label htmlFor="login-password">{t("password")}</Label>
-        <Input id="login-password" name="password" type="password" required minLength={8} />
+        <Input id="login-password" name="password" type="password" autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} required minLength={8} />
       </div>
       {error ? <p className="text-sm text-stamp">{error}</p> : null}
       <Button type="submit" disabled={pending}>

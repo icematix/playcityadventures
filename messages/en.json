@@ -404,7 +404,7 @@
     "loginLead": "For approved partners. Your login is in the welcome email.",
     "password": "Password",
     "enter": "Enter",
-    "badLogin": "No active partner with that password.",
+    "badLogin": "Login or password is not right. Copy them exactly from your welcome email.",
     "logout": "Log out",
     "exampleNote": "This is the example partner. The counter starts at zero. Nothing on this screen is historical revenue.",
     "code": "Code",
@@ -468,7 +468,8 @@
       "second": "10 – 24",
       "third": "25 or more"
     },
-    "tierNote": "Paid monthly by bank transfer, after a 14-day holding period and from €25."
+    "tierNote": "Paid monthly by bank transfer, after a 14-day holding period and from €25.",
+    "loginRate": "Too many attempts. Try again in fifteen minutes."
   },
   "admin": {
     "title": "Admin",
