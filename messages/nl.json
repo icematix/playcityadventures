@@ -34,10 +34,10 @@
     "currency": "Munt"
   },
   "footer": {
-    "note": "Zelfgeleide stadsspellen om te printen of op je telefoon te openen. Gemaakt door SmartFormKit in Knokke-Heist.",
+    "note": "Zelfgeleide stadsspellen om te printen of op je telefoon te openen. Gemaakt in Knokke-Heist.",
     "shop": "Winkel",
     "legal": "Juridisch",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Testwinkel, betalingen nog niet live.",
+    "rights": "City Adventures is een merk van The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist.",
     "explore": "Ontdek",
     "tagline": "Elke stad heeft een geheim. Wij maken er een spel van."
   },
@@ -171,7 +171,7 @@
   "catalog": {
     "eyebrow": "Catalogus",
     "title": "Avonturen",
-    "lead": "Brugge, Amsterdam, Parijs, New York, Londen en Rome. De Belgische prijs is inclusief btw: €9,95 voor kinderen, €14,95 voor volwassenen, €19,95 voor een bundel. De download is een voorbeeld tot de echte pdf geüpload is.",
+    "lead": "Brugge, Amsterdam, Parijs, New York, Londen en Rome. De Belgische prijs is inclusief btw: €9,95 voor kinderen, €14,95 voor volwassenen, €19,95 voor een bundel.",
     "allCities": "Alle steden",
     "allKinds": "Alles",
     "bundle": "Bundel",
@@ -323,7 +323,7 @@
   "destination": {
     "planned": "Gepland",
     "noneTitle": "Nog geen spel",
-    "none": "Knokke-Heist is de thuisbasis van SmartFormKit. Er staat bewust nog geen kustspel te koop."
+    "none": "Knokke-Heist is onze thuisbasis. Er staat bewust nog geen kustspel te koop."
   },
   "how": {
     "eyebrow": "Spelen",
@@ -355,13 +355,15 @@
   },
   "about": {
     "title": "Gemaakt aan de Belgische kust",
-    "p1": "City Adventures is de reeks zelfgeleide stadsspellen van SmartFormKit, de eenmanszaak van Matthias Tondeur in Knokke-Heist. Dezelfde spellen worden voorbereid als digitale downloads, ook voor de Etsy-winkel van SmartFormKit. Deze site is de eigen winkel.",
+    "p1": "City Adventures is de reeks zelfgeleide stadsspellen van The Botanist BV in Knokke-Heist. Dezelfde spellen zijn ook te koop in onze Etsy-winkel. Deze site is onze eigen winkel.",
     "p2": "Een spel is een wandeling met een verhaal: een speurtocht voor kinderen of een onderzoeksdossier voor volwassenen. De aanwijzingen zitten in de stad zelf. Je koopt geen ticket en je volgt geen gids.",
-    "p3": "Elk spel in deze winkel is het volledige pakket. Titels, afstanden en haltes komen uit dezelfde dossiers als de Etsy-catalogus. Er zijn nog geen echte klanten en geen omzet ingeladen.",
-    "p4": "Voor je live gaat, horen de ondernemingsgegevens, een nagekeken btw-tabel, Stripe in live-modus, een e-mailafzender en de echte pdf’s ingevuld te zijn. De juridische teksten zijn een werkbasis.",
+    "p3": "Elk spel in deze winkel is het volledige pakket. Titels, afstanden en haltes komen uit dezelfde dossiers als onze Etsy-catalogus.",
+    "p4": "Vragen over een spel of een bestelling? Mail ons, we antwoorden zo snel mogelijk.",
     "missingEnterprise": "Ondernemingsnummer nog niet ingesteld.",
     "missingVat": "Btw-nummer nog niet ingesteld.",
-    "missingEmail": "Contactadres nog niet ingesteld."
+    "missingEmail": "Contactadres nog niet ingesteld.",
+    "enterprise": "Ondernemingsnummer",
+    "vat": "Btw"
   },
   "partners": {
     "eyebrow": "Voor logies",

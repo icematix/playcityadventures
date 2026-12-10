@@ -34,10 +34,10 @@
     "currency": "Currency"
   },
   "footer": {
-    "note": "Self-guided city games to print or open on your phone. Made by SmartFormKit in Knokke-Heist.",
+    "note": "Self-guided city games to print or open on your phone. Made in Knokke-Heist.",
     "shop": "Shop",
     "legal": "Legal",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Test shop, payments not live yet.",
+    "rights": "City Adventures is a brand of The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist, Belgium.",
     "explore": "Explore",
     "tagline": "Every city has a secret. We turn it into a game."
   },
@@ -171,7 +171,7 @@
   "catalog": {
     "eyebrow": "Catalog",
     "title": "Adventures",
-    "lead": "Bruges, Amsterdam, Paris, New York, London and Rome. The Belgian price includes VAT: €9.95 for children, €14.95 for adults, €19.95 for a bundle. The download is a sample until the real PDF is uploaded.",
+    "lead": "Bruges, Amsterdam, Paris, New York, London and Rome. The Belgian price includes VAT: €9.95 for children, €14.95 for adults, €19.95 for a bundle.",
     "allCities": "All cities",
     "allKinds": "All",
     "bundle": "Bundle",
@@ -323,7 +323,7 @@
   "destination": {
     "planned": "Planned",
     "noneTitle": "No game yet",
-    "none": "Knokke-Heist is the home of SmartFormKit. There is deliberately no coastal game for sale yet."
+    "none": "Knokke-Heist is our home. There is deliberately no coastal game for sale yet."
   },
   "how": {
     "eyebrow": "Play",
@@ -355,13 +355,15 @@
   },
   "about": {
     "title": "Made on the Belgian coast",
-    "p1": "City Adventures is the series of self-guided city games from SmartFormKit, the sole proprietorship of Matthias Tondeur in Knokke-Heist. The same games are being prepared as digital downloads, including for SmartFormKit’s Etsy shop. This site is the own shop.",
+    "p1": "City Adventures is the series of self-guided city games from The Botanist BV in Knokke-Heist, Belgium. The same games are also sold in our Etsy shop. This site is our own shop.",
     "p2": "A game is a walk with a story: a hunt for children or a case file for adults. The clues are in the city itself. You do not buy a ticket and you do not follow a guide.",
-    "p3": "Every game in this shop is the full pack. Titles, distances and stops come from the same dossiers as the Etsy catalog. No real customers and no revenue have been loaded yet.",
-    "p4": "Before going live, the company details, a checked VAT table, Stripe in live mode, an email sender and the real PDFs need to be in place. The legal texts are a working base.",
+    "p3": "Every game in this shop is the full pack. Titles, distances and stops come from the same dossiers as our Etsy catalog.",
+    "p4": "Questions about a game or an order? Email us and we will answer as soon as we can.",
     "missingEnterprise": "Enterprise number not set yet.",
     "missingVat": "VAT number not set yet.",
-    "missingEmail": "Contact address not set yet."
+    "missingEmail": "Contact address not set yet.",
+    "enterprise": "Enterprise number",
+    "vat": "VAT"
   },
   "partners": {
     "eyebrow": "For places to stay",

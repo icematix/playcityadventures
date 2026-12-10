@@ -34,10 +34,10 @@
     "currency": "Devise"
   },
   "footer": {
-    "note": "Jeux de ville autonomes à imprimer ou à ouvrir sur votre téléphone. Préparés par SmartFormKit à Knokke-Heist.",
+    "note": "Jeux de ville autonomes à imprimer ou à ouvrir sur votre téléphone. Préparés à Knokke-Heist.",
     "shop": "Boutique",
     "legal": "Mentions",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Boutique de test, paiements pas encore actifs.",
+    "rights": "City Adventures est une marque de The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist, Belgique.",
     "explore": "Découvrir",
     "tagline": "Chaque ville a un secret. Nous en faisons un jeu."
   },
@@ -171,7 +171,7 @@
   "catalog": {
     "eyebrow": "Catalogue",
     "title": "Aventures",
-    "lead": "Bruges, Amsterdam, Paris, New York, Londres et Rome. Le prix belge comprend la TVA : 9,95 € pour les enfants, 14,95 € pour les adultes, 19,95 € pour un lot. Le téléchargement est un exemple jusqu’à ce que le vrai PDF soit téléversé.",
+    "lead": "Bruges, Amsterdam, Paris, New York, Londres et Rome. Le prix belge comprend la TVA : 9,95 € pour les enfants, 14,95 € pour les adultes, 19,95 € pour un lot.",
     "allCities": "Toutes les villes",
     "allKinds": "Tout",
     "bundle": "Lot",
@@ -323,7 +323,7 @@
   "destination": {
     "planned": "Prévu",
     "noneTitle": "Pas encore de jeu",
-    "none": "Knokke-Heist est le siège de SmartFormKit. Il n’y a volontairement pas encore de jeu du littoral à vendre."
+    "none": "Knokke-Heist est notre port d’attache. Il n’y a volontairement pas encore de jeu du littoral à vendre."
   },
   "how": {
     "eyebrow": "Jouer",
@@ -355,13 +355,15 @@
   },
   "about": {
     "title": "Préparé sur la côte belge",
-    "p1": "City Adventures est la série de jeux de ville autonomes de SmartFormKit, l’entreprise individuelle de Matthias Tondeur à Knokke-Heist. Les mêmes jeux sont préparés comme téléchargements numériques, y compris pour la boutique Etsy de SmartFormKit. Ce site est la boutique propre.",
+    "p1": "City Adventures est la série de jeux de ville autonomes de The Botanist BV à Knokke-Heist. Les mêmes jeux sont aussi vendus dans notre boutique Etsy. Ce site est notre propre boutique.",
     "p2": "Un jeu est une promenade avec une histoire : une chasse pour les enfants ou un dossier d’enquête pour les adultes. Les indices sont dans la ville. Vous n’achetez pas de billet et vous ne suivez pas de guide.",
-    "p3": "Chaque jeu de cette boutique est le pack complet. Les titres, distances et étapes viennent des mêmes dossiers que le catalogue Etsy. Aucun vrai client et aucun chiffre d’affaires n’ont encore été chargés.",
-    "p4": "Avant la mise en ligne, les données d’entreprise, une table de TVA vérifiée, Stripe en mode live, un expéditeur d’e-mail et les vrais PDF doivent être en place. Les textes juridiques sont une base de travail.",
+    "p3": "Chaque jeu de cette boutique est le pack complet. Les titres, distances et étapes viennent des mêmes dossiers que notre catalogue Etsy.",
+    "p4": "Une question sur un jeu ou une commande ? Écrivez-nous, nous répondons dès que possible.",
     "missingEnterprise": "Numéro d’entreprise pas encore renseigné.",
     "missingVat": "Numéro de TVA pas encore renseigné.",
-    "missingEmail": "Adresse de contact pas encore renseignée."
+    "missingEmail": "Adresse de contact pas encore renseignée.",
+    "enterprise": "Numéro d’entreprise",
+    "vat": "TVA"
   },
   "partners": {
     "eyebrow": "Pour les hébergements",

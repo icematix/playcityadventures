@@ -1,6 +1,6 @@
 # City Adventures
 
-Own shop for the self-guided city games of SmartFormKit (Matthias Tondeur, Knokke-Heist). A game is a printable walk: a children’s hunt or an adult detective case. Clues are outdoors, with no ticket and no app. The shop is in Dutch, English, French and German.
+Own shop for the self-guided city games of The Botanist BV (Knokke-Heist). A game is a printable walk: a children’s hunt or an adult detective case. Clues are outdoors, with no ticket and no app. The shop is in Dutch, English, French and German.
 
 This is the shop foundation: catalog, basket, VAT-aware checkout, simulated or Stripe payment, digital delivery, and a hospitality partner ledger. The catalog is labelled example data. The PDF you download is a one-page sample, not a playable game. No customers and no revenue are seeded.
 

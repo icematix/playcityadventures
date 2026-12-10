@@ -10,7 +10,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const seller = company();
   return (
     <div>
-      <PageHero eyebrow="SmartFormKit" title={t("title")} seed="about" />
+      <PageHero eyebrow="The Botanist BV" title={t("title")} seed="about" />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.4fr_0.6fr]">
         <div className="space-y-5 text-lg leading-8 text-ink/75">
           <p className="font-serif text-2xl font-semibold leading-snug text-sea-night">{t("p1")}</p>
@@ -28,8 +28,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             {seller.address}
           </p>
           <div className="mt-3 space-y-1 text-ink/60">
-            {seller.enterpriseNumber ? <p>{seller.enterpriseNumber}</p> : <p>{t("missingEnterprise")}</p>}
-            {seller.vatNumber ? <p>{seller.vatNumber}</p> : <p>{t("missingVat")}</p>}
+            {seller.enterpriseNumber ? <p>{t("enterprise")} {seller.enterpriseNumber}</p> : <p>{t("missingEnterprise")}</p>}
+            {seller.vatNumber ? <p>{t("vat")} {seller.vatNumber}</p> : <p>{t("missingVat")}</p>}
           </div>
           {seller.email ? (
             <a href={`mailto:${seller.email}`} className="mt-4 flex items-center gap-2 font-medium text-sea underline decoration-brass underline-offset-4">

@@ -78,6 +78,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
         <div className="flex flex-col gap-3 border-t border-paper/10 py-6 text-xs text-paper/50 md:flex-row md:items-center md:justify-between">
           <p>
             {seller.legalName} · {seller.address}
+            {seller.vatNumber ? ` · ${seller.vatNumber}` : null}
             {seller.email ? (
               <>
                 {" · "}

@@ -198,10 +198,10 @@ export const destinations: DestinationSeed[] = [
       de: "Knokke-Heist",
     },
     tagline: {
-      nl: "Thuisbasis van SmartFormKit",
-      en: "Home of SmartFormKit",
-      fr: "Siège de SmartFormKit",
-      de: "Sitz von SmartFormKit",
+      nl: "Onze thuisbasis",
+      en: "Our home base",
+      fr: "Notre port d’attache",
+      de: "Unser Zuhause",
     },
     summary: {
       nl: "Hier wordt City Adventures gemaakt. Er staat nog geen kustspel in de catalogus. Deze plaats toont alleen waar de uitgever zit.",

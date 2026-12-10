@@ -34,10 +34,10 @@
     "currency": "Währung"
   },
   "footer": {
-    "note": "Selbstgeführte Stadtspiele zum Drucken oder Öffnen auf dem Handy. Von SmartFormKit in Knokke-Heist.",
+    "note": "Selbstgeführte Stadtspiele zum Drucken oder Öffnen auf dem Handy. Gemacht in Knokke-Heist.",
     "shop": "Shop",
     "legal": "Rechtliches",
-    "rights": "City Adventures · SmartFormKit · Knokke-Heist. Testshop, Zahlungen noch nicht live.",
+    "rights": "City Adventures ist eine Marke der The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist, Belgien.",
     "explore": "Entdecken",
     "tagline": "Jede Stadt hat ein Geheimnis. Wir machen ein Spiel daraus."
   },
@@ -171,7 +171,7 @@
   "catalog": {
     "eyebrow": "Katalog",
     "title": "Abenteuer",
-    "lead": "Brügge, Amsterdam, Paris, New York, London und Rom. Der belgische Preis enthält die MwSt.: 9,95 € für Kinder, 14,95 € für Erwachsene, 19,95 € für ein Paket. Der Download ist ein Muster, bis das echte PDF hochgeladen ist.",
+    "lead": "Brügge, Amsterdam, Paris, New York, London und Rom. Der belgische Preis enthält die MwSt.: 9,95 € für Kinder, 14,95 € für Erwachsene, 19,95 € für ein Paket.",
     "allCities": "Alle Städte",
     "allKinds": "Alles",
     "bundle": "Paket",
@@ -323,7 +323,7 @@
   "destination": {
     "planned": "Geplant",
     "noneTitle": "Noch kein Spiel",
-    "none": "Knokke-Heist ist der Sitz von SmartFormKit. Es gibt bewusst noch kein Küsten-Spiel zu kaufen."
+    "none": "Knokke-Heist ist unser Zuhause. Es gibt bewusst noch kein Küsten-Spiel zu kaufen."
   },
   "how": {
     "eyebrow": "Spielen",
@@ -355,13 +355,15 @@
   },
   "about": {
     "title": "An der belgischen Küste gemacht",
-    "p1": "City Adventures ist die Reihe selbstgeführter Stadtspiele von SmartFormKit, dem Einzelunternehmen von Matthias Tondeur in Knokke-Heist. Dieselben Spiele werden als digitale Downloads vorbereitet, auch für den Etsy-Shop von SmartFormKit. Diese Website ist der eigene Shop.",
+    "p1": "City Adventures ist die Reihe selbstgeführter Stadtspiele der The Botanist BV in Knokke-Heist. Dieselben Spiele gibt es auch in unserem Etsy-Shop. Diese Website ist unser eigener Shop.",
     "p2": "Ein Spiel ist ein Spaziergang mit einer Geschichte: eine Schnitzeljagd für Kinder oder eine Ermittlungsakte für Erwachsene. Die Hinweise stecken in der Stadt. Du kaufst kein Ticket und folgst keiner Führung.",
-    "p3": "Jedes Spiel in diesem Shop ist das komplette Paket. Titel, Strecken und Stationen stammen aus denselben Dossiers wie der Etsy-Katalog. Es wurden noch keine echten Kunden und kein Umsatz geladen.",
-    "p4": "Vor dem Livegang gehören Unternehmensangaben, eine geprüfte MwSt.-Tabelle, Stripe im Live-Modus, ein E-Mail-Absender und die echten PDFs dazu. Die Rechtstexte sind eine Arbeitsgrundlage.",
+    "p3": "Jedes Spiel in diesem Shop ist das komplette Paket. Titel, Strecken und Stationen stammen aus denselben Dossiers wie unser Etsy-Katalog.",
+    "p4": "Fragen zu einem Spiel oder einer Bestellung? Schreib uns, wir antworten so schnell wie möglich.",
     "missingEnterprise": "Unternehmensnummer noch nicht gesetzt.",
     "missingVat": "USt-Nummer noch nicht gesetzt.",
-    "missingEmail": "Kontaktadresse noch nicht gesetzt."
+    "missingEmail": "Kontaktadresse noch nicht gesetzt.",
+    "enterprise": "Unternehmensnummer",
+    "vat": "USt-IdNr."
   },
   "partners": {
     "eyebrow": "Für Unterkünfte",

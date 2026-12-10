@@ -8,11 +8,11 @@ export type CompanyProfile = {
 
 export function company(): CompanyProfile {
   return {
-    legalName: process.env.COMPANY_LEGAL_NAME?.trim() || "Matthias Tondeur (SmartFormKit)",
-    address: process.env.COMPANY_ADDRESS?.trim() || "Knokke-Heist, Belgium",
-    enterpriseNumber: process.env.COMPANY_ENTERPRISE_NUMBER?.trim() || "",
-    vatNumber: process.env.COMPANY_VAT_NUMBER?.trim() || "",
-    email: process.env.COMPANY_EMAIL?.trim() || "",
+    legalName: process.env.COMPANY_LEGAL_NAME?.trim() || "The Botanist BV",
+    address: process.env.COMPANY_ADDRESS?.trim() || "Lippenslaan 278, 8300 Knokke-Heist, Belgium",
+    enterpriseNumber: process.env.COMPANY_ENTERPRISE_NUMBER?.trim() || "0690.980.290",
+    vatNumber: process.env.COMPANY_VAT_NUMBER?.trim() || "BE 0690.980.290",
+    email: process.env.COMPANY_EMAIL?.trim() || "info@playcityadventures.com",
   };
 }
 

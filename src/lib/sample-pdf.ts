@@ -24,7 +24,7 @@ export async function writeSamplePdf(input: {
     borderColor: ink,
     borderWidth: 1,
   });
-  page.drawText("CITY ADVENTURES  ·  SMARTFORMKIT", {
+  page.drawText("CITY ADVENTURES", {
     x: 56,
     y: 760,
     size: 11,
