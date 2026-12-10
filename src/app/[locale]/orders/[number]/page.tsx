@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2, Clock, Download, FileArchive, FileText, FlaskConical, Mail } from "lucide-react";
+import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LookupForm } from "@/components/lookup-form";
 import { PageHero } from "@/components/page-hero";
@@ -23,8 +24,11 @@ export default async function OrderPage({
   setRequestLocale(locale);
   const t = await getTranslations("order");
 
-  if (query.session_id) {
-    await confirmStripe(query.session_id, number).catch(() => undefined);
+  if (query.session_id && !query.t) {
+    // The Stripe session id is only known to the buyer who just paid. Once Stripe confirms
+    // the payment, swap it for the download token so the files show right away.
+    const token = await confirmStripe(query.session_id, number).catch(() => null);
+    if (token) redirect(`/${locale}/orders/${encodeURIComponent(number)}?t=${encodeURIComponent(token)}`);
   }
 
   const order = await prisma.order.findUnique({
@@ -203,8 +207,9 @@ export default async function OrderPage({
   );
 }
 
-async function confirmStripe(sessionId: string, orderNumber: string) {
-  if (!process.env.STRIPE_SECRET_KEY) return;
+async function confirmStripe(sessionId: string, orderNumber: string): Promise<string | null> {
+  if (!process.env.STRIPE_SECRET_KEY) return null;
   const { fulfillStripeSession } = await import("@/lib/stripe-fulfill");
-  await fulfillStripeSession(sessionId, orderNumber);
+  const { token } = await fulfillStripeSession(sessionId, orderNumber);
+  return token;
 }
