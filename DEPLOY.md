@@ -274,7 +274,7 @@ Blocker means a real customer should not pay, or should not be sent here as the 
 | Remove the demonstration banner and the seeded example partner (`partner@example.com`, property `maison-demo`) from the production database | Blocker | The banner says the catalog is a demonstration. The seed partner is not a real host. |
 | `AUTH_SECRET` and `ADMIN_PASSWORD` set to new production values | Blocker | |
 | Stripe live secret, publishable key, and webhook signing secret. Webhook URL `https://playcityadventures.com/api/webhooks/stripe`, event `checkout.session.completed`. `PAYMENTS_MODE=stripe` | Blocker for taking real money | `sk_test_` keys are enough for a closed trial and are not enough to charge a customer. |
-| Resend domain verified, `RESEND_API_KEY`, `EMAIL_FROM=orders@playcityadventures.com` | Blocker | Otherwise the buyer does not receive the download mail. |
+| Resend domain verified, `RESEND_API_KEY`, `EMAIL_FROM=orders@playcityadventures.com` | Done (10 December) | Otherwise the buyer does not receive the download mail. |
 | Full postal address, Belgian enterprise number, and VAT number in the Worker env. A person reviews the terms, privacy, cookies, and partner terms | Blocker | The legal pages say they are a working text. Do not invent the VAT number. |
 | OSS registration before selling digital goods to consumers in other EU countries | Blocker for non-Belgian EU buyers | Belgium-only sales can start once the Belgian VAT number is on the receipt. Intra-EU VAT numbers are format-checked only. A live VIES lookup is not connected. |
 | `SITE_INDEXABLE=true` on the Worker (opens `robots.txt`, removes noindex, sitemap at `/sitemap.xml`) | Blocker for a public launch | Leave it off until the samples and the demo banner are gone. |
