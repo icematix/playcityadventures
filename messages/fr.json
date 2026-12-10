@@ -467,9 +467,8 @@
     "kitEyebrow": "Kit marketing",
     "kitLanguage": "Langue",
     "kitImages": "Images",
-    "kitImagesLead": "Téléchargez-les, ou copiez le lien de l’image pour l’afficher directement dans votre e-mail ou sur votre site.",
+    "kitImagesLead": "Téléchargez-les en PNG et utilisez-les dans vos e-mails, sur votre site, vos réseaux sociaux ou votre livret d’accueil. Le QR code de chaque image a son propre lien par canal.",
     "download": "Télécharger",
-    "copyImageLink": "Copier le lien de l’image",
     "copied": "Copié",
     "qrTitle": "Code QR",
     "qrUse": "Un code QR simple pour votre propre création, votre livret numérique ou votre écran d’accueil.",
@@ -502,7 +501,9 @@
     "guestStep3Text": "Sur votre téléphone ou sur papier. Jouez quand vous voulez, à votre rythme.",
     "guestOtherCities": "Aussi à jouer à",
     "guestChooseCity": "Choisissez votre ville",
-    "guestAllCities": "Voir les {count} villes"
+    "guestAllCities": "Voir les {count} villes",
+    "kitDrawing": "Création de l’image…",
+    "kitDrawFailed": "L’image n’a pas pu être créée. Réessayez dans un autre navigateur."
   },
   "admin": {
     "title": "Administration",

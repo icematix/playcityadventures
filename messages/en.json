@@ -467,9 +467,8 @@
     "kitEyebrow": "Marketing kit",
     "kitLanguage": "Language",
     "kitImages": "Images",
-    "kitImagesLead": "Download them, or copy the image link to show them straight in your email or website.",
+    "kitImagesLead": "Download them as PNG and use them in your e-mails, on your website, social media or guest guide. The QR code on each image has its own link per channel.",
     "download": "Download",
-    "copyImageLink": "Copy image link",
     "copied": "Copied",
     "qrTitle": "QR code",
     "qrUse": "A plain QR code for your own design, digital guest guide or welcome screen.",
@@ -502,7 +501,9 @@
     "guestStep3Text": "On your phone or on paper. Play whenever you like, as fast or slow as you like.",
     "guestOtherCities": "Also playable in",
     "guestChooseCity": "Choose your city",
-    "guestAllCities": "See all {count} cities"
+    "guestAllCities": "See all {count} cities",
+    "kitDrawing": "Drawing the image…",
+    "kitDrawFailed": "The image could not be drawn. Try again in another browser."
   },
   "admin": {
     "title": "Admin",

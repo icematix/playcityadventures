@@ -10,11 +10,18 @@ import {
   fillKit,
 } from "@/content/kit";
 import { CopyButton } from "@/components/copy-button";
+import { KitImage } from "@/components/kit-image";
+import { QrPngButton } from "@/components/qr-png-button";
+import { productCovers } from "@/content/previews";
 import { siteUrl } from "@/lib/company";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { PLACEMENTS, type Placement } from "@/lib/places";
 
-type Property = { publicId: string; name: string; city: string; slug: string };
+type Property = { publicId: string; name: string; city: string; slug: string; destinationSlug: string };
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
+}
 
 function channelLink(locale: Locale, publicId: string, place: Placement) {
   return `${siteUrl()}/${locale}/go/${publicId}?place=${place}`;
@@ -32,10 +39,23 @@ export async function PartnerKit({
 }) {
   const t = await getTranslations("partners");
   const copy = KIT[kitLocale];
-  const imageUrl = (asset: (typeof KIT_ASSETS)[number], download = false) =>
-    `${siteUrl()}/api/properties/${property.publicId}/image?asset=${asset}&locale=${kitLocale}${download ? "&download=1" : ""}`;
-  const widget = `<a href="${channelLink(kitLocale, property.publicId, "website")}" target="_blank" rel="noopener" style="display:inline-block;max-width:100%">
-  <img src="${imageUrl("website-banner")}" width="600" alt="${fillKit(copy.eyebrow, { venue: property.name })}: ${copy.headline}" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:16px" />
+  const covers = productCovers(property.destinationSlug, "bundle", kitLocale);
+  const coverUrls = covers.map((cover) => cover.src);
+  const eyebrow = fillKit(copy.eyebrow, { venue: property.name, city: property.city });
+  const coverHtml = covers
+    .map(
+      (cover, index) =>
+        `<img src="${siteUrl()}${cover.src}" width="96" height="136" alt="" style="display:block;width:96px;height:136px;object-fit:cover;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.45);transform:rotate(${index === 0 ? -5 : 5}deg);margin-left:${index === 0 ? 0 : -28}px" />`,
+    )
+    .join("");
+  const widget = `<a href="${channelLink(kitLocale, property.publicId, "website")}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:20px;max-width:620px;box-sizing:border-box;padding:24px 26px;border-radius:18px;background:#10241D;color:#FAF9F5;text-decoration:none;font-family:Helvetica,Arial,sans-serif">
+  <span style="flex:1;min-width:0">
+    <span style="display:block;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#E7BD79">${escapeHtml(eyebrow)}</span>
+    <span style="display:block;margin-top:8px;font-size:26px;font-weight:bold;line-height:1.15">${escapeHtml(copy.headline)}</span>
+    <span style="display:block;margin-top:8px;font-size:15px;line-height:1.5;color:#EEE7D8">${escapeHtml(copy.sub)}</span>
+    <span style="display:inline-block;margin-top:16px;padding:10px 18px;border-radius:999px;background:#E7BD79;color:#10241D;font-size:15px;font-weight:bold">${escapeHtml(copy.cta)} &rarr;</span>
+  </span>
+  <span style="display:flex;flex-shrink:0;padding:8px 6px">${coverHtml}</span>
 </a>`;
   const qrBase = `/api/properties/${property.publicId}/qr?place=welcome-guide&locale=${kitLocale}`;
 
@@ -73,32 +93,25 @@ export async function PartnerKit({
           const size = ASSET_SIZE[asset];
           return (
             <article key={asset} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[var(--shadow-card)]">
-              <div className="flex h-64 items-center justify-center bg-foam p-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={imageUrl(asset)}
-                  alt={copy.asset[asset].name}
-                  loading="lazy"
-                  className="max-h-full max-w-full rounded-xl object-contain shadow-sm"
-                  style={{ aspectRatio: `${size.width} / ${size.height}` }}
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
+              <KitImage
+                asset={asset}
+                locale={kitLocale}
+                venue={property.name}
+                city={property.city}
+                targetUrl={channelLink(kitLocale, property.publicId, ASSET_PLACEMENT[asset])}
+                coverUrls={coverUrls}
+                fileName={`${property.slug}-${asset}-${kitLocale}.png`}
+                alt={copy.asset[asset].name}
+                width={size.width}
+                height={size.height}
+                labels={{ download: t("download"), drawing: t("kitDrawing"), failed: t("kitDrawFailed") }}
+              />
+              <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
                 <p className="font-semibold text-sea-night">{copy.asset[asset].name}</p>
                 <p className="mt-1 flex-1 text-sm text-ink/65">{copy.asset[asset].use}</p>
                 <p className="mt-2 text-xs text-ink/45">
                   {size.width} × {size.height} px · {t(`placeName.${ASSET_PLACEMENT[asset]}`)}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <a
-                    href={imageUrl(asset, true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-sea-night px-3.5 py-1.5 text-sm font-medium text-paper hover:bg-sea"
-                  >
-                    <Download className="size-4" aria-hidden />
-                    {t("download")}
-                  </a>
-                  <CopyButton value={imageUrl(asset)} label={t("copyImageLink")} copiedLabel={t("copied")} />
-                </div>
               </div>
             </article>
           );
@@ -115,10 +128,7 @@ export async function PartnerKit({
             </p>
             <p className="mt-1 flex-1 text-sm text-ink/65">{t("qrUse")}</p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <a href={`${qrBase}&format=png&download=1`} className="inline-flex items-center gap-1.5 rounded-full bg-sea-night px-3.5 py-1.5 text-sm font-medium text-paper hover:bg-sea">
-                <Download className="size-4" aria-hidden />
-                PNG
-              </a>
+              <QrPngButton svgUrl={`${qrBase}&format=svg`} fileName={`${property.slug}-qr-welcome-guide.png`} label="PNG" />
               <a href={`${qrBase}&format=svg&download=1`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-sea-night hover:bg-foam">
                 <Download className="size-4" aria-hidden />
                 SVG
@@ -165,8 +175,7 @@ export async function PartnerKit({
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <div className="rounded-3xl border border-line bg-white p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">{t("preview")}</p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imageUrl("website-banner")} alt="" loading="lazy" className="mt-3 w-full rounded-2xl" />
+          <div className="mt-3" dangerouslySetInnerHTML={{ __html: widget }} />
         </div>
         <div className="flex flex-col rounded-3xl border border-line bg-sea-night p-5 text-paper">
           <div className="flex items-center justify-between gap-3">

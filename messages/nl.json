@@ -467,9 +467,8 @@
     "kitEyebrow": "Marketingkit",
     "kitLanguage": "Taal",
     "kitImages": "Afbeeldingen",
-    "kitImagesLead": "Download ze, of kopieer de afbeeldingslink om ze rechtstreeks in je e-mail of website te tonen.",
+    "kitImagesLead": "Download ze als PNG en zet ze in je e-mails, op je website, je sociale media of in je gastenmap. De QR-code op elk beeld heeft een eigen link per kanaal.",
     "download": "Downloaden",
-    "copyImageLink": "Kopieer afbeeldingslink",
     "copied": "Gekopieerd",
     "qrTitle": "QR-code",
     "qrUse": "Losse QR-code voor je eigen ontwerp, digitale gastenmap of welkomstscherm.",
@@ -502,7 +501,9 @@
     "guestStep3Text": "Op je gsm of op papier. Je speelt wanneer je wil en zo snel of traag als je wil.",
     "guestOtherCities": "Ook te spelen in",
     "guestChooseCity": "Kies je stad",
-    "guestAllCities": "Bekijk alle {count} steden"
+    "guestAllCities": "Bekijk alle {count} steden",
+    "kitDrawing": "Beeld wordt gemaakt…",
+    "kitDrawFailed": "Het beeld kon niet gemaakt worden. Probeer het opnieuw in een andere browser."
   },
   "admin": {
     "title": "Beheer",
