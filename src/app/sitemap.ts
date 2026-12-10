@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   "/how-it-works",
   "/about",
   "/partners",
+  "/collections",
   "/legal/terms",
   "/legal/privacy",
   "/legal/cookies",
@@ -21,9 +22,10 @@ const STATIC_PATHS = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  const [products, destinations] = await Promise.all([
+  const [products, destinations, collections] = await Promise.all([
     prisma.product.findMany({ where: { published: true }, select: { slug: true } }),
     prisma.destination.findMany({ where: { status: "ready" }, select: { slug: true, countryCode: true } }),
+    prisma.collection.findMany({ where: { isExample: false }, select: { slug: true } }),
   ]);
 
   const paths: { path: string; lastModified?: Date }[] = [
@@ -31,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...[...new Set(destinations.map((d) => countrySlug(d.countryCode)))].map((slug) => ({ path: `/destinations/${slug}` })),
     ...destinations.map((d) => ({ path: `/destinations/${countrySlug(d.countryCode)}/${d.slug}` })),
     ...products.map((p) => ({ path: `/adventures/${p.slug}` })),
+    ...collections.map((c) => ({ path: `/collections/${c.slug}` })),
   ];
 
   return paths.flatMap(({ path, lastModified }) =>

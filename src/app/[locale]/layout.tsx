@@ -1,14 +1,45 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { CartProvider } from "@/components/cart-provider";
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { routing } from "@/i18n/routing";
-import { HtmlLang } from "@/components/html-lang";
+import { siteUrl } from "@/lib/company";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+
+const outfit = Inter({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+});
+
+const fraunces = Manrope({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+export const viewport: Viewport = {
+  themeColor: "#10241D",
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: { default: t("defaultTitle"), template: "%s · City Adventures" },
+    description: t("defaultDescription"),
+    applicationName: "City Adventures",
+    robots: process.env.SITE_INDEXABLE === "true" ? undefined : { index: false, follow: false },
+    formatDetection: { telephone: false },
+  };
 }
 
 export default async function LocaleLayout({
@@ -23,22 +54,27 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   const t = await getTranslations("common");
+  const meta = await getTranslations("meta");
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <HtmlLang locale={locale} />
-      <CartProvider>
-        <div className="flex min-h-screen flex-col">
-          <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-3 focus:py-2 focus:text-foam">
-            {t("skip")}
-          </a>
-          <SiteHeader />
-          <main id="content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter locale={locale} />
-        </div>
-      </CartProvider>
-    </NextIntlClientProvider>
+    <html lang={locale} className={`${outfit.variable} ${fraunces.variable}`} data-scroll-behavior="smooth">
+      <body className="min-h-screen font-sans antialiased">
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd(locale, meta("siteName"), meta("defaultDescription"))]} />
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <CartProvider>
+            <div className="flex min-h-screen flex-col">
+              <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-3 focus:py-2 focus:text-foam">
+                {t("skip")}
+              </a>
+              <SiteHeader />
+              <main id="content" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter locale={locale} />
+            </div>
+          </CartProvider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

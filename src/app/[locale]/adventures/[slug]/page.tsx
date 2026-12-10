@@ -12,7 +12,10 @@ import { distanceLabel, getProduct, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
 import { LOCALES } from "@/lib/locales";
 import { formatMoney } from "@/lib/money";
-import { destinationPath } from "@/lib/places";
+import { countrySlug, destinationPath } from "@/lib/places";
+import { JsonLd } from "@/components/json-ld";
+import { absoluteUrl, breadcrumbJsonLd, ogImage, pageMetadata } from "@/lib/seo";
+import { countryName } from "@/lib/money";
 
 export const revalidate = 3600;
 
@@ -24,11 +27,30 @@ export async function generateStaticParams() {
   return LOCALES.flatMap((locale) => rows.map((row) => ({ locale, slug: row.slug })));
 }
 
+function metaKind(kind: string): "Kids" | "Adult" | "Bundle" {
+  return kind === "bundle" ? "Bundle" : kind === "adult" ? "Adult" : "Kids";
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   const product = await getProduct(slug, locale);
   if (!product) return {};
-  return { title: `${product.name} · ${product.destinationName}`, description: product.summary.slice(0, 160) };
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const kind = metaKind(product.kind);
+  const price = formatMoney(product.priceGrossBeCents, locale);
+  return pageMetadata({
+    locale,
+    path: `/adventures/${slug}`,
+    title: t("productTitle", { name: product.name, kind: t(`kind${kind}`), city: product.destinationName }),
+    description: t(`productDescription${kind}`, {
+      city: product.destinationName,
+      min: product.ageMin,
+      max: product.ageMax ?? 12,
+      stops: product.stops,
+      price,
+    }),
+    image: ogImage(locale, product.destinationSlug),
+  });
 }
 
 export default async function AdventurePage({
@@ -66,8 +88,39 @@ export default async function AdventurePage({
     { icon: Languages, label: t("fileLanguage"), value: fileLocales.map((code) => code.toUpperCase()).join(" · ") || "EN" },
   ].filter(Boolean) as { icon: typeof MapPin; label: string; value: string }[];
 
+  const productUrl = absoluteUrl(`/${locale}/adventures/${product.slug}`);
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      description: product.summary,
+      sku: product.sku,
+      url: productUrl,
+      image: inside.flatMap((part) => part.pages.slice(0, 3).map((page) => absoluteUrl(page.src))),
+      brand: { "@type": "Brand", name: "City Adventures" },
+      category: catalog(kind),
+      offers: {
+        "@type": "Offer",
+        url: productUrl,
+        price: (product.priceGrossBeCents / 100).toFixed(2),
+        priceCurrency: "EUR",
+        availability: "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+        seller: { "@id": absoluteUrl("/#organization") },
+      },
+    },
+    breadcrumbJsonLd([
+      { name: catalog("destinations"), path: `/${locale}/destinations` },
+      { name: countryName(product.countryCode, locale), path: `/${locale}/destinations/${countrySlug(product.countryCode)}` },
+      { name: product.destinationName, path: `/${locale}${destinationPath(product.countryCode, product.destinationSlug)}` },
+      { name: product.name, path: `/${locale}/adventures/${product.slug}` },
+    ]),
+  ];
+
   return (
     <div className="pb-20 lg:pb-0">
+      <JsonLd data={structured} />
       <div className="border-b border-line bg-sand/60">
         <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-5 py-3.5 text-sm text-ink/55 sm:px-8" aria-label="Breadcrumb">
           <Link href="/adventures" className="hover:text-ink">

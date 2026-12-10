@@ -1,6 +1,14 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LookupForm } from "@/components/lookup-form";
 import { PageHero } from "@/components/page-hero";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/orders/lookup", title: t("lookupTitle"), noindex: true });
+}
 
 export default async function LookupPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

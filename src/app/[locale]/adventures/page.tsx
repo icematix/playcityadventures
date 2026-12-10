@@ -5,6 +5,14 @@ import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
 import { getDestinations, listProducts } from "@/lib/catalog";
 import { isCurrency } from "@/lib/money";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/adventures", title: t("adventuresTitle"), description: t("adventuresDescription") });
+}
 
 export default async function AdventuresPage({
   params,

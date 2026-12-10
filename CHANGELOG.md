@@ -2,6 +2,11 @@
 
 ## 2026-12-10
 
+- SEO in all four languages: every page has its own title and description in the page language, a canonical link, hreflang links for nl, en, fr and de (x-default nl), Open Graph and Twitter tags with a share image (one per language for the site, one per city and language with the real covers, in `public/og/`). Cart, checkout, order, partner dashboard, admin and guest pages are noindex.
+- Structured data (JSON-LD): Organization and WebSite on every page, Product with price and stock plus breadcrumbs on product pages, breadcrumbs, the list of games and the questions on city pages, and the questions on the home page.
+- `<html lang>` is now set by the server per language (no more script that changes it afterwards). Unknown paths inside a language get the localized 404 page.
+- The sitemap also lists the collections. New logo (`/logo.png`) and Apple touch icon.
+- The about page no longer mentions Etsy.
 - Product pages no longer show the internal Etsy block (listing IDs and status), and Etsy listing data and price notes are no longer sent to the browser at all.
 - Game titles follow the language: Bruges, London and Rome games carry the title printed on their nl, fr or de files (for example "Het geheim van de Gouden Draak"); games with English files only keep their English title. Bundles are named per language ("Bundel Brugge", "Pack Londres", "Rom-Paket"). New orders store the title in the language of the files bought.
 - City pages redesigned to sell: a hero with the real game covers, facts (games, from-price, file languages, instant download), the games, a "look inside" section per game with real pages from the files (cover, story or letter, route map, a stop, puzzle cards or suspects, certificate) that open large with arrows and Escape, what each game holds, three steps, the bundle offer and questions.

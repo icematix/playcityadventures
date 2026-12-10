@@ -2,6 +2,14 @@ import { Building2, Mail, MapPin } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { company } from "@/lib/company";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/about", title: t("aboutTitle"), description: t("aboutDescription") });
+}
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

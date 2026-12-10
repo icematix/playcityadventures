@@ -10,10 +10,19 @@ import { Link } from "@/i18n/navigation";
 import { getDestinations, listProducts } from "@/lib/catalog";
 import { company } from "@/lib/company";
 import { formatMoney, illustrativeCents, isCurrency } from "@/lib/money";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 
 export const dynamic = "force-dynamic";
 
 const KIND_PRICE = { kids: 995, adult: 1495, bundle: 1995 } as const;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "", title: `${t("homeTitle")} · City Adventures`, absoluteTitle: true, description: t("homeDescription") });
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -34,9 +43,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     .map((kind, index) => products.filter((product) => product.kind === kind)[index * 2] ?? products.find((product) => product.kind === kind))
     .filter((product): product is (typeof products)[number] => Boolean(product));
   const email = company().email;
+  const faq = (["1", "2", "3", "4"] as const).map((item) => ({ q: t(`faq.${item}.q`), a: t(`faq.${item}.a`) }));
 
   return (
     <div>
+      <JsonLd data={faqJsonLd(faq)} />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line">
         <div className="map-dots absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" aria-hidden />

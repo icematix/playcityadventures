@@ -6,6 +6,14 @@ import { Link } from "@/i18n/navigation";
 import { getDestinations, listProducts } from "@/lib/catalog";
 import { countryName, formatMoney, illustrativeCents, isCurrency } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/destinations", title: t("destinationsTitle"), description: t("destinationsDescription") });
+}
 
 export default async function DestinationsPage({
   params,

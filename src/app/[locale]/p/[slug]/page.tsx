@@ -11,8 +11,23 @@ import { getDestinations, listProducts } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
 import { isPlacement } from "@/lib/places";
 import { isBot } from "@/lib/bots";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  const property = await prisma.property.findUnique({ where: { slug }, select: { name: true, city: true } });
+  // Partner pages repeat the catalogue; they stay out of search results.
+  return pageMetadata({
+    locale,
+    path: `/p/${slug}`,
+    title: property ? t("guestTitle", { venue: property.name, city: property.city }) : t("homeTitle"),
+    noindex: true,
+  });
+}
 
 export default async function GuestPage({
   params,

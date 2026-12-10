@@ -6,6 +6,14 @@ import { SimulatePay } from "@/components/simulate-pay";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { sha256 } from "@/lib/secrets";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/checkout/simulate", title: t("checkoutTitle"), noindex: true });
+}
 
 export default async function SimulatePage({
   params,

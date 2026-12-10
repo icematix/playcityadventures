@@ -9,8 +9,16 @@ import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { FILE_ROLES } from "@/lib/locales";
 import { sha256 } from "@/lib/secrets";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 
 const ROLE_ORDER: readonly string[] = FILE_ROLES;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/orders", title: t("orderTitle"), noindex: true });
+}
 
 export default async function OrderPage({
   params,

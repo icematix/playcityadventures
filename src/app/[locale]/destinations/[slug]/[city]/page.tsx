@@ -11,6 +11,8 @@ import { Link } from "@/i18n/navigation";
 import { getDestination, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
 import { LOCALES, localeTag } from "@/lib/locales";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 import { countryName, formatMoney, illustrativeCents, isCurrency } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
 
@@ -26,16 +28,21 @@ export async function generateStaticParams() {
   );
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string; city: string }> }) {
-  const { locale, city } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string; city: string }> }) {
+  const { locale, slug, city } = await params;
   const destination = await getDestination(city, locale);
   if (!destination) return {};
-  const cover = productCovers(city, "kids", locale)[0];
-  return {
-    title: destination.name,
-    description: destination.summary.slice(0, 160),
-    openGraph: cover ? { images: [{ url: cover.src, width: 720, height: 1018 }] } : undefined,
-  };
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const products = (await listProducts(locale)).filter((item) => item.destinationSlug === city);
+  const lowest = products.length > 0 ? Math.min(...products.map((item) => item.priceGrossBeCents)) : 995;
+  const stops = products.find((item) => item.kind === "kids")?.stops ?? products[0]?.stops ?? 12;
+  return pageMetadata({
+    locale,
+    path: `/destinations/${slug}/${city}`,
+    title: t("cityTitle", { city: destination.name }),
+    description: t("cityDescription", { city: destination.name, stops, price: formatMoney(lowest, locale) }),
+    image: ogImage(locale, city),
+  });
 }
 
 function languageList(codes: string[], locale: string): string {
@@ -93,8 +100,30 @@ export default async function CityPage({
 
   const stepIcons = [Ticket, Printer, Map];
 
+  const country = countryName(destination.countryCode, locale);
+  const structured = [
+    breadcrumbJsonLd([
+      { name: catalog("destinations"), path: `/${locale}/destinations` },
+      { name: country, path: `/${locale}/destinations/${slug}` },
+      { name: destination.name, path: `/${locale}/destinations/${slug}/${city}` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: t("gamesTitle", { city: destination.name }),
+      itemListElement: products.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(`/${locale}/adventures/${item.slug}`),
+        name: item.name,
+      })),
+    },
+    faqJsonLd(Object.values(faq)),
+  ];
+
   return (
     <div>
+      <JsonLd data={structured} />
       {/* Hero */}
       <section className="grain relative overflow-hidden border-b border-sea-night bg-sea-night text-paper">
         <RouteArt

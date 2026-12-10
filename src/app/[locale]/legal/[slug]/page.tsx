@@ -2,6 +2,16 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { legalDocument } from "@/content/legal";
 import { company } from "@/lib/company";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  const doc = legalDocument(slug, locale);
+  if (!doc) return {};
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: `/legal/${slug}`, title: doc.title, description: t("legalDescription", { title: doc.title }) });
+}
 
 export default async function LegalPage({
   params,

@@ -8,8 +8,16 @@ import { formatMoney } from "@/lib/money";
 import { draftStatement } from "@/lib/settlement";
 import { holdingDays, minimumPayoutCents, statementOrders } from "@/lib/settlements";
 import { isAdmin } from "@/lib/session";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/admin", title: t("adminTitle"), noindex: true });
+}
 
 export default async function AdminPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

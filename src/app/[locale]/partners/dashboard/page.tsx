@@ -10,6 +10,8 @@ import { LogoutButton } from "@/components/logout-button";
 import { PartnerKit } from "@/components/partner-kit";
 import { isLocale, type Locale } from "@/lib/locales";
 import { PLACEMENTS } from "@/lib/places";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +24,12 @@ function maskEmail(email: string) {
 function parseDay(value: string | undefined, end: boolean): Date | undefined {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
   return new Date(`${value}T${end ? "23:59:59.999" : "00:00:00.000"}Z`);
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/partners/dashboard", title: t("dashboardTitle"), noindex: true });
 }
 
 export default async function PartnerDashboard({

@@ -3,8 +3,16 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 
 const icons = [Users, Printer, Compass, KeyRound, Clock];
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/how-it-works", title: t("howTitle"), description: t("howDescription") });
+}
 
 export default async function HowPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

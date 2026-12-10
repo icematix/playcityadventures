@@ -6,6 +6,22 @@ import { CityCard } from "@/components/city-card";
 import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  const code = countryCodeFromSlug(slug);
+  if (!code) return {};
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  const country = countryName(code, locale);
+  return pageMetadata({
+    locale,
+    path: `/destinations/${slug}`,
+    title: t("countryTitle", { country }),
+    description: t("countryDescription", { country }),
+  });
+}
 
 export default async function CountryPage({
   params,

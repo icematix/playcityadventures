@@ -2,8 +2,16 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { PartnerApplyForm, PartnerLoginForm } from "@/components/partner-forms";
 import { COMMISSION_TIERS } from "@/lib/finance";
+import { getTranslations as getMetaTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 
 const TIER_KEYS = ["first", "second", "third"] as const;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getMetaTranslations({ locale, namespace: "meta" });
+  return pageMetadata({ locale, path: "/partners", title: t("partnersTitle"), description: t("partnersDescription") });
+}
 
 export default async function PartnersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
