@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { siteUrl } from "@/lib/company";
 import { isLocale } from "@/lib/locales";
 import { isPlacement } from "@/lib/places";
+import { isBot } from "@/lib/bots";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -20,11 +21,12 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
   const place = isPlacement(placeRaw) ? placeRaw : "";
+  const target = new URL(`/${locale}/p/${property.slug}`, siteUrl());
+  if (place) target.searchParams.set("place", place);
+  if (isBot(request.headers.get("user-agent"))) return NextResponse.redirect(target);
   const session = await prisma.referralSession.create({
     data: { propertyId: property.id, partnerId: property.partnerId, placementCode: place },
   });
-  const target = new URL(`/${locale}/p/${property.slug}`, siteUrl());
-  if (place) target.searchParams.set("place", place);
   const response = NextResponse.redirect(target);
   const cookie = {
     httpOnly: true,

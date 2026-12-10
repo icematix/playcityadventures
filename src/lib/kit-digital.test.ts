@@ -1,18 +1,32 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { KIT_PIECES, PIECE_PLACEMENT } from "../content/kit";
+import { ASSET_PLACEMENT, KIT, KIT_ASSETS, KIT_TEXTS, TEXT_PLACEMENT, fillKit } from "../content/kit";
+import { LOCALES } from "./locales";
 import { PLACEMENTS } from "./places";
+import { isBot } from "./bots";
 
-const printWords = ["a6", "a5", "a4", "poster", "sticker", "table", "booklet", "reception", "room", "lobby", "breakfast", "television"];
+test("every kit image and text points at a known channel", () => {
+  for (const asset of KIT_ASSETS) assert.ok(PLACEMENTS.includes(ASSET_PLACEMENT[asset]), asset);
+  for (const text of KIT_TEXTS) assert.ok(PLACEMENTS.includes(TEXT_PLACEMENT[text]), text);
+});
 
-test("the partner kit is digital only", () => {
-  assert.deepEqual(KIT_PIECES, ["welcome-banner", "email-banner", "guest-text", "widget"]);
-  for (const piece of KIT_PIECES) {
-    const place = PIECE_PLACEMENT[piece];
-    assert.ok(PLACEMENTS.includes(place), place);
+test("kit copy exists in every language and every text carries the link", () => {
+  for (const locale of LOCALES) {
+    for (const asset of KIT_ASSETS) assert.ok(KIT[locale].asset[asset].name, `${locale} ${asset}`);
+    for (const text of KIT_TEXTS) {
+      const body = fillKit(KIT[locale].text[text].body, { link: "https://x.test/go" });
+      assert.match(body, /https:\/\/x\.test\/go/, `${locale} ${text}`);
+    }
   }
-  const joined = [...KIT_PIECES, ...PLACEMENTS].join(" ");
-  for (const word of printWords) {
-    assert.equal(joined.includes(word), false, word);
-  }
+});
+
+test("link previews and crawlers do not count as guest visits", () => {
+  assert.equal(isBot("WhatsApp/2.23.20.0"), true);
+  assert.equal(isBot("facebookexternalhit/1.1"), true);
+  assert.equal(isBot("Mozilla/5.0 (compatible; Googlebot/2.1)"), true);
+  assert.equal(isBot(""), true);
+  assert.equal(
+    isBot("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"),
+    false,
+  );
 });

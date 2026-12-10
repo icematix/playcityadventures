@@ -5,10 +5,10 @@ import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { partnerSalesThisMonth } from "@/lib/commission";
 import { nextTier, tierBpsForSale } from "@/lib/finance";
-import { siteUrl } from "@/lib/company";
 import { partnerIdFromSession } from "@/lib/session";
 import { LogoutButton } from "@/components/logout-button";
-import { KIT_PIECES } from "@/content/kit";
+import { PartnerKit } from "@/components/partner-kit";
+import { isLocale, type Locale } from "@/lib/locales";
 import { PLACEMENTS } from "@/lib/places";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ export default async function PartnerDashboard({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ from?: string; to?: string }>;
+  searchParams: Promise<{ from?: string; to?: string; kit?: string }>;
 }) {
   const { locale } = await params;
   const query = await searchParams;
@@ -89,7 +89,7 @@ export default async function PartnerDashboard({
   const payable = openRows
     .filter((row) => !row.order.isTest)
     .reduce((sum, row) => sum + (row.entryType === "reversal" ? -row.amountCents : row.amountCents), 0);
-  const link = `${siteUrl()}/${uiLocale}?ref=${partner.code}`;
+  const kitLocale: Locale = isLocale(query.kit ?? "") ? (query.kit as Locale) : isLocale(uiLocale) ? uiLocale : "en";
   const places = [...PLACEMENTS];
 
   return (
@@ -140,56 +140,42 @@ export default async function PartnerDashboard({
       </p>
       <h2 className="mt-10 font-serif text-3xl">{t("placements")}</h2>
       <p className="mt-2 text-sm text-ink/60">{t("placementLead")}</p>
-      <table className="mt-4 w-full text-left text-sm">
-        <thead>
-          <tr className="border-b border-line text-xs uppercase tracking-[0.12em] text-ink/50">
-            <th className="py-2">{t("place")}</th>
-            <th>{t("visits")}</th>
-            <th>{t("purchases")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {places.map((place) => {
-            const visits = sessions.filter((session) => session.placementCode === place).length;
-            const purchases = partner.orders.filter((order) => sessionById.get(order.referralSessionId ?? "")?.placementCode === place).length;
-            return (
-              <tr key={place} className="border-b border-line/70">
-                <td className="py-2">{t(`placeName.${place}`)}</td>
-                <td>{visits}</td>
-                <td>{purchases}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      {partner.properties.length > 0 ? (
-        <div className="mt-10">
-          <h2 className="font-serif text-3xl">{t("kitTitle")}</h2>
-          <p className="mt-2 text-sm text-ink/70">{t("kitLead")}</p>
-          {partner.properties.map((property) => (
-            <div key={property.id} className="mt-4 rounded-2xl border border-line p-4">
-              <p className="font-medium">{property.name}{property.isExample ? ` · ${t("exampleBadge")}` : ""}</p>
-              <p className="mt-1 break-all text-sm text-ink/70">
-                {t("guestLink")}: /{uiLocale}/p/{property.slug}
-              </p>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                <li>
-                  <a className="text-sm underline decoration-brass underline-offset-4" href={`/api/properties/${property.publicId}/qr?format=png&place=website&locale=${uiLocale}`}>
-                    {t("qrImage")}
-                  </a>
-                </li>
-                {KIT_PIECES.map((piece) => (
-                  <li key={piece}>
-                    <a className="text-sm underline decoration-brass underline-offset-4" href={`/api/properties/${property.publicId}/kit?piece=${piece}&locale=${uiLocale}`}>
-                      {t(`kitPiece.${piece}`)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      ) : null}
+      <div className="mt-4 overflow-x-auto rounded-3xl border border-line bg-white">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b border-line text-xs uppercase tracking-[0.12em] text-ink/50">
+              <th className="px-5 py-3">{t("place")}</th>
+              <th className="px-3 py-3 text-right">{t("visits")}</th>
+              <th className="px-3 py-3 text-right">{t("purchases")}</th>
+              <th className="px-5 py-3 text-right">{t("conversion")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...places, "other" as const].map((place) => {
+              const visits = place === "other" ? null : sessions.filter((session) => session.placementCode === place).length;
+              const purchases = partner.orders.filter((order) => {
+                const code = sessionById.get(order.referralSessionId ?? "")?.placementCode ?? "";
+                return place === "other" ? !(places as string[]).includes(code) : code === place;
+              }).length;
+              return (
+                <tr key={place} className="border-b border-line/70 last:border-0">
+                  <td className="px-5 py-2.5">{t(`placeName.${place}`)}</td>
+                  <td className="px-3 py-2.5 text-right tabular-nums">{visits ?? "–"}</td>
+                  <td className="px-3 py-2.5 text-right tabular-nums">{purchases}</td>
+                  <td className="px-5 py-2.5 text-right tabular-nums">
+                    {visits ? `${Math.round((purchases / visits) * 100)}%` : "–"}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div id="kit">
+        {partner.properties.map((property) => (
+          <PartnerKit key={property.id} property={property} kitLocale={kitLocale} uiLocale={uiLocale} />
+        ))}
+      </div>
       <h2 className="mt-10 font-serif text-3xl">{t("ledger")}</h2>
       {partner.commissions.length === 0 ? (
         <p className="mt-3 rounded-3xl border border-dashed border-line px-5 py-10 text-sm text-ink/70">{t("ledgerEmpty")}</p>
@@ -222,7 +208,6 @@ export default async function PartnerDashboard({
           ))}
         </ul>
       )}
-      <p className="mt-4 break-all text-sm">{t("link")}: {link}</p>
     </div>
   );
 }

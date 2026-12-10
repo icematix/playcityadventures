@@ -8,6 +8,8 @@ export default function middleware(request: NextRequest) {
   const response = handleI18n(request);
   const ref = request.nextUrl.searchParams.get("ref");
   if (ref && /^[A-Za-z0-9-]{3,24}$/.test(ref)) {
+    // Last click wins: a code link replaces an earlier partner visit.
+    if (request.cookies.get("ca_ref")?.value !== ref.toUpperCase()) response.cookies.delete("ca_sid");
     response.cookies.set("ca_ref", ref.toUpperCase(), {
       maxAge: 60 * 60 * 24 * 30,
       httpOnly: true,
