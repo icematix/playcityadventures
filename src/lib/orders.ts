@@ -362,3 +362,20 @@ export async function refundOrder(orderNumber: string, amountCents: number, reas
     return { refundId: refund.id, reversalCents: reversal };
   }
 }
+
+/** Admin: mail the buyer the download link again, on a live grant or a new one. */
+export async function resendOrderMail(orderNumber: string) {
+  const found = await prisma.order.findUnique({ where: { number: orderNumber } });
+  if (!found) throw new OrderError("not_found", 404);
+  const { token, order } = await issueLookupGrant(orderNumber, found.email);
+  const items = await prisma.orderItem.findMany({ where: { orderId: order.id } });
+  return sendOrderMail({
+    to: order.email,
+    orderNumber: order.number,
+    locale: order.locale,
+    token,
+    grossCents: order.grossCents,
+    isTest: order.isTest,
+    items: items.map((item) => ({ name: item.name, locale: item.locale, quantity: item.quantity })),
+  });
+}

@@ -41,34 +41,3 @@ export function AdminLogin() {
     </form>
   );
 }
-
-export function ApprovePartner({ id }: { id: string }) {
-  const t = useTranslations("admin");
-  const [result, setResult] = useState<{ password: string; mailed: boolean } | null>(null);
-  const [error, setError] = useState("");
-
-  return (
-    <div>
-      <button
-        className="text-sm underline decoration-brass underline-offset-4"
-        onClick={async () => {
-          const response = await fetch(`/api/admin/partners/${id}/approve`, { method: "POST" });
-          const body = await response.json();
-          if (!response.ok) {
-            setError(t("badLogin"));
-            return;
-          }
-          setResult({ password: body.password, mailed: Boolean(body.mailed) });
-        }}
-      >
-        {t("approve")}
-      </button>
-      {result ? (
-        <p className="mt-1 text-xs">
-          {result.mailed ? t("approvedMailed") : t("approvedNoMail")} {t("approved", { password: result.password })}
-        </p>
-      ) : null}
-      {error ? <p className="text-xs text-stamp">{error}</p> : null}
-    </div>
-  );
-}

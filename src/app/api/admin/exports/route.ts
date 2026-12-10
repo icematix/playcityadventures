@@ -17,7 +17,41 @@ function csvResponse(filename: string, body: string) {
 export async function GET(request: Request) {
   if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const url = new URL(request.url);
-  const kind = url.searchParams.get("kind") === "statements" ? "statements" : "ledger";
+  const requested = url.searchParams.get("kind");
+  const kind = requested === "statements" || requested === "orders" ? requested : "ledger";
+  if (kind === "orders") {
+    const orders = await prisma.order.findMany({
+      where: { status: "paid" },
+      include: { partner: true, items: true },
+      orderBy: { createdAt: "asc" },
+    });
+    return csvResponse(
+      "orders.csv",
+      toCsv(
+        ["paidAt", "number", "buyer", "email", "company", "vatNumber", "country", "vatTreatment", "vatRate", "netCents", "vatCents", "grossCents", "refundedCents", "currency", "partner", "items", "payment", "test"],
+        orders.map((order) => [
+          (order.paidAt ?? order.createdAt).toISOString(),
+          order.number,
+          order.buyerName,
+          order.email,
+          order.companyName,
+          order.vatNumber,
+          order.countryCode,
+          order.vatTreatment,
+          order.vatRateBps / 100,
+          order.netCents,
+          order.vatCents,
+          order.grossCents,
+          order.refundedCents,
+          order.currency,
+          order.partner?.code ?? "",
+          order.items.map((item) => `${item.quantity}x ${item.name} (${item.locale})`).join(" | "),
+          order.paymentMode,
+          order.isTest ? "yes" : "no",
+        ]),
+      ),
+    );
+  }
   if (kind === "ledger") {
     const rows = await prisma.commission.findMany({
       include: { partner: true, order: true },

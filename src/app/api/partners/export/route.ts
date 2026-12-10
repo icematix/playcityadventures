@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   if (!partnerId) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const url = new URL(request.url);
   const partner = await prisma.partner.findUnique({ where: { id: partnerId } });
-  if (!partner) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!partner || partner.status !== "active") return NextResponse.json({ error: "forbidden" }, { status: 403 });
   if (url.searchParams.get("kind") === "statement") {
     const now = new Date();
     const year = Number(url.searchParams.get("year") ?? now.getUTCFullYear());

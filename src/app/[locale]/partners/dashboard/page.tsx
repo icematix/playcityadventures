@@ -73,7 +73,8 @@ export default async function PartnerDashboard({
       properties: true,
     },
   });
-  if (!partner) {
+  // A suspended partner loses the dashboard at once, even with a valid cookie.
+  if (!partner || partner.status !== "active") {
     return (
       <div className="mx-auto max-w-md px-4 py-12">
         <p>{t("badLogin")}</p>
