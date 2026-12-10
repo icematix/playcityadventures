@@ -9,6 +9,7 @@
 - Sample wording removed: banner, footer, FAQ, home facts, about page and each product’s “what’s included” now describe the real packs. Worker builds seed with `SEED_CATALOG_FILES=r2`, so prebuilt pages match production right after a deploy.
 - Bruges in every language: the kids and adult games now sell in nl, en, fr and de, and a new Bruges bundle (€19.95) sells in nl, fr and de. All 160 files in R2 are in use.
 - Order e-mail: HTML and plain text in the order’s shop language (nl, en, fr, de), with the download button, items, total, validity, how to unzip, a test-order notice and the lookup link. Sent as “City Adventures <orders@…>” with reply-to the company address. It goes out once `RESEND_API_KEY` is set on the Worker and the domain is verified in Resend.
+- Stripe on Workers: the client uses fetch, the webhook verifies with `constructEventAsync` (Web Crypto) and also handles `checkout.session.async_payment_succeeded`. Checkout opens in the shop language and lists the games bought. Tested against a Stripe sandbox: session creation from the shop, and signed versus forged webhooks on the Worker build.
 
 ## 2026-12-08
 

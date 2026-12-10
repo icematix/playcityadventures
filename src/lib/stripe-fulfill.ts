@@ -2,21 +2,32 @@ import Stripe from "stripe";
 import { prisma } from "./db";
 import { fulfillOrder, OrderError } from "./orders";
 
-function client() {
+export function stripeClient() {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new OrderError("stripe_not_configured", 503);
-  return new Stripe(key);
+  // fetch works on the Worker and in Node; the default Node client does not run on workerd.
+  return new Stripe(key, { httpClient: Stripe.createFetchHttpClient() });
 }
 
+const CHECKOUT_LOCALES = { nl: "nl", en: "en", fr: "fr", de: "de" } as const;
+
 export async function createStripeCheckout(orderNumber: string, locale: string) {
-  const order = await prisma.order.findUnique({ where: { number: orderNumber } });
+  const order = await prisma.order.findUnique({
+    where: { number: orderNumber },
+    include: { items: true },
+  });
   if (!order) throw new OrderError("missing_order", 404);
   const site = (process.env.NEXT_PUBLIC_SITE_URL || "http://127.0.0.1:4317").replace(/\/$/, "");
-  const stripe = client();
+  const stripe = stripeClient();
+  const description = order.items
+    .map((item) => `${item.name} (${item.locale.toUpperCase()})${item.quantity > 1 ? ` × ${item.quantity}` : ""}`)
+    .join(", ")
+    .slice(0, 480);
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: order.email,
     client_reference_id: order.number,
+    locale: CHECKOUT_LOCALES[locale as keyof typeof CHECKOUT_LOCALES] ?? "auto",
     metadata: { orderNumber: order.number },
     line_items: [
       {
@@ -26,7 +37,7 @@ export async function createStripeCheckout(orderNumber: string, locale: string) 
           unit_amount: order.grossCents,
           product_data: {
             name: `City Adventures ${order.number}`,
-            description: "Digital city games. VAT is included in the amount.",
+            description: description || "Digital city games. VAT is included in the amount.",
           },
         },
       },
@@ -43,7 +54,7 @@ export async function createStripeCheckout(orderNumber: string, locale: string) 
 }
 
 export async function fulfillStripeSession(sessionId: string, expectedNumber?: string) {
-  const stripe = client();
+  const stripe = stripeClient();
   const session = await stripe.checkout.sessions.retrieve(sessionId);
   const orderNumber = session.client_reference_id || session.metadata?.orderNumber;
   if (!orderNumber) throw new OrderError("missing_order", 404);
