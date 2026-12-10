@@ -9,3 +9,5 @@ Cloudflare: the D1 database `city-adventures` is created and seeded, the R2 buck
 Refunds and partner settlements were tested on a local D1 copy through the Worker build (partial refunds, commission reversal, simultaneous refunds and confirmations). A purchase with download works in nl, en, fr and de. Order e-mail is not sent yet: Resend is not configured.
 
 Commission default is 30% of net. The example property is Maison Démo in Paris (`/p/maison-demo`, stable id `prp_example_paris`). Knokke-Heist is the publisher’s home and is not a destination page.
+
+Stripe: a sandbox account (Play City Adventures sandbox, BE, not yet activated for live charges). A test-mode webhook `we_1Ul5LI1xwXDRX2HDmIRhux1I` points at `https://playcityadventures.com/api/webhooks/stripe` and its signing secret is the Worker secret `STRIPE_WEBHOOK_SECRET`. `STRIPE_SECRET_KEY` is not on the Worker yet, and `PAYMENTS_MODE` is still `simulate`. Live payments are not approved.
