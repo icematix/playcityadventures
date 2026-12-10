@@ -258,7 +258,9 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
     grossCents: order.grossCents,
     isTest: order.isTest,
     items: mailItems.map((item) => ({ name: item.name, locale: item.locale, quantity: item.quantity })),
-  }).catch(() => undefined);
+  }).catch((error) => {
+    console.error("order_mail_failed", { order: order.number, error: String(error) });
+  });
 
   return { token, already: false };
 }

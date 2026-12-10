@@ -15,7 +15,10 @@ export type OrderMail = {
 export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; reason?: string }> {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
-  if (!key || !from) return { sent: false, reason: "email_not_configured" };
+  if (!key || !from) {
+    console.error("order_mail_not_configured", { hasKey: Boolean(key), hasFrom: Boolean(from) });
+    return { sent: false, reason: "email_not_configured" };
+  }
 
   const locale = isLocale(mail.locale) ? mail.locale : "en";
   const seller = company();
@@ -46,8 +49,11 @@ export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; r
   });
 
   if (!response.ok) {
+    const detail = (await response.text().catch(() => "")).slice(0, 300);
+    console.error("order_mail_rejected", { order: mail.orderNumber, status: response.status, detail });
     return { sent: false, reason: "email_provider_rejected" };
   }
+  console.log("order_mail_sent", { order: mail.orderNumber });
   return { sent: true };
 }
 
