@@ -83,7 +83,7 @@ export default async function AdminPartners({
                   <p className="text-ink/65">
                     {partner.kind} · {partner.city}, {partner.countryCode} · {partner.contactName} · {partner.email}
                   </p>
-                  <p className="text-xs text-ink/50">{t("appliedOn", { date: date.format(partner.createdAt) })}</p>
+                  <p className="text-xs text-ink/65">{t("appliedOn", { date: date.format(partner.createdAt) })}</p>
                 </div>
                 <PartnerActions id={partner.id} status={partner.status} />
               </li>
@@ -98,7 +98,7 @@ export default async function AdminPartners({
         <div className="overflow-x-auto rounded-3xl border border-line bg-white">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
-              <tr className="border-b border-line text-xs uppercase tracking-[0.1em] text-ink/50">
+              <tr className="border-b border-line text-xs uppercase tracking-[0.1em] text-ink/65">
                 <th className="px-4 py-3">{t("col.partner")}</th>
                 <th className="px-3 py-3">{t("col.status")}</th>
                 <th className="px-3 py-3 text-right">{t("col.visits30")}</th>
@@ -118,7 +118,7 @@ export default async function AdminPartners({
                       <Link href={`/admin/partners/${partner.id}`} className="font-medium underline decoration-brass underline-offset-4">
                         {partner.name}
                       </Link>
-                      <div className="text-xs text-ink/55">
+                      <div className="text-xs text-ink/65">
                         {partner.code} · {partner.city}, {partner.countryCode}
                         {partner.isExample ? ` · ${t("example")}` : ""}
                       </div>
@@ -141,7 +141,7 @@ export default async function AdminPartners({
       ) : null}
 
       <Panel title={t("channelsTitle")}>
-        <p className="mb-3 text-sm text-ink/60">{t("channelsLead")}</p>
+        <p className="mb-3 text-sm text-ink/65">{t("channelsLead")}</p>
         <ul className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
           {[...channelTotals, { place: "other", visits: otherVisits }].map((row) => (
             <li key={row.place} className="flex justify-between rounded-2xl border border-line px-4 py-2.5">

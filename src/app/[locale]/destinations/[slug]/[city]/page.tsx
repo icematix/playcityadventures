@@ -1,7 +1,7 @@
+import { Price } from "@/components/price";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Download, Info, Languages, Map, Printer, Puzzle, Ticket } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { cookies } from "next/headers";
 import { CoverStack } from "@/components/cover-stack";
 import { DocGallery } from "@/components/doc-gallery";
 import { ProductCard } from "@/components/product-card";
@@ -13,7 +13,7 @@ import { prisma } from "@/lib/db";
 import { LOCALES, localeTag } from "@/lib/locales";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
-import { countryName, formatMoney, illustrativeCents, isCurrency } from "@/lib/money";
+import { countryName, formatMoney } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
 
 export const revalidate = 3600;
@@ -66,14 +66,11 @@ export default async function CityPage({
   const catalog = await getTranslations("catalog");
   const product = await getTranslations("product");
   const home = await getTranslations("home");
-  const jar = await cookies();
-  const rawCurrency = jar.get("ca_cur")?.value;
-  const currency = isCurrency(rawCurrency) ? rawCurrency : "EUR";
   const order = { kids: 0, adult: 1, bundle: 2 } as Record<string, number>;
   const products = (await listProducts(locale))
     .filter((item) => item.destinationSlug === city)
     .sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
-  const price = (cents: number) => formatMoney(illustrativeCents(cents, currency), locale, currency);
+  const price = (cents: number) => <Price cents={cents} />;
   const lowest = products.length > 0 ? Math.min(...products.map((item) => item.priceGrossBeCents)) : 0;
   const fileLocales = [...new Set(products.flatMap((item) => item.files.map((file) => file.locale)))].sort();
   const bundle = products.find((item) => item.kind === "bundle");
@@ -93,7 +90,7 @@ export default async function CityPage({
 
   const facts = [
     { icon: Puzzle, label: t("factGames", { count: products.length }) },
-    lowest > 0 ? { icon: Ticket, label: t("factFrom", { price: price(lowest) }) } : null,
+    lowest > 0 ? { icon: Ticket, label: <Price cents={lowest} template={t.raw("factFrom") as string} /> } : null,
     fileLocales.length > 0 ? { icon: Languages, label: t("factLanguages", { langs: languageList(fileLocales, locale) }) } : null,
     { icon: Download, label: t("factInstant") },
   ].filter(Boolean) as { icon: typeof Puzzle; label: string }[];
@@ -175,7 +172,7 @@ export default async function CityPage({
             </div>
           </div>
           {heroCovers.length > 0 ? (
-            <CoverStack covers={heroCovers} alt={`${destination.name}: ${t("insideTitle")}`} size="lg" className="mx-auto aspect-[5/4] w-full max-w-md" />
+            <CoverStack covers={heroCovers} alt={`${destination.name}: ${t("insideTitle")}`} size="lg" priority sizes="(min-width: 1024px) 260px, 45vw" className="mx-auto aspect-[5/4] w-full max-w-md" />
           ) : null}
         </div>
       </section>
@@ -187,7 +184,7 @@ export default async function CityPage({
           <p className="mt-3 max-w-2xl text-lg leading-8 text-ink/70">{t("gamesLead")}</p>
           <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((item) => (
-              <ProductCard key={item.slug} product={item} locale={locale} currency={currency} showCity={false} />
+              <ProductCard key={item.slug} product={item} locale={locale} showCity={false} />
             ))}
           </div>
         </div>
@@ -236,7 +233,7 @@ export default async function CityPage({
                             <ArrowRight className="h-4 w-4" aria-hidden />
                           </Link>
                           {lang !== locale ? (
-                            <span className="text-sm text-ink/55">{t("insideLang", { lang: languageList([lang], locale) })}</span>
+                            <span className="text-sm text-ink/65">{t("insideLang", { lang: languageList([lang], locale) })}</span>
                           ) : null}
                         </div>
                       </div>
@@ -284,7 +281,7 @@ export default async function CityPage({
             <div className="relative">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brass">{catalog("bundle")}</p>
               <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{t("bundleTitle")}</h2>
-              <p className="mt-4 max-w-lg text-lg leading-8 text-paper/80">{t("bundleText", { price: price(bundle.priceGrossBeCents) })}</p>
+              <p className="mt-4 max-w-lg text-lg leading-8 text-paper/80"><Price cents={bundle.priceGrossBeCents} template={t.raw("bundleText") as string} /></p>
               <Link
                 href={`/adventures/${bundle.slug}`}
                 className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-brass px-6 font-semibold text-sea-night transition hover:bg-brass-deep"
@@ -307,7 +304,7 @@ export default async function CityPage({
               <details key={item.q} className="group px-6 py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-sea-night">
                   {item.q}
-                  <ChevronDown className="h-5 w-5 shrink-0 text-ink/50 transition group-open:rotate-180" aria-hidden />
+                  <ChevronDown className="h-5 w-5 shrink-0 text-ink/65 transition group-open:rotate-180" aria-hidden />
                 </summary>
                 <p className="mt-3 leading-7 text-ink/70">{item.a}</p>
               </details>

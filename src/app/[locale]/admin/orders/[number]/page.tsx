@@ -52,7 +52,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link href="/admin/orders" className="text-sm text-ink/60 underline underline-offset-4">
+          <Link href="/admin/orders" className="text-sm text-ink/65 underline underline-offset-4">
             ← {t("nav.orders")}
           </Link>
           <h2 className="mt-2 flex flex-wrap items-center gap-3 font-serif text-3xl">
@@ -72,8 +72,8 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
                 <li key={item.id} className="flex flex-wrap justify-between gap-2 py-2.5">
                   <span>
                     {item.quantity}× {item.name}{" "}
-                    <span className="text-xs uppercase text-ink/50">{item.locale}</span>{" "}
-                    <Link href={`/adventures/${item.product.slug}`} className="text-xs text-ink/50 underline underline-offset-4">
+                    <span className="text-xs uppercase text-ink/65">{item.locale}</span>{" "}
+                    <Link href={`/adventures/${item.product.slug}`} className="text-xs text-ink/65 underline underline-offset-4">
                       {t("view")}
                     </Link>
                   </span>
@@ -82,8 +82,8 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
               ))}
             </ul>
             <dl className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
-              <div className="flex justify-between"><dt className="text-ink/60">{t("net")}</dt><dd className="tabular-nums">{money(order.netCents)}</dd></div>
-              <div className="flex justify-between"><dt className="text-ink/60">{t("vatAmount")}</dt><dd className="tabular-nums">{money(order.vatCents)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink/65">{t("net")}</dt><dd className="tabular-nums">{money(order.netCents)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink/65">{t("vatAmount")}</dt><dd className="tabular-nums">{money(order.vatCents)}</dd></div>
               <div className="flex justify-between font-medium"><dt>{t("gross")}</dt><dd className="tabular-nums">{money(order.grossCents)}</dd></div>
               {order.refundedCents > 0 ? (
                 <div className="flex justify-between text-stamp"><dt>{t("refunded")}</dt><dd className="tabular-nums">−{money(order.refundedCents)}</dd></div>
@@ -93,7 +93,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
 
           <Panel title={t("downloadsTitle")}>
             {order.grants.length === 0 ? (
-              <p className="text-sm text-ink/60">{t("noGrants")}</p>
+              <p className="text-sm text-ink/65">{t("noGrants")}</p>
             ) : (
               <ul className="divide-y divide-line text-sm">
                 {order.grants.map((grant) => {
@@ -102,7 +102,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
                     <li key={grant.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                       <span>
                         {t("grantLine", { downloads: grant.downloads, max: grant.maxDownloads })}
-                        <span className="ml-2 text-ink/55">{t("validUntil", { date: date.format(grant.expiresAt) })}</span>
+                        <span className="ml-2 text-ink/65">{t("validUntil", { date: date.format(grant.expiresAt) })}</span>
                       </span>
                       <StatusPill tone={live ? "good" : "muted"}>{live ? t("active") : t("expired")}</StatusPill>
                     </li>
@@ -125,14 +125,14 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
                   {order.refunds.map((refund) => (
                     <li key={refund.id} className="flex justify-between gap-2 py-2">
                       <span>
-                        {date.format(refund.createdAt)} <span className="text-ink/55">{refund.reason}</span>
+                        {date.format(refund.createdAt)} <span className="text-ink/65">{refund.reason}</span>
                       </span>
                       <span className="tabular-nums text-stamp">−{money(refund.amountCents)}</span>
                     </li>
                   ))}
                 </ul>
               ) : null}
-              {refundable > 0 ? <RefundForm number={order.number} maxCents={refundable} /> : <p className="text-sm text-ink/60">{t("fullyRefunded")}</p>}
+              {refundable > 0 ? <RefundForm number={order.number} maxCents={refundable} /> : <p className="text-sm text-ink/65">{t("fullyRefunded")}</p>}
             </Panel>
           ) : null}
         </div>
@@ -142,7 +142,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
             <dl className="space-y-2 text-sm">
               {facts.map(([label, value]) => (
                 <div key={label} className="grid grid-cols-[8.5rem_1fr] gap-2">
-                  <dt className="text-ink/55">{label}</dt>
+                  <dt className="text-ink/65">{label}</dt>
                   <dd className="break-words">{value}</dd>
                 </div>
               ))}
@@ -155,7 +155,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
                   <Link href={`/admin/partners/${order.partner.id}`} className="font-medium underline decoration-brass underline-offset-4">
                     {order.partner.name}
                   </Link>{" "}
-                  <span className="text-ink/55">{order.partner.code}</span>
+                  <span className="text-ink/65">{order.partner.code}</span>
                 </p>
                 {session ? (
                   <p className="text-ink/70">
@@ -170,10 +170,10 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
                     </li>
                   ))}
                 </ul>
-                {order.commissions.length === 0 ? <p className="text-ink/60">{t("noCommission")}</p> : null}
+                {order.commissions.length === 0 ? <p className="text-ink/65">{t("noCommission")}</p> : null}
               </div>
             ) : (
-              <p className="text-sm text-ink/60">{t("direct")}</p>
+              <p className="text-sm text-ink/65">{t("direct")}</p>
             )}
           </Panel>
         </div>

@@ -122,7 +122,7 @@ export default async function AdventurePage({
     <div className="pb-20 lg:pb-0">
       <JsonLd data={structured} />
       <div className="border-b border-line bg-sand/60">
-        <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-5 py-3.5 text-sm text-ink/55 sm:px-8" aria-label="Breadcrumb">
+        <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-5 py-3.5 text-sm text-ink/65 sm:px-8" aria-label="Breadcrumb">
           <Link href="/adventures" className="hover:text-ink">
             {catalog("title")}
           </Link>
@@ -146,7 +146,7 @@ export default async function AdventurePage({
               className={`aspect-[4/3.4] w-full sm:aspect-[16/10] ${covers.length > 0 ? "opacity-60" : ""}`}
               label={product.name}
             />
-            {covers.length > 0 ? <CoverStack covers={covers} alt={product.name} size="lg" className="absolute inset-0 pb-12 pt-14" /> : null}
+            {covers.length > 0 ? <CoverStack covers={covers} alt={product.name} size="lg" priority sizes="(min-width: 1024px) 300px, 55vw" className="absolute inset-0 pb-12 pt-14" /> : null}
             <div className="absolute left-4 top-4 flex flex-wrap gap-2">
               <span className="rounded-full bg-paper/95 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-sea-deep shadow-sm">
                 {catalog(kind)}
@@ -184,7 +184,7 @@ export default async function AdventurePage({
           <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {facts.map((fact) => (
               <div key={fact.label} className="rounded-2xl border border-line bg-white/60 p-4">
-                <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">
+                <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/65">
                   <fact.icon className="h-4 w-4 text-brass-deep" aria-hidden />
                   {fact.label}
                 </dt>
@@ -197,7 +197,7 @@ export default async function AdventurePage({
             <h2 className="font-serif text-3xl font-semibold tracking-tight">{t("story")}</h2>
             <p className="mt-4 text-lg leading-8 text-ink/80">{product.summary}</p>
             {product.textInEnglish ? (
-              <p className="mt-3 inline-flex items-center gap-2 text-xs text-ink/50">
+              <p className="mt-3 inline-flex items-center gap-2 text-xs text-ink/65">
                 <Info className="h-3.5 w-3.5" aria-hidden />
                 {t("englishText")}
               </p>
@@ -253,7 +253,7 @@ export default async function AdventurePage({
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm leading-6 text-ink/60">{t("licence")}</p>
+            <p className="mt-6 text-sm leading-6 text-ink/65">{t("licence")}</p>
             {product.filesAreSample ? <p className="mt-2 text-sm leading-6 text-stamp">{t("sample")}</p> : null}
           </section>
 
@@ -269,7 +269,7 @@ export default async function AdventurePage({
                 <p className="font-serif text-5xl font-semibold tracking-tight text-sea-night">
                   {formatMoney(product.priceGrossBeCents, locale)}
                 </p>
-                <p className="text-xs text-ink/50">{home("inclBe")}</p>
+                <p className="text-xs text-ink/65">{home("inclBe")}</p>
               </div>
               <div className="mt-6">
                 <AddToCart
@@ -305,7 +305,7 @@ export default async function AdventurePage({
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-5 py-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="truncate text-xs text-ink/60">{product.name}</p>
+            <p className="truncate text-xs text-ink/65">{product.name}</p>
             <p className="font-serif text-xl font-semibold text-sea-night">{formatMoney(product.priceGrossBeCents, locale)}</p>
           </div>
           <a href="#buy" className="inline-flex h-11 shrink-0 items-center rounded-full bg-sea px-6 text-sm font-semibold text-paper">

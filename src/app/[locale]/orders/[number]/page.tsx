@@ -93,7 +93,7 @@ export default async function OrderPage({
                     </span>
                     <div>
                       <h2 className="font-serif text-2xl font-semibold tracking-tight text-sea-night">{t("downloads")}</h2>
-                      <p className="mt-1 text-sm text-ink/60">{anySample ? t("sampleNote") : t("validNote")}</p>
+                      <p className="mt-1 text-sm text-ink/65">{anySample ? t("sampleNote") : t("validNote")}</p>
                     </div>
                   </div>
                   <ul className="mt-6 space-y-3">
@@ -118,7 +118,7 @@ export default async function OrderPage({
                                 <span className="block truncate font-semibold text-sea-night">
                                   {fileLabel(file.role, file.filename)}
                                 </span>
-                                <span className="block truncate text-xs text-ink/55">
+                                <span className="block truncate text-xs text-ink/65">
                                   {item.name} · {item.locale.toUpperCase()} ·{" "}
                                   {file.filename.toLowerCase().endsWith(".zip") ? "ZIP" : "PDF"} ·{" "}
                                   {file.bytes >= 1_000_000
@@ -160,7 +160,7 @@ export default async function OrderPage({
                       />
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-sea-night">{item.name}</p>
-                        <p className="mt-0.5 text-sm text-ink/55">
+                        <p className="mt-0.5 text-sm text-ink/65">
                           {t("language")}: {item.locale.toUpperCase()} · × {item.quantity}
                         </p>
                       </div>
@@ -182,7 +182,7 @@ export default async function OrderPage({
                       {formatMoney(order.grossCents, locale)}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-4 pt-2 text-xs text-ink/50">
+                  <div className="flex justify-between gap-4 pt-2 text-xs text-ink/65">
                     <dt>{t("treatment")}</dt>
                     <dd className="text-right">
                       {order.vatTreatment}

@@ -1,7 +1,7 @@
 import { redirect } from "@/i18n/navigation";
 import { getDestination, getDestinations, listProducts } from "@/lib/catalog";
 import { countryCodeFromSlug, destinationPath } from "@/lib/places";
-import { countryName, formatMoney } from "@/lib/money";
+import { countryName } from "@/lib/money";
 import { CityCard } from "@/components/city-card";
 import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
@@ -59,7 +59,7 @@ export default async function CountryPage({
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cities.map((item) => (
-            <CityCard key={item.slug} city={item} locale={locale} size="large" fromPrice={formatMoney(lowest(item.slug), locale)} />
+            <CityCard key={item.slug} city={item} locale={locale} size="large" level="h2" fromCents={lowest(item.slug)} />
           ))}
         </div>
       </div>

@@ -2,6 +2,9 @@
 
 ## 2026-12-11
 
+- Faster pages: the home page and the city and country pages no longer read the currency cookie on the server, so they are cached like the product pages. Prices render in euro and switch to the visitor's preview currency (USD or GBP) in the browser.
+- Page galleries, covers and cards load a 360 px copy of each preview page where the slot is small (`N-360.webp` next to every `N.webp`), and the cover at the top of a product or city page loads first.
+- Accessibility: small text in the stamp, brass and grey tones now meets the 4.5:1 contrast norm, city tiles have a darker gradient behind the text, gallery thumbnails no longer repeat their caption as alt text, and the destination and adventure lists keep a correct heading order.
 - Partners who forgot their password ask for a link on the login form. The mail (in the shop language) holds a link that works for one hour and only once; on the page behind it they choose a new password and are logged in straight away. The answer on the form is the same whether the address is known or not.
 - Public pages no longer send the admin, partner, mail and SEO texts to the browser. Admin and partner pages get their own texts.
 - Amsterdam, Paris and New York now sell in Dutch, French and German as well as English. The 99 new packs (kids, adult and bundle, every paper size, plus the phone editions) were built from the customer files in the SmartFormKit Drive folder, in the same layout as the English packs, and stored in R2 under `catalog/<product>/<nl|fr|de>/`. D1 holds the matching download rows, so buyers can pick these languages at checkout.

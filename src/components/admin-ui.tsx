@@ -3,9 +3,9 @@ import { Link } from "@/i18n/navigation";
 export function Kpi({ label, value, note, href }: { label: string; value: string; note?: string; href?: string }) {
   const body = (
     <>
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/55">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/65">{label}</p>
       <p className="mt-2 font-serif text-3xl tabular-nums text-sea-night">{value}</p>
-      {note ? <p className="mt-1 text-xs text-ink/60">{note}</p> : null}
+      {note ? <p className="mt-1 text-xs text-ink/65">{note}</p> : null}
     </>
   );
   const cls = "block rounded-3xl border border-line bg-white px-5 py-4";
@@ -31,7 +31,7 @@ export function Panel({ title, children, action }: { title: string; children: Re
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-2xl border border-dashed border-line px-4 py-8 text-center text-sm text-ink/60">{children}</p>;
+  return <p className="rounded-2xl border border-dashed border-line px-4 py-8 text-center text-sm text-ink/65">{children}</p>;
 }
 
 export function StatusPill({ tone, children }: { tone: "good" | "warn" | "bad" | "muted"; children: React.ReactNode }) {
@@ -39,7 +39,7 @@ export function StatusPill({ tone, children }: { tone: "good" | "warn" | "bad" |
     good: "bg-sea/10 text-sea-deep",
     warn: "bg-brass/25 text-ink",
     bad: "bg-stamp/15 text-stamp",
-    muted: "bg-ink/5 text-ink/60",
+    muted: "bg-ink/5 text-ink/65",
   } as const;
   return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${map[tone]}`}>{children}</span>;
 }

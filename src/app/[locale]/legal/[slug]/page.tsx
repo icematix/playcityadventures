@@ -26,7 +26,7 @@ export default async function LegalPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <h1 className="font-serif text-5xl tracking-tight">{doc.title}</h1>
-      <p className="mt-4 text-sm text-ink/60">
+      <p className="mt-4 text-sm text-ink/65">
         {seller.legalName} · {seller.address}
         {seller.email ? ` · ${seller.email}` : ""}
       </p>

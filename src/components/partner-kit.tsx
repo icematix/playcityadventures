@@ -68,7 +68,7 @@ export async function PartnerKit({
           <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/70">{t("kitLead")}</p>
         </div>
         <nav aria-label={t("kitLanguage")} className="flex items-center gap-1 rounded-full border border-line bg-white p-1 text-sm">
-          <span className="px-2 text-ink/55">{t("kitLanguage")}</span>
+          <span className="px-2 text-ink/65">{t("kitLanguage")}</span>
           {LOCALES.map((code) => (
             <a
               key={code}
@@ -109,7 +109,7 @@ export async function PartnerKit({
               <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
                 <p className="font-semibold text-sea-night">{copy.asset[asset].name}</p>
                 <p className="mt-1 flex-1 text-sm text-ink/65">{copy.asset[asset].use}</p>
-                <p className="mt-2 text-xs text-ink/45">
+                <p className="mt-2 text-xs text-ink/65">
                   {size.width} × {size.height} px · {t(`placeName.${ASSET_PLACEMENT[asset]}`)}
                 </p>
               </div>
@@ -156,7 +156,7 @@ export async function PartnerKit({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="font-semibold text-sea-night">{copy.text[key].name}</p>
-                  <p className="text-sm text-ink/60">{copy.text[key].use}</p>
+                  <p className="text-sm text-ink/65">{copy.text[key].use}</p>
                 </div>
                 <CopyButton value={text} label={t("copyText")} copiedLabel={t("copied")} />
               </div>
@@ -174,7 +174,7 @@ export async function PartnerKit({
       <p className="mt-1 text-sm text-ink/65">{t("kitWidgetLead")}</p>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <div className="rounded-3xl border border-line bg-white p-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">{t("preview")}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/65">{t("preview")}</p>
           <div className="mt-3" dangerouslySetInnerHTML={{ __html: widget }} />
         </div>
         <div className="flex flex-col rounded-3xl border border-line bg-sea-night p-5 text-paper">
@@ -199,7 +199,7 @@ export async function PartnerKit({
             <li key={place} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-sea-night">{t(`placeName.${place}`)}</p>
-                <p className="truncate text-xs text-ink/55">{href}</p>
+                <p className="truncate text-xs text-ink/65">{href}</p>
               </div>
               <CopyButton value={href} label={t("copyLink")} copiedLabel={t("copied")} />
             </li>

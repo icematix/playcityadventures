@@ -44,11 +44,11 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
                 {tier.bps / 100}%
               </p>
               <p className="mt-3 text-lg font-semibold">{t(`tierRange.${TIER_KEYS[index]}`)}</p>
-              <p className={`text-sm ${index === COMMISSION_TIERS.length - 1 ? "text-foam/70" : "text-ink/60"}`}>{t("tierSales")}</p>
+              <p className={`text-sm ${index === COMMISSION_TIERS.length - 1 ? "text-foam/80" : "text-ink/75"}`}>{t("tierSales")}</p>
             </li>
           ))}
         </ol>
-        <p className="mt-5 text-sm text-ink/60">{t("tierNote")}</p>
+        <p className="mt-5 text-sm text-ink/65">{t("tierNote")}</p>
       </section>
       <div className="mt-12 grid gap-8 lg:grid-cols-2">
         <section className="rounded-[1.75rem] border border-line bg-white/70 p-7 shadow-[var(--shadow-card)]">

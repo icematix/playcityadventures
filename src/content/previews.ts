@@ -53,3 +53,13 @@ export function productCovers(citySlug: string, productKind: string, locale: str
     .map((kind) => previewPages(citySlug, kind, locale)[0])
     .filter((page): page is PreviewPage => Boolean(page));
 }
+
+/** The 360 px copy that sits next to every preview page, for small slots. */
+export function smallSrc(src: string): string {
+  return src.replace(/\.webp$/, "-360.webp");
+}
+
+/** srcSet with the 360 px and 720 px copies of a preview page. */
+export function previewSrcSet(src: string): string {
+  return `${smallSrc(src)} 360w, ${src} 720w`;
+}

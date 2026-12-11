@@ -199,7 +199,7 @@ export function ProductControls({ id, published, priceCents }: { id: string; pub
           void save({ priceGrossBeCents: cents }, t("priceConfirm", { price: value.toFixed(2) }));
         }}
       >
-        <span className="text-ink/50">€</span>
+        <span className="text-ink/65">€</span>
         <input
           name="price"
           inputMode="decimal"

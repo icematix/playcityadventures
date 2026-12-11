@@ -49,7 +49,7 @@ export default async function SimulatePage({
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
         <div className="max-w-xl rounded-[28px] border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
           <div className="flex items-baseline justify-between gap-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ink/50">{order.number}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ink/65">{order.number}</p>
             <p className="font-serif text-4xl font-semibold tabular-nums text-sea-night">
               {formatMoney(order.grossCents, locale)}
             </p>
@@ -58,7 +58,7 @@ export default async function SimulatePage({
             {order.items.map((item) => (
               <li key={item.id} className="flex justify-between gap-4 py-3 text-sm">
                 <span className="font-medium text-sea-night">{item.name}</span>
-                <span className="shrink-0 text-ink/55">
+                <span className="shrink-0 text-ink/65">
                   {item.locale.toUpperCase()} · × {item.quantity}
                 </span>
               </li>

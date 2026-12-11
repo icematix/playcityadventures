@@ -8,7 +8,6 @@ import { PageHero } from "@/components/page-hero";
 import { ProductCard } from "@/components/product-card";
 import { prisma } from "@/lib/db";
 import { getDestinations, listProducts } from "@/lib/catalog";
-import { formatMoney } from "@/lib/money";
 import { isPlacement } from "@/lib/places";
 import { isBot } from "@/lib/bots";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
@@ -140,7 +139,7 @@ export default async function GuestPage({
             </h2>
             <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((city) => (
-                <CityCard key={city.slug} city={city} locale={locale} fromPrice={formatMoney(lowest(city.slug), locale)} />
+                <CityCard key={city.slug} city={city} locale={locale} fromCents={lowest(city.slug)} />
               ))}
             </div>
             {others.length < allOthers.length ? (

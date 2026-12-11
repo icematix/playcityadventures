@@ -79,7 +79,7 @@ export function SiteHeader() {
           <Mark />
           <span className="leading-none">
             <span className="block font-serif text-lg font-bold tracking-tight text-sea-night">City Adventures</span>
-            <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.22em] text-ink/50">Self-guided city games</span>
+            <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.22em] text-ink/65">Self-guided city games</span>
           </span>
         </Link>
 
@@ -103,7 +103,7 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <Link
             href="/partners"
-            className="hidden rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition hover:text-ink xl:inline-flex"
+            className="hidden rounded-full px-3 py-2 text-sm font-medium text-ink/65 transition hover:text-ink xl:inline-flex"
           >
             {t("hosts")}
           </Link>
@@ -118,7 +118,7 @@ export function SiteHeader() {
               <ChevronDown className="h-3.5 w-3.5 opacity-60" aria-hidden />
             </summary>
             <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-line bg-white p-4 shadow-[var(--shadow-lift)]">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/50">{t("language")}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/65">{t("language")}</p>
               <div className="mt-2 grid grid-cols-4 gap-1.5">
                 {locales.map((code) => (
                   <Link
@@ -134,7 +134,7 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </div>
-              <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/50">{t("currency")}</p>
+              <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/65">{t("currency")}</p>
               <div className="mt-2 grid grid-cols-3 gap-1.5">
                 {currencies.map((code) => (
                   <button

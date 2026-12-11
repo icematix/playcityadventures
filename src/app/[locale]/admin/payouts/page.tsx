@@ -38,14 +38,14 @@ export default async function AdminPayouts({ params }: { params: Promise<{ local
       </Panel>
       <Panel title={t("payoutHistory")}>
         {history.length === 0 ? (
-          <p className="text-sm text-ink/60">{t("noSettlements")}</p>
+          <p className="text-sm text-ink/65">{t("noSettlements")}</p>
         ) : (
           <ul className="divide-y divide-line text-sm">
             {history.map((row) => (
               <li key={row.id} className="flex flex-wrap justify-between gap-2 py-2.5">
                 <span>
                   {row.partner.name} · {row.year}-{String(row.month).padStart(2, "0")}
-                  <span className="ml-2 text-ink/55">{t("confirmedOn", { date: date.format(row.confirmedAt) })}</span>
+                  <span className="ml-2 text-ink/65">{t("confirmedOn", { date: date.format(row.confirmedAt) })}</span>
                 </span>
                 <span className="tabular-nums">{formatMoney(row.amountCents, locale)}</span>
               </li>
@@ -68,7 +68,7 @@ async function SettlementTable({ locale }: { locale: string }) {
   const confirmed = await prisma.settlement.findMany();
   const confirmedKey = new Set(confirmed.map((row) => `${row.partnerId}:${row.year}:${row.month}`));
 
-  if (partners.length === 0) return <p className="text-sm text-ink/60">{t("noActivePartners")}</p>;
+  if (partners.length === 0) return <p className="text-sm text-ink/65">{t("noActivePartners")}</p>;
   return (
     <ul className="divide-y divide-line rounded-2xl border border-line text-sm">
       {partners.flatMap((partner) =>
@@ -131,7 +131,7 @@ async function SettlementRow({
           doneLabel={t("confirmed")}
         />
       ) : (
-        <span className="text-ink/50">{t("nothingToSettle")}</span>
+        <span className="text-ink/65">{t("nothingToSettle")}</span>
       )}
     </li>
   );

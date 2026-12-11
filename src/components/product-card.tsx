@@ -1,8 +1,8 @@
 import { ArrowUpRight, Footprints, MapPin, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Price } from "./price";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, type listProducts } from "@/lib/catalog";
-import { formatMoney, type Currency, illustrativeCents } from "@/lib/money";
 import { productCovers } from "@/content/previews";
 import { CoverStack } from "./cover-stack";
 import { RouteArt } from "./route-art";
@@ -19,12 +19,10 @@ export async function ageLabel(product: Pick<CardProduct, "kind" | "ageMin" | "a
 export async function ProductCard({
   product,
   locale,
-  currency = "EUR",
   showCity = true,
 }: {
   product: CardProduct;
   locale: string;
-  currency?: Currency;
   showCity?: boolean;
 }) {
   const t = await getTranslations("product");
@@ -51,6 +49,7 @@ export async function ProductCard({
             covers={covers}
             alt={product.name}
             size="sm"
+            sizes="(min-width: 1024px) 150px, 35vw"
             className={`absolute inset-0 pt-6 transition duration-500 group-hover:-translate-y-1 ${showCity ? "pb-10" : "pb-2"}`}
           />
         ) : null}
@@ -94,7 +93,7 @@ export async function ProductCard({
         </ul>
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <p className="font-serif text-2xl font-semibold tracking-tight">
-            {formatMoney(illustrativeCents(product.priceGrossBeCents, currency), locale, currency)}
+            <Price cents={product.priceGrossBeCents} />
           </p>
           <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-sea px-4 text-sm font-medium text-paper transition group-hover:bg-sea-deep">
             {t("view")}

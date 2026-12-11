@@ -1,10 +1,9 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { cookies } from "next/headers";
 import { CityCard } from "@/components/city-card";
 import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
 import { getDestinations, listProducts } from "@/lib/catalog";
-import { countryName, formatMoney, illustrativeCents, isCurrency } from "@/lib/money";
+import { countryName } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
@@ -24,9 +23,6 @@ export default async function DestinationsPage({
   setRequestLocale(locale);
   const t = await getTranslations("catalog");
   const home = await getTranslations("home");
-  const jar = await cookies();
-  const rawCurrency = jar.get("ca_cur")?.value;
-  const currency = isCurrency(rawCurrency) ? rawCurrency : "EUR";
   const cities = (await getDestinations(locale)).filter((city) => city.status === "ready");
   const products = await listProducts(locale);
   const countries = [...new Set(cities.map((city) => city.countryCode))];
@@ -56,11 +52,12 @@ export default async function DestinationsPage({
               city={city}
               locale={locale}
               size="large"
-              fromPrice={formatMoney(illustrativeCents(lowest(city.slug), currency), locale, currency)}
+              level="h2"
+              fromCents={lowest(city.slug)}
             />
           ))}
         </div>
-        <p className="mt-10 max-w-2xl text-sm text-ink/55">{t("directoryLead")}</p>
+        <p className="mt-10 max-w-2xl text-sm text-ink/65">{t("directoryLead")}</p>
       </div>
     </div>
   );

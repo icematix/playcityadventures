@@ -16,11 +16,11 @@ export function MonthBars({
   return (
     <figure>
       <figcaption className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-        <span className="text-ink/60">{label}</span>
+        <span className="text-ink/65">{label}</span>
         <span>
           <span className="font-medium">{data[shown]?.label}</span>
           <span className="ml-2 tabular-nums">{data[shown]?.value}</span>
-          <span className="ml-2 text-ink/55">{data[shown]?.orders}</span>
+          <span className="ml-2 text-ink/65">{data[shown]?.orders}</span>
         </span>
       </figcaption>
       <div className="relative mt-4 h-44" onMouseLeave={() => setActive(null)}>
@@ -47,7 +47,7 @@ export function MonthBars({
           ))}
         </ul>
       </div>
-      <ul className="mt-2 flex gap-[2px] text-center text-[10px] text-ink/50">
+      <ul className="mt-2 flex gap-[2px] text-center text-[10px] text-ink/65">
         {data.map((d) => (
           <li key={d.key} className="flex-1 truncate">
             {d.label.split(" ")[0]}

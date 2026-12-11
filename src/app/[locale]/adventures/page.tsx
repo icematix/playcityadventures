@@ -1,10 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { cookies } from "next/headers";
 import { ProductCard } from "@/components/product-card";
 import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
 import { getDestinations, listProducts } from "@/lib/catalog";
-import { isCurrency } from "@/lib/money";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 
@@ -26,9 +24,6 @@ export default async function AdventuresPage({
   setRequestLocale(locale);
   const t = await getTranslations("catalog");
   const home = await getTranslations("home");
-  const jar = await cookies();
-  const rawCurrency = jar.get("ca_cur")?.value;
-  const currency = isCurrency(rawCurrency) ? rawCurrency : "EUR";
   const destinations = (await getDestinations(locale)).filter((city) => city.status === "ready");
   const products = (await listProducts(locale)).filter((product) => {
     if (query.city && product.destinationSlug !== query.city) return false;
@@ -70,7 +65,7 @@ export default async function AdventuresPage({
       </div>
 
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-        <p className="text-sm text-ink/55">{t("count", { count: products.length })}</p>
+        <h2 className="text-sm font-normal text-ink/65">{t("count", { count: products.length })}</h2>
         {products.length === 0 ? (
           <div className="mt-6 rounded-3xl border border-dashed border-line px-6 py-20 text-center">
             <p className="font-serif text-3xl font-semibold">{t("emptyTitle")}</p>
@@ -79,11 +74,11 @@ export default async function AdventuresPage({
         ) : (
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
-              <ProductCard key={product.slug} product={product} locale={locale} currency={currency} />
+              <ProductCard key={product.slug} product={product} locale={locale} />
             ))}
           </div>
         )}
-        <p className="mt-10 text-xs text-ink/45">{home("currencyNote")}</p>
+        <p className="mt-10 text-xs text-ink/65">{home("currencyNote")}</p>
       </div>
     </div>
   );

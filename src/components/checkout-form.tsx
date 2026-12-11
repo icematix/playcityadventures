@@ -62,7 +62,7 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
     return () => clearTimeout(handle);
   }, [cart.ready, cart.lines, countryCode, vatNumber, locale]);
 
-  if (!cart.ready) return <p className="text-sm text-ink/60">{t("loading")}</p>;
+  if (!cart.ready) return <p className="text-sm text-ink/65">{t("loading")}</p>;
   if (cart.lines.length === 0) return <p>{t("empty")}</p>;
 
   async function submit(event: React.FormEvent) {
@@ -167,7 +167,7 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
             <li key={line.slug} className="flex justify-between gap-4">
               <span>
                 {line.name}
-                <span className="block text-xs uppercase tracking-wider text-ink/45">
+                <span className="block text-xs uppercase tracking-wider text-ink/65">
                   {line.fileLocale} · × {line.qty}
                 </span>
               </span>
@@ -193,14 +193,14 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
             </div>
           </dl>
         ) : null}
-        <p className="mt-4 text-xs leading-5 text-ink/60">
+        <p className="mt-4 text-xs leading-5 text-ink/65">
           {quote?.treatment === "reverse_charge"
             ? t("reverse")
             : quote?.treatment === "non_eu"
               ? t("nonEu")
               : t("standardNote")}
         </p>
-        {simulate ? <p className="mt-3 text-xs leading-5 text-ink/60">{t("modeNote")}</p> : null}
+        {simulate ? <p className="mt-3 text-xs leading-5 text-ink/65">{t("modeNote")}</p> : null}
       </aside>
     </form>
   );

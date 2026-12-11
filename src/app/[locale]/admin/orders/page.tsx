@@ -83,11 +83,11 @@ export default async function AdminOrders({
     <div className="space-y-5">
       <form className="flex flex-wrap items-end gap-3 rounded-3xl border border-line bg-white p-4 text-sm" action="">
         <label className="flex min-w-[220px] flex-1 flex-col gap-1">
-          <span className="text-xs font-medium text-ink/60">{t("searchLabel")}</span>
+          <span className="text-xs font-medium text-ink/65">{t("searchLabel")}</span>
           <input name="q" defaultValue={q} placeholder={t("searchPlaceholder")} className="h-10 rounded-xl border border-line px-3" />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-ink/60">{t("filterStatus")}</span>
+          <span className="text-xs font-medium text-ink/65">{t("filterStatus")}</span>
           <select name="status" defaultValue={status} className="h-10 rounded-xl border border-line bg-white px-3">
             <option value="all">{t("all")}</option>
             <option value="paid">{t("status.paid")}</option>
@@ -96,7 +96,7 @@ export default async function AdminOrders({
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-ink/60">{t("filterKind")}</span>
+          <span className="text-xs font-medium text-ink/65">{t("filterKind")}</span>
           <select name="test" defaultValue={test} className="h-10 rounded-xl border border-line bg-white px-3">
             <option value="live">{t("liveOnly")}</option>
             <option value="test">{t("testOnly")}</option>
@@ -104,16 +104,16 @@ export default async function AdminOrders({
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-ink/60">{t("from")}</span>
+          <span className="text-xs font-medium text-ink/65">{t("from")}</span>
           <input type="date" name="from" defaultValue={query.from} className="h-10 rounded-xl border border-line px-3" />
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-medium text-ink/60">{t("to")}</span>
+          <span className="text-xs font-medium text-ink/65">{t("to")}</span>
           <input type="date" name="to" defaultValue={query.to} className="h-10 rounded-xl border border-line px-3" />
         </label>
         {query.partner ? <input type="hidden" name="partner" value={query.partner} /> : null}
         <button className="h-10 rounded-full bg-sea-night px-5 font-medium text-foam">{t("apply")}</button>
-        <Link href="/admin/orders" className="h-10 content-center px-2 text-ink/60 underline underline-offset-4">
+        <Link href="/admin/orders" className="h-10 content-center px-2 text-ink/65 underline underline-offset-4">
           {t("reset")}
         </Link>
       </form>
@@ -141,7 +141,7 @@ export default async function AdminOrders({
         <div className="overflow-x-auto rounded-3xl border border-line bg-white">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
-              <tr className="border-b border-line text-xs uppercase tracking-[0.1em] text-ink/50">
+              <tr className="border-b border-line text-xs uppercase tracking-[0.1em] text-ink/65">
                 <th className="px-4 py-3">{t("col.order")}</th>
                 <th className="px-3 py-3">{t("col.date")}</th>
                 <th className="px-3 py-3">{t("col.buyer")}</th>
@@ -165,7 +165,7 @@ export default async function AdminOrders({
                   <td className="whitespace-nowrap px-3 py-3 text-ink/70">{date.format(order.createdAt)}</td>
                   <td className="px-3 py-3">
                     <div>{order.buyerName || "—"}</div>
-                    <div className="text-xs text-ink/60">
+                    <div className="text-xs text-ink/65">
                       {order.email} · {order.countryCode}
                     </div>
                   </td>
@@ -173,7 +173,7 @@ export default async function AdminOrders({
                     {order.items.map((item) => (
                       <div key={item.id}>
                         {item.quantity > 1 ? `${item.quantity}× ` : ""}
-                        {item.name} <span className="text-xs uppercase text-ink/50">{item.locale}</span>
+                        {item.name} <span className="text-xs uppercase text-ink/65">{item.locale}</span>
                       </div>
                     ))}
                   </td>
@@ -191,7 +191,7 @@ export default async function AdminOrders({
       {pages > 1 ? (
         <nav className="flex items-center justify-center gap-3 text-sm">
           {page > 1 ? <Link href={link({ page: String(page - 1) })} className="rounded-full border border-line px-4 py-2">←</Link> : null}
-          <span className="text-ink/60">{t("pageOf", { page, pages })}</span>
+          <span className="text-ink/65">{t("pageOf", { page, pages })}</span>
           {page < pages ? <Link href={link({ page: String(page + 1) })} className="rounded-full border border-line px-4 py-2">→</Link> : null}
         </nav>
       ) : null}

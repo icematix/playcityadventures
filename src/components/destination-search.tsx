@@ -40,7 +40,7 @@ export function DestinationSearch() {
           value={q}
           onChange={(event) => setQ(event.target.value)}
           placeholder={`${t("searchLabel")} ${t("searchPlaceholder")}`}
-          className="h-14 w-full rounded-full border border-line bg-white pl-13 pr-5 text-base shadow-[var(--shadow-card)] outline-none transition placeholder:text-ink/45 focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
+          className="h-14 w-full rounded-full border border-line bg-white pl-13 pr-5 text-base shadow-[var(--shadow-card)] outline-none transition placeholder:text-ink/65 focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
           autoComplete="off"
         />
       </div>
@@ -57,7 +57,7 @@ export function DestinationSearch() {
                   <MapPin className="h-4 w-4 text-brass-deep" aria-hidden />
                   {result.label}
                 </span>
-                <span className="text-xs uppercase tracking-wider text-ink/45">{result.type}</span>
+                <span className="text-xs uppercase tracking-wider text-ink/65">{result.type}</span>
               </button>
             </li>
           ))}

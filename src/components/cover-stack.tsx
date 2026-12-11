@@ -1,4 +1,4 @@
-import type { PreviewPage } from "@/content/previews";
+import { type PreviewPage, previewSrcSet } from "@/content/previews";
 
 const HEIGHT = { sm: "78%", md: "84%", lg: "90%" } as const;
 
@@ -11,11 +11,17 @@ export function CoverStack({
   alt,
   size = "md",
   className = "",
+  priority = false,
+  sizes = "(min-width: 1024px) 320px, 45vw",
 }: {
   covers: PreviewPage[];
   alt: string;
   size?: keyof typeof HEIGHT;
   className?: string;
+  /** The cover is the largest image above the fold: load it at once. */
+  priority?: boolean;
+  /** How wide one cover is shown, for picking the 360 or 720 px copy. */
+  sizes?: string;
 }) {
   if (covers.length === 0) return null;
   const shown = covers.slice(0, 2);
@@ -34,8 +40,11 @@ export function CoverStack({
             <img
               key={cover.src}
               src={cover.src}
+              srcSet={previewSrcSet(cover.src)}
+              sizes={sizes}
               alt={index === 0 ? alt : ""}
-              loading="lazy"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority && index === 0 ? "high" : undefined}
               decoding="async"
               width={720}
               height={1018}

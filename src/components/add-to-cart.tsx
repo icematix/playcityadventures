@@ -53,7 +53,7 @@ export function AddToCart({
           </button>
         ))}
       </div>
-      <p className="mt-2.5 text-xs leading-5 text-ink/55">{t("fileNote")}</p>
+      <p className="mt-2.5 text-xs leading-5 text-ink/65">{t("fileNote")}</p>
       <Button
         className="mt-5 h-14 w-full rounded-full text-base shadow-[var(--shadow-lift)]"
         size="lg"

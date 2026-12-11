@@ -1,6 +1,6 @@
+import { Price } from "@/components/price";
 import { ArrowRight, Check, Compass, Download, Map, Plus, Printer, Search, Sparkles, Trophy, Users } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { cookies } from "next/headers";
 import { CityCard } from "@/components/city-card";
 import { DestinationSearch } from "@/components/destination-search";
 import { ProductCard } from "@/components/product-card";
@@ -9,12 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { getDestinations, listProducts } from "@/lib/catalog";
 import { company } from "@/lib/company";
-import { formatMoney, illustrativeCents, isCurrency } from "@/lib/money";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const KIND_PRICE = { kids: 995, adult: 1495, bundle: 1995 } as const;
 
@@ -29,10 +28,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const catalog = await getTranslations("catalog");
-  const jar = await cookies();
-  const rawCurrency = jar.get("ca_cur")?.value;
-  const currency = isCurrency(rawCurrency) ? rawCurrency : "EUR";
-  const money = (cents: number) => formatMoney(illustrativeCents(cents, currency), locale, currency);
   const destinations = (await getDestinations(locale)).filter((city) => city.status === "ready");
   const products = await listProducts(locale);
   const lowest = (slug: string) =>
@@ -88,7 +83,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             stops={t("mockStops")}
             clue={t("mockClue")}
             clueText={t("mockClueText")}
-            price={t("fromPrice", { price: money(995) })}
+            price={<Price cents={995} template={t.raw("fromPrice") as string} />}
           />
         </div>
       </section>
@@ -136,7 +131,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <h3 className="mt-5 font-serif text-2xl font-semibold tracking-tight">{t(`choose.${kind}.title`)}</h3>
                 <p className={`mt-2 text-sm leading-6 ${kind === "kids" ? "text-ink/70" : "text-paper/75"}`}>{t(`choose.${kind}.text`)}</p>
                 <div className="mt-6 flex items-center justify-between">
-                  <p className="font-serif text-2xl font-semibold">{money(KIND_PRICE[kind])}</p>
+                  <p className="font-serif text-2xl font-semibold"><Price cents={KIND_PRICE[kind]} /></p>
                   <span className={`inline-flex items-center gap-1.5 text-sm font-medium ${kind === "kids" ? "text-sea" : "text-brass"}`}>
                     {t("choose.cta")}
                     <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
@@ -152,7 +147,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Section id="cities" eyebrow={catalog("destinations")} title={t("popular")} lead={t("citiesLead")} action={{ href: "/destinations", label: t("viewAll") }}>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {destinations.map((city) => (
-            <CityCard key={city.slug} city={city} locale={locale} fromPrice={money(lowest(city.slug))} />
+            <CityCard key={city.slug} city={city} locale={locale} fromCents={lowest(city.slug)} />
           ))}
         </div>
       </Section>
@@ -161,7 +156,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Section eyebrow={t("all")} title={t("featuredTitle")} action={{ href: "/adventures", label: t("viewAll") }}>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((product) => (
-            <ProductCard key={product.slug} product={product} locale={locale} currency={currency} />
+            <ProductCard key={product.slug} product={product} locale={locale} />
           ))}
         </div>
       </Section>
@@ -281,7 +276,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </Link>
               </Button>
             </div>
-            <p className="mt-6 text-xs text-ink/45">{t("currencyNote")}</p>
+            <p className="mt-6 text-xs text-ink/65">{t("currencyNote")}</p>
           </div>
         </div>
       </section>
@@ -335,7 +330,7 @@ function HeroVisual({
   stops: string;
   clue: string;
   clueText: string;
-  price: string;
+  price: React.ReactNode;
 }) {
   return (
     <div className="relative mx-auto aspect-[5/5] w-full max-w-[34rem] lg:aspect-[5/5.2]" aria-hidden>
@@ -370,7 +365,7 @@ function HeroVisual({
           {["3", "?", "?", "?"].map((digit, index) => (
             <span
               key={index}
-              className={`grid h-8 w-7 place-items-center rounded-md text-sm font-bold ${index === 0 ? "bg-sea text-paper" : "bg-foam text-ink/40"}`}
+              className={`grid h-8 w-7 place-items-center rounded-md text-sm font-bold ${index === 0 ? "bg-sea text-paper" : "bg-foam text-ink/65"}`}
             >
               {digit}
             </span>

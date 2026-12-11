@@ -124,14 +124,14 @@ export default async function PartnerDashboard({
       </form>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         <article className="rounded-3xl border border-line bg-foam p-5">
-          <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t("code")}</p>
+          <p className="text-xs uppercase tracking-[0.14em] text-ink/65">{t("code")}</p>
           <p className="mt-2 font-serif text-3xl">{partner.code}</p>
         </article>
         <article className="rounded-3xl border border-line bg-foam p-5">
-          <p className="text-xs uppercase tracking-[0.14em] text-ink/45">{t("rate")}</p>
+          <p className="text-xs uppercase tracking-[0.14em] text-ink/65">{t("rate")}</p>
           <p className="mt-2 font-serif text-3xl">{tierBpsForSale(salesThisMonth + 1) / 100}%</p>
-          <p className="text-xs text-ink/55">{t("rateNote", { sales: salesThisMonth })}</p>
-          <p className="mt-1 text-xs text-ink/55">
+          <p className="text-xs text-ink/65">{t("rateNote", { sales: salesThisMonth })}</p>
+          <p className="mt-1 text-xs text-ink/65">
             {upcoming ? t("rateNext", { count: upcoming.salesLeft, rate: upcoming.bps / 100 }) : t("rateMax")}
           </p>
         </article>
@@ -148,11 +148,11 @@ export default async function PartnerDashboard({
         <a className="underline decoration-brass underline-offset-4" href="/api/partners/export?kind=statement">{t("csvStatement")}</a>
       </p>
       <h2 className="mt-10 font-serif text-3xl">{t("placements")}</h2>
-      <p className="mt-2 text-sm text-ink/60">{t("placementLead")}</p>
+      <p className="mt-2 text-sm text-ink/65">{t("placementLead")}</p>
       <div className="mt-4 overflow-x-auto rounded-3xl border border-line bg-white">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-line text-xs uppercase tracking-[0.12em] text-ink/50">
+            <tr className="border-b border-line text-xs uppercase tracking-[0.12em] text-ink/65">
               <th className="px-5 py-3">{t("place")}</th>
               <th className="px-3 py-3 text-right">{t("visits")}</th>
               <th className="px-3 py-3 text-right">{t("purchases")}</th>
@@ -194,7 +194,7 @@ export default async function PartnerDashboard({
             <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
               <span>
                 {row.order.number}
-                <span className="ml-2 text-ink/50">{row.order.isTest ? t("testAccrual") : row.status === "paid" ? t("settled") : t("liveAccrual")}</span>
+                <span className="ml-2 text-ink/65">{row.order.isTest ? t("testAccrual") : row.status === "paid" ? t("settled") : t("liveAccrual")}</span>
               </span>
               <span className="tabular-nums">{formatMoney(row.entryType === "reversal" ? -row.amountCents : row.amountCents, uiLocale)}</span>
             </li>

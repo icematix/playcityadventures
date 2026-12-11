@@ -35,7 +35,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <MapPin className="h-4 w-4 text-brass-deep" aria-hidden />
             {seller.address}
           </p>
-          <div className="mt-3 space-y-1 text-ink/60">
+          <div className="mt-3 space-y-1 text-ink/65">
             {seller.enterpriseNumber ? <p>{t("enterprise")} {seller.enterpriseNumber}</p> : <p>{t("missingEnterprise")}</p>}
             {seller.vatNumber ? <p>{t("vat")} {seller.vatNumber}</p> : <p>{t("missingVat")}</p>}
           </div>
@@ -45,7 +45,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               {seller.email}
             </a>
           ) : (
-            <p className="mt-4 text-ink/60">{t("missingEmail")}</p>
+            <p className="mt-4 text-ink/65">{t("missingEmail")}</p>
           )}
         </aside>
       </div>

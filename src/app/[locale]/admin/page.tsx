@@ -137,7 +137,7 @@ export default async function AdminOverview({ params }: { params: Promise<{ loca
                 <Link href={`/admin/orders/${order.number}`} className="flex flex-wrap items-center justify-between gap-2 py-2.5 hover:text-sea">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{order.number}</span>
-                    <span className="text-ink/60">{order.email}</span>
+                    <span className="text-ink/65">{order.email}</span>
                     {order.partner ? <StatusPill tone="muted">{order.partner.code}</StatusPill> : null}
                     {order.isTest ? <StatusPill tone="warn">{t("test")}</StatusPill> : null}
                   </span>
@@ -150,7 +150,7 @@ export default async function AdminOverview({ params }: { params: Promise<{ loca
             ))}
           </ul>
         )}
-        {testCount > 0 ? <p className="mt-3 text-xs text-ink/55">{t("testNote", { count: testCount })}</p> : null}
+        {testCount > 0 ? <p className="mt-3 text-xs text-ink/65">{t("testNote", { count: testCount })}</p> : null}
       </Panel>
 
       <Panel title={t("readinessTitle")} action={missing.length === 0 ? <StatusPill tone="good">{t("allReady")}</StatusPill> : <StatusPill tone="bad">{t("missingCount", { count: missing.length })}</StatusPill>}>

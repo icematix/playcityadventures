@@ -47,7 +47,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/admin/partners" className="text-sm text-ink/60 underline underline-offset-4">
+          <Link href="/admin/partners" className="text-sm text-ink/65 underline underline-offset-4">
             ← {t("nav.partners")}
           </Link>
           <h2 className="mt-2 flex flex-wrap items-center gap-3 font-serif text-3xl">
@@ -74,7 +74,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
           <Panel title={t("channelsTitle")}>
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-line text-xs uppercase tracking-[0.1em] text-ink/50">
+                <tr className="border-b border-line text-xs uppercase tracking-[0.1em] text-ink/65">
                   <th className="py-2">{t("col.channel")}</th>
                   <th className="py-2 text-right">{t("col.visits")}</th>
                   <th className="py-2 text-right">{t("col.sales")}</th>
@@ -105,7 +105,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
 
           <Panel title={t("partnerOrders")}>
             {partner.orders.length === 0 ? (
-              <p className="text-sm text-ink/60">{t("noOrders")}</p>
+              <p className="text-sm text-ink/65">{t("noOrders")}</p>
             ) : (
               <ul className="divide-y divide-line text-sm">
                 {partner.orders.map((order) => (
@@ -113,7 +113,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
                     <Link href={`/admin/orders/${order.number}`} className="flex flex-wrap items-center justify-between gap-2 py-2.5 hover:text-sea">
                       <span>
                         <span className="font-medium">{order.number}</span>
-                        <span className="ml-2 text-ink/55">{date.format(order.createdAt)}</span>
+                        <span className="ml-2 text-ink/65">{date.format(order.createdAt)}</span>
                         {order.isTest ? <span className="ml-2"><StatusPill tone="warn">{t("test")}</StatusPill></span> : null}
                       </span>
                       <span className="flex items-center gap-3">
@@ -134,14 +134,14 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
 
           <Panel title={t("commissionTitle")}>
             {partner.commissions.length === 0 ? (
-              <p className="text-sm text-ink/60">{t("noCommission")}</p>
+              <p className="text-sm text-ink/65">{t("noCommission")}</p>
             ) : (
               <ul className="divide-y divide-line text-sm">
                 {partner.commissions.map((row) => (
                   <li key={row.id} className="flex flex-wrap justify-between gap-2 py-2">
                     <span>
                       {row.order.number}
-                      <span className="ml-2 text-ink/55">
+                      <span className="ml-2 text-ink/65">
                         {date.format(row.createdAt)} · {row.entryType === "reversal" ? t("commissionReversal") : t("commissionAccrual")}
                         {row.settlementItem ? ` · ${t("settled")}` : ""}
                         {row.order.isTest ? ` · ${t("test")}` : ""}
@@ -165,7 +165,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
                 [t("f.login"), partner.passwordHash ? t("yes") : t("no")],
               ].map(([label, value]) => (
                 <div key={String(label)} className="grid grid-cols-[7rem_1fr] gap-2">
-                  <dt className="text-ink/55">{label}</dt>
+                  <dt className="text-ink/65">{label}</dt>
                   <dd className="break-words">{value}</dd>
                 </div>
               ))}
@@ -176,7 +176,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
               {partner.properties.map((property) => (
                 <li key={property.id}>
                   <p className="font-medium">{property.name}</p>
-                  <p className="text-ink/60">{property.city} · {property.destinationSlug}</p>
+                  <p className="text-ink/65">{property.city} · {property.destinationSlug}</p>
                   <Link href={`/p/${property.slug}`} className="text-xs underline decoration-brass underline-offset-4">
                     /p/{property.slug}
                   </Link>
@@ -186,7 +186,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
           </Panel>
           <Panel title={t("settlementsTitle")}>
             {partner.settlements.length === 0 ? (
-              <p className="text-sm text-ink/60">{t("noSettlements")}</p>
+              <p className="text-sm text-ink/65">{t("noSettlements")}</p>
             ) : (
               <ul className="divide-y divide-line text-sm">
                 {partner.settlements.map((row) => (

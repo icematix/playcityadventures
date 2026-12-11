@@ -13,7 +13,7 @@ export function CartView() {
   const locale = useLocale();
   const cart = useCart();
 
-  if (!cart.ready) return <p className="text-sm text-ink/60">{t("loading")}</p>;
+  if (!cart.ready) return <p className="text-sm text-ink/65">{t("loading")}</p>;
   if (cart.lines.length === 0) {
     return (
       <div className="rounded-[2rem] border border-dashed border-line bg-sand/60 px-6 py-20 text-center">
@@ -49,12 +49,12 @@ export function CartView() {
             </Link>
             <div className="min-w-0 flex-1">
               <p className="font-serif text-xl font-semibold leading-tight">{line.name}</p>
-              <p className="mt-1 text-xs uppercase tracking-[0.14em] text-ink/50">
+              <p className="mt-1 text-xs uppercase tracking-[0.14em] text-ink/65">
                 {t("files")} · {line.fileLocale.toUpperCase()}
               </p>
             </div>
             <label className="text-sm">
-              <span className="mr-2 text-ink/60">{t("qty")}</span>
+              <span className="mr-2 text-ink/65">{t("qty")}</span>
               <select
                 className="h-10 rounded-xl border border-line bg-white px-3"
                 value={line.qty}
@@ -71,7 +71,7 @@ export function CartView() {
               {formatMoney(line.priceGrossBeCents * line.qty, locale)}
             </p>
             <button
-              className="inline-flex h-10 w-10 items-center justify-center self-end rounded-full text-ink/45 transition hover:bg-stamp/10 hover:text-stamp sm:self-auto"
+              className="inline-flex h-10 w-10 items-center justify-center self-end rounded-full text-ink/65 transition hover:bg-stamp/10 hover:text-stamp sm:self-auto"
               onClick={() => cart.remove(line.slug)}
               aria-label={t("remove")}
               title={t("remove")}

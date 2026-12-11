@@ -72,13 +72,13 @@ export default async function AdminProducts({ params }: { params: Promise<{ loca
                       <Link href={`/adventures/${product.slug}`} className="font-medium underline decoration-brass underline-offset-4">
                         {name}
                       </Link>
-                      <p className="text-xs text-ink/55">
+                      <p className="text-xs text-ink/65">
                         {t(`kind.${product.kind}`)} · {product.sku}
                         {product.kind !== "bundle" ? ` · ${product.stops} ${t("stops")}` : ""}
                       </p>
                       <p className="mt-1 flex flex-wrap gap-1">
                         {product.kind === "bundle" ? (
-                          <span className="text-xs text-ink/50">{t("bundleFiles")}</span>
+                          <span className="text-xs text-ink/65">{t("bundleFiles")}</span>
                         ) : (
                           fileLangs.map(({ lang, n }) => (
                             <span
