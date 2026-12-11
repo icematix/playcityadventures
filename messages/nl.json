@@ -31,7 +31,8 @@
     "hosts": "Voor logies",
     "myAdventures": "Mijn avonturen",
     "settings": "Taal en munt",
-    "currency": "Munt"
+    "currency": "Munt",
+    "faq": "Veelgestelde vragen"
   },
   "footer": {
     "note": "Zelfgeleide stadsspellen om te printen of op je telefoon te openen. Gemaakt in Knokke-Heist.",
@@ -215,7 +216,8 @@
       "1": "Meteen downloaden na betaling",
       "2": "Print op A4 of US Letter, of speel op je telefoon",
       "3": "Eén aankoop voor je hele groep",
-      "4": "Veilig afrekenen"
+      "4": "Veilig afrekenen",
+      "gift": "Ook als cadeau, met een verzenddatum naar keuze"
     },
     "englishText": "Deze beschrijving is in het Engels.",
     "story": "Het avontuur",
@@ -267,8 +269,17 @@
       "rate": "Te veel pogingen. Wacht even.",
       "stripe_not_configured": "Stripe is nog niet ingesteld.",
       "origin": "Het verzoek komt niet van deze site.",
-      "bad_quantity": "Kies 1 tot 3 exemplaren."
-    }
+      "bad_quantity": "Kies 1 tot 3 exemplaren.",
+      "gift_date": "Kies een verzenddatum vanaf vandaag en binnen een jaar."
+    },
+    "gift": "Dit is een cadeau",
+    "giftLead": "De ontvanger krijgt een eigen mail met de downloadlink en je boodschap, zonder prijzen. Jij krijgt zoals altijd je bevestiging.",
+    "giftName": "Naam ontvanger",
+    "giftEmail": "E-mail ontvanger",
+    "giftMessage": "Persoonlijke boodschap (optioneel)",
+    "giftSendOn": "Verzenddatum",
+    "giftSendOnHint": "Laat leeg om meteen na betaling te versturen. We versturen in de ochtend (Belgische tijd).",
+    "giftSummary": "Cadeau voor {name}"
   },
   "simulate": {
     "kicker": "Geen echte betaling",
@@ -314,7 +325,10 @@
       "companions": "Gsm-versie",
       "companionsZip": "Gsm-versie en extra's"
     },
-    "validNote": "Zeven dagen geldig, tot 30 downloads. Pak ZIP-bestanden eerst uit en begin met het bestand dat met 00 begint."
+    "validNote": "Zeven dagen geldig, tot 30 downloads. Pak ZIP-bestanden eerst uit en begin met het bestand dat met 00 begint.",
+    "giftFrom": "Een cadeau van {name}",
+    "giftLead": "Veel plezier met je stadsspel! Download de bestanden, print ze en ga op pad.",
+    "giftMessageLabel": "Boodschap"
   },
   "destination": {
     "planned": "Gepland",
@@ -665,7 +679,8 @@
       "withdrawal": "Afstand herroeping",
       "contact": "Contactpersoon",
       "since": "Partner sinds",
-      "login": "Login actief"
+      "login": "Login actief",
+      "gift": "Cadeau"
     },
     "yes": "ja",
     "no": "nee",
@@ -753,7 +768,10 @@
       "hideConfirm": "Dit product offline halen? Het verdwijnt meteen uit de winkel.",
       "online": "Online",
       "hidden": "Offline"
-    }
+    },
+    "giftSent": "verstuurd op {date}",
+    "giftPlanned": "gepland voor {date}",
+    "giftWaiting": "wacht op verzending"
   },
   "mail": {
     "subject": "Je City Adventures-bestelling {number}",
@@ -767,7 +785,9 @@
     "lookup": "Link verlopen? Vraag een nieuwe aan via “Bestelling opzoeken” op de website, met je e-mailadres en ordernummer {number}.",
     "test": "Dit was een testbestelling: er werd niets aangerekend.",
     "language": "taal",
-    "order": "Bestelling"
+    "order": "Bestelling",
+    "giftNow": "Cadeau: de ontvanger ({email}) krijgt meteen een eigen mail met de downloadlink.",
+    "giftLater": "Cadeau: we sturen de ontvanger ({email}) op {date} een eigen mail met de downloadlink."
   },
   "partnerMail": {
     "subject": "Welkom als City Adventures-partner, {venue}",
@@ -900,6 +920,34 @@
     "lookupDescription": "Vind je bestelling van City Adventures terug met je bestelnummer en e-mailadres en download je stadsspellen opnieuw.",
     "dashboardDescription": "Het partnerdashboard van City Adventures: bekijk je verwijzingslink, bestellingen en commissie op één plek.",
     "partnerResetDescription": "Kies een nieuw wachtwoord voor je City Adventures-partneraccount met de link uit je e-mail.",
-    "partnerResetTitle": "Nieuw wachtwoord"
+    "partnerResetTitle": "Nieuw wachtwoord",
+    "faqTitle": "Veelgestelde vragen over City Adventures",
+    "faqDescription": "Antwoorden over onze printbare stadsspellen: leeftijden, duur, printen of gsm, talen, downloadlinks, cadeaus, gratis proefpagina en betalen."
+  },
+  "giftMail": {
+    "subject": "{name} geeft je een stadsspel van City Adventures",
+    "preheader": "Er staat een cadeau voor je klaar.",
+    "badge": "CADEAU",
+    "heading": "Er is een cadeau voor je",
+    "intro": "{name} geeft je een stadsspel van City Adventures: een zelfgeleid avontuur door de stad, om te printen of op je gsm te spelen.",
+    "messageLabel": "Boodschap van {name}",
+    "button": "Open je cadeau",
+    "items": "Je cadeau",
+    "validity": "De link is zeven dagen geldig. Pak ZIP-bestanden eerst uit en begin met het bestand dat met 00 begint. Verlopen? Vraag {name} om een nieuwe link.",
+    "language": "taal"
+  },
+  "faq": {
+    "eyebrow": "Vragen en antwoorden",
+    "title": "Veelgestelde vragen",
+    "lead": "Alles wat je wilt weten voor je op pad gaat: leeftijden, duur, printen, talen, cadeaus en meer.",
+    "more": "Staat je vraag er niet bij?",
+    "moreText": "Mail ons gerust. We helpen je graag verder.",
+    "cta": "Bekijk de steden"
+  },
+  "sample": {
+    "title": "Gratis proefpagina",
+    "lead": "Download een echte pagina uit het kinderspel, print hem en kijk of het iets voor jullie is. Gratis, zonder e-mailadres.",
+    "button": "Download (PDF)",
+    "langNote": "De pagina is in het {lang}."
   }
 }

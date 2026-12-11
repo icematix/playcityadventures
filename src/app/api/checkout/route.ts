@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { referralCode, referralSessionId } from "@/lib/session";
 import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
+import { parseGiftSendOn } from "@/lib/gift";
 import { createPendingOrder, OrderError } from "@/lib/orders";
 import { paymentsMode } from "@/lib/company";
 import { CHECKOUT_COUNTRIES } from "@/lib/vat";
@@ -15,6 +16,14 @@ const schema = z.object({
   companyName: z.string().max(160).optional(),
   vatNumber: z.string().max(24).optional(),
   withdrawalConsent: z.literal(true),
+  gift: z
+    .object({
+      recipientName: z.string().trim().min(1).max(120),
+      recipientEmail: z.string().trim().email().max(200),
+      message: z.string().max(600).default(""),
+      sendOn: z.string().max(10).optional(),
+    })
+    .nullish(),
   lines: z
     .array(
       z.object({
@@ -39,6 +48,8 @@ export async function POST(request: Request) {
     if (!CHECKOUT_COUNTRIES.includes(country as (typeof CHECKOUT_COUNTRIES)[number])) {
       return NextResponse.json({ error: "validation" }, { status: 400 });
     }
+    const sendOn = parseGiftSendOn(parsed.data.gift?.sendOn || undefined);
+    if (sendOn === "invalid") return NextResponse.json({ error: "gift_date" }, { status: 400 });
     const partnerCode = await referralCode();
     const sessionId = await referralSessionId();
     const order = await createPendingOrder({
@@ -51,6 +62,7 @@ export async function POST(request: Request) {
       shopLocale: parsed.data.locale,
       referralSessionId: sessionId,
       partnerCode,
+      gift: parsed.data.gift ? { ...parsed.data.gift, sendOn } : null,
     });
     if (paymentsMode() === "stripe") {
       const url = await createStripeCheckout(order.orderNumber, parsed.data.locale);

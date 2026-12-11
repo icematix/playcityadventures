@@ -11,6 +11,7 @@ const STATIC_PATHS = [
   "/adventures",
   "/destinations",
   "/how-it-works",
+  "/faq",
   "/about",
   "/partners",
   "/collections",

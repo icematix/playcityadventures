@@ -3,7 +3,8 @@ import { prisma } from "./db";
 import { isLocale, type Locale } from "./locales";
 import { partnerSalesThisMonth } from "./commission";
 import { commissionOnNet, reversalAmount, tierBpsForSale } from "./finance";
-import { sendOrderMail } from "./mail";
+import { DAY_MS, giftIsDue, type GiftInput } from "./gift";
+import { sendGiftMail, sendOrderMail } from "./mail";
 import { paymentsMode, stripeIsTestKey } from "./company";
 import { randomToken, seal, sha256, unseal } from "./secrets";
 import {
@@ -165,6 +166,7 @@ export async function createPendingOrder(input: {
   shopLocale: string;
   partnerCode?: string | null;
   referralSessionId?: string | null;
+  gift?: GiftInput | null;
 }): Promise<{ orderNumber: string; paymentNonce: string; grossCents: number; mode: "simulate" | "stripe" }> {
   const priced = await priceLines(input);
   const mode = paymentsMode();
@@ -210,6 +212,10 @@ export async function createPendingOrder(input: {
       referralSessionId: input.referralSessionId || null,
       locale: input.shopLocale,
       isTest,
+      giftRecipientName: input.gift?.recipientName.trim() ?? "",
+      giftRecipientEmail: input.gift?.recipientEmail.trim().toLowerCase() ?? "",
+      giftMessage: input.gift?.message.trim() ?? "",
+      giftSendOn: input.gift?.sendOn ?? null,
       items: {
         create: priced.lines.map((line) => ({
           productId: line.productId,
@@ -234,7 +240,7 @@ export async function createPendingOrder(input: {
 
 export async function fulfillOrder(orderId: string): Promise<{ token: string; already: boolean }> {
   const existing = await prisma.downloadGrant.findFirst({
-    where: { orderId },
+    where: { orderId, isGift: false },
     orderBy: { createdAt: "desc" },
   });
   const order = await prisma.order.findUnique({
@@ -300,11 +306,77 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
     grossCents: order.grossCents,
     isTest: order.isTest,
     items: mailItems.map((item) => ({ name: item.name, locale: item.locale, quantity: item.quantity })),
+    gift: order.giftRecipientEmail
+      ? { email: order.giftRecipientEmail, sendOn: giftIsDue(order.giftSendOn) ? null : order.giftSendOn }
+      : null,
   }).catch((error) => {
     console.error("order_mail_failed", { order: order.number, error: String(error) });
   });
 
+  if (order.giftRecipientEmail && giftIsDue(order.giftSendOn)) {
+    await deliverGift(order.id).catch((error) => {
+      console.error("gift_delivery_failed", { order: order.number, error: String(error) });
+    });
+  }
+
   return { token, already: false };
+}
+
+/**
+ * Sends the gift mail with its own seven-day link. The conditional update makes sure
+ * the recipient gets one mail even if payment confirmation and the daily run overlap.
+ */
+export async function deliverGift(orderId: string): Promise<boolean> {
+  const claimed = await prisma.order.updateMany({
+    where: { id: orderId, status: "paid", giftSentAt: null, NOT: { giftRecipientEmail: "" } },
+    data: { giftSentAt: new Date() },
+  });
+  if (claimed.count === 0) return false;
+  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { items: true } });
+  // A fully refunded order sends nothing; giftSentAt stays set so it is not retried.
+  if (!order || order.refundedCents >= order.grossCents) return false;
+  const token = randomToken(32);
+  await prisma.downloadGrant.create({
+    data: {
+      orderId: order.id,
+      tokenHash: sha256(token),
+      sealedToken: seal(token),
+      expiresAt: new Date(Date.now() + GRANT_DAYS * DAY_MS),
+      isGift: true,
+    },
+  });
+  const sent = await sendGiftMail({
+    to: order.giftRecipientEmail,
+    orderNumber: order.number,
+    locale: order.locale,
+    token,
+    from: order.buyerName,
+    recipientName: order.giftRecipientName,
+    message: order.giftMessage,
+    items: order.items.map((item) => ({ name: item.name, locale: item.locale })),
+  }).catch(() => false);
+  if (!sent) {
+    // Let the next daily run try again (for two weeks).
+    await prisma.order.update({
+      where: { id: order.id },
+      data: { giftSentAt: null, giftSendOn: order.giftSendOn ?? new Date() },
+    });
+  }
+  return sent;
+}
+
+/** Daily run: gift mails whose send day has come. */
+export async function dispatchDueGifts(now = new Date()): Promise<{ due: number; sent: number }> {
+  const due = await prisma.order.findMany({
+    where: { status: "paid", giftSentAt: null, NOT: { giftRecipientEmail: "" }, giftSendOn: { lte: now, gte: new Date(now.getTime() - 14 * DAY_MS) } },
+    select: { id: true },
+    take: 50,
+  });
+  let sent = 0;
+  for (const order of due) {
+    if (await deliverGift(order.id)) sent += 1;
+  }
+  return { due: due.length, sent };
 }
 
 export async function fulfillByNonce(orderNumber: string, nonce: string) {

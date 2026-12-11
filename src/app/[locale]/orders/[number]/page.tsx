@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Clock, Download, FileArchive, FileText, FlaskConical, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Download, FileArchive, FileText, FlaskConical, Gift, Mail } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LookupForm } from "@/components/lookup-form";
@@ -48,6 +48,8 @@ export default async function OrderPage({
     : null;
   const unlocked = Boolean(order && grant && grant.orderId === order.id && grant.expiresAt > new Date());
   const paid = order?.status === "paid";
+  // A gift link shows the gift note and leaves prices out.
+  const gift = unlocked && grant?.isGift && order ? order : null;
   const anySample = order?.items.some((item) => item.product.filesAreSample) ?? false;
   const sizeFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const fileLabel = (role: string, filename: string) =>
@@ -57,8 +59,8 @@ export default async function OrderPage({
     <>
       <PageHero
         eyebrow={order ? order.number : number}
-        title={t("title")}
-        lead={!order ? t("missing") : paid ? t("statusPaid") : t("statusPending")}
+        title={gift ? t("giftFrom", { name: gift.buyerName }) : t("title")}
+        lead={!order ? t("missing") : gift ? t("giftLead") : paid ? t("statusPaid") : t("statusPending")}
         seed={`order-${number}`}
       >
         {order ? (
@@ -85,6 +87,18 @@ export default async function OrderPage({
         <div className="min-w-0 space-y-8">
           {order ? (
             <>
+              {gift && gift.giftMessage ? (
+                <section className="flex items-start gap-4 rounded-[28px] border border-brass/40 bg-[#f6eedd] p-6 sm:p-8">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brass text-sea-night">
+                    <Gift className="size-5" aria-hidden />
+                  </span>
+                  <figure className="pt-1">
+                    <figcaption className="text-xs font-semibold uppercase tracking-[0.2em] text-brass-deep">{t("giftMessageLabel")}</figcaption>
+                    <blockquote className="mt-2 whitespace-pre-line font-serif text-xl leading-8 text-sea-night">{gift.giftMessage}</blockquote>
+                    <p className="mt-2 text-sm text-ink/70">— {gift.buyerName}</p>
+                  </figure>
+                </section>
+              ) : null}
               {unlocked && query.t ? (
                 <section className="rounded-[28px] border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
                   <div className="flex items-start gap-4">
@@ -167,6 +181,7 @@ export default async function OrderPage({
                     </li>
                   ))}
                 </ul>
+                {gift ? null : (
                 <dl className="mt-4 space-y-2 border-t border-line pt-5 text-sm">
                   <div className="flex justify-between text-ink/70">
                     <dt>{t("net")}</dt>
@@ -190,6 +205,7 @@ export default async function OrderPage({
                     </dd>
                   </div>
                 </dl>
+                )}
               </section>
             </>
           ) : null}

@@ -2,6 +2,9 @@
 
 ## 2026-12-11
 
+- Gifts: at checkout a buyer can tick "This is a gift" and add the recipient's name and email, a personal message and a delivery date up to a year ahead. After payment the buyer gets the usual confirmation, which says when the gift goes out; the recipient gets their own mail with a seven-day link and the message. Their order page shows who it is from and hides prices. Gifts with a later date go out with a daily cron run (06:05 UTC); a mail that fails is retried daily for two weeks, and a fully refunded order sends nothing. The admin order page shows the gift and its status. The privacy statement mentions the recipient's data.
+- Free sample page per city: a two-page PDF (an intro page and stop 1 of the kids' game, the page the gallery already shows) in every language the game has, under `public/samples/`. City pages and the kids and bundle product pages offer it, without asking for an email address.
+- FAQ page (`/faq`) with twelve questions in four languages and FAQPage structured data, linked from the footer and from How it works, in the sitemap and the edge cache.
 - Legal pages (terms, privacy, cookies) rewritten in four languages without development wording. They show a last-updated date and now cover the seller, prices and VAT, payment, delivery by download link, the waiver of the withdrawal right, defective files (replacement file or new link, otherwise a refund of that game), safety while playing, complaints (reply within 14 days, Belgian Consumer Mediation Service), the processors used and every cookie the shop sets.
 - Ages are the same everywhere: kids games 6–12 with a grown-up, adult games from 16. Product data in code and in D1 were updated.
 - Every image has an alt text: the second cover in a stack and the gallery pages name the game and the page.

@@ -46,6 +46,22 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
     [t("f.vat"), `${order.vatTreatment} · ${order.vatRateBps / 100}%`],
     [t("f.payment"), `${order.paymentMode}${order.stripeSessionId ? ` · ${order.stripeSessionId.slice(0, 18)}…` : ""}`],
     [t("f.withdrawal"), order.withdrawalConsent ? t("yes") : t("no")],
+    ...(order.giftRecipientEmail
+      ? [
+          [
+            t("f.gift"),
+            <span key="g">
+              {order.giftRecipientName} · {order.giftRecipientEmail} ·{" "}
+              {order.giftSentAt
+                ? t("giftSent", { date: date.format(order.giftSentAt) })
+                : order.giftSendOn && order.giftSendOn > now
+                  ? t("giftPlanned", { date: new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(order.giftSendOn) })
+                  : t("giftWaiting")}
+              {order.giftMessage ? <span className="mt-1 block whitespace-pre-line text-ink/65">“{order.giftMessage}”</span> : null}
+            </span>,
+          ] as [string, React.ReactNode],
+        ]
+      : []),
   ];
 
   return (

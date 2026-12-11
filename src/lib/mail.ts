@@ -1,5 +1,6 @@
 import { company, siteUrl } from "./company";
 import { isLocale } from "./locales";
+import { renderGiftMail } from "./gift-mail";
 import { renderOrderMail, type OrderMailLine } from "./order-mail";
 import { partnerLocale, renderPartnerReset, renderPartnerWelcome } from "./partner-mail";
 
@@ -11,6 +12,7 @@ export type OrderMail = {
   grossCents: number;
   isTest: boolean;
   items: OrderMailLine[];
+  gift?: { email: string; sendOn: Date | null } | null;
 };
 
 export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; reason?: string }> {
@@ -32,6 +34,7 @@ export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; r
     isTest: mail.isTest,
     items: mail.items,
     seller,
+    gift: mail.gift,
   });
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -154,4 +157,52 @@ export async function sendPartnerApplicationNotice(input: {
       ].join("\n"),
     }),
   }).catch(() => undefined);
+}
+
+export async function sendGiftMail(input: {
+  to: string;
+  orderNumber: string;
+  locale: string;
+  token: string;
+  from: string;
+  recipientName: string;
+  message: string;
+  items: { name: string; locale: string }[];
+}): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  const sender = process.env.EMAIL_FROM;
+  if (!key || !sender) {
+    console.error("gift_mail_not_configured", { order: input.orderNumber });
+    return false;
+  }
+  const locale = isLocale(input.locale) ? input.locale : "en";
+  const seller = company();
+  const message = renderGiftMail({
+    locale,
+    from: input.from,
+    recipientName: input.recipientName,
+    message: input.message,
+    link: `${siteUrl()}/${locale}/orders/${input.orderNumber}?t=${encodeURIComponent(input.token)}`,
+    items: input.items,
+    seller,
+  });
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: sender.includes("<") ? sender : `City Adventures <${sender}>`,
+      to: [input.to],
+      reply_to: seller.email || undefined,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
+    }),
+  });
+  if (!response.ok) {
+    const detail = (await response.text().catch(() => "")).slice(0, 300);
+    console.error("gift_mail_rejected", { order: input.orderNumber, status: response.status, detail });
+    return false;
+  }
+  console.log("gift_mail_sent", { order: input.orderNumber });
+  return true;
 }

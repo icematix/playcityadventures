@@ -31,7 +31,8 @@
     "hosts": "For hotels & hosts",
     "myAdventures": "My adventures",
     "settings": "Language and currency",
-    "currency": "Currency"
+    "currency": "Currency",
+    "faq": "FAQ"
   },
   "footer": {
     "note": "Self-guided city games to print or open on your phone. Made in Knokke-Heist.",
@@ -215,7 +216,8 @@
       "1": "Instant download after payment",
       "2": "Print on A4 or US Letter, or play on your phone",
       "3": "One purchase for your whole group",
-      "4": "Secure checkout"
+      "4": "Secure checkout",
+      "gift": "Also as a gift, on the date you choose"
     },
     "englishText": "This description is in English.",
     "story": "The adventure",
@@ -267,8 +269,17 @@
       "rate": "Too many attempts. Wait a moment.",
       "stripe_not_configured": "Stripe is not configured yet.",
       "origin": "The request did not come from this site.",
-      "bad_quantity": "Choose 1 to 3 copies."
-    }
+      "bad_quantity": "Choose 1 to 3 copies.",
+      "gift_date": "Choose a delivery date from today and within a year."
+    },
+    "gift": "This is a gift",
+    "giftLead": "The recipient gets their own email with the download link and your message, without prices. You get your confirmation as usual.",
+    "giftName": "Recipient’s name",
+    "giftEmail": "Recipient’s email",
+    "giftMessage": "Personal message (optional)",
+    "giftSendOn": "Delivery date",
+    "giftSendOnHint": "Leave empty to send right after payment. We send in the morning (Belgian time).",
+    "giftSummary": "Gift for {name}"
   },
   "simulate": {
     "kicker": "Not a real payment",
@@ -314,7 +325,10 @@
       "companions": "Phone edition",
       "companionsZip": "Phone edition and extras"
     },
-    "validNote": "Valid for seven days, up to 30 downloads. Unzip ZIP files first and start with the file whose name begins with 00."
+    "validNote": "Valid for seven days, up to 30 downloads. Unzip ZIP files first and start with the file whose name begins with 00.",
+    "giftFrom": "A gift from {name}",
+    "giftLead": "Enjoy your city game! Download the files, print them and head out.",
+    "giftMessageLabel": "Message"
   },
   "destination": {
     "planned": "Planned",
@@ -665,7 +679,8 @@
       "withdrawal": "Waived withdrawal",
       "contact": "Contact",
       "since": "Partner since",
-      "login": "Login active"
+      "login": "Login active",
+      "gift": "Gift"
     },
     "yes": "yes",
     "no": "no",
@@ -753,7 +768,10 @@
       "hideConfirm": "Take this product offline? It leaves the shop at once.",
       "online": "Online",
       "hidden": "Offline"
-    }
+    },
+    "giftSent": "sent on {date}",
+    "giftPlanned": "planned for {date}",
+    "giftWaiting": "waiting to be sent"
   },
   "mail": {
     "subject": "Your City Adventures order {number}",
@@ -767,7 +785,9 @@
     "lookup": "Link expired? Request a new one under “Find an order” on the website, with your email address and order number {number}.",
     "test": "This was a test order: nothing was charged.",
     "language": "language",
-    "order": "Order"
+    "order": "Order",
+    "giftNow": "Gift: the recipient ({email}) gets their own email with the download link straight away.",
+    "giftLater": "Gift: we will send the recipient ({email}) their own email with the download link on {date}."
   },
   "partnerMail": {
     "subject": "Welcome as a City Adventures partner, {venue}",
@@ -900,6 +920,34 @@
     "lookupDescription": "Find your City Adventures order with your order number and email address, and download your city games again.",
     "dashboardDescription": "The City Adventures partner dashboard: see your referral link, orders and commission in one place.",
     "partnerResetDescription": "Choose a new password for your City Adventures partner account using the link from your email.",
-    "partnerResetTitle": "New password"
+    "partnerResetTitle": "New password",
+    "faqTitle": "Frequently asked questions about City Adventures",
+    "faqDescription": "Answers about our printable city games: ages, play time, printing or phone, languages, download links, gifts, the free sample page and payment."
+  },
+  "giftMail": {
+    "subject": "{name} is giving you a City Adventures city game",
+    "preheader": "A gift is waiting for you.",
+    "badge": "GIFT",
+    "heading": "There’s a gift for you",
+    "intro": "{name} is giving you a City Adventures city game: a self-guided adventure through the city, to print or play on your phone.",
+    "messageLabel": "Message from {name}",
+    "button": "Open your gift",
+    "items": "Your gift",
+    "validity": "The link works for seven days. Unzip ZIP files first and start with the file that begins with 00. Expired? Ask {name} for a new link.",
+    "language": "language"
+  },
+  "faq": {
+    "eyebrow": "Questions and answers",
+    "title": "Frequently asked questions",
+    "lead": "Everything to know before you head out: ages, play time, printing, languages, gifts and more.",
+    "more": "Question not listed?",
+    "moreText": "Just email us. We are happy to help.",
+    "cta": "See the cities"
+  },
+  "sample": {
+    "title": "Free sample page",
+    "lead": "Download a real page from the kids’ game, print it and see if it suits you. Free, no email needed.",
+    "button": "Download (PDF)",
+    "langNote": "The page is in {lang}."
   }
 }

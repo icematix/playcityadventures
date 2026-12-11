@@ -84,6 +84,21 @@ npx wrangler d1 execute city-adventures --remote --file=prisma/d1/seed.sql
 
 `prisma/d1/` is generated on the machine that deploys. It is not required in git. The seed includes the example partner. Delete that partner in D1 before real guests use the shop.
 
+### Later schema changes
+
+A database created before 2026-12-11 needs the gift columns (already applied to the live D1):
+
+```sql
+ALTER TABLE "Order" ADD COLUMN "giftRecipientName" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Order" ADD COLUMN "giftRecipientEmail" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Order" ADD COLUMN "giftMessage" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Order" ADD COLUMN "giftSendOn" DATETIME;
+ALTER TABLE "Order" ADD COLUMN "giftSentAt" DATETIME;
+ALTER TABLE "DownloadGrant" ADD COLUMN "isGift" BOOLEAN NOT NULL DEFAULT false;
+```
+
+Add columns to D1 before deploying code that reads them. The Worker has a daily cron trigger (`wrangler.jsonc`, 06:05 UTC) that sends gift mails whose day has come; it calls `/api/gifts/dispatch` with the `AUTH_SECRET` secret.
+
 ## 4. API token for a non-interactive deploy
 
 Create one account API token in the Cloudflare dashboard (My Profile → API Tokens → Create Custom Token). Do not put it in git.

@@ -2,6 +2,7 @@ import de from "../../messages/de.json";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import nl from "../../messages/nl.json";
+import { localeTag } from "./locales";
 import { formatMoney } from "./money";
 
 type MailCopy = typeof nl.mail;
@@ -18,6 +19,8 @@ export type OrderMailInput = {
   isTest: boolean;
   items: OrderMailLine[];
   seller: { legalName: string; address: string; email: string };
+  /** Gift orders: the recipient's address and the send date (null: sent right away). */
+  gift?: { email: string; sendOn: Date | null } | null;
 };
 
 function escape(value: string): string {
@@ -41,12 +44,23 @@ export function renderOrderMail(input: OrderMailInput): { subject: string; html:
     (item) => `${item.name} · ${c.language} ${item.locale.toUpperCase()}${item.quantity > 1 ? ` · × ${item.quantity}` : ""}`,
   );
   const sellerLines = [input.seller.legalName, input.seller.address, input.seller.email].filter(Boolean);
+  const giftNote = input.gift
+    ? (input.gift.sendOn ? c.giftLater : c.giftNow)
+        .replaceAll("{email}", input.gift.email)
+        .replaceAll(
+          "{date}",
+          input.gift.sendOn
+            ? new Intl.DateTimeFormat(localeTag(input.locale), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(input.gift.sendOn)
+            : "",
+        )
+    : "";
 
   const text = [
     `City Adventures · ${c.order} ${input.orderNumber}`,
     "",
     c.heading,
     c.intro,
+    giftNote ? `\n${giftNote}` : "",
     "",
     `${c.button}:`,
     input.link,
@@ -84,6 +98,7 @@ export function renderOrderMail(input: OrderMailInput): { subject: string; html:
 <h1 style="margin:0;${font};font-size:28px;line-height:1.2;color:#203D32">${escape(c.heading)}</h1>
 <p style="margin:12px 0 24px;${font};font-size:16px;line-height:1.6;color:#4A4F4A">${escape(c.intro)}</p>
 <a href="${escape(input.link)}" style="display:inline-block;background:#203D32;color:#FAF9F5;text-decoration:none;${font};font-size:16px;font-weight:600;padding:14px 28px;border-radius:999px">${escape(c.button)}</a>
+${giftNote ? `<p style="margin:20px 0 0;padding:12px 16px;background:#F6EEDD;border-radius:12px;${font};font-size:14px;line-height:1.6;color:#242824">${escape(giftNote)}</p>` : ""}
 ${input.isTest ? `<p style="margin:20px 0 0;padding:12px 16px;background:#F6E8E1;border-radius:12px;${font};font-size:14px;color:#BF7055">${escape(c.test)}</p>` : ""}
 </td></tr>
 <tr><td style="padding:24px 32px 0">

@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Clock, Download, Flag, Footprints, Info, Languages, Lock, MapPin, Printer, Users } from "lucide-react";
+import { Check, ChevronRight, Clock, Download, Flag, Footprints, Gift, Info, Languages, Lock, MapPin, Printer, Users } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AddToCart } from "@/components/add-to-cart";
@@ -6,6 +6,7 @@ import { ageLabel, ProductCard } from "@/components/product-card";
 import { CoverStack } from "@/components/cover-stack";
 import { DocGallery } from "@/components/doc-gallery";
 import { RouteArt } from "@/components/route-art";
+import { SampleDownload } from "@/components/sample-download";
 import { kindsOf, previewPages, productCovers } from "@/content/previews";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, getProduct, listProducts } from "@/lib/catalog";
@@ -193,6 +194,8 @@ export default async function AdventurePage({
             ))}
           </dl>
 
+          {kind !== "adult" ? <SampleDownload citySlug={product.destinationSlug} locale={locale} className="mt-8" /> : null}
+
           <section className="mt-12">
             <h2 className="font-serif text-3xl font-semibold tracking-tight">{t("story")}</h2>
             <p className="mt-4 text-lg leading-8 text-ink/80">{product.summary}</p>
@@ -286,6 +289,7 @@ export default async function AdventurePage({
                   [Download, t("trust.1")],
                   [Printer, t("trust.2")],
                   [Users, t("trust.3")],
+                  [Gift, t("trust.gift")],
                   [Lock, t("trust.4")],
                 ].map(([Icon, label], index) => {
                   const I = Icon as typeof Download;

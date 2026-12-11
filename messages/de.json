@@ -31,7 +31,8 @@
     "hosts": "Für Gastgeber",
     "myAdventures": "Meine Abenteuer",
     "settings": "Sprache und Währung",
-    "currency": "Währung"
+    "currency": "Währung",
+    "faq": "Häufige Fragen"
   },
   "footer": {
     "note": "Selbstgeführte Stadtspiele zum Drucken oder Öffnen auf dem Handy. Gemacht in Knokke-Heist.",
@@ -215,7 +216,8 @@
       "1": "Sofortiger Download nach der Zahlung",
       "2": "Druck auf A4 oder US Letter, oder am Handy spielen",
       "3": "Ein Kauf für die ganze Gruppe",
-      "4": "Sicher bezahlen"
+      "4": "Sicher bezahlen",
+      "gift": "Auch als Geschenk, zum Wunschdatum"
     },
     "englishText": "Diese Beschreibung ist auf Englisch.",
     "story": "Das Abenteuer",
@@ -267,8 +269,17 @@
       "rate": "Zu viele Versuche. Warte einen Moment.",
       "stripe_not_configured": "Stripe ist noch nicht eingerichtet.",
       "origin": "Die Anfrage kommt nicht von dieser Website.",
-      "bad_quantity": "Wähl 1 bis 3 Exemplare."
-    }
+      "bad_quantity": "Wähl 1 bis 3 Exemplare.",
+      "gift_date": "Wähle ein Versanddatum ab heute und innerhalb eines Jahres."
+    },
+    "gift": "Das ist ein Geschenk",
+    "giftLead": "Die beschenkte Person bekommt eine eigene E-Mail mit dem Download-Link und deiner Nachricht, ohne Preise. Du bekommst wie immer deine Bestätigung.",
+    "giftName": "Name der beschenkten Person",
+    "giftEmail": "E-Mail der beschenkten Person",
+    "giftMessage": "Persönliche Nachricht (optional)",
+    "giftSendOn": "Versanddatum",
+    "giftSendOnHint": "Leer lassen, um direkt nach der Zahlung zu senden. Wir versenden morgens (belgische Zeit).",
+    "giftSummary": "Geschenk für {name}"
   },
   "simulate": {
     "kicker": "Keine echte Zahlung",
@@ -314,7 +325,10 @@
       "companions": "Handy-Version",
       "companionsZip": "Handy-Version und Extras"
     },
-    "validNote": "Sieben Tage gültig, bis zu 30 Downloads. ZIP-Dateien zuerst entpacken und mit der Datei beginnen, deren Name mit 00 anfängt."
+    "validNote": "Sieben Tage gültig, bis zu 30 Downloads. ZIP-Dateien zuerst entpacken und mit der Datei beginnen, deren Name mit 00 anfängt.",
+    "giftFrom": "Ein Geschenk von {name}",
+    "giftLead": "Viel Spaß mit deinem Stadtspiel! Lade die Dateien herunter, drucke sie aus und los geht’s.",
+    "giftMessageLabel": "Nachricht"
   },
   "destination": {
     "planned": "Geplant",
@@ -665,7 +679,8 @@
       "withdrawal": "Widerrufsverzicht",
       "contact": "Kontakt",
       "since": "Partner seit",
-      "login": "Login aktiv"
+      "login": "Login aktiv",
+      "gift": "Geschenk"
     },
     "yes": "ja",
     "no": "nein",
@@ -753,7 +768,10 @@
       "hideConfirm": "Dieses Produkt offline nehmen? Es verschwindet sofort aus dem Shop.",
       "online": "Online",
       "hidden": "Offline"
-    }
+    },
+    "giftSent": "gesendet am {date}",
+    "giftPlanned": "geplant für {date}",
+    "giftWaiting": "wartet auf Versand"
   },
   "mail": {
     "subject": "Deine City-Adventures-Bestellung {number}",
@@ -767,7 +785,9 @@
     "lookup": "Link abgelaufen? Fordere unter „Bestellung suchen“ auf der Website einen neuen an, mit deiner E-Mail-Adresse und der Bestellnummer {number}.",
     "test": "Das war eine Testbestellung: Es wurde nichts berechnet.",
     "language": "Sprache",
-    "order": "Bestellung"
+    "order": "Bestellung",
+    "giftNow": "Geschenk: Die beschenkte Person ({email}) bekommt sofort eine eigene E-Mail mit dem Download-Link.",
+    "giftLater": "Geschenk: Wir senden der beschenkten Person ({email}) am {date} eine eigene E-Mail mit dem Download-Link."
   },
   "partnerMail": {
     "subject": "Willkommen als City-Adventures-Partner, {venue}",
@@ -900,6 +920,34 @@
     "lookupDescription": "Finde deine City-Adventures-Bestellung mit Bestellnummer und E-Mail-Adresse wieder und lade deine Stadtspiele erneut herunter.",
     "dashboardDescription": "Das Partner-Dashboard von City Adventures: Empfehlungslink, Bestellungen und Provision an einem Ort.",
     "partnerResetDescription": "Wähle mit dem Link aus deiner E-Mail ein neues Passwort für dein City-Adventures-Partnerkonto.",
-    "partnerResetTitle": "Neues Passwort"
+    "partnerResetTitle": "Neues Passwort",
+    "faqTitle": "Häufige Fragen zu City Adventures",
+    "faqDescription": "Antworten zu unseren druckbaren Stadtspielen: Alter, Dauer, Drucken oder Handy, Sprachen, Download-Links, Geschenke, kostenlose Probeseite und Bezahlung."
+  },
+  "giftMail": {
+    "subject": "{name} schenkt dir ein Stadtspiel von City Adventures",
+    "preheader": "Ein Geschenk wartet auf dich.",
+    "badge": "GESCHENK",
+    "heading": "Ein Geschenk für dich",
+    "intro": "{name} schenkt dir ein Stadtspiel von City Adventures: ein Abenteuer auf eigene Faust durch die Stadt, zum Ausdrucken oder auf dem Handy.",
+    "messageLabel": "Nachricht von {name}",
+    "button": "Geschenk öffnen",
+    "items": "Dein Geschenk",
+    "validity": "Der Link ist sieben Tage gültig. Entpacke ZIP-Dateien zuerst und beginne mit der Datei, die mit 00 anfängt. Abgelaufen? Bitte {name} um einen neuen Link.",
+    "language": "Sprache"
+  },
+  "faq": {
+    "eyebrow": "Fragen und Antworten",
+    "title": "Häufige Fragen",
+    "lead": "Alles, was du vor dem Losgehen wissen willst: Alter, Dauer, Drucken, Sprachen, Geschenke und mehr.",
+    "more": "Deine Frage ist nicht dabei?",
+    "moreText": "Schreib uns einfach. Wir helfen gern weiter.",
+    "cta": "Zu den Städten"
+  },
+  "sample": {
+    "title": "Kostenlose Probeseite",
+    "lead": "Lade eine echte Seite aus dem Kinderspiel herunter, drucke sie aus und schau, ob es euch gefällt. Kostenlos, ohne E-Mail-Adresse.",
+    "button": "Herunterladen (PDF)",
+    "langNote": "Die Seite ist auf {lang}."
   }
 }

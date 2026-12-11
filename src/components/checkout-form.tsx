@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Gift } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { countryName, formatMoney } from "@/lib/money";
@@ -32,6 +33,11 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
   const [companyName, setCompanyName] = useState("");
   const [vatNumber, setVatNumber] = useState("");
   const [consent, setConsent] = useState(false);
+  const [isGift, setIsGift] = useState(false);
+  const [giftName, setGiftName] = useState("");
+  const [giftEmail, setGiftEmail] = useState("");
+  const [giftMessage, setGiftMessage] = useState("");
+  const [giftSendOn, setGiftSendOn] = useState("");
   const [quote, setQuote] = useState<Quote | null>(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -81,6 +87,9 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
           companyName,
           vatNumber,
           withdrawalConsent: consent,
+          gift: isGift
+            ? { recipientName: giftName, recipientEmail: giftEmail, message: giftMessage, sendOn: giftSendOn || undefined }
+            : null,
           lines: cart.lines.map((line) => ({
             slug: line.slug,
             fileLocale: line.fileLocale,
@@ -105,6 +114,12 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
       setPending(false);
     }
   }
+
+  const today = new Date();
+  const localDay = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const minDay = localDay(today);
+  const maxDay = localDay(new Date(today.getFullYear() + 1, today.getMonth(), today.getDate() - 1));
 
   const countries = [...CHECKOUT_COUNTRIES].sort((a, b) =>
     countryName(a, locale).localeCompare(countryName(b, locale)),
@@ -149,6 +164,46 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
             <Input id="vat" value={vatNumber} onChange={(event) => setVatNumber(event.target.value)} autoComplete="off" spellCheck={false} />
           </div>
         </div>
+        <div className="rounded-2xl border border-line bg-paper/70 p-4 sm:p-5">
+          <label className="flex items-start gap-3 text-sm font-semibold leading-6 text-sea-night">
+            <Checkbox checked={isGift} onCheckedChange={(value) => setIsGift(value === true)} className="mt-0.5" />
+            <span className="inline-flex items-center gap-2">
+              <Gift className="h-4 w-4 text-brass-deep" aria-hidden />
+              {t("gift")}
+            </span>
+          </label>
+          {isGift ? (
+            <div className="mt-4 space-y-4">
+              <p className="text-sm leading-6 text-ink/70">{t("giftLead")}</p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="giftName">{t("giftName")}</Label>
+                  <Input id="giftName" required maxLength={120} value={giftName} onChange={(event) => setGiftName(event.target.value)} autoComplete="off" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="giftEmail">{t("giftEmail")}</Label>
+                  <Input id="giftEmail" type="email" required maxLength={200} value={giftEmail} onChange={(event) => setGiftEmail(event.target.value)} autoComplete="off" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="giftMessage">{t("giftMessage")}</Label>
+                <textarea
+                  id="giftMessage"
+                  rows={3}
+                  maxLength={600}
+                  value={giftMessage}
+                  onChange={(event) => setGiftMessage(event.target.value)}
+                  className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="giftSendOn">{t("giftSendOn")}</Label>
+                <Input id="giftSendOn" type="date" min={minDay} max={maxDay} value={giftSendOn} onChange={(event) => setGiftSendOn(event.target.value)} className="sm:max-w-56" aria-describedby="giftSendOnHint" />
+                <p id="giftSendOnHint" className="text-xs leading-5 text-ink/65">{t("giftSendOnHint")}</p>
+              </div>
+            </div>
+          ) : null}
+        </div>
         <label className="flex items-start gap-3 text-sm leading-6">
           <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5" />
           <span>{t("consent")}</span>
@@ -171,6 +226,12 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
             </li>
           ))}
         </ul>
+        {isGift && giftName.trim() ? (
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-sea-night">
+            <Gift className="h-3.5 w-3.5 text-brass-deep" aria-hidden />
+            {t("giftSummary", { name: giftName.trim() })}
+          </p>
+        ) : null}
         {quote ? (
           <dl className="mt-6 space-y-2 border-t border-line pt-4 text-sm">
             <div className="flex justify-between">

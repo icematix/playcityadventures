@@ -77,6 +77,7 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
       paragraphs: [
         "De verwerkingsverantwoordelijke is de verkoper van City Adventures: The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, ondernemingsnummer 0690.980.290.",
         "Voor een bestelling bewaren we je naam, e-mailadres, land, eventueel bedrijfsnaam en btw-nummer, de gekozen avonturen en taal, het bedrag, de betaalstatus en een partnercode als je via een logieslink kwam. Je betaalt via Stripe; je kaartgegevens komen niet bij ons terecht.",
+        "Geef je een spel cadeau, dan bewaren we ook de naam en het e-mailadres van de ontvanger, je boodschap en de verzenddatum. We gebruiken die alleen om het cadeau te bezorgen en mailen de ontvanger verder niets. Vraag de ontvanger vooraf of dat goed is.",
         "We gebruiken die gegevens om de bestelling te leveren, de factuur en de btw op te maken, misbruik van downloadlinks te beperken en, als er een partner aan hangt, een commissie te berekenen. De rechtsgrond is de overeenkomst, de wettelijke boekhoudplicht, en voor de commissie het gerechtvaardigd belang om een afgesproken doorverwijzing toe te rekenen.",
         "Downloadlinks werken 7 dagen. Bestel- en factuurgegevens bewaren we zo lang als de Belgische boekhoudwetgeving voorschrijft (momenteel tien jaar). Gegevens van partneraanvragen die niet doorgaan, wissen we binnen een jaar.",
         "We meten bezoeken met Cloudflare Web Analytics. Dat werkt zonder cookies en zonder persoonlijke profielen. We verkopen geen gegevens en tonen geen advertenties.",
@@ -89,6 +90,7 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
       paragraphs: [
         "The controller is the seller of City Adventures: The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Belgium, enterprise number 0690.980.290.",
         "For an order we keep your name, email, country, optional company name and VAT number, the adventures and language you chose, the amount, the payment status, and a partner code if you arrived through a hospitality link. You pay through Stripe; your card details never reach us.",
+        "If you give a game as a gift, we also keep the recipient’s name and email, your message and the delivery date. We use them only to deliver the gift and send the recipient nothing else. Please check with the recipient first.",
         "We use this to deliver the order, issue the invoice and account for VAT, limit abuse of download links and, where a partner is attached, calculate a commission. The legal basis is the contract, the legal duty to keep accounts, and for the commission the legitimate interest in attributing an agreed referral.",
         "Download links work for 7 days. Order and invoice records are kept as long as Belgian accounting law requires (currently ten years). Data from partner applications that do not go ahead is deleted within a year.",
         "We count visits with Cloudflare Web Analytics, which works without cookies and without personal profiles. We do not sell data and show no advertising.",
@@ -101,6 +103,7 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
       paragraphs: [
         "Le responsable du traitement est le vendeur de City Adventures : The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Belgique, numéro d’entreprise 0690.980.290.",
         "Pour une commande nous gardons votre nom, votre e-mail, votre pays, éventuellement le nom de société et le numéro de TVA, les aventures et la langue choisies, le montant, l’état du paiement et un code partenaire si vous êtes arrivé par un lien d’hébergement. Vous payez via Stripe ; vos données de carte ne nous parviennent jamais.",
+        "Si vous offrez un jeu, nous gardons aussi le nom et l’e-mail du destinataire, votre message et la date d’envoi. Nous les utilisons uniquement pour livrer le cadeau et n’envoyons rien d’autre au destinataire. Prévenez-le d’abord.",
         "Nous utilisons ces données pour livrer la commande, établir la facture et la TVA, limiter l’abus des liens de téléchargement et, s’il y a un partenaire, calculer une commission. La base légale est le contrat, l’obligation comptable légale et, pour la commission, l’intérêt légitime d’attribuer une recommandation convenue.",
         "Les liens de téléchargement fonctionnent 7 jours. Les données de commande et de facture sont conservées aussi longtemps que l’exige le droit comptable belge (actuellement dix ans). Les données des demandes de partenariat qui n’aboutissent pas sont effacées dans l’année.",
         "Nous mesurons les visites avec Cloudflare Web Analytics, sans cookies et sans profils personnels. Nous ne vendons pas de données et n’affichons pas de publicité.",
@@ -113,6 +116,7 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
       paragraphs: [
         "Verantwortlicher ist der Verkäufer von City Adventures: The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Belgien, Unternehmensnummer 0690.980.290.",
         "Für eine Bestellung speichern wir Name, E-Mail, Land, optional Firmenname und USt-IdNr., die gewählten Abenteuer und die Sprache, den Betrag, den Zahlungsstatus und einen Partnercode, wenn du über einen Unterkunftslink kamst. Du bezahlst über Stripe; deine Kartendaten erreichen uns nie.",
+        "Verschenkst du ein Spiel, speichern wir auch Name und E-Mail der beschenkten Person, deine Nachricht und das Versanddatum. Wir nutzen sie nur, um das Geschenk zuzustellen, und senden der Person sonst nichts. Frag sie bitte vorher.",
         "Wir nutzen das, um die Bestellung zu liefern, die Rechnung und die Mehrwertsteuer zu erstellen, Missbrauch von Download-Links zu begrenzen und, wenn ein Partner beteiligt ist, eine Provision zu berechnen. Rechtsgrundlage sind der Vertrag, die gesetzliche Buchführungspflicht und für die Provision das berechtigte Interesse, eine vereinbarte Empfehlung zuzuordnen.",
         "Download-Links gelten 7 Tage. Bestell- und Rechnungsdaten bewahren wir so lange auf, wie das belgische Buchhaltungsrecht es verlangt (derzeit zehn Jahre). Daten aus Partneranfragen, die nicht zustande kommen, löschen wir innerhalb eines Jahres.",
         "Besuche zählen wir mit Cloudflare Web Analytics, ohne Cookies und ohne persönliche Profile. Wir verkaufen keine Daten und zeigen keine Werbung.",

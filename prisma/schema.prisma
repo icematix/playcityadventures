@@ -9,17 +9,17 @@ datasource db {
 
 /// A city a game can be set in. Planned cities have no purchasable product.
 model Destination {
-  id           String                     @id @default(cuid())
-  slug         String                     @unique
+  id           String                   @id @default(cuid())
+  slug         String                   @unique
   countryCode  String
   /// Not in the catalog sources. Left empty. The shop does not display coordinates.
   latitude     Float?
   longitude    Float?
   /// ready | planned
   status       String
-  sortOrder    Int                        @default(0)
+  sortOrder    Int                      @default(0)
   /// Seeded demonstration record, not a claim that the game is on sale.
-  isExample    Boolean                    @default(true)
+  isExample    Boolean                  @default(true)
   products     Product[]
   translations DestinationTranslation[]
 }
@@ -185,6 +185,13 @@ model Order {
   isTest             Boolean         @default(true)
   createdAt          DateTime        @default(now())
   paidAt             DateTime?
+  /// Gift orders: the recipient gets their own mail with a download link.
+  giftRecipientName  String          @default("")
+  giftRecipientEmail String          @default("")
+  giftMessage        String          @default("")
+  /// Day to send the gift mail (UTC midnight); null sends it right after payment.
+  giftSendOn         DateTime?
+  giftSentAt         DateTime?
   partner            Partner?        @relation(fields: [partnerId], references: [id])
   items              OrderItem[]
   grants             DownloadGrant[]
@@ -218,25 +225,27 @@ model DownloadGrant {
   expiresAt    DateTime
   downloads    Int      @default(0)
   maxDownloads Int      @default(30)
+  /// Made for a gift recipient: the order page hides prices and shows the gift note.
+  isGift       Boolean  @default(false)
   createdAt    DateTime @default(now())
   order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
 }
 
 model Commission {
-  id          String   @id @default(cuid())
-  partnerId   String
-  orderId     String
-  basisCents  Int
-  amountCents Int
-  currency    String   @default("EUR")
+  id             String          @id @default(cuid())
+  partnerId      String
+  orderId        String
+  basisCents     Int
+  amountCents    Int
+  currency       String          @default("EUR")
   /// pending | accrued | reversed
-  status      String
+  status         String
   /// accrual | reversal. Reversals are new rows. History is not overwritten.
-  entryType   String   @default("accrual")
-  refundId    String?  @unique
-  createdAt   DateTime @default(now())
-  partner     Partner  @relation(fields: [partnerId], references: [id])
-  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  entryType      String          @default("accrual")
+  refundId       String?         @unique
+  createdAt      DateTime        @default(now())
+  partner        Partner         @relation(fields: [partnerId], references: [id])
+  order          Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
   settlementItem SettlementItem?
 }
 
@@ -251,10 +260,10 @@ model Refund {
 }
 
 model Collection {
-  id           String                    @id @default(cuid())
-  slug         String                    @unique
-  sort         Int                       @default(0)
-  isExample    Boolean                   @default(true)
+  id           String                  @id @default(cuid())
+  slug         String                  @unique
+  sort         Int                     @default(0)
+  isExample    Boolean                 @default(true)
   translations CollectionTranslation[]
   items        CollectionItem[]
 }

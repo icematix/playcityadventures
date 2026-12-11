@@ -6,6 +6,7 @@ import { CoverStack } from "@/components/cover-stack";
 import { DocGallery } from "@/components/doc-gallery";
 import { ProductCard } from "@/components/product-card";
 import { RouteArt } from "@/components/route-art";
+import { SampleDownload } from "@/components/sample-download";
 import { previewPages, productCovers, type PreviewKind } from "@/content/previews";
 import { Link } from "@/i18n/navigation";
 import { getDestination, listProducts } from "@/lib/catalog";
@@ -245,6 +246,7 @@ export default async function CityPage({
                         title={game.product!.name}
                       />
                     </div>
+                    {game.kind === "kids" ? <SampleDownload citySlug={city} locale={locale} className="mt-8" /> : null}
                   </article>
                 );
               })}

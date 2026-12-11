@@ -9,6 +9,8 @@ import { EDGE_TTL_SECONDS, edgeCacheKey, isEdgeCacheable } from "../src/lib/edge
 type Env = { CF_VERSION_METADATA?: { id?: string } } & Record<string, unknown>;
 type Ctx = { waitUntil(promise: Promise<unknown>): void };
 
+const SITE = "https://playcityadventures.com";
+
 const worker = {
   async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(request.url);
@@ -51,6 +53,18 @@ const worker = {
     storedHeaders.set("x-edge-cache", "HIT");
     ctx.waitUntil(cache.put(key, new Response(stored.body, { status: 200, headers: storedHeaders })));
     return forClient;
+  },
+
+  /** Daily cron (wrangler.jsonc): send the gift mails whose day has come. */
+  async scheduled(_event: unknown, env: Env, ctx: Ctx): Promise<void> {
+    const secret = typeof env.AUTH_SECRET === "string" ? env.AUTH_SECRET : "";
+    if (!secret) return;
+    const request = new Request(`${SITE}/api/gifts/dispatch`, {
+      method: "POST",
+      headers: { "x-gift-dispatch": secret },
+    });
+    const response: Response = await handler.fetch(request, env, ctx);
+    console.log("gift_dispatch_cron", response.status, await response.text().catch(() => ""));
   },
 };
 

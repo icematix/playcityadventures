@@ -18,6 +18,7 @@ export default async function HowPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("how");
+  const nav = await getTranslations("nav");
   const steps = ["1", "2", "3", "4", "5"] as const;
   return (
     <div>
@@ -47,6 +48,11 @@ export default async function HowPage({ params }: { params: Promise<{ locale: st
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </Button>
+          <p className="mt-5">
+            <Link href="/faq" className="text-sm font-semibold text-sea underline-offset-4 hover:underline">
+              {nav("faq")}
+            </Link>
+          </p>
         </div>
       </div>
     </div>

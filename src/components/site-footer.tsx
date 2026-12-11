@@ -62,6 +62,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
           <FooterColumn title={t("shop")}>
             <Link href="/adventures">{nav("adventures")}</Link>
             <Link href="/how-it-works">{nav("how")}</Link>
+            <Link href="/faq">{nav("faq")}</Link>
             <Link href="/about">{nav("about")}</Link>
             <Link href="/cart">{nav("cart")}</Link>
             <Link href="/orders/lookup">{nav("orders")}</Link>
