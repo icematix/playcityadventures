@@ -3,12 +3,17 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { countryName } from "@/lib/money";
+import { CHECKOUT_COUNTRIES } from "@/lib/vat";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 
 export function PartnerApplyForm() {
   const t = useTranslations("partners");
+  const locale = useLocale();
+  const countries = [...CHECKOUT_COUNTRIES].sort((a, b) => countryName(a, locale).localeCompare(countryName(b, locale)));
+  const defaultCountry = locale === "de" ? "DE" : locale === "fr" ? "FR" : "BE";
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
@@ -46,7 +51,16 @@ export function PartnerApplyForm() {
           </select>
         </div>
         <Field name="city" label={t("city")} required />
-        <Field name="countryCode" label={t("country")} required maxLength={2} placeholder="BE" />
+        <div className="space-y-2">
+          <Label htmlFor="countryCode">{t("country")}</Label>
+          <select id="countryCode" name="countryCode" required autoComplete="country" className="h-11 w-full rounded-xl border border-line bg-paper px-3 text-sm" defaultValue={defaultCountry}>
+            {countries.map((code) => (
+              <option key={code} value={code}>
+                {countryName(code, locale)}
+              </option>
+            ))}
+          </select>
+        </div>
         <Field name="contactName" label={t("contact")} required />
         <Field name="email" label={t("email")} type="email" required />
       </div>

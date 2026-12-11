@@ -29,7 +29,7 @@ function parseDay(value: string | undefined, end: boolean): Date | undefined {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getMetaTranslations({ locale, namespace: "meta" });
-  return pageMetadata({ locale, path: "/partners/dashboard", title: t("dashboardTitle"), noindex: true });
+  return pageMetadata({ locale, path: "/partners/dashboard", title: t("dashboardTitle"), description: t("dashboardDescription"), noindex: true });
 }
 
 export default async function PartnerDashboard({

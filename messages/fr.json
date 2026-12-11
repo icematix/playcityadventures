@@ -144,7 +144,7 @@
     "choose": {
       "kids": {
         "title": "Chasse au trésor pour enfants",
-        "text": "Une histoire avec un héros, un trésor et douze indices. Pour les 5 à 12 ans, accompagnés d’un adulte."
+        "text": "Une histoire avec un héros, un trésor et douze indices. Pour les 6 à 12 ans, accompagnés d’un adulte."
       },
       "adult": {
         "title": "Enquête pour adultes",
@@ -388,7 +388,7 @@
     "kindTourism": "Office de tourisme",
     "kindOther": "Autre",
     "city": "Ville",
-    "country": "Code pays",
+    "country": "Pays",
     "contact": "Personne de contact",
     "email": "E-mail",
     "message": "Message",
@@ -864,7 +864,7 @@
     "homeTitle": "Jeux de piste et chasses au trésor en ville, en autonomie",
     "homeDescription": "Découvrez Bruges, Amsterdam, Paris, Londres, Rome, Barcelone, Venise et New York avec une chasse au trésor pour enfants ou une enquête pour adultes. Dès 9,95 €.",
     "adventuresTitle": "Tous les jeux de piste et chasses au trésor",
-    "adventuresDescription": "Choisissez votre jeu : chasses au trésor pour enfants de 5 à 12 ans, enquêtes pour ados et adultes, ou le pack avantageux. À imprimer ou sur téléphone.",
+    "adventuresDescription": "Choisissez votre jeu : chasses au trésor pour enfants de 6 à 12 ans, enquêtes pour ados et adultes, ou le pack avantageux. À imprimer ou sur téléphone.",
     "destinationsTitle": "Villes avec un jeu de piste",
     "destinationsDescription": "Bruges, Amsterdam, Paris, Londres, Rome, Barcelone, Venise et New York : dans chaque ville, une chasse au trésor pour enfants et une enquête pour adultes.",
     "countryTitle": "Jeux de piste en {country}",
@@ -894,7 +894,12 @@
     "dashboardTitle": "Espace partenaire",
     "adminTitle": "Administration",
     "guestTitle": "Recommandé par {venue} : jeux de piste à {city}",
-    "legalDescription": "{title} de City Adventures, une marque de The Botanist BV.",
+    "legalDescription": "{title} de City Adventures, jeux de ville à imprimer de The Botanist BV. Lisez clairement et en entier vos droits et nos engagements.",
+    "cartDescription": "Votre panier City Adventures : vérifiez les jeux de ville choisis, ajustez-les et payez en toute sécurité. Les liens arrivent par e-mail après paiement.",
+    "checkoutDescription": "Payez en toute sécurité vos jeux de ville City Adventures. Vous payez via Stripe et recevez aussitôt vos liens de téléchargement par e-mail.",
+    "lookupDescription": "Retrouvez votre commande City Adventures avec votre numéro de commande et votre adresse e-mail, et téléchargez à nouveau vos jeux.",
+    "dashboardDescription": "Le tableau de bord partenaire City Adventures : votre lien de parrainage, vos commandes et votre commission au même endroit.",
+    "partnerResetDescription": "Choisissez un nouveau mot de passe pour votre compte partenaire City Adventures grâce au lien reçu par e-mail.",
     "partnerResetTitle": "Nouveau mot de passe"
   }
 }

@@ -217,6 +217,7 @@ export default async function AdventurePage({
                   <DocGallery
                     pages={part.pages.map((page) => ({ src: page.src, caption: roles[page.role] ?? page.role }))}
                     labels={galleryLabels}
+                    title={product.name}
                     wide={false}
                   />
                 </div>

@@ -28,8 +28,10 @@ const worker = {
     const key = new Request(edgeCacheKey(url, env.CF_VERSION_METADATA?.id ?? "dev"), { method: "GET" });
     const hit = await cache.match(key);
     if (hit) {
-      if (request.method === "HEAD") return new Response(null, { status: hit.status, headers: hit.headers });
-      return hit;
+      // Browsers must ask again each time; only the edge keeps the copy.
+      const headers = new Headers(hit.headers);
+      headers.set("cache-control", "public, max-age=0, must-revalidate");
+      return new Response(request.method === "HEAD" ? null : hit.body, { status: hit.status, headers });
     }
 
     const response: Response = await handler.fetch(new Request(request, { method: "GET" }), env, ctx);

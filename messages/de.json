@@ -144,7 +144,7 @@
     "choose": {
       "kids": {
         "title": "Schatzsuche für Kinder",
-        "text": "Eine Geschichte mit Held, Schatz und zwölf Hinweisen. Für Kinder von 5 bis 12, mit einem Erwachsenen."
+        "text": "Eine Geschichte mit Held, Schatz und zwölf Hinweisen. Für Kinder von 6 bis 12, mit einem Erwachsenen."
       },
       "adult": {
         "title": "Detektivfall für Erwachsene",
@@ -388,7 +388,7 @@
     "kindTourism": "Tourismusstelle",
     "kindOther": "Andere",
     "city": "Stadt",
-    "country": "Ländercode",
+    "country": "Land",
     "contact": "Ansprechperson",
     "email": "E-Mail",
     "message": "Nachricht",
@@ -864,7 +864,7 @@
     "homeTitle": "Stadtspiele und Schnitzeljagden zum Selberspielen",
     "homeDescription": "Entdecke Brügge, Amsterdam, Paris, London, Rom, Barcelona, Venedig und New York mit Schatzsuche für Kinder oder Detektivfall für Erwachsene. Ab 9,95 €.",
     "adventuresTitle": "Alle Stadtspiele und Schnitzeljagden",
-    "adventuresDescription": "Wähle dein Stadtspiel: Schatzsuchen für Kinder von 5 bis 12, Detektivfälle für Jugendliche und Erwachsene oder das günstige Paket. Zum Drucken oder am Handy.",
+    "adventuresDescription": "Wähle dein Stadtspiel: Schatzsuchen für Kinder von 6 bis 12, Detektivfälle für Jugendliche und Erwachsene oder das günstige Paket. Zum Drucken oder am Handy.",
     "destinationsTitle": "Städte mit Stadtspiel",
     "destinationsDescription": "Brügge, Amsterdam, Paris, London, Rom, Barcelona, Venedig und New York: in jeder Stadt eine Schatzsuche für Kinder und ein Detektivfall für Erwachsene.",
     "countryTitle": "Stadtspiele in {country}",
@@ -894,7 +894,12 @@
     "dashboardTitle": "Partnerbereich",
     "adminTitle": "Verwaltung",
     "guestTitle": "Empfohlen von {venue}: Stadtspiele in {city}",
-    "legalDescription": "{title} von City Adventures, einer Marke der The Botanist BV.",
+    "legalDescription": "{title} von City Adventures, druckbare Stadtspiele der The Botanist BV. Lies hier klar und vollständig, welche Rechte du hast und was wir zusagen.",
+    "cartDescription": "Dein Warenkorb bei City Adventures: Prüfe die gewählten Stadtspiele, passe sie an und bezahle sicher. Die Download-Links kommen nach der Zahlung per E-Mail.",
+    "checkoutDescription": "Bezahle deine City-Adventures-Stadtspiele sicher. Du zahlst über Stripe und erhältst deine Download-Links sofort per E-Mail.",
+    "lookupDescription": "Finde deine City-Adventures-Bestellung mit Bestellnummer und E-Mail-Adresse wieder und lade deine Stadtspiele erneut herunter.",
+    "dashboardDescription": "Das Partner-Dashboard von City Adventures: Empfehlungslink, Bestellungen und Provision an einem Ort.",
+    "partnerResetDescription": "Wähle mit dem Link aus deiner E-Mail ein neues Passwort für dein City-Adventures-Partnerkonto.",
     "partnerResetTitle": "Neues Passwort"
   }
 }

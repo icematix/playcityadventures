@@ -2,13 +2,19 @@
 
 ## 2026-12-11
 
+- Legal pages (terms, privacy, cookies) rewritten in four languages without development wording. They show a last-updated date and now cover the seller, prices and VAT, payment, delivery by download link, the waiver of the withdrawal right, defective files (replacement file or new link, otherwise a refund of that game), safety while playing, complaints (reply within 14 days, Belgian Consumer Mediation Service), the processors used and every cookie the shop sets.
+- Ages are the same everywhere: kids games 6–12 with a grown-up, adult games from 16. Product data in code and in D1 were updated.
+- Every image has an alt text: the second cover in a stack and the gallery pages name the game and the page.
+- Cart, checkout, order lookup and the partner dashboard and password pages have a meta description; legal and collection pages have longer ones. Collection texts no longer describe the catalog sources.
+- The partner application form asks for the country from a list instead of a two-letter code.
+- Pages served from the edge cache tell the browser to revalidate, so a deploy shows up straight away.
 - Worker CPU (Cloudflare error 1102): the Worker entry is now `cloudflare/worker.ts`. It answers public pages (home, destinations, adventures, collections, how it works, about, legal, indoor, sitemap, robots and the search index) from Cloudflare's edge cache for ten minutes, keyed by the deployed version so a deploy never serves old pages; cart, checkout, orders, partner, admin and guest pages, the API and any URL with a query string always go to Next.js. The same entry sends `www` and plain `http` to `https://playcityadventures.com` with a 301.
 - The database client is built once per Worker isolate instead of on every query in API routes.
 - `/api/checkout/quote` prices the cart with one small query. The search field loads one small index per language (`/api/search-index/<locale>`, cached at the edge) and filters in the browser instead of querying the database on each keystroke; it also matches country names.
 - VAT reverse charge is off until a live VIES check is connected: every buyer in the EU pays the VAT of their country, and a VAT number only goes on the invoice. The checkout texts say so.
 - Faster pages: the home page and the city and country pages no longer read the currency cookie on the server, so they are cached like the product pages. Prices render in euro and switch to the visitor's preview currency (USD or GBP) in the browser.
 - Page galleries, covers and cards load a 360 px copy of each preview page where the slot is small (`N-360.webp` next to every `N.webp`), and the cover at the top of a product or city page loads first.
-- Accessibility: small text in the stamp, brass and grey tones now meets the 4.5:1 contrast norm, city tiles have a darker gradient behind the text, gallery thumbnails no longer repeat their caption as alt text, and the destination and adventure lists keep a correct heading order.
+- Accessibility: small text in the stamp, brass and grey tones now meets the 4.5:1 contrast norm, city tiles have a darker gradient behind the text, and the destination and adventure lists keep a correct heading order.
 - Partners who forgot their password ask for a link on the login form. The mail (in the shop language) holds a link that works for one hour and only once; on the page behind it they choose a new password and are logged in straight away. The answer on the form is the same whether the address is known or not.
 - Public pages no longer send the admin, partner, mail and SEO texts to the browser. Admin and partner pages get their own texts.
 - Amsterdam, Paris and New York now sell in Dutch, French and German as well as English. The 99 new packs (kids, adult and bundle, every paper size, plus the phone editions) were built from the customer files in the SmartFormKit Drive folder, in the same layout as the English packs, and stored in R2 under `catalog/<product>/<nl|fr|de>/`. D1 holds the matching download rows, so buyers can pick these languages at checkout.

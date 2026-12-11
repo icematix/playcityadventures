@@ -267,10 +267,10 @@ async function main() {
         de: "Kleine Entdecker",
       },
       summary: {
-        nl: "De kinderspellen uit de catalogus. De leeftijd staat op elk product.",
-        en: "The children’s games in the catalog. The age range is on each product.",
-        fr: "Les jeux pour enfants du catalogue. L’âge est indiqué sur chaque produit.",
-        de: "Die Kinderspiele im Katalog. Die Altersangabe steht auf jedem Produkt.",
+        nl: "Printbare stadsspellen voor kinderen van 6 tot 12 jaar, samen met een volwassene: raadsels, zoekopdrachten en een wandelroute langs de mooiste plekken van de stad.",
+        en: "Printable city games for children aged 6 to 12, played with a grown-up: riddles, look-and-find tasks and a walking route past the city’s best spots.",
+        fr: "Jeux de ville à imprimer pour les enfants de 6 à 12 ans, avec un adulte : énigmes, missions d’observation et un parcours à pied par les plus beaux lieux.",
+        de: "Druckbare Stadtspiele für Kinder von 6 bis 12 Jahren mit einem Erwachsenen: Rätsel, Suchaufgaben und ein Spaziergang zu den schönsten Orten der Stadt.",
       },
     },
     {
@@ -284,10 +284,10 @@ async function main() {
         de: "Mystery und Detektiv",
       },
       summary: {
-        nl: "De spellen voor volwassenen en tieners uit de catalogus. De leeftijd staat op elk product.",
-        en: "The games for adults and teens in the catalog. The age range is on each product.",
-        fr: "Les jeux pour adultes et ados du catalogue. L’âge est indiqué sur chaque produit.",
-        de: "Die Spiele für Erwachsene und Jugendliche im Katalog. Die Altersangabe steht auf jedem Produkt.",
+        nl: "Printbare detectivespellen voor volwassenen en tieners vanaf 16: los een mysterie op terwijl je de stad te voet ontdekt, in je eigen tempo.",
+        en: "Printable detective games for adults and teens from 16: solve a mystery while you explore the city on foot, at your own pace.",
+        fr: "Jeux d’enquête à imprimer pour adultes et ados dès 16 ans : résolvez un mystère en découvrant la ville à pied, à votre rythme.",
+        de: "Druckbare Detektivspiele für Erwachsene und Jugendliche ab 16: Löst ein Rätsel, während ihr die Stadt zu Fuß und im eigenen Tempo entdeckt.",
       },
     },
     {
@@ -301,10 +301,10 @@ async function main() {
         de: "Familienpakete",
       },
       summary: {
-        nl: "De bundels uit de catalogus. Brugge heeft in de bronnen geen bundel.",
-        en: "The bundles in the catalog. The sources have no Bruges bundle.",
-        fr: "Les lots du catalogue. Les sources n’ont pas de lot pour Bruges.",
-        de: "Die Pakete im Katalog. Die Quellen haben kein Brügge-Paket.",
+        nl: "Het kinderspel en het detectivespel van één stad samen, voordeliger dan apart: zo speelt het hele gezin mee, van 6 jaar tot volwassen.",
+        en: "The children’s game and the detective game for one city together, for less than buying both: the whole family plays, from age 6 to grown-ups.",
+        fr: "Le jeu enfants et le jeu d’enquête d’une même ville réunis, moins cher que séparément : toute la famille joue, de 6 ans aux adultes.",
+        de: "Das Kinderspiel und das Detektivspiel einer Stadt zusammen, günstiger als einzeln: So spielt die ganze Familie mit, von 6 Jahren bis zu den Erwachsenen.",
       },
     },
   ];

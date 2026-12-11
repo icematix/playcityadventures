@@ -144,7 +144,7 @@
     "choose": {
       "kids": {
         "title": "Treasure hunt for kids",
-        "text": "A story with a hero, a treasure and twelve clues. For children aged 5 to 12, with a grown-up along."
+        "text": "A story with a hero, a treasure and twelve clues. For children aged 6 to 12, with a grown-up along."
       },
       "adult": {
         "title": "Detective case for grown-ups",
@@ -388,7 +388,7 @@
     "kindTourism": "Tourism desk",
     "kindOther": "Other",
     "city": "City",
-    "country": "Country code",
+    "country": "Country",
     "contact": "Contact name",
     "email": "Email",
     "message": "Message",
@@ -864,7 +864,7 @@
     "homeTitle": "Self-guided city games and treasure hunts",
     "homeDescription": "Explore Bruges, Amsterdam, Paris, London, Rome, Barcelona, Venice and New York with a treasure hunt for kids or a detective case for adults. From €9.95.",
     "adventuresTitle": "All city games and treasure hunts",
-    "adventuresDescription": "Choose your city game: treasure hunts for kids aged 5 to 12, detective cases for teens and adults, or the money-saving bundle. Print or play on your phone.",
+    "adventuresDescription": "Choose your city game: treasure hunts for kids aged 6 to 12, detective cases for teens and adults, or the money-saving bundle. Print or play on your phone.",
     "destinationsTitle": "Cities with a city game",
     "destinationsDescription": "Bruges, Amsterdam, Paris, London, Rome, Barcelona, Venice and New York: in every city a treasure hunt for kids and a detective case for adults.",
     "countryTitle": "City games in {country}",
@@ -894,7 +894,12 @@
     "dashboardTitle": "Partner dashboard",
     "adminTitle": "Admin",
     "guestTitle": "Recommended by {venue}: city games in {city}",
-    "legalDescription": "{title} of City Adventures, a brand of The Botanist BV.",
+    "legalDescription": "{title} of City Adventures, printable city games by The Botanist BV. Read clearly and in full what your rights and our arrangements are.",
+    "cartDescription": "Your City Adventures cart: review the city games you picked, adjust them and check out securely. Download links arrive by email after payment.",
+    "checkoutDescription": "Check out securely for your City Adventures city games. You pay through Stripe and receive your download links by email straight away.",
+    "lookupDescription": "Find your City Adventures order with your order number and email address, and download your city games again.",
+    "dashboardDescription": "The City Adventures partner dashboard: see your referral link, orders and commission in one place.",
+    "partnerResetDescription": "Choose a new password for your City Adventures partner account using the link from your email.",
     "partnerResetTitle": "New password"
   }
 }

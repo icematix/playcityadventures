@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return pageMetadata({ locale, path: "/partners/reset", title: t("partnerResetTitle"), noindex: true });
+  return pageMetadata({ locale, path: "/partners/reset", title: t("partnerResetTitle"), description: t("partnerResetDescription"), noindex: true });
 }
 
 export default async function PartnerResetPage({

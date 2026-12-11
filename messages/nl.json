@@ -144,7 +144,7 @@
     "choose": {
       "kids": {
         "title": "Speurtocht voor kinderen",
-        "text": "Een verhaal met een held, een schat en twaalf aanwijzingen. Voor kinderen van 5 tot 12, met een volwassene erbij."
+        "text": "Een verhaal met een held, een schat en twaalf aanwijzingen. Voor kinderen van 6 tot 12, met een volwassene erbij."
       },
       "adult": {
         "title": "Detectivezaak voor volwassenen",
@@ -388,7 +388,7 @@
     "kindTourism": "Toeristische dienst",
     "kindOther": "Anders",
     "city": "Stad",
-    "country": "Landcode",
+    "country": "Land",
     "contact": "Contactpersoon",
     "email": "E-mail",
     "message": "Bericht",
@@ -864,7 +864,7 @@
     "homeTitle": "Stadsspellen en speurtochten om zelf te spelen",
     "homeDescription": "Speel in Brugge, Amsterdam, Parijs, Londen, Rome, Barcelona, Venetië en New York een speurtocht voor kinderen of een detectivezaak voor volwassenen. Vanaf €9,95.",
     "adventuresTitle": "Alle stadsspellen en speurtochten",
-    "adventuresDescription": "Kies je stadsspel: speurtochten voor kinderen van 5 tot 12, detectivezaken voor tieners en volwassenen, of de voordelige bundel. Print of speel op je gsm.",
+    "adventuresDescription": "Kies je stadsspel: speurtochten voor kinderen van 6 tot 12, detectivezaken voor tieners en volwassenen, of de voordelige bundel. Print of speel op je gsm.",
     "destinationsTitle": "Steden met een stadsspel",
     "destinationsDescription": "Brugge, Amsterdam, Parijs, Londen, Rome, Barcelona, Venetië en New York: in elke stad een speurtocht voor kinderen en een detectivezaak voor volwassenen.",
     "countryTitle": "Stadsspellen in {country}",
@@ -894,7 +894,12 @@
     "dashboardTitle": "Partnerdashboard",
     "adminTitle": "Beheer",
     "guestTitle": "Aanbevolen door {venue}: stadsspellen in {city}",
-    "legalDescription": "{title} van City Adventures, een merk van The Botanist BV.",
+    "legalDescription": "{title} van City Adventures: printbare stadsspellen van The Botanist BV. Lees hier helder en volledig wat je rechten en onze afspraken zijn.",
+    "cartDescription": "Je winkelwagen bij City Adventures: bekijk je gekozen stadsspellen, pas aan en reken veilig af. Na betaling krijg je de downloadlinks per e-mail.",
+    "checkoutDescription": "Reken veilig af voor je City Adventures-stadsspellen. Je betaalt via Stripe en krijgt meteen daarna je downloadlinks per e-mail.",
+    "lookupDescription": "Vind je bestelling van City Adventures terug met je bestelnummer en e-mailadres en download je stadsspellen opnieuw.",
+    "dashboardDescription": "Het partnerdashboard van City Adventures: bekijk je verwijzingslink, bestellingen en commissie op één plek.",
+    "partnerResetDescription": "Kies een nieuw wachtwoord voor je City Adventures-partneraccount met de link uit je e-mail.",
     "partnerResetTitle": "Nieuw wachtwoord"
   }
 }

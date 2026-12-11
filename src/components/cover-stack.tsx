@@ -42,7 +42,7 @@ export function CoverStack({
               src={cover.src}
               srcSet={previewSrcSet(cover.src)}
               sizes={sizes}
-              alt={index === 0 ? alt : ""}
+              alt={alt ? (index === 0 ? alt : `${alt} (${index + 1})`) : ""}
               loading={priority ? "eager" : "lazy"}
               fetchPriority={priority && index === 0 ? "high" : undefined}
               decoding="async"

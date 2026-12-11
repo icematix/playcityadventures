@@ -69,8 +69,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "amsterdam-kids": {
     summary: {
-      fr: "Une aventure illustrée à imprimer pour les enfants de 5 à 12 ans et leurs adultes. Capitaine Gull, la cartographe des canaux, a perdu sa carte : un vent nommé Gale l’a déchirée en sept morceaux. La balade va de la place du Dam au Magere Brug. Disponible en français, anglais, néerlandais et allemand.",
-      de: "Ein illustriertes Geschichtenabenteuer zum Ausdrucken für Kinder von 5 bis 12 Jahren und ihre Erwachsenen. Kapitänin Gull, die Grachten-Kartografin, hat ihre Karte verloren: Ein Wind namens Gale hat sie in sieben Teile gerissen. Der Weg führt vom Dam bis zur Magere Brug. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
+      fr: "Une aventure illustrée à imprimer pour les enfants de 6 à 12 ans et leurs adultes. Capitaine Gull, la cartographe des canaux, a perdu sa carte : un vent nommé Gale l’a déchirée en sept morceaux. La balade va de la place du Dam au Magere Brug. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Ein illustriertes Geschichtenabenteuer zum Ausdrucken für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Kapitänin Gull, die Grachten-Kartografin, hat ihre Karte verloren: Ein Wind namens Gale hat sie in sieben Teile gerissen. Der Weg führt vom Dam bis zur Magere Brug. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "7 haltes · ongeveer 2,2 km · 2–3 uur met pauzes. Twee leeftijdsniveaus op dezelfde pagina.",
@@ -174,9 +174,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "london-kids": {
     summary: {
-      nl: "Een printbare, zelfgeleide speurtocht van Trafalgar Square tot de London Eye, voor kinderen van 5–12 jaar en een volwassene. Verkrijgbaar in het Engels, Nederlands, Frans en Duits.",
-      fr: "Un jeu de piste à imprimer, en autonomie, de Trafalgar Square au London Eye, pour les enfants de 5 à 12 ans et un adulte. Disponible en anglais, néerlandais, français et allemand.",
-      de: "Eine Schnitzeljagd zum Ausdrucken, auf eigene Faust, vom Trafalgar Square bis zum London Eye, für Kinder von 5 bis 12 Jahren und einen Erwachsenen. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
+      nl: "Een printbare, zelfgeleide speurtocht van Trafalgar Square tot de London Eye, voor kinderen van 6–12 jaar en een volwassene. Verkrijgbaar in het Engels, Nederlands, Frans en Duits.",
+      fr: "Un jeu de piste à imprimer, en autonomie, de Trafalgar Square au London Eye, pour les enfants de 6 à 12 ans et un adulte. Disponible en anglais, néerlandais, français et allemand.",
+      de: "Eine Schnitzeljagd zum Ausdrucken, auf eigene Faust, vom Trafalgar Square bis zum London Eye, für Kinder von 6 bis 12 Jahren und einen Erwachsenen. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
     },
     facts: {
       nl: "7 haltes · ongeveer 2,6 km · 2–3 uur met pauzes.",
@@ -210,8 +210,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "rome-kids": {
     summary: {
-      fr: "Un jeu de piste à imprimer, en autonomie, de la Piazza Navona à la fontaine de Trevi, pour les enfants de 5 à 12 ans et un adulte. Disponible en anglais, néerlandais, français et allemand.",
-      de: "Eine Schnitzeljagd zum Ausdrucken, auf eigene Faust, von der Piazza Navona bis zum Trevi-Brunnen, für Kinder von 5 bis 12 Jahren und einen Erwachsenen. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
+      fr: "Un jeu de piste à imprimer, en autonomie, de la Piazza Navona à la fontaine de Trevi, pour les enfants de 6 à 12 ans et un adulte. Disponible en anglais, néerlandais, français et allemand.",
+      de: "Eine Schnitzeljagd zum Ausdrucken, auf eigene Faust, von der Piazza Navona bis zum Trevi-Brunnen, für Kinder von 6 bis 12 Jahren und einen Erwachsenen. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
     },
     facts: {
       nl: "6 haltes · ongeveer 1,9 km · ongeveer 2 uur met pauzes.",
@@ -221,9 +221,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "rome-adult": {
     summary: {
-      nl: "Een zelfgeleide puzzeltocht door de geschiedenis, voor volwassenen en tieners vanaf 14 jaar. Verkrijgbaar in het Engels, Nederlands, Frans en Duits.",
-      fr: "Une chasse aux énigmes historiques en autonomie, pour adultes et ados dès 14 ans. Disponible en anglais, néerlandais, français et allemand.",
-      de: "Eine Rätseljagd durch die Geschichte auf eigene Faust, für Erwachsene und Jugendliche ab 14 Jahren. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
+      nl: "Een zelfgeleide puzzeltocht door de geschiedenis, voor volwassenen en tieners vanaf 16 jaar. Verkrijgbaar in het Engels, Nederlands, Frans en Duits.",
+      fr: "Une chasse aux énigmes historiques en autonomie, pour adultes et ados dès 16 ans. Disponible en anglais, néerlandais, français et allemand.",
+      de: "Eine Rätseljagd durch die Geschichte auf eigene Faust, für Erwachsene und Jugendliche ab 16 Jahren. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
     },
     facts: {
       nl: "9 haltes · ongeveer 2,7 km · 2½–3½ uur met pauzes.",
@@ -256,8 +256,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "barcelona-kids": {
     summary: {
-      fr: "Une chasse à la mosaïque illustrée dans la vieille ville, du Palau de la Música Catalana à la Plaça Reial, pour les enfants de 5 à 12 ans et leurs adultes. Tessa, un petit dragon fait de carreaux cassés, a perdu les sept morceaux de sa Mosaïque du Soleil. À chaque étape, les enfants observent la vraie ville pour trouver le bon morceau, et à la fin un dessin caché apparaît. Deux niveaux d’âge sur la même page. Les fichiers du jeu sont en anglais.",
-      de: "Eine illustrierte Mosaik-Schnitzeljagd durch die Altstadt, vom Palau de la Música Catalana bis zur Plaça Reial, für Kinder von 5 bis 12 Jahren und ihre Erwachsenen. Tessa, ein kleiner Drache aus zerbrochenen Fliesen, hat die sieben Teile ihres Sonnenmosaiks verloren. An jeder Station schauen die Kinder genau auf die echte Stadt, um das richtige Teil zu finden, und am Ende erscheint ein verborgenes Bild. Zwei Altersstufen auf derselben Seite. Die Spieldateien sind auf Englisch.",
+      fr: "Une chasse à la mosaïque illustrée dans la vieille ville, du Palau de la Música Catalana à la Plaça Reial, pour les enfants de 6 à 12 ans et leurs adultes. Tessa, un petit dragon fait de carreaux cassés, a perdu les sept morceaux de sa Mosaïque du Soleil. À chaque étape, les enfants observent la vraie ville pour trouver le bon morceau, et à la fin un dessin caché apparaît. Deux niveaux d’âge sur la même page. Les fichiers du jeu sont en anglais.",
+      de: "Eine illustrierte Mosaik-Schnitzeljagd durch die Altstadt, vom Palau de la Música Catalana bis zur Plaça Reial, für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Tessa, ein kleiner Drache aus zerbrochenen Fliesen, hat die sieben Teile ihres Sonnenmosaiks verloren. An jeder Station schauen die Kinder genau auf die echte Stadt, um das richtige Teil zu finden, und am Ende erscheint ein verborgenes Bild. Zwei Altersstufen auf derselben Seite. Die Spieldateien sind auf Englisch.",
     },
     facts: {
       nl: "7 haltes · ongeveer 1,6 km · 1½–2½ uur met pauzes.",
@@ -267,8 +267,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "barcelona-adult": {
     summary: {
-      fr: "Un mystère artistique le long du Passeig de Gràcia jusqu’à Gràcia, de la Casa Calvet à la Casa Vicens, pour les adultes et les ados dès 14 ans. Ce soir, un dessin de carreau « attribué à Gaudí » passe aux enchères. Avec le carnet d’une dessinatrice oubliée, vous comparez ses croquis aux vraies façades, reconstituez un emblème caché et démasquez la seule affirmation fausse du dossier de l’expert. Les fichiers du jeu sont en anglais.",
-      de: "Ein Kunstkrimi entlang des Passeig de Gràcia bis nach Gràcia, von der Casa Calvet bis zur Casa Vicens, für Erwachsene und Jugendliche ab 14. Heute Abend kommt ein Fliesenentwurf „Gaudí zugeschrieben“ unter den Hammer. Mit dem Skizzenbuch einer vergessenen Zeichnerin vergleicht ihr ihre Skizzen mit den echten Fassaden, setzt ein verborgenes Emblem zusammen und entlarvt die eine falsche Aussage im Gutachten des Experten. Die Spieldateien sind auf Englisch.",
+      fr: "Un mystère artistique le long du Passeig de Gràcia jusqu’à Gràcia, de la Casa Calvet à la Casa Vicens, pour les adultes et les ados dès 16 ans. Ce soir, un dessin de carreau « attribué à Gaudí » passe aux enchères. Avec le carnet d’une dessinatrice oubliée, vous comparez ses croquis aux vraies façades, reconstituez un emblème caché et démasquez la seule affirmation fausse du dossier de l’expert. Les fichiers du jeu sont en anglais.",
+      de: "Ein Kunstkrimi entlang des Passeig de Gràcia bis nach Gràcia, von der Casa Calvet bis zur Casa Vicens, für Erwachsene und Jugendliche ab 16. Heute Abend kommt ein Fliesenentwurf „Gaudí zugeschrieben“ unter den Hammer. Mit dem Skizzenbuch einer vergessenen Zeichnerin vergleicht ihr ihre Skizzen mit den echten Fassaden, setzt ein verborgenes Emblem zusammen und entlarvt die eine falsche Aussage im Gutachten des Experten. Die Spieldateien sind auf Englisch.",
     },
     facts: {
       nl: "9 haltes · ongeveer 3,4 km · 2–3 uur met pauzes. Voor 1 tot 5 spelers.",
@@ -289,8 +289,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "venice-kids": {
     summary: {
-      fr: "Une aventure illustrée d’île en île à travers Cannaregio et Castello, du Campo della Madonna dell’Orto à Santa Maria Formosa, pour les enfants de 5 à 12 ans et leurs adultes. Zeno, un lionceau ailé qui monte la garde pour la première fois, doit retrouver le plus beau masque de Venise. À chaque étape, les enfants cherchent un vrai détail de la ville, et leur réponse indique à Zeno quel pont traverser sur la Carte magique des îles. Deux niveaux d’âge sur la même page. Les fichiers du jeu sont en anglais.",
-      de: "Ein illustriertes Inselhüpf-Abenteuer durch Cannaregio und Castello, vom Campo della Madonna dell’Orto bis Santa Maria Formosa, für Kinder von 5 bis 12 Jahren und ihre Erwachsenen. Zeno, ein geflügeltes Löwenjunges in seiner ersten Wachnacht, muss die schönste Maske Venedigs wiederfinden. An jeder Station suchen die Kinder ein echtes Detail der Stadt, und ihre Antwort zeigt Zeno, welche Brücke er auf der magischen Inselkarte nehmen muss. Zwei Altersstufen auf derselben Seite. Die Spieldateien sind auf Englisch.",
+      fr: "Une aventure illustrée d’île en île à travers Cannaregio et Castello, du Campo della Madonna dell’Orto à Santa Maria Formosa, pour les enfants de 6 à 12 ans et leurs adultes. Zeno, un lionceau ailé qui monte la garde pour la première fois, doit retrouver le plus beau masque de Venise. À chaque étape, les enfants cherchent un vrai détail de la ville, et leur réponse indique à Zeno quel pont traverser sur la Carte magique des îles. Deux niveaux d’âge sur la même page. Les fichiers du jeu sont en anglais.",
+      de: "Ein illustriertes Inselhüpf-Abenteuer durch Cannaregio und Castello, vom Campo della Madonna dell’Orto bis Santa Maria Formosa, für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Zeno, ein geflügeltes Löwenjunges in seiner ersten Wachnacht, muss die schönste Maske Venedigs wiederfinden. An jeder Station suchen die Kinder ein echtes Detail der Stadt, und ihre Antwort zeigt Zeno, welche Brücke er auf der magischen Inselkarte nehmen muss. Zwei Altersstufen auf derselben Seite. Die Spieldateien sind auf Englisch.",
     },
     facts: {
       nl: "8 haltes · ongeveer 2,1 km · 1½–2½ uur met pauzes.",
@@ -300,8 +300,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "venice-adult": {
     summary: {
-      fr: "Un mystère cartographique du Rialto à la Punta della Dogana, par San Polo et Dorsoduro, pour les adultes et les ados dès 14 ans. Trois cartes signées en 1796 par la cartographe Livia Morandin se contredisent : l’une est honnête, l’une se trompe, l’une ment, et l’une cache un lieu disparu. Avec le dossier d’une archiviste, vous confrontez les cartes à la ville elle-même. Les fichiers du jeu sont en anglais.",
-      de: "Ein Kartenkrimi vom Rialto über San Polo und Dorsoduro bis zur Punta della Dogana, für Erwachsene und Jugendliche ab 14. Drei Karten, 1796 von der Kartografin Livia Morandin signiert, widersprechen sich: eine ist ehrlich, eine irrt, eine lügt, und eine verbirgt einen verschwundenen Ort. Mit dem Dossier einer Archivarin prüft ihr die Karten an der Stadt selbst. Die Spieldateien sind auf Englisch.",
+      fr: "Un mystère cartographique du Rialto à la Punta della Dogana, par San Polo et Dorsoduro, pour les adultes et les ados dès 16 ans. Trois cartes signées en 1796 par la cartographe Livia Morandin se contredisent : l’une est honnête, l’une se trompe, l’une ment, et l’une cache un lieu disparu. Avec le dossier d’une archiviste, vous confrontez les cartes à la ville elle-même. Les fichiers du jeu sont en anglais.",
+      de: "Ein Kartenkrimi vom Rialto über San Polo und Dorsoduro bis zur Punta della Dogana, für Erwachsene und Jugendliche ab 16. Drei Karten, 1796 von der Kartografin Livia Morandin signiert, widersprechen sich: eine ist ehrlich, eine irrt, eine lügt, und eine verbirgt einen verschwundenen Ort. Mit dem Dossier einer Archivarin prüft ihr die Karten an der Stadt selbst. Die Spieldateien sind auf Englisch.",
     },
     facts: {
       nl: "10 haltes · ongeveer 3,2 km · 2½–3½ uur met pauzes. Voor 1 tot 5 spelers.",
@@ -325,8 +325,6 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
 /** The ages line from games.ts, in the other shop languages. */
 export const ageTexts: Record<string, Lang3> = {
   "6–12 with a grown-up": { nl: "6–12 jaar, met een volwassene", fr: "6 à 12 ans, avec un adulte", de: "6–12 Jahre, mit einem Erwachsenen" },
-  "5–12 with a grown-up": { nl: "5–12 jaar, met een volwassene", fr: "5 à 12 ans, avec un adulte", de: "5–12 Jahre, mit einem Erwachsenen" },
-  "adults and teens (written for 16+)": { nl: "volwassenen en tieners (geschreven voor 16+)", fr: "adultes et ados (écrit pour les 16 ans et plus)", de: "Erwachsene und Jugendliche (geschrieben ab 16)" },
-  "adults and teens from 14": { nl: "volwassenen en tieners vanaf 14 jaar", fr: "adultes et ados dès 14 ans", de: "Erwachsene und Jugendliche ab 14" },
+  "adults and teens from 16": { nl: "volwassenen en tieners vanaf 16 jaar", fr: "adultes et ados dès 16 ans", de: "Erwachsene und Jugendliche ab 16" },
   "families with older kids, teens and adults": { nl: "gezinnen met oudere kinderen, tieners en volwassenen", fr: "familles avec grands enfants, ados et adultes", de: "Familien mit älteren Kindern, Jugendliche und Erwachsene" },
 };

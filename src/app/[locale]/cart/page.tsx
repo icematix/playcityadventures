@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getMetaTranslations({ locale, namespace: "meta" });
-  return pageMetadata({ locale, path: "/cart", title: t("cartTitle"), noindex: true });
+  return pageMetadata({ locale, path: "/cart", title: t("cartTitle"), description: t("cartDescription"), noindex: true });
 }
 
 export default async function CartPage({ params }: { params: Promise<{ locale: string }> }) {

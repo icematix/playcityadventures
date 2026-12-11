@@ -242,6 +242,7 @@ export default async function CityPage({
                       <DocGallery
                         pages={game.pages.map((page) => ({ src: page.src, caption: roles[page.role] ?? page.role }))}
                         labels={gallery}
+                        title={game.product!.name}
                       />
                     </div>
                   </article>
@@ -290,7 +291,7 @@ export default async function CityPage({
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
-            <CoverStack covers={heroCovers} alt="" className="relative mx-auto aspect-[5/4] w-full max-w-sm" />
+            <CoverStack covers={heroCovers} alt={`${destination.name}: ${t("insideTitle")}`} className="relative mx-auto aspect-[5/4] w-full max-w-sm" />
           </div>
         </section>
       ) : null}

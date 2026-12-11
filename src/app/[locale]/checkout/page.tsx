@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getMetaTranslations({ locale, namespace: "meta" });
-  return pageMetadata({ locale, path: "/checkout", title: t("checkoutTitle"), noindex: true });
+  return pageMetadata({ locale, path: "/checkout", title: t("checkoutTitle"), description: t("checkoutDescription"), noindex: true });
 }
 
 export default async function CheckoutPage({
