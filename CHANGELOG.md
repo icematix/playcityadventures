@@ -6,6 +6,7 @@
 - Product names for these games follow the title on the covers in each language, the page galleries and covers show the pages in the shop language, and the share images for these cities use the localized covers.
 - Shop texts no longer say these games are English only.
 - The French kids galleries for London and Rome now include the diploma page.
+- New city: Barcelona (Spain), with Tessa and the Lost Mosaic for kids, The Architect’s Secret for adults, and the bundle. The game files are in English; the shop texts say so in every language. Nine packs are in R2 under `catalog/barcelona-*/en/`, D1 has the destination, products, texts, downloads and collection entries, and the city has its own page gallery and share images. Lists of cities in the shop texts now name Barcelona.
 
 ## 2026-12-10
 

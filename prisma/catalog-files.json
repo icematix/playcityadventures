@@ -267,6 +267,72 @@
    "type": "zip"
   },
   {
+   "key": "catalog/barcelona-adult/en/adult-a4.pdf",
+   "bytes": 14680228,
+   "sha256": "6f3c52abb9029c90f1eca7c124ea0280e55acda554387941234f7008474f51ca",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/barcelona-adult/en/adult-letter.pdf",
+   "bytes": 14667848,
+   "sha256": "eed6fed73937d15212bfe982a6eeb888452a38438734a3feb988229b39d41833",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/barcelona-adult/en/companions.pdf",
+   "bytes": 7195599,
+   "sha256": "8f0b23716bd7c9c7d1776aca8f90c8c80db9a496d761d6426ba90e976c72892e",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/barcelona-bundle/en/adult-a4.pdf",
+   "bytes": 12250447,
+   "sha256": "4681b17a972d4704628f90541b4d8ec811bd2370ce49e7117da143761f4a5c47",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/barcelona-bundle/en/adult-letter.pdf",
+   "bytes": 12235424,
+   "sha256": "465c26dc170a79620e49a03daa225e75a3b8284ce6b6eb4dab2de58ab59ea1c5",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/barcelona-bundle/en/companions.pdf",
+   "bytes": 13352771,
+   "sha256": "bb3348d183cc354e9bbd63d67472599903709a59e34396b4842d3844769f55e3",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/barcelona-bundle/en/kids-a4.pdf",
+   "bytes": 7403272,
+   "sha256": "abd27ff911bfa531c693c0a5cee9ac931ef7bf43b7f8292113088324fc5fbd24",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/barcelona-bundle/en/kids-letter.pdf",
+   "bytes": 7256297,
+   "sha256": "8fedb15623e3a947ca39b25a0181152fe96614ee6ad8511e6233fdb68210b0ac",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/barcelona-kids/en/companions.pdf",
+   "bytes": 5712064,
+   "sha256": "3e0b8c881bc1b9d6d61fd82d3fac378137e0069bf8767aa0b411159075836d91",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/barcelona-kids/en/kids-a4.pdf",
+   "bytes": 7147508,
+   "sha256": "4b31af75f68f2b585f31ce5e2c437d685d38a79bd8c7e4f507fe526a4103b839",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/barcelona-kids/en/kids-letter.pdf",
+   "bytes": 6997296,
+   "sha256": "9e5ede61ca86c7627f6cfd34d5f3aee34b07d35a636af3fae9f799cb639481c4",
+   "type": "zip"
+  },
+  {
    "key": "catalog/bruges-adult/de/adult-a4.pdf",
    "bytes": 30359299,
    "sha256": "d5fbaa4d20c79262e8b3cf53897a530ac18da2635064123f436a30a4f2110486",

@@ -3,6 +3,8 @@
 export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "amsterdam-adult": { de: 6, en: 6, fr: 6, nl: 6 },
   "amsterdam-kids": { de: 6, en: 6, fr: 6, nl: 6 },
+  "barcelona-adult": { en: 6 },
+  "barcelona-kids": { en: 6 },
   "bruges-adult": { de: 6, en: 6, fr: 6, nl: 6 },
   "bruges-kids": { de: 6, en: 6, fr: 6, nl: 6 },
   "london-adult": { de: 6, en: 6, fr: 6, nl: 6 },

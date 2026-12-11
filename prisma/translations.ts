@@ -34,6 +34,10 @@ export const destinationSummaries: Record<string, Partial<Lang3>> = {
     fr: "Un petit guide pratique pour les familles, pour une balade dans le centre historique de Rome, avec un jeu de piste à imprimer. Le guide suit le parcours du jeu enfants, de la Piazza Navona à la fontaine de Trevi. Les jeux existent en anglais, néerlandais, français et allemand.",
     de: "Ein kurzer, praktischer Familienführer für einen Spaziergang durch das historische Zentrum von Rom, dazu eine Schnitzeljagd zum Ausdrucken. Der Führer folgt der Route des Kinderspiels, von der Piazza Navona bis zum Trevi-Brunnen. Die Spiele gibt es auf Englisch, Niederländisch, Französisch und Deutsch.",
   },
+  barcelona: {
+    fr: "Deux jeux de piste illustrés à Barcelone, à faire en autonomie : une chasse à la mosaïque dans la vieille ville pour les familles, du Palau de la Música Catalana à la Plaça Reial, et un mystère artistique le long des maisons modernistes du Passeig de Gràcia pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
+    de: "Zwei illustrierte Stadtspiele auf eigene Faust in Barcelona: eine Mosaik-Schnitzeljagd durch die Altstadt für Familien, vom Palau de la Música Catalana bis zur Plaça Reial, und ein Kunstkrimi entlang der modernistischen Häuser am Passeig de Gràcia für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
+  },
 };
 
 export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang3 }> = {
@@ -244,6 +248,39 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       nl: "Twee wandelingen met samen 15 haltes: 1,9 km voor het kinderspel en 2,7 km voor het spel voor volwassenen.",
       fr: "Deux balades, 15 étapes au total : 1,9 km pour le jeu enfants et 2,7 km pour le jeu adultes.",
       de: "Zwei Spaziergänge mit zusammen 15 Stationen: 1,9 km für das Kinderspiel und 2,7 km für das Spiel für Erwachsene.",
+    },
+  },
+  "barcelona-kids": {
+    summary: {
+      fr: "Une chasse à la mosaïque illustrée dans la vieille ville, du Palau de la Música Catalana à la Plaça Reial, pour les enfants de 5 à 12 ans et leurs adultes. Tessa, un petit dragon fait de carreaux cassés, a perdu les sept morceaux de sa Mosaïque du Soleil. À chaque étape, les enfants observent la vraie ville pour trouver le bon morceau, et à la fin un dessin caché apparaît. Deux niveaux d’âge sur la même page. Les fichiers du jeu sont en anglais.",
+      de: "Eine illustrierte Mosaik-Schnitzeljagd durch die Altstadt, vom Palau de la Música Catalana bis zur Plaça Reial, für Kinder von 5 bis 12 Jahren und ihre Erwachsenen. Tessa, ein kleiner Drache aus zerbrochenen Fliesen, hat die sieben Teile ihres Sonnenmosaiks verloren. An jeder Station schauen die Kinder genau auf die echte Stadt, um das richtige Teil zu finden, und am Ende erscheint ein verborgenes Bild. Zwei Altersstufen auf derselben Seite. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "7 haltes · ongeveer 1,6 km · 1½–2½ uur met pauzes.",
+      fr: "7 étapes · environ 1,6 km · 1 h 30 à 2 h 30 avec les pauses.",
+      de: "7 Stationen · etwa 1,6 km · 1½–2½ Stunden mit Pausen.",
+    },
+  },
+  "barcelona-adult": {
+    summary: {
+      fr: "Un mystère artistique le long du Passeig de Gràcia jusqu’à Gràcia, de la Casa Calvet à la Casa Vicens, pour les adultes et les ados dès 14 ans. Ce soir, un dessin de carreau « attribué à Gaudí » passe aux enchères. Avec le carnet d’une dessinatrice oubliée, vous comparez ses croquis aux vraies façades, reconstituez un emblème caché et démasquez la seule affirmation fausse du dossier de l’expert. Les fichiers du jeu sont en anglais.",
+      de: "Ein Kunstkrimi entlang des Passeig de Gràcia bis nach Gràcia, von der Casa Calvet bis zur Casa Vicens, für Erwachsene und Jugendliche ab 14. Heute Abend kommt ein Fliesenentwurf „Gaudí zugeschrieben“ unter den Hammer. Mit dem Skizzenbuch einer vergessenen Zeichnerin vergleicht ihr ihre Skizzen mit den echten Fassaden, setzt ein verborgenes Emblem zusammen und entlarvt die eine falsche Aussage im Gutachten des Experten. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "9 haltes · ongeveer 3,4 km · 2–3 uur met pauzes. Voor 1 tot 5 spelers.",
+      fr: "9 étapes · environ 3,4 km · 2 à 3 heures avec les pauses. Pour 1 à 5 joueurs.",
+      de: "9 Stationen · etwa 3,4 km · 2–3 Stunden mit Pausen. Für 1 bis 5 Spieler.",
+    },
+  },
+  "barcelona-bundle": {
+    summary: {
+      fr: "Tessa and the Lost Mosaic et The Architect’s Secret. Les fichiers du jeu sont en anglais.",
+      de: "Tessa and the Lost Mosaic und The Architect’s Secret. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "Twee wandelingen met samen 16 haltes: 1,6 km voor het kinderspel en 3,4 km voor het spel voor volwassenen.",
+      fr: "Deux balades, 16 étapes au total : 1,6 km pour le jeu enfants et 3,4 km pour le jeu adultes.",
+      de: "Zwei Spaziergänge mit zusammen 16 Stationen: 1,6 km für das Kinderspiel und 3,4 km für das Spiel für Erwachsene.",
     },
   },
 };
