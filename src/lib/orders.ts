@@ -116,6 +116,36 @@ export async function priceLines(input: {
   };
 }
 
+/**
+ * Totals for the checkout summary, with one light query for all lines. The
+ * order itself is priced again with priceLines when it is placed.
+ */
+export async function quoteLines(input: {
+  lines: CartLineInput[];
+  countryCode: string;
+  vatNumber?: string;
+}): Promise<{ treatment: VatTreatment; totals: PricedAmount }> {
+  if (input.lines.length === 0) throw new OrderError("empty_cart", 400);
+  if (input.lines.length > 12) throw new OrderError("too_many_lines", 400);
+  const products = await prisma.product.findMany({
+    where: { slug: { in: [...new Set(input.lines.map((line) => line.slug))] }, published: true },
+    select: { slug: true, priceGrossBeCents: true, files: { select: { locale: true } } },
+  });
+  const bySlug = new Map(products.map((product) => [product.slug, product]));
+  const amounts: PricedAmount[] = [];
+  for (const line of input.lines) {
+    if (!isLocale(line.fileLocale)) throw new OrderError("bad_locale", 400);
+    if (!Number.isInteger(line.qty) || line.qty < 1 || line.qty > 3) throw new OrderError("bad_quantity", 400);
+    const product = bySlug.get(line.slug);
+    if (!product || !product.files.some((file) => file.locale === line.fileLocale)) {
+      throw new OrderError("unknown_product", 400);
+    }
+    const unit = priceFromBelgianGross(product.priceGrossBeCents, input.countryCode, input.vatNumber);
+    amounts.push({ ...unit, netCents: unit.netCents * line.qty, vatCents: unit.vatCents * line.qty, grossCents: unit.grossCents * line.qty });
+  }
+  return { treatment: amounts[0]!.treatment, totals: { ...amounts[0]!, ...sumAmounts(amounts) } };
+}
+
 async function nextOrderNumber(): Promise<string> {
   const sequence = await prisma.sequence.upsert({
     where: { id: "order" },

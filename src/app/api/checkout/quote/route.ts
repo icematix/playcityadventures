@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
-import { OrderError, priceLines } from "@/lib/orders";
+import { OrderError, quoteLines } from "@/lib/orders";
 import { CHECKOUT_COUNTRIES } from "@/lib/vat";
 
 const schema = z.object({
@@ -32,11 +32,10 @@ export async function POST(request: Request) {
     if (!CHECKOUT_COUNTRIES.includes(country as (typeof CHECKOUT_COUNTRIES)[number])) {
       return NextResponse.json({ error: "validation" }, { status: 400 });
     }
-    const priced = await priceLines({
+    const priced = await quoteLines({
       lines: parsed.data.lines,
       countryCode: country,
       vatNumber: parsed.data.vatNumber,
-      shopLocale: parsed.data.locale,
     });
     return NextResponse.json({
       quote: {

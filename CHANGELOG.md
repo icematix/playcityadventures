@@ -2,6 +2,10 @@
 
 ## 2026-12-11
 
+- Worker CPU (Cloudflare error 1102): the Worker entry is now `cloudflare/worker.ts`. It answers public pages (home, destinations, adventures, collections, how it works, about, legal, indoor, sitemap, robots and the search index) from Cloudflare's edge cache for ten minutes, keyed by the deployed version so a deploy never serves old pages; cart, checkout, orders, partner, admin and guest pages, the API and any URL with a query string always go to Next.js. The same entry sends `www` and plain `http` to `https://playcityadventures.com` with a 301.
+- The database client is built once per Worker isolate instead of on every query in API routes.
+- `/api/checkout/quote` prices the cart with one small query. The search field loads one small index per language (`/api/search-index/<locale>`, cached at the edge) and filters in the browser instead of querying the database on each keystroke; it also matches country names.
+- VAT reverse charge is off until a live VIES check is connected: every buyer in the EU pays the VAT of their country, and a VAT number only goes on the invoice. The checkout texts say so.
 - Faster pages: the home page and the city and country pages no longer read the currency cookie on the server, so they are cached like the product pages. Prices render in euro and switch to the visitor's preview currency (USD or GBP) in the browser.
 - Page galleries, covers and cards load a 360 px copy of each preview page where the slot is small (`N-360.webp` next to every `N.webp`), and the cover at the top of a product or city page loads first.
 - Accessibility: small text in the stamp, brass and grey tones now meets the 4.5:1 contrast norm, city tiles have a darker gradient behind the text, gallery thumbnails no longer repeat their caption as alt text, and the destination and adventure lists keep a correct heading order.

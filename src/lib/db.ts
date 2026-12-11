@@ -15,10 +15,23 @@ function sqliteClient() {
   return client;
 }
 
+/**
+ * One client per D1 binding for the life of the Worker isolate. Building a
+ * PrismaClient costs several milliseconds of CPU, so it must not happen on
+ * every query (React's cache() only memoises inside a page render, not in
+ * route handlers).
+ */
+const d1Clients = new WeakMap<object, PrismaClient>();
+
 export const getDb = cache(() => {
   const bindings = shopBindings();
   if (bindings?.DB) {
-    return new PrismaClient({ adapter: new PrismaD1(bindings.DB) });
+    let client = d1Clients.get(bindings.DB);
+    if (!client) {
+      client = new PrismaClient({ adapter: new PrismaD1(bindings.DB) });
+      d1Clients.set(bindings.DB, client);
+    }
+    return client;
   }
   return sqliteClient();
 });

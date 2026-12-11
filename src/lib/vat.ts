@@ -70,6 +70,13 @@ export type PricedAmount = {
 
 const BE_RATE = 2100;
 
+/**
+ * Intra-EU B2B reverse charge. Off until a live VIES check is connected: a VAT
+ * number whose format looks right is not proof of a valid business, so every
+ * buyer pays VAT. The number still goes on the invoice.
+ */
+export const REVERSE_CHARGE_ENABLED = false;
+
 /** Split an advertised Belgian VAT-inclusive price so the gross stays exact. */
 export function splitBelgianGross(grossCents: number): {
   netCents: number;
@@ -120,7 +127,7 @@ export function priceFromBelgianGross(
   }
 
   // Intra-EU B2B reverse charge. A Belgian sale stays subject to Belgian VAT.
-  if (country !== "BE" && formatOk) {
+  if (REVERSE_CHARGE_ENABLED && country !== "BE" && formatOk) {
     return {
       netCents,
       vatCents: 0,

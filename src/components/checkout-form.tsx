@@ -149,9 +149,6 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
             <Input id="vat" value={vatNumber} onChange={(event) => setVatNumber(event.target.value)} autoComplete="off" spellCheck={false} />
           </div>
         </div>
-        {quote && vatNumber && !quote.vatFormatRecognised && quote.treatment === "standard" ? (
-          <p className="text-sm text-ink/70">{t("vatWarn")}</p>
-        ) : null}
         <label className="flex items-start gap-3 text-sm leading-6">
           <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5" />
           <span>{t("consent")}</span>

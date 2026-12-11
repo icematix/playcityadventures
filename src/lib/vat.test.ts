@@ -25,11 +25,12 @@ test("German consumer price uses 19 percent on the Belgian net", () => {
   assert.equal(priced.grossCents, priced.netCents + priced.vatCents);
 });
 
-test("a plausible intra-EU VAT number reverse-charges outside Belgium", () => {
-  const priced = priceFromBelgianGross(1895, "FR", "FR12345678901");
-  assert.equal(priced.treatment, "reverse_charge");
-  assert.equal(priced.vatCents, 0);
-  assert.equal(priced.grossCents, priced.netCents);
+test("without a VIES check, a VAT number does not remove VAT", () => {
+  const priced = priceFromBelgianGross(1895, "DE", "DE123456789");
+  assert.equal(priced.treatment, "standard");
+  assert.equal(priced.rateBps, 1900);
+  assert.equal(priced.vatCents > 0, true);
+  assert.equal(priced.vatNumber, "DE123456789");
 });
 
 test("a Belgian VAT number does not remove Belgian VAT", () => {
