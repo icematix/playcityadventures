@@ -8,16 +8,18 @@ import { planIngest, storageKey } from "./ingest-pdfs";
 test("a complete kids folder is planned and checksummed", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "ca-pdfs-"));
   try {
-    const dir = path.join(root, "amsterdam-kids", "en");
-    await mkdir(dir, { recursive: true });
     const body = Buffer.from("%PDF-1.4 amsterdam kids sample bytes");
-    for (const name of ["kids-a4.pdf", "kids-letter.pdf", "companions.pdf"]) {
-      await writeFile(path.join(dir, name), body);
+    for (const locale of ["en", "nl", "fr", "de"]) {
+      const dir = path.join(root, "amsterdam-kids", locale);
+      await mkdir(dir, { recursive: true });
+      for (const name of ["kids-a4.pdf", "kids-letter.pdf", "companions.pdf"]) {
+        await writeFile(path.join(dir, name), body);
+      }
     }
     await mkdir(path.join(root, "not-a-city", "en"), { recursive: true });
     await writeFile(path.join(root, "not-a-city", "en", "kids-a4.pdf"), body);
     const plan = await planIngest(root);
-    assert.equal(plan.files.length, 3);
+    assert.equal(plan.files.length, 12);
     assert.equal(plan.complete.includes("amsterdam-kids"), true);
     assert.equal(plan.complete.includes("amsterdam-adult"), false);
     assert.equal(plan.files[0]?.sha256.length, 64);

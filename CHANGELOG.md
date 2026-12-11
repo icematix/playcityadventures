@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11
+
+- Amsterdam, Paris and New York now sell in Dutch, French and German as well as English. The 99 new packs (kids, adult and bundle, every paper size, plus the phone editions) were built from the customer files in the SmartFormKit Drive folder, in the same layout as the English packs, and stored in R2 under `catalog/<product>/<nl|fr|de>/`. D1 holds the matching download rows, so buyers can pick these languages at checkout.
+- Product names for these games follow the title on the covers in each language, the page galleries and covers show the pages in the shop language, and the share images for these cities use the localized covers.
+- Shop texts no longer say these games are English only.
+- The French kids galleries for London and Rome now include the diploma page.
+
 ## 2026-12-10
 
 - Admin is now a tool with five pages and a tab bar. **Overview**: revenue this month (with the change against last month), last month, last 12 months, average order, share via partners, open commission, partner visits and unfinished checkouts, a chart of revenue per month, best sellers, countries, file languages, the latest orders, and the go-live checks. **Orders**: search by number, e-mail, name or company, filter by status, real or test orders and dates, 40 per page, a CSV of all paid orders for bookkeeping. Each order has its own page with games, net, VAT and total, buyer and VAT details, downloads used and link validity, the partner, channel and commission, a button to send the download mail again, and refund booking. **Partners**: applications on top with approve or reject, a table with visits, sales and open commission per partner, and traffic per channel across all partners. Each partner has a page with key figures, channels with conversion, orders, commission, settlements, guest page, an internal note, and buttons to suspend, reactivate or send a new login. **Products**: every game per city with cover, files per language, sales, a price field and an online/offline switch. **Payouts**: the monthly settlements and the history of confirmed payouts.

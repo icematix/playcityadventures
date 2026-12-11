@@ -1,7 +1,25 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-11",
  "bucket": "city-adventures-files",
  "files": [
+  {
+   "key": "catalog/amsterdam-adult/de/adult-a4.pdf",
+   "bytes": 17633728,
+   "sha256": "d2fb0c2d8f63dfeaeabfff0462913434e38df51c70ff27c915766ffc0eff295b",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-adult/de/adult-letter.pdf",
+   "bytes": 17579547,
+   "sha256": "3e7ab439c4c558a200e63b979e33c1035e807f3bc05282bc9421ec3b068ca59f",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-adult/de/companions.pdf",
+   "bytes": 5903005,
+   "sha256": "f559954edb5aa496284d5af4b908d613c6cf0d5655da3daa05aece200baaf11f",
+   "type": "pdf"
+  },
   {
    "key": "catalog/amsterdam-adult/en/adult-a4.pdf",
    "bytes": 17446305,
@@ -19,6 +37,72 @@
    "bytes": 5859002,
    "sha256": "2cd58dde5e2622534f8bee58944b853a3ffb28b4ca71ae44fe2771875af449f0",
    "type": "pdf"
+  },
+  {
+   "key": "catalog/amsterdam-adult/fr/adult-a4.pdf",
+   "bytes": 17523660,
+   "sha256": "54e1b227cbecf07bba1c77777642fb1bec1aad876ef3a8ae4c178fb64029ac09",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-adult/fr/adult-letter.pdf",
+   "bytes": 17462908,
+   "sha256": "9b7f2ff6c402051bb4bc043d26e1a695e541165d95e0efe6df6cf50c34c0caf4",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-adult/fr/companions.pdf",
+   "bytes": 5897367,
+   "sha256": "4c685c66c0377cca9d481531c7cd16283d2108bfa1c20d39f3776aa3c045647a",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/amsterdam-adult/nl/adult-a4.pdf",
+   "bytes": 17430873,
+   "sha256": "0e823d6ad68a530b63665ab2b6fe632c9f14b0eec7605b92ff854f5c7862f39d",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-adult/nl/adult-letter.pdf",
+   "bytes": 17372948,
+   "sha256": "545839aca8f2a28f09b7a63052968d514c79a884c9ede4c2bc80484bbbef4e96",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-adult/nl/companions.pdf",
+   "bytes": 5864460,
+   "sha256": "9997c21d105fc48ca0b4ea0a967d39da754487d1d3ea8781504a28f3f9087b98",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/de/adult-a4.pdf",
+   "bytes": 16209060,
+   "sha256": "a520452c40ecfd4731a35f1730189582f62e7131972ef72d43e73ae3729fe878",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/de/adult-letter.pdf",
+   "bytes": 16154921,
+   "sha256": "4078c477a50bdf5d6974daabf64906edd28aa56f6468485057dd78e7a9512d3e",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/de/companions.pdf",
+   "bytes": 16956350,
+   "sha256": "57f16b7c39e4bf06e6748e597fe129b09519ca0008c65544352a627ac32b5682",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/de/kids-a4.pdf",
+   "bytes": 12596392,
+   "sha256": "2b6606219ccff252baac2126e33ee00956402eaa9983fcb7fea63ce994e31f3f",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/de/kids-letter.pdf",
+   "bytes": 12762983,
+   "sha256": "25f5d91d9efe6528e037046fcac56ce68af0344ea68461434b23e99ed501a4f4",
+   "type": "zip"
   },
   {
    "key": "catalog/amsterdam-bundle/en/adult-a4.pdf",
@@ -51,6 +135,84 @@
    "type": "zip"
   },
   {
+   "key": "catalog/amsterdam-bundle/fr/adult-a4.pdf",
+   "bytes": 16137012,
+   "sha256": "86d6010732d95e361457d665e554bd9372f3cd9cf66ec82d083db44dfe33f52a",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/fr/adult-letter.pdf",
+   "bytes": 16078121,
+   "sha256": "de93d4a65a4c85d9a35809ec3552ae1ac9d5a1915129a8c27090b15e8765bed1",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/fr/companions.pdf",
+   "bytes": 16951545,
+   "sha256": "91c881e3a90e30058893700e1da72c72e4185ea8eb82119f6a118ace90578044",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/fr/kids-a4.pdf",
+   "bytes": 12636184,
+   "sha256": "45fb46f7c5374242deae267308df1435afcff1c7012f25306c1ae6c950686dd5",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/fr/kids-letter.pdf",
+   "bytes": 12775610,
+   "sha256": "2241fbef3c540dda8eb61aa2f4948d168241f150ea337616a4160b2bb03a31b8",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/nl/adult-a4.pdf",
+   "bytes": 16044139,
+   "sha256": "2e45de754ad9607ceed0991119b9394f4e7c448302ec3bbf0cfc981da41aeffb",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/nl/adult-letter.pdf",
+   "bytes": 15988732,
+   "sha256": "e28381bfe6116dbc13a6efeb9719f57a2737da9cbb08776de2c27f3b027cfcf5",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/nl/companions.pdf",
+   "bytes": 16852040,
+   "sha256": "16644b7678f016cae8bd34e5052d43b3748785c05bd843ebc2ae7dc74dd213d3",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/nl/kids-a4.pdf",
+   "bytes": 12521932,
+   "sha256": "fcb601c6d94806f99e0171be09e3af5e54e174a1bc901d8f867d41f6ad861f6d",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-bundle/nl/kids-letter.pdf",
+   "bytes": 12665176,
+   "sha256": "f34f6417ed179963857b89e985196e6ec72daa9f3c38eefa4ff0fbfa45cb2f43",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-kids/de/companions.pdf",
+   "bytes": 5227701,
+   "sha256": "210f35249fbe28fb9add47bbc26ade30261b042975c6ff2622b35d1fc55302a8",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/amsterdam-kids/de/kids-a4.pdf",
+   "bytes": 14937411,
+   "sha256": "0e6891e1e377cd7f385696a004a00a243296a21b86de41ad6399216a09eaf1ae",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-kids/de/kids-letter.pdf",
+   "bytes": 15118889,
+   "sha256": "d05dfa5430309505404ea9e96a1296845c74b7e3dc223c6a75c92e4a6a7b8186",
+   "type": "zip"
+  },
+  {
    "key": "catalog/amsterdam-kids/en/companions.pdf",
    "bytes": 5205482,
    "sha256": "30f56f1598ded768bd78e6aeab48ec97443911fa365821c3bca5ed834d128213",
@@ -66,6 +228,42 @@
    "key": "catalog/amsterdam-kids/en/kids-letter.pdf",
    "bytes": 15044104,
    "sha256": "33fd0a7a5e42787471a8927247efdc402a154e9f591cc8080c0f07678c1dd366",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-kids/fr/companions.pdf",
+   "bytes": 5230477,
+   "sha256": "2c041bae455896a31680e76b39e181f6fa8b2e4a987940e4b827f9962cd75d3d",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/amsterdam-kids/fr/kids-a4.pdf",
+   "bytes": 14981444,
+   "sha256": "3a1c4b1aecfca8303247ce0757d75455bf8c0873c5b2a77fb4d0eee144614a5b",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-kids/fr/kids-letter.pdf",
+   "bytes": 15127874,
+   "sha256": "f27361a6525fc4ed32ad488c5932ab40b5a8e2097e61c51bd684f6e0730438a6",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-kids/nl/companions.pdf",
+   "bytes": 5201167,
+   "sha256": "4013b5abd46a561b549c51d8a1b9ee198f07f7c108dec876e9e87da61ef1e241",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/amsterdam-kids/nl/kids-a4.pdf",
+   "bytes": 14846770,
+   "sha256": "57132b9d461bbf136a2369be7a4d217b842b22dba8feedcb3ab80bb8065c6ca8",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/amsterdam-kids/nl/kids-letter.pdf",
+   "bytes": 15013081,
+   "sha256": "ddc4a07e25a65ccec1b7acacfb8f1269af4f841032d072a2d63ae9e84b71cd3f",
    "type": "zip"
   },
   {
@@ -567,6 +765,24 @@
    "type": "zip"
   },
   {
+   "key": "catalog/new-york-adult/de/adult-a4.pdf",
+   "bytes": 14919836,
+   "sha256": "76195194a3c0720411b347bf0289428a8da5c0f2b7f5c4613286c53ad2672610",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-adult/de/adult-letter.pdf",
+   "bytes": 14857656,
+   "sha256": "ded3d17e29d98850dd633bf8564d52d50bd87f8e5fe93648d8863c7701e42970",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-adult/de/companions.pdf",
+   "bytes": 6153863,
+   "sha256": "4331cfcbaef466ebc9868e8952f7e759b4cc703c04829fad47c9fda63649bfce",
+   "type": "pdf"
+  },
+  {
    "key": "catalog/new-york-adult/en/adult-a4.pdf",
    "bytes": 14724185,
    "sha256": "ad632fce301c320057a07dd889f60b037b8de8504a1bb71136e6a5b6287024c4",
@@ -583,6 +799,72 @@
    "bytes": 5874018,
    "sha256": "3326fc05280b5b9272631c495306a2503e6e0cd349d2b1bd2c273f62652253f8",
    "type": "pdf"
+  },
+  {
+   "key": "catalog/new-york-adult/fr/adult-a4.pdf",
+   "bytes": 14914300,
+   "sha256": "e3f1638cc40d1c14473d12f96307f9524047c154b532b09924c696bade39b1c5",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-adult/fr/adult-letter.pdf",
+   "bytes": 14836146,
+   "sha256": "51111e1036eaf39429eb2350445ee088c2076c1e2ae24ea1efd123f14fd0c198",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-adult/fr/companions.pdf",
+   "bytes": 6169467,
+   "sha256": "2c921619b02c3d844f5d3f5210f8c0f6d078904de960b126f1deaab2a44137c8",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/new-york-adult/nl/adult-a4.pdf",
+   "bytes": 14715851,
+   "sha256": "8b6757e661d4606ea476061c979cd52bf5eb539a80f85e6eeced15a15c2b6f31",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-adult/nl/adult-letter.pdf",
+   "bytes": 14646854,
+   "sha256": "6e53e17bdbfb6c3a798358db751ca9acc37372360d2a0f52a9a6add6d37c2b14",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-adult/nl/companions.pdf",
+   "bytes": 6144930,
+   "sha256": "b886180d61c3b0e2eeb5c7f8bc42431ff7737b0274b1394ec74ad6218fc0e3e0",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/new-york-bundle/de/adult-a4.pdf",
+   "bytes": 15459405,
+   "sha256": "1f5cf5ca00687827e813c1219839da412491367d871ff217dd053ba7d2cac34d",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/de/adult-letter.pdf",
+   "bytes": 15398258,
+   "sha256": "b5e0b91dd40bb401a347e34a90bc658bd4ed18ca3c178cbc378879cbfd8b75b1",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/de/companions.pdf",
+   "bytes": 19415704,
+   "sha256": "e784fea4bdc49f99afc2a5640f76d72291ce5cd051736d2444ed13049e894e48",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/de/kids-a4.pdf",
+   "bytes": 22248748,
+   "sha256": "461c3f2b84ca68d19c399d011310b8398f7d74528a7c67daac4312b5d84c3bb8",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/de/kids-letter.pdf",
+   "bytes": 21285919,
+   "sha256": "d7bc6646f63e09cb067b584158304ca996207d84fdd60d28cbba447c8c66babb",
+   "type": "zip"
   },
   {
    "key": "catalog/new-york-bundle/en/adult-a4.pdf",
@@ -615,6 +897,84 @@
    "type": "zip"
   },
   {
+   "key": "catalog/new-york-bundle/fr/adult-a4.pdf",
+   "bytes": 15474766,
+   "sha256": "8ecb476b9aee4256536765f679b63f619e2986bf9a245dd5b5dff02764ba2fad",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/fr/adult-letter.pdf",
+   "bytes": 15402505,
+   "sha256": "a8dfd4572a9eb41a6d214096a8cbac588a63e274cde84c00410c738731cd5a8a",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/fr/companions.pdf",
+   "bytes": 19318642,
+   "sha256": "5ecb59ffc76cabff3da1230fc8ecedd132b5ab8ebff9173b0dae9e2a106b8fb7",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/fr/kids-a4.pdf",
+   "bytes": 21579713,
+   "sha256": "5f7899f0817d3693f0db5b9fc90df98ecc9ef02afb27040e187080e8ba210cb9",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/fr/kids-letter.pdf",
+   "bytes": 21060108,
+   "sha256": "15af534952a19a836cae36fc0895bce961c2de78a73f4e24784fbcf9ac87233b",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/nl/adult-a4.pdf",
+   "bytes": 15257927,
+   "sha256": "c6e54a5b25a8843cfe50b1ed5495326d1fa1b02e604d40bd253fa1ebf087e688",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/nl/adult-letter.pdf",
+   "bytes": 15193132,
+   "sha256": "b88ecd3e166a481b658ed0f0b8f220c146d23b1c74323acf1d594177efe3df4b",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/nl/companions.pdf",
+   "bytes": 18983553,
+   "sha256": "4b24fe9c14a06fc8a7ccf256ce4fd5701dd2fdb1d3c3625765f92fa035cae225",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/nl/kids-a4.pdf",
+   "bytes": 21174717,
+   "sha256": "02c22ab9ea904491841d67e694c3bd19bf080f7cb4d6ecc810b7b2b2a467de5f",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-bundle/nl/kids-letter.pdf",
+   "bytes": 20661387,
+   "sha256": "407a1a9cffc402aaf65f4831059e86f9b030d08914fabf2ab262bef175e1b4e3",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-kids/de/companions.pdf",
+   "bytes": 6802866,
+   "sha256": "fe66abfd1ba01bf3ff66a8106d0e0a70701bc7de48dd6b6e1b36b0139def3810",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/new-york-kids/de/kids-a4.pdf",
+   "bytes": 22605026,
+   "sha256": "a13005f01a8e0a912008b3e3dbcbbfa16f23ebeee32d506aa73e6dae347cff66",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-kids/de/kids-letter.pdf",
+   "bytes": 21662289,
+   "sha256": "0c21087a3dddb8667fe2a2d41565f23bf41040b39fcbb98a14d40b00eb9ee4aa",
+   "type": "zip"
+  },
+  {
    "key": "catalog/new-york-kids/en/companions.pdf",
    "bytes": 6597383,
    "sha256": "d369d9a73e3c636c2f404e761d3abbf7d6c629bfee31fd7a6d7f63d49507d7dd",
@@ -633,6 +993,60 @@
    "type": "zip"
   },
   {
+   "key": "catalog/new-york-kids/fr/companions.pdf",
+   "bytes": 6717568,
+   "sha256": "84e79f5c73839d01835776a5fd004e9bb117b16bdc39ec2dc18036b2a367f314",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/new-york-kids/fr/kids-a4.pdf",
+   "bytes": 22081821,
+   "sha256": "7002da3a55b997b07b5e5197743e8c7294fe732e010d2aef535e2748f58401ff",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-kids/fr/kids-letter.pdf",
+   "bytes": 21461581,
+   "sha256": "16957587e3bc391b5c4af91a43e717c20c28b43c86e24c623ffbcb500dce28b3",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-kids/nl/companions.pdf",
+   "bytes": 6609702,
+   "sha256": "775d122a948441076b8c3d98525c331d402eec12a87771858c48b748617a581a",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/new-york-kids/nl/kids-a4.pdf",
+   "bytes": 21526360,
+   "sha256": "0ef969c4e2a48b3da4b3667fcbabce7fe533d38b510704a6482b11e7f08da7ee",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/new-york-kids/nl/kids-letter.pdf",
+   "bytes": 20956883,
+   "sha256": "8ef6fc8d9b92256ca7328a66148262a162fa270f9377d9d96bba43947a1ca720",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-adult/de/adult-a4.pdf",
+   "bytes": 13276646,
+   "sha256": "543046ddf7ae6a89f01954cbf97043e2a414a3d00da55a7a12ab31851b96b566",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-adult/de/adult-letter.pdf",
+   "bytes": 13261517,
+   "sha256": "8c711282264449074e0dc496101517ff28b990a83f5d0611c8f9bc4bcfa31563",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-adult/de/companions.pdf",
+   "bytes": 5137159,
+   "sha256": "f49d52bc8b6f3f70a148d3e64b0ed62c38ef04b7cf9a5b884d7b5b8bc4c9ad06",
+   "type": "pdf"
+  },
+  {
    "key": "catalog/paris-adult/en/adult-a4.pdf",
    "bytes": 13069174,
    "sha256": "dba55b03b408d31d212cdd28a86f48b4d0dddbed0ce60fb31028be21331f6c1e",
@@ -649,6 +1063,72 @@
    "bytes": 4811164,
    "sha256": "214e521a89f9e3a1a7665cd59c4d6d40014cc5942c0fdfe1ddb1983a952625fd",
    "type": "pdf"
+  },
+  {
+   "key": "catalog/paris-adult/fr/adult-a4.pdf",
+   "bytes": 13121714,
+   "sha256": "31d094212b2f9af3a8bf3db2b123b97738f6a2992926b34cce7b1e967443006b",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-adult/fr/adult-letter.pdf",
+   "bytes": 13093038,
+   "sha256": "2b1ff993f3d4178662332f6307e76ab7b00fb70aa7c15c876dc75253b5c7f23f",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-adult/fr/companions.pdf",
+   "bytes": 5109678,
+   "sha256": "a938424bb832f5c124dd775652998a475b7ec45277317f2b8b6d1c0399a00b93",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/paris-adult/nl/adult-a4.pdf",
+   "bytes": 13027206,
+   "sha256": "715de0dfd93c4e9242a7806a25e7c3f3cc0ce2d4a6f49dd61b4caf2aec2656b0",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-adult/nl/adult-letter.pdf",
+   "bytes": 13005908,
+   "sha256": "42bc7e54861b9e3364c4c8fbfc86a3edf294cedefa3d68eff1b04609de9e1aba",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-adult/nl/companions.pdf",
+   "bytes": 5076068,
+   "sha256": "39ab30c666fa9d89c1818101e510c81ffeff0bde98b80eee52eb5d504dd0d30e",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/paris-bundle/de/adult-a4.pdf",
+   "bytes": 13859290,
+   "sha256": "da38a86ebb12855ab5e1eea6bad5d8dbbf8017aff1fd3102a76ec893c9708440",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/de/adult-letter.pdf",
+   "bytes": 13845785,
+   "sha256": "c9dd9c8f7d23826ccef44b2fddb4de87b6e9cdcce67f2fd2785d02dc3e8448dd",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/de/companions.pdf",
+   "bytes": 16656196,
+   "sha256": "56f1795c1298dc794de6728746da6f0fa4d7fe9e4f5a962fc5fa4457b7d4139b",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/de/kids-a4.pdf",
+   "bytes": 20622254,
+   "sha256": "372a1d850eb91dbadb04d808927f0c13fbc96bb8e4bcffd2d94957f5e99d174a",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/de/kids-letter.pdf",
+   "bytes": 18587876,
+   "sha256": "52db29af51422f37e98cb65d97885d508131a155e75472f090dca2cd505e2844",
+   "type": "zip"
   },
   {
    "key": "catalog/paris-bundle/en/adult-a4.pdf",
@@ -681,6 +1161,84 @@
    "type": "zip"
   },
   {
+   "key": "catalog/paris-bundle/fr/adult-a4.pdf",
+   "bytes": 13720072,
+   "sha256": "04568fcd16118157ec527355a17ddfe311453f98816537b98694b3aebbe85a9a",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/fr/adult-letter.pdf",
+   "bytes": 13697555,
+   "sha256": "43ccfc133cd87c37321c718e4e09a80274fa50b23b749e407aa022c0f509f52e",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/fr/companions.pdf",
+   "bytes": 16102785,
+   "sha256": "5eb1cad4b6916e08abe236c363cb4b7ede0c5c2ac29fa3b0a774482c33791e21",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/fr/kids-a4.pdf",
+   "bytes": 19053004,
+   "sha256": "7a16d6bef54e8b40367a644fcb10ee54916aa6898e394a2d7a9f4721011f8772",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/fr/kids-letter.pdf",
+   "bytes": 17698057,
+   "sha256": "d2de344858a79a2b36628204951f1d14f7fb4dd679d2ed58d7a7b04aed6e4220",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/nl/adult-a4.pdf",
+   "bytes": 13606337,
+   "sha256": "ca684048a7ca07041c82d82e84970e1daa685183d4dbad2cacfd805deacbb309",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/nl/adult-letter.pdf",
+   "bytes": 13584845,
+   "sha256": "d4e3f73f460e5576ec23956dd6c7d80116ececd5673c9bb1b71f0692d8ceb016",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/nl/companions.pdf",
+   "bytes": 16024745,
+   "sha256": "2ed7d89f02860df6bfc61e886de1cca5ccdb4acdbe1730104cbf896bcbfee228",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/nl/kids-a4.pdf",
+   "bytes": 18440260,
+   "sha256": "fd7bfb32e08c302f9dd978146ee9b01f506ae1d61b30c479c7a4c92407cdffd5",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-bundle/nl/kids-letter.pdf",
+   "bytes": 17463476,
+   "sha256": "7c508a8ec2b49557441f7331d858cfa97ebb286ad8418e856e435a3e2d4a4937",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-kids/de/companions.pdf",
+   "bytes": 5669963,
+   "sha256": "bd40a61eab649a1f8afa2c612291887965dc2e00672c8b9c829c8cbe9c96425d",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/paris-kids/de/kids-a4.pdf",
+   "bytes": 20702757,
+   "sha256": "7ae41a60f85a3361d5381918300ad0e918d4aec20a6c774e394e4e14f008ebf9",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-kids/de/kids-letter.pdf",
+   "bytes": 18959927,
+   "sha256": "24008fcf4213c891c2adec05a0c9c5c8ae608a0f54c3d5de0d702e24e10288d2",
+   "type": "zip"
+  },
+  {
    "key": "catalog/paris-kids/en/companions.pdf",
    "bytes": 5201987,
    "sha256": "5159f3f3bd732229e40d778ced94a9afc6c85bfb1be34c057d3081df462d0a02",
@@ -696,6 +1254,42 @@
    "key": "catalog/paris-kids/en/kids-letter.pdf",
    "bytes": 18000902,
    "sha256": "3b25d766e27558481f9398c7daff478d8aa9d5081b87a685d8a739a64d8b7467",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-kids/fr/companions.pdf",
+   "bytes": 5230213,
+   "sha256": "dd5b0abf4ad99c5f148f3d4f688c3a98c44acadc3933c1a3ad177e467d51387b",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/paris-kids/fr/kids-a4.pdf",
+   "bytes": 19507058,
+   "sha256": "e9a3719b3fff54e969d4b7ae7920628d0061ebce55b0d1128b13e3c1303a85b3",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-kids/fr/kids-letter.pdf",
+   "bytes": 18258668,
+   "sha256": "e26c5aad73178eb629928c576ad7cbb2d78d1018409e30894de430762ccf41da",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-kids/nl/companions.pdf",
+   "bytes": 5290465,
+   "sha256": "72ae9674cca9a6f647c4eeba299f82973c1b7c901e1010adf8b1ca1b3045e116",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/paris-kids/nl/kids-a4.pdf",
+   "bytes": 18925394,
+   "sha256": "d3ee88056835309fcea73ce3b92fa640e6e1cd48ccb6ddd5f2c2443ec02d57ff",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/paris-kids/nl/kids-letter.pdf",
+   "bytes": 17953247,
+   "sha256": "01225b1e9f81cf7c5b9f19e863787681724ecacfe624c672a37415e5276b3797",
    "type": "zip"
   },
   {

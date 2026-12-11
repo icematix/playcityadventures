@@ -1,18 +1,18 @@
 // Real pages from the game files, rendered once from the A4 colour PDFs in R2 into public/previews/<game>/<lang>/<n>.webp.
 // Page n always plays the same role (see PAGE_ROLES); a set without a certificate simply has one page fewer.
 export const PREVIEW_SETS: Record<string, Record<string, number>> = {
-  "amsterdam-adult": { en: 6 },
-  "amsterdam-kids": { en: 6 },
+  "amsterdam-adult": { de: 6, en: 6, fr: 6, nl: 6 },
+  "amsterdam-kids": { de: 6, en: 6, fr: 6, nl: 6 },
   "bruges-adult": { de: 6, en: 6, fr: 6, nl: 6 },
   "bruges-kids": { de: 6, en: 6, fr: 6, nl: 6 },
   "london-adult": { de: 6, en: 6, fr: 6, nl: 6 },
-  "london-kids": { de: 6, en: 6, fr: 5, nl: 6 },
-  "new-york-adult": { en: 6 },
-  "new-york-kids": { en: 6 },
-  "paris-adult": { en: 6 },
-  "paris-kids": { en: 6 },
+  "london-kids": { de: 6, en: 6, fr: 6, nl: 6 },
+  "new-york-adult": { de: 6, en: 6, fr: 6, nl: 6 },
+  "new-york-kids": { de: 6, en: 6, fr: 6, nl: 6 },
+  "paris-adult": { de: 6, en: 6, fr: 6, nl: 6 },
+  "paris-kids": { de: 6, en: 6, fr: 6, nl: 6 },
   "rome-adult": { de: 6, en: 6, fr: 6, nl: 6 },
-  "rome-kids": { de: 6, en: 6, fr: 5, nl: 6 },
+  "rome-kids": { de: 6, en: 6, fr: 6, nl: 6 },
 };
 
 export type PreviewKind = "kids" | "adult";

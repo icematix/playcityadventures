@@ -1,5 +1,4 @@
 // Game titles in the shop language, as printed on the covers of the game files in that language.
-// Games whose files exist only in English keep their English title, so the page matches what the buyer downloads.
 const TITLES: Record<string, Partial<Record<string, string>>> = {
   "bruges-kids": {
     nl: "Het geheim van de Gouden Draak",
@@ -10,6 +9,36 @@ const TITLES: Record<string, Partial<Record<string, string>>> = {
     nl: "Het mysterie van de verdwenen koopman",
     fr: "Le mystère du marchand disparu",
     de: "Das Rätsel um den verschwundenen Kaufmann",
+  },
+  "amsterdam-kids": {
+    nl: "De Kaartmakers van de Grachten",
+    fr: "Les Cartographes des Canaux",
+    de: "Die Grachten-Kartenmacher",
+  },
+  "amsterdam-adult": {
+    nl: "Het Genootschap van de Schuilnamen",
+    fr: "La Société des Noms de Plume",
+    de: "Die Gesellschaft der Pseudonyme",
+  },
+  "paris-kids": {
+    nl: "De waterspuwer en de gouden ster",
+    fr: "La gargouille et l’étoile d’or",
+    de: "Der Wasserspeier und der goldene Stern",
+  },
+  "paris-adult": {
+    nl: "De zaak van de verdwenen kaart",
+    fr: "L’affaire du plan disparu",
+    de: "Der verschwundene Stadtplan",
+  },
+  "new-york-kids": {
+    nl: "De eekhoorn en de gouden appel",
+    fr: "L’écureuil et la pomme d’or",
+    de: "Das Eichhörnchen und der goldene Apfel",
+  },
+  "new-york-adult": {
+    nl: "Het rendez-vous van de Hudson-ouverture",
+    fr: "Le rendez-vous de l’Ouverture Hudson",
+    de: "Das Treffen der Hudson-Ouvertüre",
   },
   "london-kids": {
     nl: "De kapotte Tijdmachine",

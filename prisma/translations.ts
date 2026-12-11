@@ -12,8 +12,8 @@ export const destinationSummaries: Record<string, Partial<Lang3>> = {
     de: "Ein kurzer, praktischer Familienführer durch das mittelalterliche Zentrum von Brügge, dazu eine Schatzsuche zum Ausdrucken, die den Spaziergang in eine Geschichte verwandelt. Der Führer folgt der Route des Kinderspiels, vom Markt bis zum Minnewater.",
   },
   amsterdam: {
-    fr: "Un petit guide pratique pour les familles dans le vieux centre d’Amsterdam, avec un jeu de piste à imprimer. Le guide suit le parcours du jeu enfants, de la place du Dam au Magere Brug sur l’Amstel. Les jeux sont en anglais.",
-    de: "Ein kurzer, praktischer Familienführer durch die Altstadt von Amsterdam, dazu eine Schnitzeljagd zum Ausdrucken. Der Führer folgt der Route des Kinderspiels, vom Dam bis zur Magere Brug über der Amstel. Die Spiele sind auf Englisch.",
+    fr: "Un petit guide pratique pour les familles dans le vieux centre d’Amsterdam, avec un jeu de piste à imprimer. Le guide suit le parcours du jeu enfants, de la place du Dam au Magere Brug sur l’Amstel. Les jeux existent en français, anglais, néerlandais et allemand.",
+    de: "Ein kurzer, praktischer Familienführer durch die Altstadt von Amsterdam, dazu eine Schnitzeljagd zum Ausdrucken. Der Führer folgt der Route des Kinderspiels, vom Dam bis zur Magere Brug über der Amstel. Die Spiele gibt es auf Deutsch, Englisch, Niederländisch und Französisch.",
   },
   paris: {
     nl: "Een korte, praktische gezinsgids voor een klassieke wandeling door het centrum van Parijs, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van de Notre-Dame tot de Tuilerieëntuin.",
@@ -61,8 +61,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "amsterdam-kids": {
     summary: {
-      fr: "Une aventure illustrée à imprimer pour les enfants de 5 à 12 ans et leurs adultes. Capitaine Gull, la cartographe des canaux, a perdu sa carte : un vent nommé Gale l’a déchirée en sept morceaux. La balade va de la place du Dam au Magere Brug. Les fichiers du jeu sont en anglais.",
-      de: "Ein illustriertes Geschichtenabenteuer zum Ausdrucken für Kinder von 5 bis 12 Jahren und ihre Erwachsenen. Kapitänin Gull, die Grachten-Kartografin, hat ihre Karte verloren: Ein Wind namens Gale hat sie in sieben Teile gerissen. Der Weg führt vom Dam bis zur Magere Brug. Die Spieldateien sind auf Englisch.",
+      fr: "Une aventure illustrée à imprimer pour les enfants de 5 à 12 ans et leurs adultes. Capitaine Gull, la cartographe des canaux, a perdu sa carte : un vent nommé Gale l’a déchirée en sept morceaux. La balade va de la place du Dam au Magere Brug. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Ein illustriertes Geschichtenabenteuer zum Ausdrucken für Kinder von 5 bis 12 Jahren und ihre Erwachsenen. Kapitänin Gull, die Grachten-Kartografin, hat ihre Karte verloren: Ein Wind namens Gale hat sie in sieben Teile gerissen. Der Weg führt vom Dam bis zur Magere Brug. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "7 haltes · ongeveer 2,2 km · 2–3 uur met pauzes. Twee leeftijdsniveaus op dezelfde pagina.",
@@ -72,8 +72,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "amsterdam-adult": {
     summary: {
-      fr: "Un mystère à codes de la gare centrale au Jordaan. Une société fictive d’écrivains qui ne signent que sous pseudonyme se réunit ce soir, et l’une des six lettres est un faux. Les fichiers du jeu sont en anglais.",
-      de: "Ein Chiffren-Krimi vom Hauptbahnhof bis in den Jordaan. Eine erfundene Gesellschaft von Schriftstellern, die nur mit Pseudonym unterschreiben, trifft sich heute Abend, und einer von sechs Briefen ist gefälscht. Die Spieldateien sind auf Englisch.",
+      fr: "Un mystère à codes de la gare centrale au Jordaan. Une société fictive d’écrivains qui ne signent que sous pseudonyme se réunit ce soir, et l’une des six lettres est un faux. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Ein Chiffren-Krimi vom Hauptbahnhof bis in den Jordaan. Eine erfundene Gesellschaft von Schriftstellern, die nur mit Pseudonym unterschreiben, trifft sich heute Abend, und einer von sechs Briefen ist gefälscht. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "8 haltes · ongeveer 3,0 km · 2½–3½ uur met pauzes.",
@@ -83,8 +83,8 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "amsterdam-bundle": {
     summary: {
-      fr: "The Canal Map Makers et The Pen-Name Society. Fichiers en anglais uniquement.",
-      de: "The Canal Map Makers und The Pen-Name Society. Nur englische Dateien.",
+      fr: "Les Cartographes des Canaux et La Société des Noms de Plume. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Die Grachten-Kartenmacher und Die Gesellschaft der Pseudonyme. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "Twee wandelingen met samen 15 haltes: 2,2 km voor het kinderspel en 3,0 km voor het spel voor volwassenen.",
@@ -94,9 +94,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "paris-kids": {
     summary: {
-      nl: "Een printbare speurtocht voor kinderen van 6–12 jaar en hun volwassenen. Bijou de duif heeft de gouden ster gestolen. Gus, de kleine stenen waterspuwer van de Notre-Dame, volgt 12 aanwijzingen buiten, van het plein voor de kathedraal tot de Tuilerieëntuin. De spelbestanden zijn in het Engels.",
-      fr: "Un jeu de piste à imprimer pour les enfants de 6 à 12 ans et leurs adultes. Bijou le pigeon a volé l’étoile dorée. Gus, la petite gargouille de pierre de Notre-Dame, suit 12 indices en plein air, du parvis de la cathédrale au jardin des Tuileries. Les fichiers du jeu sont en anglais.",
-      de: "Eine Schnitzeljagd zum Ausdrucken für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Die Taube Bijou hat den goldenen Stern gestohlen. Gus, der kleine steinerne Wasserspeier von Notre-Dame, folgt 12 Hinweisen im Freien, vom Vorplatz der Kathedrale bis zum Tuilerien-Garten. Die Spieldateien sind auf Englisch.",
+      nl: "Een printbare speurtocht voor kinderen van 6–12 jaar en hun volwassenen. Bijou de duif heeft de gouden ster gestolen. Gus, de kleine stenen waterspuwer van de Notre-Dame, volgt 12 aanwijzingen buiten, van het plein voor de kathedraal tot de Tuilerieëntuin. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      fr: "Un jeu de piste à imprimer pour les enfants de 6 à 12 ans et leurs adultes. Bijou le pigeon a volé l’étoile dorée. Gus, la petite gargouille de pierre de Notre-Dame, suit 12 indices en plein air, du parvis de la cathédrale au jardin des Tuileries. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Eine Schnitzeljagd zum Ausdrucken für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Die Taube Bijou hat den goldenen Stern gestohlen. Gus, der kleine steinerne Wasserspeier von Notre-Dame, folgt 12 Hinweisen im Freien, vom Vorplatz der Kathedrale bis zum Tuilerien-Garten. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "12 haltes · ongeveer 3,9 km · 2–3 uur met pauzes. Een kortere route, halte 7–12, is ongeveer 1,9 km en duurt 1 tot 1½ uur.",
@@ -106,9 +106,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "paris-adult": {
     summary: {
-      nl: "Een zelfgeleid detectivespel van de Pont Alexandre III tot de Notre-Dame. Een zeldzame kaart is verwisseld voor een vervalsing. Geschreven voor 16 jaar en ouder. De spelbestanden zijn in het Engels.",
-      fr: "Une enquête en autonomie du pont Alexandre-III à Notre-Dame. Une carte rare a été remplacée par un faux. Écrit pour les 16 ans et plus. Les fichiers du jeu sont en anglais.",
-      de: "Ein Detektivspiel auf eigene Faust von der Pont Alexandre III bis Notre-Dame. Eine seltene Karte wurde gegen eine Fälschung getauscht. Geschrieben ab 16 Jahren. Die Spieldateien sind auf Englisch.",
+      nl: "Een zelfgeleid detectivespel van de Pont Alexandre III tot de Notre-Dame. Een zeldzame kaart is verwisseld voor een vervalsing. Geschreven voor 16 jaar en ouder. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      fr: "Une enquête en autonomie du pont Alexandre-III à Notre-Dame. Une carte rare a été remplacée par un faux. Écrit pour les 16 ans et plus. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Ein Detektivspiel auf eigene Faust von der Pont Alexandre III bis Notre-Dame. Eine seltene Karte wurde gegen eine Fälschung getauscht. Geschrieben ab 16 Jahren. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "12 haltes · ongeveer 5,8 km · 3–3½ uur met pauzes.",
@@ -118,9 +118,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "paris-bundle": {
     summary: {
-      nl: "The Gargoyle and the Golden Star en The Case of the Vanished Map. Spelbestanden in het Engels.",
-      fr: "The Gargoyle and the Golden Star et The Case of the Vanished Map. Fichiers du jeu en anglais.",
-      de: "The Gargoyle and the Golden Star und The Case of the Vanished Map. Spieldateien auf Englisch.",
+      nl: "De waterspuwer en de gouden ster en De zaak van de verdwenen kaart. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      fr: "La gargouille et l’étoile d’or et L’affaire du plan disparu. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Der Wasserspeier und der goldene Stern und Der verschwundene Stadtplan. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "Twee wandelingen met samen 24 haltes: 3,9 km voor het kinderspel en 5,8 km voor het spel voor volwassenen.",
@@ -130,9 +130,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "new-york-kids": {
     summary: {
-      nl: "Een printbare, zelfgeleide speurtocht van Battery Park tot de Brooklyn Bridge, voor kinderen van 6–12 jaar en een volwassene. De spelbestanden zijn in het Engels.",
-      fr: "Un jeu de piste à imprimer, en autonomie, de Battery Park au pont de Brooklyn, pour les enfants de 6 à 12 ans et un adulte. Les fichiers du jeu sont en anglais.",
-      de: "Eine Schnitzeljagd zum Ausdrucken, auf eigene Faust, vom Battery Park bis zur Brooklyn Bridge, für Kinder von 6 bis 12 Jahren und einen Erwachsenen. Die Spieldateien sind auf Englisch.",
+      nl: "Een printbare, zelfgeleide speurtocht van Battery Park tot de Brooklyn Bridge, voor kinderen van 6–12 jaar en een volwassene. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      fr: "Un jeu de piste à imprimer, en autonomie, de Battery Park au pont de Brooklyn, pour les enfants de 6 à 12 ans et un adulte. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Eine Schnitzeljagd zum Ausdrucken, auf eigene Faust, vom Battery Park bis zur Brooklyn Bridge, für Kinder von 6 bis 12 Jahren und einen Erwachsenen. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "12 haltes · ongeveer 3,2 km · 2–3 uur met pauzes. Een kortere route van ongeveer 2 km, zo’n 1½ uur, zit erbij.",
@@ -142,9 +142,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "new-york-adult": {
     summary: {
-      nl: "Een zelfgeleid detectivespel voor 16 jaar en ouder: een aparte wandeling van 12 haltes en 5,8 km, los van de route van het kinderspel door Lower Manhattan. De spelbestanden zijn in het Engels.",
-      fr: "Une enquête en autonomie pour les 16 ans et plus : une balade à part de 12 étapes et 5,8 km, distincte du parcours enfants dans Lower Manhattan. Les fichiers du jeu sont en anglais.",
-      de: "Ein Detektivspiel auf eigene Faust ab 16 Jahren: ein eigener Spaziergang mit 12 Stationen und 5,8 km, getrennt von der Route des Kinderspiels durch Lower Manhattan. Die Spieldateien sind auf Englisch.",
+      nl: "Een zelfgeleid detectivespel voor 16 jaar en ouder: een aparte wandeling van 12 haltes en 5,8 km, los van de route van het kinderspel door Lower Manhattan. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      fr: "Une enquête en autonomie pour les 16 ans et plus : une balade à part de 12 étapes et 5,8 km, distincte du parcours enfants dans Lower Manhattan. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Ein Detektivspiel auf eigene Faust ab 16 Jahren: ein eigener Spaziergang mit 12 Stationen und 5,8 km, getrennt von der Route des Kinderspiels durch Lower Manhattan. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "12 haltes · ongeveer 5,8 km · 3–3½ uur met pauzes.",
@@ -154,9 +154,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "new-york-bundle": {
     summary: {
-      nl: "The Squirrel and the Golden Apple en The Hudson Overture Rendezvous. Spelbestanden in het Engels.",
-      fr: "The Squirrel and the Golden Apple et The Hudson Overture Rendezvous. Fichiers du jeu en anglais.",
-      de: "The Squirrel and the Golden Apple und The Hudson Overture Rendezvous. Spieldateien auf Englisch.",
+      nl: "De eekhoorn en de gouden appel en Het rendez-vous van de Hudson-ouverture. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      fr: "L’écureuil et la pomme d’or et Le rendez-vous de l’Ouverture Hudson. Disponible en français, anglais, néerlandais et allemand.",
+      de: "Das Eichhörnchen und der goldene Apfel und Das Treffen der Hudson-Ouvertüre. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
     },
     facts: {
       nl: "Twee wandelingen met samen 24 haltes: 3,2 km voor het kinderspel en 5,8 km voor het spel voor volwassenen.",
