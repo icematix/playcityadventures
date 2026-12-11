@@ -38,6 +38,10 @@ export const destinationSummaries: Record<string, Partial<Lang3>> = {
     fr: "Deux jeux de piste illustrés à Barcelone, à faire en autonomie : une chasse à la mosaïque dans la vieille ville pour les familles, du Palau de la Música Catalana à la Plaça Reial, et un mystère artistique le long des maisons modernistes du Passeig de Gràcia pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
     de: "Zwei illustrierte Stadtspiele auf eigene Faust in Barcelona: eine Mosaik-Schnitzeljagd durch die Altstadt für Familien, vom Palau de la Música Catalana bis zur Plaça Reial, und ein Kunstkrimi entlang der modernistischen Häuser am Passeig de Gràcia für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
   },
+  venice: {
+    fr: "Deux jeux de piste illustrés à Venise, à faire en autonomie depuis les places, les ponts et les quais, sans billet ni bateau : une chasse d’île en île à travers Cannaregio et Castello pour les familles, et un mystère cartographique du Rialto à la Punta della Dogana pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
+    de: "Zwei illustrierte Stadtspiele auf eigene Faust in Venedig, gespielt von öffentlichen Plätzen, Brücken und Uferwegen aus, ohne Tickets und ohne Boot: eine Inselhüpf-Schnitzeljagd durch Cannaregio und Castello für Familien und ein Kartenkrimi vom Rialto bis zur Punta della Dogana für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
+  },
 };
 
 export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang3 }> = {
@@ -281,6 +285,39 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       nl: "Twee wandelingen met samen 16 haltes: 1,6 km voor het kinderspel en 3,4 km voor het spel voor volwassenen.",
       fr: "Deux balades, 16 étapes au total : 1,6 km pour le jeu enfants et 3,4 km pour le jeu adultes.",
       de: "Zwei Spaziergänge mit zusammen 16 Stationen: 1,6 km für das Kinderspiel und 3,4 km für das Spiel für Erwachsene.",
+    },
+  },
+  "venice-kids": {
+    summary: {
+      fr: "Une aventure illustrée d’île en île à travers Cannaregio et Castello, du Campo della Madonna dell’Orto à Santa Maria Formosa, pour les enfants de 5 à 12 ans et leurs adultes. Zeno, un lionceau ailé qui monte la garde pour la première fois, doit retrouver le plus beau masque de Venise. À chaque étape, les enfants cherchent un vrai détail de la ville, et leur réponse indique à Zeno quel pont traverser sur la Carte magique des îles. Deux niveaux d’âge sur la même page. Les fichiers du jeu sont en anglais.",
+      de: "Ein illustriertes Inselhüpf-Abenteuer durch Cannaregio und Castello, vom Campo della Madonna dell’Orto bis Santa Maria Formosa, für Kinder von 5 bis 12 Jahren und ihre Erwachsenen. Zeno, ein geflügeltes Löwenjunges in seiner ersten Wachnacht, muss die schönste Maske Venedigs wiederfinden. An jeder Station suchen die Kinder ein echtes Detail der Stadt, und ihre Antwort zeigt Zeno, welche Brücke er auf der magischen Inselkarte nehmen muss. Zwei Altersstufen auf derselben Seite. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "8 haltes · ongeveer 2,1 km · 1½–2½ uur met pauzes.",
+      fr: "8 étapes · environ 2,1 km · 1 h 30 à 2 h 30 avec les pauses.",
+      de: "8 Stationen · etwa 2,1 km · 1½–2½ Stunden mit Pausen.",
+    },
+  },
+  "venice-adult": {
+    summary: {
+      fr: "Un mystère cartographique du Rialto à la Punta della Dogana, par San Polo et Dorsoduro, pour les adultes et les ados dès 14 ans. Trois cartes signées en 1796 par la cartographe Livia Morandin se contredisent : l’une est honnête, l’une se trompe, l’une ment, et l’une cache un lieu disparu. Avec le dossier d’une archiviste, vous confrontez les cartes à la ville elle-même. Les fichiers du jeu sont en anglais.",
+      de: "Ein Kartenkrimi vom Rialto über San Polo und Dorsoduro bis zur Punta della Dogana, für Erwachsene und Jugendliche ab 14. Drei Karten, 1796 von der Kartografin Livia Morandin signiert, widersprechen sich: eine ist ehrlich, eine irrt, eine lügt, und eine verbirgt einen verschwundenen Ort. Mit dem Dossier einer Archivarin prüft ihr die Karten an der Stadt selbst. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "10 haltes · ongeveer 3,2 km · 2½–3½ uur met pauzes. Voor 1 tot 5 spelers.",
+      fr: "10 étapes · environ 3,2 km · 2 h 30 à 3 h 30 avec les pauses. Pour 1 à 5 joueurs.",
+      de: "10 Stationen · etwa 3,2 km · 2½–3½ Stunden mit Pausen. Für 1 bis 5 Spieler.",
+    },
+  },
+  "venice-bundle": {
+    summary: {
+      fr: "Zeno and the Lost Carnival Mask et The Cartographer’s Secret. Les deux jeux passent par des quartiers différents de Venise : vous pouvez les jouer sur deux jours. Les fichiers du jeu sont en anglais.",
+      de: "Zeno and the Lost Carnival Mask und The Cartographer’s Secret. Die beiden Spiele führen durch verschiedene Viertel Venedigs, ihr könnt sie also an zwei Tagen spielen. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "Twee wandelingen met samen 18 haltes: 2,1 km voor het kinderspel en 3,2 km voor het spel voor volwassenen.",
+      fr: "Deux balades, 18 étapes au total : 2,1 km pour le jeu enfants et 3,2 km pour le jeu adultes.",
+      de: "Zwei Spaziergänge mit zusammen 18 Stationen: 2,1 km für das Kinderspiel und 3,2 km für das Spiel für Erwachsene.",
     },
   },
 };

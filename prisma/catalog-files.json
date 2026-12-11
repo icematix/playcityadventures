@@ -1621,6 +1621,72 @@
    "bytes": 11459067,
    "sha256": "8d717a3cd83c9210f66d5cb4e19ab8566ca36a866b0c496c31720eb2b37a5488",
    "type": "zip"
+  },
+  {
+   "key": "catalog/venice-adult/en/adult-a4.pdf",
+   "bytes": 20146903,
+   "sha256": "97955f1955486d8521fd13f41e9ca1e3b577a516ec053da06ea9951ac3b54be8",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/venice-adult/en/adult-letter.pdf",
+   "bytes": 19306942,
+   "sha256": "ab88e4743e3b0beba3bd364cccc0af251903369f80df0268e0743f9ed5225b50",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/venice-adult/en/companions.pdf",
+   "bytes": 10662965,
+   "sha256": "c8acbed58dfcf691b88bc19e0000c158ceb131301efc14b110eaf7c04e318cfd",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/venice-bundle/en/adult-a4.pdf",
+   "bytes": 17496420,
+   "sha256": "cec77ba36dc061f6d796ab5f44ff9e7d8a3fd938c061232cf498d530e4fb26e0",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/venice-bundle/en/adult-letter.pdf",
+   "bytes": 16656739,
+   "sha256": "46c836b7605c06cec0d01952a483fc7ebb73616b78364d7350f683c73d4a807d",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/venice-bundle/en/companions.pdf",
+   "bytes": 19722396,
+   "sha256": "96307e234fc594b90137260b0299a43fdda20be7202d3b21bed357094daaecc8",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/venice-bundle/en/kids-a4.pdf",
+   "bytes": 14219145,
+   "sha256": "2f216f9c4e4a3ed743226e5257ceb58c22a0146ff0fc5862655ec505f037889e",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/venice-bundle/en/kids-letter.pdf",
+   "bytes": 16351196,
+   "sha256": "b6ed383182d23ad268e5cbf5f49257c360ebc3095c7af8e5aa7c85f1923ac334",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/venice-kids/en/companions.pdf",
+   "bytes": 9392399,
+   "sha256": "56608db3aacebe18bf506cc9feab1188cbea9baeecec1bff983843de7fe4274b",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/venice-kids/en/kids-a4.pdf",
+   "bytes": 19830963,
+   "sha256": "3a4ef76c979cb70b852792ee88a0565077dc2eb3ba6e4d081a72720a2f090039",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/venice-kids/en/kids-letter.pdf",
+   "bytes": 24151848,
+   "sha256": "236bafc204fc8e5122783d41228e91a91dea13c7918cf4a9946b36e1fc2cdfd6",
+   "type": "zip"
   }
  ]
 }

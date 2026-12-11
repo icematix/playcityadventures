@@ -231,7 +231,7 @@ incoming/
 }
 ```
 
-Roles: `kids-a4`, `kids-letter`, `adult-a4`, `adult-letter`, `companions`. A kids or adult game needs the three roles for its kind. A bundle needs all five. Bruges kids and adult, Amsterdam, Paris, New York, London and Rome need `en`, `nl`, `fr`, and `de`. The Bruges bundle needs `nl`, `fr`, and `de` (there is no English bundle pack). Barcelona needs `en` only.
+Roles: `kids-a4`, `kids-letter`, `adult-a4`, `adult-letter`, `companions`. A kids or adult game needs the three roles for its kind. A bundle needs all five. Bruges kids and adult, Amsterdam, Paris, New York, London and Rome need `en`, `nl`, `fr`, and `de`. The Bruges bundle needs `nl`, `fr`, and `de` (there is no English bundle pack). Barcelona and Venice need `en` only.
 
 A folder with no `manifest.json` is still read from that same layout.
 
