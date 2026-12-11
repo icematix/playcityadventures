@@ -500,7 +500,22 @@
     "guestChooseCity": "Wähle deine Stadt",
     "guestAllCities": "Alle {count} Städte ansehen",
     "kitDrawing": "Bild wird erstellt…",
-    "kitDrawFailed": "Das Bild konnte nicht erstellt werden. Versuche es in einem anderen Browser."
+    "kitDrawFailed": "Das Bild konnte nicht erstellt werden. Versuche es in einem anderen Browser.",
+    "forgotLink": "Passwort vergessen?",
+    "forgotTitle": "Neues Passwort wählen",
+    "forgotLead": "Gib die E-Mail-Adresse deines Partnerkontos ein. Wir schicken dir einen Link, mit dem du ein neues Passwort wählst. Der Link gilt eine Stunde.",
+    "forgotButton": "Link senden",
+    "forgotSent": "Wenn diese Adresse zu einem aktiven Partnerkonto gehört, ist in wenigen Minuten eine E-Mail in deinem Posteingang. Schau auch im Spam-Ordner nach.",
+    "forgotBack": "Zurück zur Anmeldung",
+    "resetTitle": "Wähle ein neues Passwort",
+    "resetLead": "Mindestens 10 Zeichen. Danach bist du direkt angemeldet.",
+    "newPassword": "Neues Passwort",
+    "repeatPassword": "Passwort wiederholen",
+    "resetButton": "Passwort speichern",
+    "resetMismatch": "Die beiden Passwörter sind nicht gleich.",
+    "resetExpired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
+    "resetMissing": "Dieser Link ist unvollständig. Öffne den Link aus der E-Mail erneut oder fordere einen neuen an.",
+    "resetFailed": "Speichern hat nicht geklappt. Bitte versuche es noch einmal."
   },
   "admin": {
     "title": "Verwaltung",
@@ -767,7 +782,12 @@
     "button": "Zum Partnerportal",
     "tiers": "Provision pro Kalendermonat: 20 % auf Verkauf 1 bis 9, 25 % ab dem 10. Verkauf, 30 % ab dem 25. Verkauf, auf den Betrag ohne MwSt. Wir zahlen monatlich aus, nach 14 Tagen Wartezeit und ab 25 €.",
     "savePassword": "Bewahre dieses Passwort gut auf. Es wird nicht erneut angezeigt.",
-    "terms": "Partnerbedingungen"
+    "terms": "Partnerbedingungen",
+    "resetSubject": "Neues Passwort für dein City Adventures-Partnerportal",
+    "resetHeading": "Neues Passwort wählen",
+    "resetIntro": "Jemand hat ein neues Passwort für das Partnerkonto von {venue} angefordert. Klicke auf den Button, um ein neues Passwort zu wählen. Der Link gilt eine Stunde und nur einmal.",
+    "resetButton": "Neues Passwort wählen",
+    "resetIgnore": "Hast du das nicht selbst angefordert? Dann musst du nichts tun. Dein aktuelles Passwort bleibt gültig."
   },
   "city": {
     "factGames": "{count} Spiele",
@@ -875,6 +895,7 @@
     "dashboardTitle": "Partnerbereich",
     "adminTitle": "Verwaltung",
     "guestTitle": "Empfohlen von {venue}: Stadtspiele in {city}",
-    "legalDescription": "{title} von City Adventures, einer Marke der The Botanist BV."
+    "legalDescription": "{title} von City Adventures, einer Marke der The Botanist BV.",
+    "partnerResetTitle": "Neues Passwort"
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -95,6 +95,9 @@ export function PartnerLoginForm() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [forgot, setForgot] = useState(false);
+
+  if (forgot) return <PartnerForgotForm onBack={() => setForgot(false)} />;
 
   return (
     <form
@@ -127,8 +130,117 @@ export function PartnerLoginForm() {
         <Input id="login-password" name="password" type="password" autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} required minLength={8} />
       </div>
       {error ? <p className="text-sm text-stamp">{error}</p> : null}
+      <div className="flex flex-wrap items-center gap-4">
+        <Button type="submit" disabled={pending}>
+          {t("enter")}
+        </Button>
+        <button type="button" className="text-sm font-medium text-ink/70 underline underline-offset-4 hover:text-ink" onClick={() => setForgot(true)}>
+          {t("forgotLink")}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function PartnerForgotForm({ onBack }: { onBack: () => void }) {
+  const t = useTranslations("partners");
+  const locale = useLocale();
+  const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        setPending(true);
+        setError("");
+        const form = new FormData(event.currentTarget);
+        const response = await fetch("/api/partners/forgot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: form.get("email"), locale }),
+        }).catch(() => null);
+        setPending(false);
+        if (response?.status === 429) {
+          setError(t("loginRate"));
+          return;
+        }
+        setSent(true);
+      }}
+    >
+      <h3 className="font-serif text-xl font-semibold">{t("forgotTitle")}</h3>
+      {sent ? (
+        <p className="rounded-2xl bg-sea/10 p-4 text-sm leading-6" role="status">{t("forgotSent")}</p>
+      ) : (
+        <>
+          <p className="text-sm leading-6 text-ink/70">{t("forgotLead")}</p>
+          <div className="space-y-2">
+            <Label htmlFor="forgot-email">{t("email")}</Label>
+            <Input id="forgot-email" name="email" type="email" autoComplete="username" autoCapitalize="none" required />
+          </div>
+        </>
+      )}
+      {error ? <p className="text-sm text-stamp">{error}</p> : null}
+      <div className="flex flex-wrap items-center gap-4">
+        {sent ? null : (
+          <Button type="submit" disabled={pending}>
+            {t("forgotButton")}
+          </Button>
+        )}
+        <button type="button" className="text-sm font-medium text-ink/70 underline underline-offset-4 hover:text-ink" onClick={onBack}>
+          {t("forgotBack")}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+export function PartnerResetForm({ token }: { token: string }) {
+  const t = useTranslations("partners");
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const password = String(form.get("password") ?? "");
+        if (password !== String(form.get("repeat") ?? "")) {
+          setError(t("resetMismatch"));
+          return;
+        }
+        setPending(true);
+        setError("");
+        const response = await fetch("/api/partners/reset", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token, password }),
+        }).catch(() => null);
+        setPending(false);
+        if (!response?.ok) {
+          setError(response?.status === 429 ? t("loginRate") : response?.status === 410 || response?.status === 400 ? t("resetExpired") : t("resetFailed"));
+          return;
+        }
+        router.push("/partners/dashboard");
+        router.refresh();
+      }}
+    >
+      <div className="space-y-2">
+        <Label htmlFor="reset-password">{t("newPassword")}</Label>
+        <Input id="reset-password" name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="reset-repeat">{t("repeatPassword")}</Label>
+        <Input id="reset-repeat" name="repeat" type="password" autoComplete="new-password" required minLength={10} maxLength={200} />
+      </div>
+      {error ? <p className="text-sm text-stamp" role="alert">{error}</p> : null}
       <Button type="submit" disabled={pending}>
-        {t("enter")}
+        {t("resetButton")}
       </Button>
     </form>
   );

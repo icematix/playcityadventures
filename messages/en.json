@@ -500,7 +500,22 @@
     "guestChooseCity": "Choose your city",
     "guestAllCities": "See all {count} cities",
     "kitDrawing": "Drawing the image…",
-    "kitDrawFailed": "The image could not be drawn. Try again in another browser."
+    "kitDrawFailed": "The image could not be drawn. Try again in another browser.",
+    "forgotLink": "Forgot your password?",
+    "forgotTitle": "Choose a new password",
+    "forgotLead": "Enter the e-mail address of your partner account. We will send you a link to choose a new password. The link works for one hour.",
+    "forgotButton": "Send the link",
+    "forgotSent": "If this address belongs to an active partner account, a mail will be in your inbox within a few minutes. Check your spam folder too.",
+    "forgotBack": "Back to log in",
+    "resetTitle": "Choose a new password",
+    "resetLead": "At least 10 characters. You are logged in straight away.",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat the password",
+    "resetButton": "Save password",
+    "resetMismatch": "The two passwords are not the same.",
+    "resetExpired": "This link has expired or was already used. Ask for a new one.",
+    "resetMissing": "This link is incomplete. Open the link from the mail again or ask for a new one.",
+    "resetFailed": "Saving did not work. Please try again."
   },
   "admin": {
     "title": "Admin",
@@ -767,7 +782,12 @@
     "button": "Go to your partner portal",
     "tiers": "Commission per calendar month: 20% on sales 1 to 9, 25% from the 10th sale, 30% from the 25th sale, on the amount excluding VAT. We pay out monthly, after a 14-day holding period and from €25.",
     "savePassword": "Keep this password safe. It is not shown again.",
-    "terms": "Partner terms"
+    "terms": "Partner terms",
+    "resetSubject": "New password for your City Adventures partner portal",
+    "resetHeading": "Choose a new password",
+    "resetIntro": "Someone asked for a new password for the partner account of {venue}. Click the button to choose a new password. The link works for one hour and only once.",
+    "resetButton": "Choose a new password",
+    "resetIgnore": "Did you not ask for this? Then you do not need to do anything. Your current password stays valid."
   },
   "city": {
     "factGames": "{count} games",
@@ -875,6 +895,7 @@
     "dashboardTitle": "Partner dashboard",
     "adminTitle": "Admin",
     "guestTitle": "Recommended by {venue}: city games in {city}",
-    "legalDescription": "{title} of City Adventures, a brand of The Botanist BV."
+    "legalDescription": "{title} of City Adventures, a brand of The Botanist BV.",
+    "partnerResetTitle": "New password"
   }
 }

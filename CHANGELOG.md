@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- Partners who forgot their password ask for a link on the login form. The mail (in the shop language) holds a link that works for one hour and only once; on the page behind it they choose a new password and are logged in straight away. The answer on the form is the same whether the address is known or not.
+- Public pages no longer send the admin, partner, mail and SEO texts to the browser. Admin and partner pages get their own texts.
 - Amsterdam, Paris and New York now sell in Dutch, French and German as well as English. The 99 new packs (kids, adult and bundle, every paper size, plus the phone editions) were built from the customer files in the SmartFormKit Drive folder, in the same layout as the English packs, and stored in R2 under `catalog/<product>/<nl|fr|de>/`. D1 holds the matching download rows, so buyers can pick these languages at checkout.
 - Product names for these games follow the title on the covers in each language, the page galleries and covers show the pages in the shop language, and the share images for these cities use the localized covers.
 - Shop texts no longer say these games are English only.

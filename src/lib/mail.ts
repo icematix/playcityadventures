@@ -1,7 +1,7 @@
 import { company, siteUrl } from "./company";
 import { isLocale } from "./locales";
 import { renderOrderMail, type OrderMailLine } from "./order-mail";
-import { partnerLocale, renderPartnerWelcome } from "./partner-mail";
+import { partnerLocale, renderPartnerReset, renderPartnerWelcome } from "./partner-mail";
 
 export type OrderMail = {
   to: string;
@@ -98,6 +98,33 @@ export async function sendPartnerWelcome(input: {
     const detail = (await response.text().catch(() => "")).slice(0, 300);
     console.error("partner_mail_rejected", { code: input.code, status: response.status, detail });
   }
+  return response.ok;
+}
+
+export async function sendPartnerReset(input: { to: string; venue: string; locale: string; token: string }): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  if (!key || !from) return false;
+  const seller = company();
+  const message = renderPartnerReset({
+    locale: input.locale,
+    venue: input.venue,
+    resetLink: `${siteUrl()}/${input.locale}/partners/reset?t=${encodeURIComponent(input.token)}`,
+    seller,
+  });
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: from.includes("<") ? from : `City Adventures <${from}>`,
+      to: [input.to],
+      reply_to: seller.email || undefined,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
+    }),
+  });
+  if (!response.ok) console.error("partner_reset_mail_rejected", { status: response.status });
   return response.ok;
 }
 

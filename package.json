@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 4317",
     "lint": "eslint",
-    "test": "tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts src/lib/kit-digital.test.ts src/lib/games-catalog.test.ts src/lib/password.test.ts src/lib/ingest-pdfs.test.ts src/lib/order-mail.test.ts src/content/product-names.test.ts",
+    "test": "tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts src/lib/kit-digital.test.ts src/lib/games-catalog.test.ts src/lib/password.test.ts src/lib/partner-reset.test.ts src/lib/ingest-pdfs.test.ts src/lib/order-mail.test.ts src/content/product-names.test.ts",
     "cf:build": "opennextjs-cloudflare build",
     "db:setup": "prisma db push && tsx prisma/seed.ts",
     "cf:ci": "SEED_CATALOG_FILES=r2 DATABASE_URL=${DATABASE_URL:-file:./dev.db} npm run db:setup && DATABASE_URL=${DATABASE_URL:-file:./dev.db} npm run cf:build"

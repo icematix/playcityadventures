@@ -500,7 +500,22 @@
     "guestChooseCity": "Choisissez votre ville",
     "guestAllCities": "Voir les {count} villes",
     "kitDrawing": "Création de l’image…",
-    "kitDrawFailed": "L’image n’a pas pu être créée. Réessayez dans un autre navigateur."
+    "kitDrawFailed": "L’image n’a pas pu être créée. Réessayez dans un autre navigateur.",
+    "forgotLink": "Mot de passe oublié ?",
+    "forgotTitle": "Choisir un nouveau mot de passe",
+    "forgotLead": "Indiquez l’adresse e-mail de votre compte partenaire. Nous vous envoyons un lien pour choisir un nouveau mot de passe. Le lien est valable une heure.",
+    "forgotButton": "Envoyer le lien",
+    "forgotSent": "Si cette adresse correspond à un compte partenaire actif, vous recevrez un e-mail dans quelques minutes. Pensez à vérifier vos spams.",
+    "forgotBack": "Retour à la connexion",
+    "resetTitle": "Choisissez un nouveau mot de passe",
+    "resetLead": "Au moins 10 caractères. Vous êtes ensuite connecté directement.",
+    "newPassword": "Nouveau mot de passe",
+    "repeatPassword": "Répétez le mot de passe",
+    "resetButton": "Enregistrer le mot de passe",
+    "resetMismatch": "Les deux mots de passe ne sont pas identiques.",
+    "resetExpired": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
+    "resetMissing": "Ce lien est incomplet. Rouvrez le lien de l’e-mail ou demandez-en un nouveau.",
+    "resetFailed": "L’enregistrement a échoué. Réessayez."
   },
   "admin": {
     "title": "Administration",
@@ -767,7 +782,12 @@
     "button": "Vers votre espace partenaire",
     "tiers": "Commission par mois civil : 20 % sur les ventes 1 à 9, 25 % dès la 10e vente, 30 % dès la 25e vente, sur le montant hors TVA. Nous versons chaque mois, après 14 jours d’attente et à partir de 25 €.",
     "savePassword": "Conservez ce mot de passe. Il ne sera plus affiché.",
-    "terms": "Conditions partenaires"
+    "terms": "Conditions partenaires",
+    "resetSubject": "Nouveau mot de passe pour votre espace partenaire City Adventures",
+    "resetHeading": "Choisir un nouveau mot de passe",
+    "resetIntro": "Quelqu’un a demandé un nouveau mot de passe pour le compte partenaire de {venue}. Cliquez sur le bouton pour choisir un nouveau mot de passe. Le lien est valable une heure et une seule fois.",
+    "resetButton": "Choisir un nouveau mot de passe",
+    "resetIgnore": "Vous n’avez rien demandé ? Vous n’avez rien à faire. Votre mot de passe actuel reste valable."
   },
   "city": {
     "factGames": "{count} jeux",
@@ -875,6 +895,7 @@
     "dashboardTitle": "Espace partenaire",
     "adminTitle": "Administration",
     "guestTitle": "Recommandé par {venue} : jeux de piste à {city}",
-    "legalDescription": "{title} de City Adventures, une marque de The Botanist BV."
+    "legalDescription": "{title} de City Adventures, une marque de The Botanist BV.",
+    "partnerResetTitle": "Nouveau mot de passe"
   }
 }

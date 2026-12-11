@@ -500,7 +500,22 @@
     "guestChooseCity": "Kies je stad",
     "guestAllCities": "Bekijk alle {count} steden",
     "kitDrawing": "Beeld wordt gemaakt…",
-    "kitDrawFailed": "Het beeld kon niet gemaakt worden. Probeer het opnieuw in een andere browser."
+    "kitDrawFailed": "Het beeld kon niet gemaakt worden. Probeer het opnieuw in een andere browser.",
+    "forgotLink": "Wachtwoord vergeten?",
+    "forgotTitle": "Nieuw wachtwoord kiezen",
+    "forgotLead": "Vul het e-mailadres van je partneraccount in. We sturen je een link om een nieuw wachtwoord te kiezen. De link werkt één uur.",
+    "forgotButton": "Stuur de link",
+    "forgotSent": "Als dit adres bij een actief partneraccount hoort, staat er binnen enkele minuten een mail in je inbox. Kijk ook bij spam.",
+    "forgotBack": "Terug naar inloggen",
+    "resetTitle": "Kies een nieuw wachtwoord",
+    "resetLead": "Minstens 10 tekens. Daarna ben je meteen ingelogd.",
+    "newPassword": "Nieuw wachtwoord",
+    "repeatPassword": "Herhaal het wachtwoord",
+    "resetButton": "Wachtwoord opslaan",
+    "resetMismatch": "De twee wachtwoorden zijn niet gelijk.",
+    "resetExpired": "Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.",
+    "resetMissing": "Deze link is onvolledig. Open de link uit de mail opnieuw of vraag een nieuwe aan.",
+    "resetFailed": "Opslaan lukte niet. Probeer het opnieuw."
   },
   "admin": {
     "title": "Beheer",
@@ -767,7 +782,12 @@
     "button": "Naar je partnerportaal",
     "tiers": "Commissie per kalendermaand: 20% op verkoop 1 tot 9, 25% vanaf de 10e verkoop, 30% vanaf de 25e verkoop, op het bedrag zonder btw. We betalen maandelijks uit, na 14 dagen wachttijd en vanaf € 25.",
     "savePassword": "Bewaar dit wachtwoord goed. Het wordt niet opnieuw getoond.",
-    "terms": "Partnervoorwaarden"
+    "terms": "Partnervoorwaarden",
+    "resetSubject": "Nieuw wachtwoord voor je City Adventures-partnerportaal",
+    "resetHeading": "Nieuw wachtwoord kiezen",
+    "resetIntro": "Iemand vroeg een nieuw wachtwoord aan voor het partneraccount van {venue}. Klik op de knop om een nieuw wachtwoord te kiezen. De link werkt één uur en maar één keer.",
+    "resetButton": "Kies een nieuw wachtwoord",
+    "resetIgnore": "Heb je dit niet zelf gevraagd? Dan hoef je niets te doen. Je huidige wachtwoord blijft geldig."
   },
   "city": {
     "factGames": "{count} spellen",
@@ -875,6 +895,7 @@
     "dashboardTitle": "Partnerdashboard",
     "adminTitle": "Beheer",
     "guestTitle": "Aanbevolen door {venue}: stadsspellen in {city}",
-    "legalDescription": "{title} van City Adventures, een merk van The Botanist BV."
+    "legalDescription": "{title} van City Adventures, een merk van The Botanist BV.",
+    "partnerResetTitle": "Nieuw wachtwoord"
   }
 }

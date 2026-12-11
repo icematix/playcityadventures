@@ -95,3 +95,45 @@ export function renderPartnerWelcome(input: PartnerMailInput): { subject: string
 </body></html>`;
   return { subject, html, text };
 }
+
+/** Subject, HTML and plain text of the mail with a link to choose a new partner password. */
+export function renderPartnerReset(input: {
+  locale: string;
+  venue: string;
+  resetLink: string;
+  seller: { legalName: string; address: string; email: string };
+}): { subject: string; html: string; text: string } {
+  const c = COPY[input.locale] ?? COPY.en;
+  const intro = c.resetIntro.replaceAll("{venue}", input.venue);
+  const sellerLines = [input.seller.legalName, input.seller.address, input.seller.email].filter(Boolean);
+  const text = [
+    "City Adventures",
+    "",
+    c.resetHeading,
+    intro,
+    "",
+    `${c.resetButton}: ${input.resetLink}`,
+    "",
+    c.resetIgnore,
+    "",
+    ...sellerLines,
+  ].join("\n");
+  const font = "font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif";
+  const html = `<!DOCTYPE html>
+<html lang="${escape(input.locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(c.resetSubject)}</title></head>
+<body style="margin:0;padding:0;background:#FAF9F5">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF9F5"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #E5DECF;border-radius:20px;overflow:hidden">
+<tr><td style="background:#203D32;padding:22px 32px;${font};font-size:18px;font-weight:700;color:#FAF9F5">City Adventures<span style="float:right;font-size:12px;font-weight:600;letter-spacing:2px;color:#E7BD79">${escape(c.badge)}</span></td></tr>
+<tr><td style="padding:32px">
+<h1 style="margin:0;${font};font-size:28px;line-height:1.2;color:#203D32">${escape(c.resetHeading)}</h1>
+<p style="margin:12px 0 24px;${font};font-size:16px;line-height:1.6;color:#4A4F4A">${escape(intro)}</p>
+<p style="margin:0 0 24px"><a href="${escape(input.resetLink)}" style="display:inline-block;background:#203D32;color:#FAF9F5;text-decoration:none;${font};font-size:16px;font-weight:600;padding:14px 28px;border-radius:999px">${escape(c.resetButton)}</a></p>
+<p style="margin:0;${font};font-size:13px;line-height:1.6;color:#6B706B">${escape(c.resetIgnore)}</p>
+</td></tr>
+</table>
+<p style="margin:20px 0 0;${font};font-size:12px;line-height:1.6;color:#8A8F8A">${sellerLines.map(escape).join(" · ")}</p>
+</td></tr></table>
+</body></html>`;
+  return { subject: c.resetSubject, html, text };
+}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { clientMessages } from "@/lib/client-messages";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { CartProvider } from "@/components/cart-provider";
 import { JsonLd } from "@/components/json-ld";
@@ -60,7 +61,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${outfit.variable} ${fraunces.variable}`} data-scroll-behavior="smooth">
       <body className="min-h-screen font-sans antialiased">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd(locale, meta("siteName"), meta("defaultDescription"))]} />
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
           <CartProvider>
             <div className="flex min-h-screen flex-col">
               <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-3 focus:py-2 focus:text-foam">
