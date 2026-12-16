@@ -9,6 +9,7 @@ export const SAMPLE_SETS: Record<string, readonly string[]> = {
   paris: ["de", "en", "fr", "nl"],
   rome: ["de", "en", "fr", "nl"],
   venice: ["en"],
+  edinburgh: ["en"],
 };
 
 /** The sample for a city in the shop language, else English; null when the city has none. */

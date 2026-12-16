@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-16",
  "bucket": "city-adventures-files",
  "files": [
   {
@@ -564,6 +564,72 @@
    "key": "catalog/bruges-kids/nl/kids-letter.pdf",
    "bytes": 34024897,
    "sha256": "e2c15b5bef1cdb616fe3eec57f1f73728cdfeefb3e1a393faeca22fcd9ead2ae",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-adult/en/adult-a4.pdf",
+   "bytes": 16885961,
+   "sha256": "15b193538c789bd6fd6cad8fcd9d64f5f1a2a4a2fb9227a2384a4fc75052d304",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-adult/en/adult-letter.pdf",
+   "bytes": 15483893,
+   "sha256": "fc92dd41d353932dade1acc31057514fc740f444451abd9cbe9fe7b1f71f442d",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-adult/en/companions.pdf",
+   "bytes": 8492341,
+   "sha256": "f06e93a5eb288e12d05ff78165523cd6c54a617d5370400f971c46db3f76b738",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/edinburgh-bundle/en/adult-a4.pdf",
+   "bytes": 13768615,
+   "sha256": "e2ccd54ad2e1d06fe613091337fb387005c44ef904c7358de8bdd7dfe067351b",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-bundle/en/adult-letter.pdf",
+   "bytes": 12691176,
+   "sha256": "b0f1bc622b2fe6856dd08fb935e3516abc40dbb7edf18901ce800ee35eb2bbc5",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-bundle/en/companions.pdf",
+   "bytes": 18863814,
+   "sha256": "bbe120566ff957c038a46d114d8255a526209140ee4f67e6d5cafd2112e3cd4e",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-bundle/en/kids-a4.pdf",
+   "bytes": 17005647,
+   "sha256": "da3b479c98598cda34fec8f3289a7f8bef5e16e4b9137ca819341293cf4d4364",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-bundle/en/kids-letter.pdf",
+   "bytes": 16272104,
+   "sha256": "7086f7facaf02be1ded7f1b8a98f04f01df5253fca455bbcf97a7e527831e870",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-kids/en/companions.pdf",
+   "bytes": 10371169,
+   "sha256": "252200330acb68626a6e775ade20233393362c22806b76b2db8d63b2640589d5",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/edinburgh-kids/en/kids-a4.pdf",
+   "bytes": 18276319,
+   "sha256": "608699bf3335310807e64ed6ab0db26423e1f83983d416bcf2860a2ff9614b4c",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/edinburgh-kids/en/kids-letter.pdf",
+   "bytes": 17173761,
+   "sha256": "bbc6a01f1cbbf9931537197c0963b67d4698450094a786320c5adb40229dde72",
    "type": "zip"
   },
   {

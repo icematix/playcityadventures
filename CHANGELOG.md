@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- Edinburgh is the ninth city (English files only): The Secret Guardians of Edinburgh (kids, 10 stops, 2.2 km), The Thirteenth Close (adults, 12 stops, 2.9 km) and the Edinburgh bundle. Eleven new packs in R2 under `catalog/edinburgh-*/en/`, preview pages, OG images, a free sample page, and the city lists, meta descriptions and FAQ updated in four languages.
+
 ## 2026-12-11
 
 - Gifts: at checkout a buyer can tick "This is a gift" and add the recipient's name and email, a personal message and a delivery date up to a year ahead. After payment the buyer gets the usual confirmation, which says when the gift goes out; the recipient gets their own mail with a seven-day link and the message. Their order page shows who it is from and hides prices. Gifts with a later date go out with a daily cron run (06:05 UTC); a mail that fails is retried daily for two weeks, and a fully refunded order sends nothing. The admin order page shows the gift and its status. The privacy statement mentions the recipient's data.

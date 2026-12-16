@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { destinations, products, SHELF_CENTS } from "../../prisma/games";
 
-test("eight cities, Bruges first", () => {
+test("nine cities, Bruges first", () => {
   assert.deepEqual(
     destinations.map((city) => city.slug),
-    ["bruges", "amsterdam", "paris", "new-york", "london", "rome", "barcelona", "venice"],
+    ["bruges", "amsterdam", "paris", "new-york", "london", "rome", "barcelona", "venice", "edinburgh"],
   );
   assert.deepEqual(
     destinations.map((city) => city.countryCode),
-    ["BE", "NL", "FR", "US", "GB", "IT", "ES", "IT"],
+    ["BE", "NL", "FR", "US", "GB", "IT", "ES", "IT", "GB"],
   );
 });
 

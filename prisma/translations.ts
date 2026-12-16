@@ -42,6 +42,10 @@ export const destinationSummaries: Record<string, Partial<Lang3>> = {
     fr: "Deux jeux de piste illustrés à Venise, à faire en autonomie depuis les places, les ponts et les quais, sans billet ni bateau : une chasse d’île en île à travers Cannaregio et Castello pour les familles, et un mystère cartographique du Rialto à la Punta della Dogana pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
     de: "Zwei illustrierte Stadtspiele auf eigene Faust in Venedig, gespielt von öffentlichen Plätzen, Brücken und Uferwegen aus, ohne Tickets und ohne Boot: eine Inselhüpf-Schnitzeljagd durch Cannaregio und Castello für Familien und ein Kartenkrimi vom Rialto bis zur Punta della Dogana für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
   },
+  edinburgh: {
+    fr: "Deux jeux de piste illustrés dans la vieille ville d’Édimbourg, à faire en autonomie depuis les rues, les closes et les jardins publics, sans billet : une aventure magique en famille avec Isla la licorne, de Greyfriars Bobby jusqu’à la Canongate, et The Thirteenth Close, une enquête à travers les closes du Royal Mile pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
+    de: "Zwei illustrierte Stadtspiele auf eigene Faust durch die Altstadt von Edinburgh, gespielt von öffentlichen Straßen, Closes und Gärten aus, ohne Tickets: ein magisches Familienabenteuer mit dem Einhorn Isla von Greyfriars Bobby bis zur Canongate und The Thirteenth Close, eine Ermittlung durch die Closes der Royal Mile für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
+  },
 };
 
 export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang3 }> = {
@@ -318,6 +322,39 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       nl: "Twee wandelingen met samen 18 haltes: 2,1 km voor het kinderspel en 3,2 km voor het spel voor volwassenen.",
       fr: "Deux balades, 18 étapes au total : 2,1 km pour le jeu enfants et 3,2 km pour le jeu adultes.",
       de: "Zwei Spaziergänge mit zusammen 18 Stationen: 2,1 km für das Kinderspiel und 3,2 km für das Spiel für Erwachsene.",
+    },
+  },
+  "edinburgh-kids": {
+    summary: {
+      fr: "Une aventure illustrée dans la vieille ville, de Greyfriars Bobby et du Grassmarket jusqu’à un jardin paisible de la Canongate, en passant par Victoria Street, Castlehill et les closes du Royal Mile, pour les enfants de 6 à 12 ans et leurs adultes. Isla la licorne a perdu le pouvoir de son grimoire. En dix lieux réels, les enfants regagnent six pouvoirs, choisissent lequel utiliser, récoltent des trésors et font des choix qui changent l’histoire. Deux niveaux d’âge dans un seul jeu. Les fichiers du jeu sont en anglais.",
+      de: "Ein illustriertes Abenteuer durch die Altstadt, von Greyfriars Bobby und dem Grassmarket über Victoria Street, Castlehill und die Closes der Royal Mile bis zu einem ruhigen Garten in der Canongate, für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Das Einhorn Isla hat die Kraft seines Zauberbuchs verloren. An zehn echten Orten gewinnen die Kinder sechs Fähigkeiten zurück, wählen, welche sie einsetzen, sammeln Schätze und treffen Entscheidungen, die die Geschichte verändern. Zwei Altersstufen in einem Spiel. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "10 haltes · ongeveer 2,2 km · 2–3 uur met opdrachten en pauzes.",
+      fr: "10 étapes · environ 2,2 km · 2 à 3 heures avec les épreuves et les pauses.",
+      de: "10 Stationen · etwa 2,2 km · 2–3 Stunden mit Aufgaben und Pausen.",
+    },
+  },
+  "edinburgh-adult": {
+    summary: {
+      fr: "Une enquête en trois actes à travers les closes et les cours du Royal Mile, pour les adultes et les ados dès 16 ans. En 1824, la nuit du Grand Incendie, la fille d’un imprimeur a noté douze passages secrets descendant de la High Street, et un treizième. Trente-cinq ans plus tard, une société respectable en a publié une version « corrigée ». Vous confrontez l’histoire officielle à ce que vous voyez, évaluez des témoins qui se contredisent et tenez un dossier où les preuves changent de sens. Les fichiers du jeu sont en anglais.",
+      de: "Eine Ermittlung in drei Akten durch die Closes und Höfe der Royal Mile, für Erwachsene und Jugendliche ab 16. 1824, in der Nacht des Großen Brandes, schrieb die Tochter eines Druckers zwölf geheime Wege von der High Street hinunter auf, und einen dreizehnten. Fünfunddreißig Jahre später veröffentlichte eine ehrbare Gesellschaft eine „korrigierte“ Fassung. Ihr vergleicht die offizielle Geschichte mit dem, was ihr seht, bewertet Zeugen, die sich widersprechen, und führt ein Dossier, in dem Beweise ihre Bedeutung ändern. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "12 haltes · ongeveer 2,9 km · 2½–3½ uur met pauzes. Voor 1 tot 5 spelers.",
+      fr: "12 étapes · environ 2,9 km · 2 h 30 à 3 h 30 avec les pauses. Pour 1 à 5 joueurs.",
+      de: "12 Stationen · etwa 2,9 km · 2½–3½ Stunden mit Pausen. Für 1 bis 5 Spieler.",
+    },
+  },
+  "edinburgh-bundle": {
+    summary: {
+      fr: "The Secret Guardians of Edinburgh et The Thirteenth Close. Les deux parcours traversent la vieille ville : jouez-les sur deux jours, ou laissez les enfants vivre leur aventure pendant que les adultes mènent l’enquête. Les fichiers du jeu sont en anglais.",
+      de: "The Secret Guardians of Edinburgh und The Thirteenth Close. Beide Routen führen durch die Altstadt: Spielt sie an zwei Tagen, oder die Kinder erleben ihr Abenteuer, während die Erwachsenen den Fall lösen. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "Twee wandelingen met samen 22 haltes: 2,2 km voor het kinderspel en 2,9 km voor het spel voor volwassenen.",
+      fr: "Deux balades, 22 étapes au total : 2,2 km pour le jeu enfants et 2,9 km pour le jeu adultes.",
+      de: "Zwei Spaziergänge mit zusammen 22 Stationen: 2,2 km für das Kinderspiel und 2,9 km für das Spiel für Erwachsene.",
     },
   },
 };
