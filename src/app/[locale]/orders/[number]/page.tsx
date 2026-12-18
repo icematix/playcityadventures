@@ -11,6 +11,7 @@ import { FILE_ROLES } from "@/lib/locales";
 import { sha256 } from "@/lib/secrets";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
+import { ScopedMessages } from "@/components/scoped-messages";
 
 const ROLE_ORDER: readonly string[] = FILE_ROLES;
 
@@ -223,7 +224,7 @@ export default async function OrderPage({
           <div className="rounded-[28px] border border-line bg-sand/60 p-6 sm:p-7">
             <h2 className="font-serif text-xl font-semibold tracking-tight text-sea-night">{t("lookupTitle")}</h2>
             <p className="mt-2 text-sm leading-6 text-ink/65">{t("lookupLead")}</p>
-            <LookupForm defaultNumber={number} />
+            <ScopedMessages namespaces={["order"]}><LookupForm defaultNumber={number} /></ScopedMessages>
           </div>
         </aside>
       </div>

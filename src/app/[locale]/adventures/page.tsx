@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProductCard } from "@/components/product-card";
 import { PageHero } from "@/components/page-hero";
-import { Link } from "@/i18n/navigation";
+import { AdventureFilters, FilterCount, FilterEmpty, FilterHeroArt, FilterItem, FilterLink, FilterTitle } from "@/components/adventure-filters";
 import { getDestinations, listProducts } from "@/lib/catalog";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
@@ -25,87 +25,80 @@ export default async function AdventuresPage({
   const t = await getTranslations("catalog");
   const home = await getTranslations("home");
   const destinations = (await getDestinations(locale)).filter((city) => city.status === "ready");
-  const products = (await listProducts(locale)).filter((product) => {
-    if (query.city && product.destinationSlug !== query.city) return false;
-    if (query.kind && product.kind !== query.kind) return false;
-    return true;
-  });
+  // Every card is rendered; the filter (from the URL first, then from clicks) hides the others in the browser.
+  const products = await listProducts(locale);
+  const initial = { city: typeof query.city === "string" ? query.city : "", kind: typeof query.kind === "string" ? query.kind : "" };
   const kinds = ["kids", "adult", "bundle"] as const;
-  const kindTitle = query.kind && (kinds as readonly string[]).includes(query.kind) ? t(query.kind as "kids") : t("title");
+  const titles: Record<string, string> = { "": t("title"), kids: t("kids"), adult: t("adult"), bundle: t("bundle") };
+  const countLabels = Array.from({ length: products.length + 1 }, (_, count) => t("count", { count }));
+  const items = products.map((product) => ({ city: product.destinationSlug, kind: product.kind }));
 
   return (
-    <div>
-      <PageHero eyebrow={t("eyebrow")} title={kindTitle} lead={t("lead")} seed={`list-${query.kind ?? "all"}`} />
+    <AdventureFilters base={`/${locale}/adventures`} initial={initial} items={items}>
+      <PageHero eyebrow={t("eyebrow")} title={<FilterTitle titles={titles} />} lead={t("lead")} seed="list-all" art={<FilterHeroArt />} />
 
       <div className="sticky top-[4.5rem] z-20 border-b border-line bg-paper/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:pb-0">
-            <Filter href={query.kind ? `/adventures?kind=${query.kind}` : "/adventures"} active={!query.city} label={t("allCities")} />
+            <Filter value="" label={t("allCities")} />
             {destinations.map((city) => (
-              <Filter
-                key={city.slug}
-                href={`/adventures?city=${city.slug}${query.kind ? `&kind=${query.kind}` : ""}`}
-                active={query.city === city.slug}
-                label={city.name}
-              />
+              <Filter key={city.slug} value={city.slug} label={city.name} />
             ))}
           </div>
           <div className="flex gap-1 rounded-full border border-line bg-white/70 p-1">
-            <Segment href={query.city ? `/adventures?city=${query.city}` : "/adventures"} active={!query.kind} label={t("allKinds")} />
+            <Segment value="" label={t("allKinds")} />
             {kinds.map((item) => (
-              <Segment
-                key={item}
-                href={`/adventures?kind=${item}${query.city ? `&city=${query.city}` : ""}`}
-                active={query.kind === item}
-                label={t(item)}
-              />
+              <Segment key={item} value={item} label={t(item)} />
             ))}
           </div>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-        <h2 className="text-sm font-normal text-ink/65">{t("count", { count: products.length })}</h2>
-        {products.length === 0 ? (
+        <h2 className="text-sm font-normal text-ink/65">
+          <FilterCount labels={countLabels} />
+        </h2>
+        <FilterEmpty>
           <div className="mt-6 rounded-3xl border border-dashed border-line px-6 py-20 text-center">
             <p className="font-serif text-3xl font-semibold">{t("emptyTitle")}</p>
             <p className="mt-2 text-sm text-ink/65">{t("empty")}</p>
           </div>
-        ) : (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.slug} product={product} locale={locale} />
-            ))}
-          </div>
-        )}
+        </FilterEmpty>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <FilterItem key={product.slug} city={product.destinationSlug} kind={product.kind}>
+              <ProductCard product={product} locale={locale} />
+            </FilterItem>
+          ))}
+        </div>
         <p className="mt-10 text-xs text-ink/65">{home("currencyNote")}</p>
       </div>
-    </div>
+    </AdventureFilters>
   );
 }
 
-function Filter({ href, active, label }: { href: string; active: boolean; label: string }) {
+function Filter({ value, label }: { value: string; label: string }) {
   return (
-    <Link
-      href={href}
-      scroll={false}
-      className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${
-        active ? "border-sea bg-sea text-paper" : "border-line bg-white/70 text-ink/75 hover:border-sea/40"
-      }`}
-    >
-      {label}
-    </Link>
+    <FilterLink
+      dimension="city"
+      value={value}
+      label={label}
+      className="shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition"
+      activeClassName="border-sea bg-sea text-paper"
+      inactiveClassName="border-line bg-white/70 text-ink/75 hover:border-sea/40"
+    />
   );
 }
 
-function Segment({ href, active, label }: { href: string; active: boolean; label: string }) {
+function Segment({ value, label }: { value: string; label: string }) {
   return (
-    <Link
-      href={href}
-      scroll={false}
-      className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${active ? "bg-sea-night text-paper" : "text-ink/65 hover:text-ink"}`}
-    >
-      {label}
-    </Link>
+    <FilterLink
+      dimension="kind"
+      value={value}
+      label={label}
+      className="rounded-full px-4 py-1.5 text-sm font-medium transition"
+      activeClassName="bg-sea-night text-paper"
+      inactiveClassName="text-ink/65 hover:text-ink"
+    />
   );
 }

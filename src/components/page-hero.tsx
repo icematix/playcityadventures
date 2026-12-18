@@ -1,31 +1,28 @@
 import { RouteArt } from "./route-art";
+import { heroArtProps } from "./hero-art";
 
 export function PageHero({
   eyebrow,
   title,
   lead,
   seed,
+  art,
   children,
   tone = "light",
 }: {
   eyebrow?: React.ReactNode;
-  title: string;
+  title: React.ReactNode;
   lead?: string;
   seed: string;
+  /** Replaces the default route artwork (the adventures filter draws its own). */
+  art?: React.ReactNode;
   children?: React.ReactNode;
   tone?: "light" | "dark";
 }) {
   const dark = tone === "dark";
   return (
     <section className={`grain relative overflow-hidden border-b ${dark ? "border-sea-night bg-sea-night text-paper" : "border-line bg-sand"}`}>
-      <RouteArt
-        seed={seed}
-        stops={10}
-        variant={dark ? "adult" : "city"}
-        showNumbers={false}
-        band={[40, 260]}
-        className="absolute inset-y-0 right-0 hidden h-full w-[55%] opacity-80 [mask-image:linear-gradient(to_right,transparent,black_45%)] md:block"
-      />
+      {art ?? <RouteArt seed={seed} {...heroArtProps(dark)} />}
       <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
         <div className="max-w-2xl">
           {eyebrow ? (

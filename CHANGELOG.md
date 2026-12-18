@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-18
+
+- Stray file paths at the top level (/apple-touch-icon.png, /wp-login.php, /.env, /foo.php) gave HTTP 500: they reached `app/[locale]` with the file name as language, and the home page's `localeCompare` threw "Invalid language tag". The middleware now also sees paths with a dot and rewrites unknown ones outside a language to the same path inside the visitor's language, where the catch-all answers 404. App files (favicon, apple-icon, robots, sitemap, logo) and the static folders (previews, og, samples) are untouched. Test: `src/lib/stray-paths.test.ts`.
+- Lighter pages: RouteArt is a client component, so the page payload carries its props instead of every line and circle a second time, and its background texture uses whole numbers and shared attributes (same picture, pixel for pixel). /en went from 329 KB to 212 KB of HTML (49.6 to 32.5 KB gzip), /en/adventures from 618 KB to 375 KB (62.2 to 34.8 KB gzip).
+- Only the message keys client components use on every page go to the browser (header, error page, search, add-to-cart). Cart, checkout, payment simulation and order lookup get their namespace on their own page.
+- The filters on /adventures work in the browser: every card is rendered once, a click hides the others and updates the address with pushState, so filtering needs no server render. /adventures?city=…&kind=… still works as a direct link.
+- Tracking parameters (utm_*, gclid, fbclid, msclkid and similar) no longer bypass the edge cache; the page is rendered and cached for the address without them. ?ref=, ?sid=, filters and RSC requests still go to Next.js, so the partner cookies are set as before.
+- `public/_headers`: build files under /_next/static are cached for a year (immutable); previews, share images, sample PDFs, the logo and the favicon for a day (stale-while-revalidate a week). HTML keeps max-age=0.
+
 ## 2026-12-16
 
 - Edinburgh is the ninth city (English files only): The Secret Guardians of Edinburgh (kids, 10 stops, 2.2 km), The Thirteenth Close (adults, 12 stops, 2.9 km) and the Edinburgh bundle. Eleven new packs in R2 under `catalog/edinburgh-*/en/`, preview pages, OG images, a free sample page, and the city lists, meta descriptions and FAQ updated in four languages.

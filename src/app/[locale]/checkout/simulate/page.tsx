@@ -8,6 +8,7 @@ import { formatMoney } from "@/lib/money";
 import { sha256 } from "@/lib/secrets";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
+import { ScopedMessages } from "@/components/scoped-messages";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -67,7 +68,7 @@ export default async function SimulatePage({
           {order.status === "paid" ? (
             <p className="mt-5 rounded-2xl bg-sand/70 p-4 text-sm leading-6 text-ink/75">{t("already")}</p>
           ) : (
-            <SimulatePay orderNumber={order.number} nonce={query.n} />
+            <ScopedMessages namespaces={["simulate"]}><SimulatePay orderNumber={order.number} nonce={query.n} /></ScopedMessages>
           )}
         </div>
       </div>

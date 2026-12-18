@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { edgeCacheKey, isEdgeCacheable } from "./edge-cache";
+import { edgeCacheKey, isEdgeCacheable, withoutTracking } from "./edge-cache";
 
 const ok = (path: string, headers: Record<string, string> = {}, method = "GET") =>
   isEdgeCacheable(method, new URL(`https://playcityadventures.com${path}`), new Headers(headers));
@@ -25,4 +25,17 @@ test("personal, partner and API paths are never cached", () => {
 test("the key changes with every deploy", () => {
   const url = new URL("https://playcityadventures.com/nl");
   assert.notEqual(edgeCacheKey(url, "a"), edgeCacheKey(url, "b"));
+});
+
+test("tracking parameters share the cached copy; partner codes and filters do not", () => {
+  for (const path of ["/nl?utm_source=x&utm_medium=y", "/en/adventures?gclid=abc", "/fr?fbclid=1&UTM_Campaign=z"]) {
+    assert.equal(ok(path), true, path);
+  }
+  for (const path of ["/nl?ref=HOTEL", "/nl?utm_source=x&ref=HOTEL", "/nl?sid=cabc12345", "/en/adventures?kind=kids&utm_source=x", "/nl?_rsc=1"]) {
+    assert.equal(ok(path), false, path);
+  }
+  const url = new URL("https://playcityadventures.com/nl?utm_source=x&gclid=1");
+  assert.equal(withoutTracking(url).toString(), "https://playcityadventures.com/nl");
+  assert.equal(edgeCacheKey(url, "v1"), edgeCacheKey(new URL("https://playcityadventures.com/nl"), "v1"));
+  assert.equal(withoutTracking(new URL("https://x.test/nl?kind=kids&utm_source=y")).toString(), "https://x.test/nl?kind=kids");
 });

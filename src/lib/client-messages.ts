@@ -1,19 +1,38 @@
 import type { AbstractIntlMessages } from "next-intl";
 
-/** Namespaces that client components read on every public page. */
-const SHARED = ["common", "nav", "product", "cart", "checkout", "simulate", "order"] as const;
+/**
+ * Keys that client components read on every page: the header, the error page, the city
+ * search and the add-to-cart button. Everything else stays on the server, or goes to the
+ * browser only on the page that needs it (see ScopedMessages: cart, checkout, orders,
+ * admin, partners). Check this list when a client component starts using a new key.
+ */
+const SHARED_KEYS: Record<string, readonly string[]> = {
+  common: ["errorTitle", "errorLead", "retry"],
+  nav: ["adults", "cart", "close", "currency", "destinations", "families", "hosts", "how", "kids", "language", "menu", "myAdventures", "settings"],
+  product: ["add", "fileLanguage", "fileNote", "inCart", "viewCart"],
+  home: ["searchLabel", "searchPlaceholder"],
+};
+
+function pick(source: unknown, keys: readonly string[]): AbstractIntlMessages | undefined {
+  if (!source || typeof source !== "object") return undefined;
+  const from = source as Record<string, AbstractIntlMessages[string]>;
+  const out: AbstractIntlMessages = {};
+  for (const key of keys) if (from[key] !== undefined) out[key] = from[key];
+  return out;
+}
 
 /**
- * The part of the messages that goes to the browser. Server components read the
- * full set themselves, so admin, partner, mail and SEO texts stay on the server
- * unless a page asks for them with `extra`.
+ * The part of the messages that goes to the browser: the shared keys plus whole
+ * namespaces a section asks for with `extra`.
  */
 export function clientMessages(messages: AbstractIntlMessages, extra: string[] = []): AbstractIntlMessages {
   const picked: AbstractIntlMessages = {};
-  for (const key of [...SHARED, ...extra]) {
+  for (const [namespace, keys] of Object.entries(SHARED_KEYS)) {
+    const part = pick(messages[namespace], keys);
+    if (part) picked[namespace] = part;
+  }
+  for (const key of extra) {
     if (messages[key] !== undefined) picked[key] = messages[key];
   }
-  const home = messages.home as Record<string, unknown> | undefined;
-  if (home) picked.home = { searchLabel: home.searchLabel, searchPlaceholder: home.searchPlaceholder } as AbstractIntlMessages;
   return picked;
 }

@@ -10,13 +10,38 @@ const PUBLIC_SECTIONS = new Set(["", "about", "adventures", "collections", "dest
 
 const PUBLIC_FILES = new Set(["/sitemap.xml", "/robots.txt"]);
 
+/**
+ * Query parameters that only tell analytics where a visitor came from. They do not change the page,
+ * so a URL with nothing else in its query shares the cached copy of the plain URL.
+ * Not ?ref= or ?sid=: the middleware turns those into the partner cookies.
+ */
+const TRACKING_PARAMS = new Set(["gclid", "gbraid", "wbraid", "dclid", "fbclid", "msclkid", "ttclid", "twclid", "li_fat_id", "mc_cid", "mc_eid", "igshid", "_ga", "_gl"]);
+
+export function isTrackingParam(name: string): boolean {
+  return name.startsWith("utm_") || TRACKING_PARAMS.has(name);
+}
+
+/** True when the query is empty or holds tracking parameters only. */
+export function onlyTrackingQuery(url: URL): boolean {
+  for (const name of url.searchParams.keys()) if (!isTrackingParam(name.toLowerCase())) return false;
+  return true;
+}
+
+/** The URL without its tracking parameters: the address the page is rendered and cached for. */
+export function withoutTracking(url: URL): URL {
+  const clean = new URL(url.toString());
+  for (const name of [...clean.searchParams.keys()]) if (isTrackingParam(name.toLowerCase())) clean.searchParams.delete(name);
+  if ([...clean.searchParams.keys()].length === 0) clean.search = "";
+  return clean;
+}
+
 /** Seconds a cached copy is served. A deploy starts a new cache (the key carries the version). */
 export const EDGE_TTL_SECONDS = 600;
 
 export function isEdgeCacheable(method: string, url: URL, headers: Headers): boolean {
   if (method !== "GET" && method !== "HEAD") return false;
-  // Query strings carry partner codes (?ref=), filters and React Server Component requests (?_rsc=).
-  if (url.search !== "") return false;
+  // Other query strings carry partner codes (?ref=), filters and React Server Component requests (?_rsc=).
+  if (!onlyTrackingQuery(url)) return false;
   if (headers.has("rsc") || headers.has("next-router-prefetch") || headers.has("next-action")) return false;
   if (PUBLIC_FILES.has(url.pathname)) return true;
   if (/^\/api\/search-index\/(nl|en|fr|de)$/.test(url.pathname)) return true;

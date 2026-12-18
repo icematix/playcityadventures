@@ -1,10 +1,17 @@
 import createMiddleware from "next-intl/middleware";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
+import { strayFileRewrite } from "./lib/stray-paths";
 
 const handleI18n = createMiddleware(routing);
 
 export default function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname.includes(".")) {
+    // File-like paths skip the language handling. Unknown ones outside a language get the localized 404.
+    const target = strayFileRewrite(pathname, request.headers.get("accept-language"));
+    return target ? NextResponse.rewrite(new URL(target, request.url)) : NextResponse.next();
+  }
   const response = handleI18n(request);
   const ref = request.nextUrl.searchParams.get("ref");
   if (ref && /^[A-Za-z0-9-]{3,24}$/.test(ref)) {
@@ -32,5 +39,6 @@ export default function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  // File-like paths run through here too, so stray ones (/wp-login.php) can get a 404 instead of a 500.
+  matcher: ["/((?!api|_next).*)"],
 };

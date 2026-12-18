@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckoutForm } from "@/components/checkout-form";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
+import { ScopedMessages } from "@/components/scoped-messages";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ export default async function CheckoutPage({
       <h1 className="font-serif text-5xl font-semibold tracking-[-0.025em] text-sea-night">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-ink/70">{t("lead")}</p>
       <div className="mt-8">
-        <CheckoutForm cancelled={query.cancelled === "1"} simulate={paymentsMode() === "simulate"} />
+        <ScopedMessages namespaces={["checkout"]}><CheckoutForm cancelled={query.cancelled === "1"} simulate={paymentsMode() === "simulate"} /></ScopedMessages>
       </div>
     </div>
   );
