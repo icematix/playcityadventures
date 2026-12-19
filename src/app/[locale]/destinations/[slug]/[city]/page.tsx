@@ -8,11 +8,12 @@ import { ProductCard } from "@/components/product-card";
 import { RouteArt } from "@/components/route-art";
 import { SampleDownload } from "@/components/sample-download";
 import { previewPages, productCovers, type PreviewKind } from "@/content/previews";
+import { cityFaq } from "@/content/city-faq";
 import { Link } from "@/i18n/navigation";
 import { getDestination, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
 import { LOCALES, localeTag } from "@/lib/locales";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, touristTripJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { countryName, formatMoney } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
@@ -66,7 +67,6 @@ export default async function CityPage({
   const t = await getTranslations("city");
   const catalog = await getTranslations("catalog");
   const product = await getTranslations("product");
-  const home = await getTranslations("home");
   const order = { kids: 0, adult: 1, bundle: 2 } as Record<string, number>;
   const products = (await listProducts(locale))
     .filter((item) => item.destinationSlug === city)
@@ -79,7 +79,7 @@ export default async function CityPage({
   const roles = t.raw("pageRole") as Record<string, string>;
   const gallery = t.raw("gallery") as { close: string; previous: string; next: string; enlarge: string; pageOf: string };
   const steps = t.raw("steps") as { title: string; text: string }[];
-  const faq = home.raw("faq") as Record<string, { q: string; a: string }>;
+  const faq = cityFaq(city, locale);
 
   const games = (["kids", "adult"] as PreviewKind[])
     .map((kind) => ({
@@ -116,7 +116,21 @@ export default async function CityPage({
         name: item.name,
       })),
     },
-    faqJsonLd(Object.values(faq)),
+    faqJsonLd(faq),
+    ...products
+      .filter((item) => item.kind !== "bundle")
+      .map((item) =>
+        touristTripJsonLd({
+          name: item.name,
+          description: item.summary,
+          url: absoluteUrl(`/${locale}/adventures/${item.slug}`),
+          city: destination.name,
+          stops: item.stops,
+          routeFrom: item.routeFrom,
+          routeTo: item.routeTo,
+        }),
+      )
+      .filter((item): item is NonNullable<typeof item> => Boolean(item)),
   ];
 
   return (
@@ -303,7 +317,7 @@ export default async function CityPage({
         <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
           <h2 className="font-serif text-3xl font-semibold tracking-tight text-sea-night sm:text-4xl">{t("faqTitle", { city: destination.name })}</h2>
           <div className="mt-8 divide-y divide-line rounded-3xl border border-line bg-white/70">
-            {Object.values(faq).map((item) => (
+            {faq.map((item) => (
               <details key={item.q} className="group px-6 py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-sea-night">
                   {item.q}

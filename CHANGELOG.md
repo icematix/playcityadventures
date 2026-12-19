@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19
+
+- `/llms.txt` is a plain-text summary of the shop. The sitemap lists `x-default` (English) and `lastmod`. City pages use city-specific questions and TouristTrip structured data from catalog start and finish points. Barcelona and Venice destination intros follow the same family-guide style as the other cities. Organization JSON-LD lists the Pinterest, Etsy, WordPress and Quora profiles. IndexNow: `/{key}.txt` plus `npm run seo:indexnow`.
+
 ## 2026-12-18
 
 - Stray file paths at the top level (/apple-touch-icon.png, /wp-login.php, /.env, /foo.php) gave HTTP 500: they reached `app/[locale]` with the file name as language, and the home page's `localeCompare` threw "Invalid language tag". The middleware now also sees paths with a dot and rewrites unknown ones outside a language to the same path inside the visitor's language, where the catch-all answers 404. App files (favicon, apple-icon, robots, sitemap, logo) and the static folders (previews, og, samples) are untouched. Test: `src/lib/stray-paths.test.ts`.

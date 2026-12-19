@@ -5,11 +5,13 @@
  * route answers with the localized 404 page.
  */
 
+import { INDEXNOW_KEY_PATH } from "./indexnow";
+
 const LOCALES = ["nl", "en", "fr", "de"] as const;
 const DEFAULT_LOCALE = "nl";
 
 /** Files the app itself serves at the top level. */
-const APP_FILES = new Set(["/favicon.ico", "/apple-icon.png", "/robots.txt", "/sitemap.xml", "/logo.png"]);
+const APP_FILES = new Set(["/favicon.ico", "/apple-icon.png", "/robots.txt", "/sitemap.xml", "/logo.png", "/llms.txt", INDEXNOW_KEY_PATH]);
 
 /** Folders of static files in public/: a missing file there stays a plain 404. */
 const FILE_FOLDERS = new Set(["previews", "og", "samples", "_next", "api"]);

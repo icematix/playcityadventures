@@ -17,6 +17,17 @@ export function languageAlternates(path: string): Record<string, string> {
   };
 }
 
+/** Sitemap hreflang map: every locale plus x-default pointing at the English URL. */
+export function sitemapLanguageAlternates(base: string, path: string): Record<string, string> {
+  return {
+    ...Object.fromEntries(LOCALES.map((code) => [code, `${base}/${code}${path}`])),
+    "x-default": `${base}/en${path}`,
+  };
+}
+
+/** Content date written to sitemap lastmod. Bump when public catalog pages change. */
+export const SITEMAP_LAST_MODIFIED = new Date("2026-12-19T00:00:00.000Z");
+
 export function ogImage(locale: string, city?: string): string {
   return absoluteUrl(city ? `/og/${city}-${locale}.jpg` : `/og/site-${locale}.jpg`);
 }
@@ -73,6 +84,43 @@ export function organizationJsonLd() {
     legalName: seller.legalName,
     vatID: seller.vatNumber || undefined,
     address: { "@type": "PostalAddress", streetAddress: "Lippenslaan 278", postalCode: "8300", addressLocality: "Knokke-Heist", addressCountry: "BE" },
+    sameAs: [
+      "https://www.pinterest.com/smartformkit/",
+      "https://www.etsy.com/shop/SmartFormKit",
+      "https://smartformkit.wordpress.com",
+      "https://www.quora.com/profile/SmartFormKit",
+    ],
+  };
+}
+
+/** TouristTrip for a catalog game whose start and finish are stated. Intermediate stops are not invented. */
+export function touristTripJsonLd(input: {
+  name: string;
+  description: string;
+  url: string;
+  city: string;
+  stops: number;
+  routeFrom: string;
+  routeTo: string;
+}) {
+  if (!input.routeFrom || !input.routeTo || input.routeFrom === "not stated" || input.routeTo === "not stated") {
+    return null;
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    touristType: input.city,
+    itinerary: {
+      "@type": "ItemList",
+      numberOfItems: input.stops,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, item: { "@type": "Place", name: input.routeFrom } },
+        { "@type": "ListItem", position: input.stops, item: { "@type": "Place", name: input.routeTo } },
+      ],
+    },
   };
 }
 

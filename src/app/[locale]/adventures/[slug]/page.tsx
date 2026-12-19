@@ -15,7 +15,7 @@ import { LOCALES } from "@/lib/locales";
 import { formatMoney } from "@/lib/money";
 import { countrySlug, destinationPath } from "@/lib/places";
 import { JsonLd } from "@/components/json-ld";
-import { absoluteUrl, breadcrumbJsonLd, ogImage, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, ogImage, pageMetadata, touristTripJsonLd } from "@/lib/seo";
 import { countryName } from "@/lib/money";
 
 export const revalidate = 3600;
@@ -117,7 +117,16 @@ export default async function AdventurePage({
       { name: product.destinationName, path: `/${locale}${destinationPath(product.countryCode, product.destinationSlug)}` },
       { name: product.name, path: `/${locale}/adventures/${product.slug}` },
     ]),
-  ];
+    touristTripJsonLd({
+      name: product.name,
+      description: product.summary,
+      url: productUrl,
+      city: product.destinationName,
+      stops: product.stops,
+      routeFrom: product.routeFrom,
+      routeTo: product.routeTo,
+    }),
+  ].filter(Boolean);
 
   return (
     <div className="pb-20 lg:pb-0">

@@ -3,6 +3,7 @@ import { siteUrl } from "@/lib/company";
 import { prisma } from "@/lib/db";
 import { LOCALES } from "@/lib/locales";
 import { countrySlug } from "@/lib/places";
+import { SITEMAP_LAST_MODIFIED, sitemapLanguageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     prisma.collection.findMany({ where: { isExample: false }, select: { slug: true } }),
   ]);
 
-  const paths: { path: string; lastModified?: Date }[] = [
+  const paths: { path: string }[] = [
     ...STATIC_PATHS.map((path) => ({ path })),
     ...[...new Set(destinations.map((d) => countrySlug(d.countryCode)))].map((slug) => ({ path: `/destinations/${slug}` })),
     ...destinations.map((d) => ({ path: `/destinations/${countrySlug(d.countryCode)}/${d.slug}` })),
@@ -37,11 +38,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...collections.map((c) => ({ path: `/collections/${c.slug}` })),
   ];
 
-  return paths.flatMap(({ path, lastModified }) =>
+  return paths.flatMap(({ path }) =>
     LOCALES.map((locale) => ({
       url: `${base}/${locale}${path}`,
-      lastModified,
-      alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `${base}/${l}${path}`])) },
+      lastModified: SITEMAP_LAST_MODIFIED,
+      alternates: { languages: sitemapLanguageAlternates(base, path) },
     })),
   );
 }

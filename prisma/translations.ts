@@ -35,12 +35,12 @@ export const destinationSummaries: Record<string, Partial<Lang3>> = {
     de: "Ein kurzer, praktischer Familienführer für einen Spaziergang durch das historische Zentrum von Rom, dazu eine Schnitzeljagd zum Ausdrucken. Der Führer folgt der Route des Kinderspiels, von der Piazza Navona bis zum Trevi-Brunnen. Die Spiele gibt es auf Englisch, Niederländisch, Französisch und Deutsch.",
   },
   barcelona: {
-    fr: "Deux jeux de piste illustrés à Barcelone, à faire en autonomie : une chasse à la mosaïque dans la vieille ville pour les familles, du Palau de la Música Catalana à la Plaça Reial, et un mystère artistique le long des maisons modernistes du Passeig de Gràcia pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
-    de: "Zwei illustrierte Stadtspiele auf eigene Faust in Barcelona: eine Mosaik-Schnitzeljagd durch die Altstadt für Familien, vom Palau de la Música Catalana bis zur Plaça Reial, und ein Kunstkrimi entlang der modernistischen Häuser am Passeig de Gràcia für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
+    fr: "Un petit guide pratique pour les familles, pour une balade dans la vieille ville de Barcelone, avec un jeu de piste à imprimer. Le guide suit le parcours du jeu enfants, du Palau de la Música Catalana à la Plaça Reial. Les fichiers du jeu sont en anglais.",
+    de: "Ein kurzer, praktischer Familienführer für einen Spaziergang durch die Altstadt von Barcelona, dazu eine Schnitzeljagd zum Ausdrucken. Der Führer folgt der Route des Kinderspiels, vom Palau de la Música Catalana bis zur Plaça Reial. Die Spieldateien sind auf Englisch.",
   },
   venice: {
-    fr: "Deux jeux de piste illustrés à Venise, à faire en autonomie depuis les places, les ponts et les quais, sans billet ni bateau : une chasse d’île en île à travers Cannaregio et Castello pour les familles, et un mystère cartographique du Rialto à la Punta della Dogana pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
-    de: "Zwei illustrierte Stadtspiele auf eigene Faust in Venedig, gespielt von öffentlichen Plätzen, Brücken und Uferwegen aus, ohne Tickets und ohne Boot: eine Inselhüpf-Schnitzeljagd durch Cannaregio und Castello für Familien und ein Kartenkrimi vom Rialto bis zur Punta della Dogana für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
+    fr: "Un petit guide pratique pour les familles, pour une balade à travers Cannaregio et Castello, avec un jeu de piste à imprimer. Le guide suit le parcours du jeu enfants, du Campo della Madonna dell’Orto au Campo Santa Maria Formosa. Les fichiers du jeu sont en anglais.",
+    de: "Ein kurzer, praktischer Familienführer für einen Spaziergang durch Cannaregio und Castello, dazu eine Schnitzeljagd zum Ausdrucken. Der Führer folgt der Route des Kinderspiels, vom Campo della Madonna dell’Orto bis zum Campo Santa Maria Formosa. Die Spieldateien sind auf Englisch.",
   },
   edinburgh: {
     fr: "Deux jeux de piste illustrés dans la vieille ville d’Édimbourg, à faire en autonomie depuis les rues, les closes et les jardins publics, sans billet : une aventure magique en famille avec Isla la licorne, de Greyfriars Bobby jusqu’à la Canongate, et The Thirteenth Close, une enquête à travers les closes du Royal Mile pour les adultes et les ados. Les fichiers du jeu sont en anglais.",

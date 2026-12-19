@@ -8,7 +8,7 @@ const LOCALES = new Set(["nl", "en", "fr", "de"]);
 /** Public, cookie-free sections. Cart, checkout, orders, partners, admin, guest pages and the API never are. */
 const PUBLIC_SECTIONS = new Set(["", "about", "adventures", "collections", "destinations", "faq", "how-it-works", "indoor", "legal"]);
 
-const PUBLIC_FILES = new Set(["/sitemap.xml", "/robots.txt"]);
+const PUBLIC_FILES = new Set(["/sitemap.xml", "/robots.txt", "/llms.txt"]);
 
 /**
  * Query parameters that only tell analytics where a visitor came from. They do not change the page,

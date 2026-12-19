@@ -1,7 +1,8 @@
 import { productName } from "@/content/product-names";
+import { catalogDestinationSummary } from "./destination-copy";
 import { prisma } from "./db";
 import { formatKm } from "./money";
-import { localeTag } from "./locales";
+import { isLocale, localeTag } from "./locales";
 
 export function asList(value: unknown): string[] {
   if (Array.isArray(value) && value.every((item) => typeof item === "string")) return value;
@@ -52,6 +53,8 @@ export async function getDestinations(locale: string) {
   return rows
     .map((row) => {
       const copy = pickLocale(row.translations, locale);
+      const catalog = catalogDestinationSummary(row.slug, locale);
+      const stored = splitSource(copy.summary);
       return {
         slug: row.slug,
         countryCode: row.countryCode,
@@ -60,8 +63,8 @@ export async function getDestinations(locale: string) {
         productCount: row.products.length,
         name: copy.name,
         tagline: copy.tagline,
-        summary: splitSource(copy.summary).text,
-        summaryInEnglish: splitSource(copy.summary).english,
+        summary: catalog?.text ?? stored.text,
+        summaryInEnglish: catalog ? catalog.english : stored.english,
       };
     })
     .sort((a, b) => Number(a.status === "planned") - Number(b.status === "planned"));
@@ -74,6 +77,8 @@ export async function getDestination(slug: string, locale: string) {
   });
   if (!row) return null;
   const copy = pickLocale(row.translations, locale);
+  const catalog = catalogDestinationSummary(row.slug, locale);
+  const stored = splitSource(copy.summary);
   return {
     slug: row.slug,
     countryCode: row.countryCode,
@@ -81,8 +86,8 @@ export async function getDestination(slug: string, locale: string) {
     isExample: row.isExample,
     name: copy.name,
     tagline: copy.tagline,
-    summary: splitSource(copy.summary).text,
-    summaryInEnglish: splitSource(copy.summary).english,
+    summary: catalog?.text ?? stored.text,
+    summaryInEnglish: catalog ? catalog.english : stored.english,
   };
 }
 
@@ -164,9 +169,10 @@ export async function listProducts(locale: string) {
     include: productInclude,
   });
   const order = { bundle: 0, kids: 1, adult: 2 } as Record<string, number>;
+  const sortLocale = isLocale(locale) ? locale : "en";
   return rows
     .map((row) => presentProduct(row, locale))
-    .sort((a, b) => a.destinationName.localeCompare(b.destinationName, locale) || (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
+    .sort((a, b) => a.destinationName.localeCompare(b.destinationName, sortLocale) || (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
 }
 
 export async function getProduct(slug: string, locale: string) {

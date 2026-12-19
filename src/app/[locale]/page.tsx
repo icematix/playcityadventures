@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { getDestinations, listProducts } from "@/lib/catalog";
 import { company } from "@/lib/company";
+import { isLocale } from "@/lib/locales";
+import { notFound } from "next/navigation";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
@@ -19,12 +21,14 @@ const KIND_PRICE = { kids: 995, adult: 1495, bundle: 1995 } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const t = await getMetaTranslations({ locale, namespace: "meta" });
   return pageMetadata({ locale, path: "", title: `${t("homeTitle")} · City Adventures`, absoluteTitle: true, description: t("homeDescription") });
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const catalog = await getTranslations("catalog");
