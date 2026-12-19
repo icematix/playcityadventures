@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19
+
+- Unknown root files such as `/llms.txt` no longer return HTTP 500: they 404 unless a real file is served. `/llms.txt` is a plain-text summary of the shop. The sitemap lists `x-default` (English) and `lastmod`. City pages use city-specific questions and TouristTrip structured data from catalog start and finish points. Barcelona and Venice destination intros follow the same family-guide style as the other cities. Organization JSON-LD lists the Pinterest, Etsy, WordPress and Quora profiles. IndexNow: `/{key}.txt` plus `npm run seo:indexnow`.
+
 ## 2026-12-16
 
 - Edinburgh is the ninth city (English files only): The Secret Guardians of Edinburgh (kids, 10 stops, 2.2 km), The Thirteenth Close (adults, 12 stops, 2.9 km) and the Edinburgh bundle. Eleven new packs in R2 under `catalog/edinburgh-*/en/`, preview pages, OG images, a free sample page, and the city lists, meta descriptions and FAQ updated in four languages.

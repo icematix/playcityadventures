@@ -1,0 +1,130 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { GET as getLlms } from "../app/llms.txt/route";
+import { GET as getIndexNow } from "../app/8b389990a084c5699161513685f0126d.txt/route";
+import { cityFaq } from "../content/city-faq";
+import { catalogDestinationSummary } from "./destination-copy";
+import { INDEXNOW_KEY } from "./indexnow";
+import { llmsTxt } from "./llms-txt";
+import { organizationJsonLd, SITEMAP_LAST_MODIFIED, sitemapLanguageAlternates, touristTripJsonLd } from "./seo";
+import { destinations } from "../../prisma/games";
+
+test("llms.txt lists the catalog cities, prices and key pages", async () => {
+  const response = await getLlms();
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "text/plain; charset=utf-8");
+  const body = await response.text();
+  assert.equal(body, llmsTxt());
+  for (const city of ["Bruges", "Amsterdam", "Paris", "New York", "London", "Rome", "Barcelona", "Venice"]) {
+    assert.match(body, new RegExp(city));
+  }
+  assert.match(body, /€9\.95/);
+  assert.match(body, /€14\.95/);
+  assert.match(body, /€19\.95/);
+  assert.match(body, /https:\/\/playcityadventures.com\/en\/how-it-works/);
+  assert.match(body, /https:\/\/playcityadventures.com\/en\/faq/);
+  assert.match(body, /https:\/\/playcityadventures.com\/en\/partners/);
+  assert.match(body, /Barcelona.*English-only/);
+  assert.match(body, /Venice.*English-only/);
+});
+
+test("IndexNow key file returns the 32-character key", async () => {
+  assert.match(INDEXNOW_KEY, /^[a-f0-9]{32}$/);
+  const response = await getIndexNow();
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "text/plain; charset=utf-8");
+  assert.equal(await response.text(), INDEXNOW_KEY);
+});
+
+test("sitemap language map includes x-default English URLs and a lastmod date", () => {
+  const languages = sitemapLanguageAlternates("https://playcityadventures.com", "/destinations/belgium/bruges");
+  assert.equal(languages["x-default"], "https://playcityadventures.com/en/destinations/belgium/bruges");
+  assert.equal(languages.en, languages["x-default"]);
+  assert.equal(Number.isNaN(SITEMAP_LAST_MODIFIED.getTime()), false);
+  assert.match(SITEMAP_LAST_MODIFIED.toISOString(), /^\d{4}-\d{2}-\d{2}T/);
+});
+
+test("Organization JSON-LD lists the exact sameAs profiles", () => {
+  const data = organizationJsonLd();
+  assert.deepEqual(data.sameAs, [
+    "https://www.pinterest.com/smartformkit/",
+    "https://www.etsy.com/shop/SmartFormKit",
+    "https://smartformkit.wordpress.com",
+    "https://www.quora.com/profile/SmartFormKit",
+  ]);
+});
+
+test("TouristTrip JSON-LD uses only stated start and finish", () => {
+  const trip = touristTripJsonLd({
+    name: "The Secret of the Golden Dragon",
+    description: "Kids game",
+    url: "https://playcityadventures.com/en/adventures/bruges-kids",
+    city: "Bruges",
+    stops: 12,
+    routeFrom: "Markt",
+    routeTo: "Minnewater",
+  });
+  assert.equal(trip?.["@type"], "TouristTrip");
+  assert.equal(trip?.itinerary.numberOfItems, 12);
+  assert.equal(trip?.itinerary.itemListElement[0]?.item.name, "Markt");
+  assert.equal(trip?.itinerary.itemListElement[1]?.item.name, "Minnewater");
+  assert.equal(
+    touristTripJsonLd({
+      name: "Adult",
+      description: "Adult game",
+      url: "https://playcityadventures.com/en/adventures/bruges-adult",
+      city: "Bruges",
+      stops: 12,
+      routeFrom: "not stated",
+      routeTo: "not stated",
+    }),
+    null,
+  );
+});
+
+test("city FAQs are city-specific in every shop language", () => {
+  const bruges = cityFaq("bruges", "en");
+  const barcelona = cityFaq("barcelona", "en");
+  assert.equal(bruges.length, 4);
+  assert.notEqual(bruges[0]?.q, barcelona[0]?.q);
+  assert.match(bruges[0]?.a ?? "", /12 checkpoints/);
+  assert.match(bruges[0]?.a ?? "", /1\.8 km/);
+  assert.match(bruges[1]?.a ?? "", /Markt/);
+  assert.match(bruges[1]?.a ?? "", /Minnewater/);
+  assert.match(barcelona[1]?.a ?? "", /Palau de la Música Catalana/);
+  assert.match(barcelona[1]?.a ?? "", /Plaça Reial/);
+  assert.match(barcelona[3]?.a ?? "", /English/);
+  assert.doesNotMatch(barcelona[3]?.a ?? "", /Dutch, English, French and German/);
+
+  for (const locale of ["nl", "en", "fr", "de"] as const) {
+    for (const city of destinations) {
+      const items = cityFaq(city.slug, locale);
+      assert.equal(items.length, 4, `${city.slug} ${locale}`);
+      assert.ok(items.every((item) => item.q && item.a));
+      const blob = items.map((item) => `${item.q} ${item.a}`).join(" ").toLowerCase();
+      assert.equal(blob.includes("walked"), false);
+      assert.equal(blob.includes("hand-drawn"), false);
+    }
+  }
+});
+
+test("Barcelona and Venice destination intros follow the family-guide style", () => {
+  for (const locale of ["nl", "en", "fr", "de"] as const) {
+    const barcelona = catalogDestinationSummary("barcelona", locale)?.text ?? "";
+    const venice = catalogDestinationSummary("venice", locale)?.text ?? "";
+    const bruges = catalogDestinationSummary("bruges", locale)?.text ?? "";
+    assert.ok(barcelona.length > 40);
+    assert.ok(venice.length > 40);
+    assert.match(bruges.toLowerCase(), /guide|gids|guide|führer/);
+    if (locale === "en") {
+      assert.match(barcelona, /family guide/);
+      assert.match(barcelona, /Palau de la Música Catalana/);
+      assert.match(barcelona, /Plaça Reial/);
+      assert.match(venice, /family guide/);
+      assert.match(venice, /Campo della Madonna dell’Orto/);
+      assert.match(venice, /Campo Santa Maria Formosa/);
+    }
+    assert.equal(barcelona.toLowerCase().includes("walked"), false);
+    assert.equal(venice.toLowerCase().includes("walked"), false);
+  }
+});

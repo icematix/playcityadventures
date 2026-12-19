@@ -114,8 +114,8 @@ export const destinations: GameDestination[] = [
     sortOrder: 7,
     name: { en: "Barcelona", nl: "Barcelona", fr: "Barcelone", de: "Barcelona" },
     summary: {
-      en: "Two illustrated, self-guided walking games in Barcelona: a mosaic hunt through the old town for families, from the Palau de la Música Catalana to Plaça Reial, and an art mystery along the Modernista houses of Passeig de Gràcia for adults and teens. The game files are in English.",
-      nl: "Twee geïllustreerde wandelspellen om zelf te spelen in Barcelona: een mozaïekspeurtocht door de oude stad voor gezinnen, van het Palau de la Música Catalana tot de Plaça Reial, en een kunstmysterie langs de modernistische huizen van de Passeig de Gràcia voor volwassenen en tieners. De spelbestanden zijn in het Engels.",
+      en: "A short, practical family guide to a walk through the old town of Barcelona, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from the Palau de la Música Catalana to Plaça Reial. The game files are in English.",
+      nl: "Een korte, praktische gezinsgids voor een wandeling door de oude stad van Barcelona, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van het Palau de la Música Catalana tot de Plaça Reial. De spelbestanden zijn in het Engels.",
     },
   },
   {
@@ -124,8 +124,8 @@ export const destinations: GameDestination[] = [
     sortOrder: 8,
     name: { en: "Venice", nl: "Venetië", fr: "Venise", de: "Venedig" },
     summary: {
-      en: "Two illustrated, self-guided walking games in Venice, played from public squares, bridges and canal-side paths, with no tickets and no boat: an island-hopping hunt through Cannaregio and Castello for families, and a map mystery from Rialto to the Punta della Dogana for adults and teens. The game files are in English.",
-      nl: "Twee geïllustreerde wandelspellen om zelf te spelen in Venetië, gespeeld vanaf openbare pleinen, bruggen en kades, zonder tickets en zonder boot: een eilandhopper-speurtocht door Cannaregio en Castello voor gezinnen, en een kaartmysterie van Rialto tot de Punta della Dogana voor volwassenen en tieners. De spelbestanden zijn in het Engels.",
+      en: "A short, practical family guide to a walk through Cannaregio and Castello, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Campo della Madonna dell’Orto to Campo Santa Maria Formosa. The game files are in English.",
+      nl: "Een korte, praktische gezinsgids voor een wandeling door Cannaregio en Castello, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van de Campo della Madonna dell’Orto tot Campo Santa Maria Formosa. De spelbestanden zijn in het Engels.",
     },
   },
   {
