@@ -1,1 +1,254 @@
-[]
+[
+  {
+    "slug": "bruges-with-kids",
+    "translationKey": "bruges-with-kids",
+    "locale": "de",
+    "title": "Brügge mit Kindern: entspannter Tagesausflug für Familien (2026)",
+    "metaTitle": "Brügge mit Kindern: Familienausflug & Tipps (2026)",
+    "metaDescription": "Planst du Brügge mit Kindern? Realistische Tagesroute, Spielplätze, Regenwetter-Ideen, Kinderwagen-Tipps und Bootstouren für Familien mit Kids von 6-12.",
+    "excerpt": "So gelingt der Familienausflug nach Brügge mit Kindern: kurze Wege ab dem Bahnhof, Grachtenfahrt, zentrale Spielplätze, Ideen für Regentage und praktische Tipps zu Kopfsteinpflaster.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "bruges",
+    "countrySlug": "belgium",
+    "adventureSlugs": [
+      "bruges-kids",
+      "bruges-adult",
+      "bruges-bundle"
+    ],
+    "coverImage": "/og/bruges-de.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "edinburgh-with-kids",
+    "translationKey": "edinburgh-with-kids",
+    "locale": "de",
+    "title": "Edinburgh mit Kindern: entspannte Familienroute & Regentipps (2026)",
+    "metaTitle": "Edinburgh mit Kindern: Familienroute & Tipps (2026)",
+    "metaDescription": "Städtereise nach Edinburgh mit Kindern? Realistische Route für Edinburgh Castle, Royal Mile, kostenlose Museen, Spielplätze und starke Regenwetter-Tipps.",
+    "excerpt": "Der praktische Eltern-Guide für Edinburgh mit Kindern: kluge Wege über die Hügel, Edinburgh Castle, kostenlose Mitmachmuseen, Spielplätze und bewährte Ideen für Regentage.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "edinburgh",
+    "countrySlug": "united-kingdom",
+    "adventureSlugs": [
+      "edinburgh-kids",
+      "edinburgh-adult",
+      "edinburgh-bundle"
+    ],
+    "coverImage": "/og/edinburgh-de.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "rome-with-kids",
+    "translationKey": "rome-with-kids",
+    "locale": "de",
+    "title": "Rom mit Kindern: entspannte Familienroute & praktische Tipps (2026)",
+    "metaTitle": "Rom mit Kindern: Familienroute & echte Tipps (2026)",
+    "metaDescription": "Städtereise nach Rom mit Kindern? Realistische Tagesplanung mit Kolosseum-Tipps, Villa Borghese, Regen-Ideen, Wasserbrunnen und Gelato-Pausen.",
+    "excerpt": "So bleibt eine Städtereise nach Rom mit Kindern für alle entspannt: kluge Tagesaufteilung für Kolosseum, Altstadtplätze und Villa Borghese plus Regen-Tipps und Eltern-Wissen.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "rome",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "rome-kids",
+      "rome-adult",
+      "rome-bundle"
+    ],
+    "coverImage": "/og/rome-de.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "bruges-with-kids",
+    "translationKey": "bruges-with-kids",
+    "locale": "en",
+    "title": "Bruges with Kids: A Practical Family Day Trip Guide (2026)",
+    "metaTitle": "Bruges with Kids: Practical Family Day Trip Guide (2026)",
+    "metaDescription": "Planning Bruges with kids? Get a realistic 1-day family itinerary, central playgrounds, rainy-day backups, stroller tips, and canal stops for ages 6-12.",
+    "excerpt": "Everything parents need for a relaxed day in Bruges with kids: a walkable route from the station to the Markt, real playgrounds, rainy-day backups, and pacing tips for ages 6 to 12.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "bruges",
+    "countrySlug": "belgium",
+    "adventureSlugs": [
+      "bruges-kids",
+      "bruges-adult",
+      "bruges-bundle"
+    ],
+    "coverImage": "/og/bruges-en.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "edinburgh-with-kids",
+    "translationKey": "edinburgh-with-kids",
+    "locale": "en",
+    "title": "Edinburgh with Kids: A Practical Family Itinerary & Rainy-Day Guide (2026)",
+    "metaTitle": "Edinburgh with Kids: Family Itinerary & Tips (2026)",
+    "metaDescription": "Planning Edinburgh with kids? Get a realistic family itinerary covering Edinburgh Castle, the Royal Mile, free museums, playgrounds, and rainy-day stops.",
+    "excerpt": "A parent-friendly guide to Edinburgh with kids: how to pace the hills, Edinburgh Castle and the One o'Clock Gun, free world-class museums, playgrounds, and easy rainy-day backups.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "edinburgh",
+    "countrySlug": "united-kingdom",
+    "adventureSlugs": [
+      "edinburgh-kids",
+      "edinburgh-adult",
+      "edinburgh-bundle"
+    ],
+    "coverImage": "/og/edinburgh-en.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "rome-with-kids",
+    "translationKey": "rome-with-kids",
+    "locale": "en",
+    "title": "Rome with Kids: A Relaxed Family Itinerary & Practical Guide (2026)",
+    "metaTitle": "Rome with Kids: Relaxed Family Itinerary & Tips (2026)",
+    "metaDescription": "Visiting Rome with kids? Plan a relaxed family trip with realistic pacing, Colosseum tips, Villa Borghese parks, rainy-day museums, and gelato stops.",
+    "excerpt": "How to enjoy Rome with kids without burnout: a realistic pacing plan for the Colosseum, historic piazzas, Villa Borghese, rainy-day backups, and practical survival tips for parents.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "rome",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "rome-kids",
+      "rome-adult",
+      "rome-bundle"
+    ],
+    "coverImage": "/og/rome-en.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "bruges-with-kids",
+    "translationKey": "bruges-with-kids",
+    "locale": "fr",
+    "title": "Bruges avec des enfants : guide pratique pour une journée en famille (2026)",
+    "metaTitle": "Bruges avec des enfants : guide famille & idées (2026)",
+    "metaDescription": "Vous préparez Bruges avec des enfants ? Itinéraire d'une journée, aires de jeux, activités en cas de pluie, conseils poussette et pauses gaufres dès 6 ans.",
+    "excerpt": "Tout ce qu'il faut pour réussir une escapade à Bruges avec des enfants : itinéraire logique depuis la gare, balade en bateau, aires de jeux, plans pluie et astuces poussette.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "bruges",
+    "countrySlug": "belgium",
+    "adventureSlugs": [
+      "bruges-kids",
+      "bruges-adult",
+      "bruges-bundle"
+    ],
+    "coverImage": "/og/bruges-fr.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "edinburgh-with-kids",
+    "translationKey": "edinburgh-with-kids",
+    "locale": "fr",
+    "title": "Édimbourg avec des enfants : itinéraire famille et guide pluie (2026)",
+    "metaTitle": "Édimbourg avec des enfants : itinéraire & conseils (2026)",
+    "metaDescription": "Visiter Édimbourg avec des enfants : itinéraire réaliste entre château, Royal Mile, musées gratuits, aires de jeux et visites sous la pluie.",
+    "excerpt": "Le guide concret des parents pour réussir Édimbourg avec des enfants : gérer les dénivelés, château et coup de canon de 13 h, musées gratuits, parcs et plans pluie.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "edinburgh",
+    "countrySlug": "united-kingdom",
+    "adventureSlugs": [
+      "edinburgh-kids",
+      "edinburgh-adult",
+      "edinburgh-bundle"
+    ],
+    "coverImage": "/og/edinburgh-fr.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "rome-with-kids",
+    "translationKey": "rome-with-kids",
+    "locale": "fr",
+    "title": "Rome avec des enfants : itinéraire fluide et guide pratique (2026)",
+    "metaTitle": "Rome avec des enfants : itinéraire famille & tips (2026)",
+    "metaDescription": "Visiter Rome avec des enfants sans stress : rythme réaliste, conseils Colisée, Villa Borghese, idées par temps de pluie, fontaines d'eau et pauses gelato.",
+    "excerpt": "Comment profiter de Rome avec des enfants sans épuiser toute la famille : un rythme intelligent entre Colisée, places piétonnes, Villa Borghese, plans pluie et astuces concrètes.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "rome",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "rome-kids",
+      "rome-adult",
+      "rome-bundle"
+    ],
+    "coverImage": "/og/rome-fr.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "bruges-with-kids",
+    "translationKey": "bruges-with-kids",
+    "locale": "nl",
+    "title": "Brugge met kinderen: de leukste daguitstap voor het hele gezin (2026)",
+    "metaTitle": "Brugge met kinderen: complete gids voor een topdag (2026)",
+    "metaDescription": "Op daguitstap naar Brugge met kinderen? Ontdek een haalbare dagplanning, speeltuinen, regen-tips, buggy-advies en leuke stops voor kids van 6 tot 12 jaar.",
+    "excerpt": "Alles wat ouders nodig hebben voor een ontspannen dag in Brugge met kinderen: een logische wandelroute vanaf het station, speeltuinen in het centrum, regen-alternatieven en praktische tips.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "bruges",
+    "countrySlug": "belgium",
+    "adventureSlugs": [
+      "bruges-kids",
+      "bruges-adult",
+      "bruges-bundle"
+    ],
+    "coverImage": "/og/bruges-nl.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "edinburgh-with-kids",
+    "translationKey": "edinburgh-with-kids",
+    "locale": "nl",
+    "title": "Edinburgh met kinderen: praktische gezinsgids en regen-tips (2026)",
+    "metaTitle": "Edinburgh met kinderen: gezinsgids & top-tips (2026)",
+    "metaDescription": "Op citytrip naar Edinburgh met kinderen? Ontdek een slimme planning voor Edinburgh Castle, de Royal Mile, gratis musea, speeltuinen en regen-alternatieven.",
+    "excerpt": "Zo haal je het maximum uit een citytrip naar Edinburgh met kinderen: slim omgaan met de heuvels, Edinburgh Castle, gratis topmusea, speeltuinen en sterke regen-tips.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "edinburgh",
+    "countrySlug": "united-kingdom",
+    "adventureSlugs": [
+      "edinburgh-kids",
+      "edinburgh-adult",
+      "edinburgh-bundle"
+    ],
+    "coverImage": "/og/edinburgh-nl.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "rome-with-kids",
+    "translationKey": "rome-with-kids",
+    "locale": "nl",
+    "title": "Rome met kinderen: ontspannen gezinsgids en slimme planning (2026)",
+    "metaTitle": "Rome met kinderen: gezinsgids & slimme tips (2026)",
+    "metaDescription": "Op citytrip naar Rome met kinderen? Ontdek een haalbare gezinsplanning met Colosseum-tips, Villa Borghese, regen-tips, waterfonteintjes en gelato.",
+    "excerpt": "Zo blijft een citytrip naar Rome met kinderen leuk voor iedereen: een haalbare dagindeling voor het Colosseum, de mooiste pleinen, Villa Borghese, regen-tips en praktisch ouderadvies.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "rome",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "rome-kids",
+      "rome-adult",
+      "rome-bundle"
+    ],
+    "coverImage": "/og/rome-nl.jpg",
+    "readingTimeMinutes": 8
+  }
+]

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { parseBlogMarkdown, readingTimeMinutes } from "./blog-markdown";
 import { blogAlternatePath } from "./blog-nav";
-import { blogIndexLanguages, blogSitemapEntries, listBlogPosts } from "./blog";
+import { blogIndexLanguages, blogSitemapEntries, getBlogPost, listBlogPosts } from "./blog";
 
 const sample = `---
 slug: bruges-with-kids
@@ -56,12 +56,23 @@ test("reading time is at least one minute", () => {
   assert.ok(readingTimeMinutes(Array.from({ length: 450 }, () => "word").join(" ")) >= 3);
 });
 
-test("the bundler source folders exist and example files stay unpublished", () => {
-  for (const locale of ["en", "nl", "fr", "de"]) {
+test("the first city articles are published in every shop language", () => {
+  const slugs = ["bruges-with-kids", "rome-with-kids", "edinburgh-with-kids"];
+  for (const locale of ["en", "nl", "fr", "de"] as const) {
     const names = readdirSync(join("content/blog", locale));
     assert.ok(names.includes(".gitkeep") || names.some((name) => name.endsWith(".md")));
+    const posts = listBlogPosts(locale);
+    assert.deepEqual(
+      posts.map((post) => post.slug).sort(),
+      [...slugs].sort(),
+      locale,
+    );
+    for (const post of posts) {
+      assert.equal(post.html.includes("<h1"), false, `${locale}/${post.slug} html h1`);
+      assert.equal(/Frequently Asked Questions|Veelgestelde vragen|Foire aux questions|Häufige Fragen/.test(post.html), false, `${locale}/${post.slug} faq in body`);
+      assert.equal(post.faqs?.length, 5, `${locale}/${post.slug} faqs`);
+    }
   }
-  assert.equal(listBlogPosts("en").some((post) => post.slug === "bruges-with-kids"), false);
 });
 
 test("blog index hreflang includes every shop language and English x-default", () => {
@@ -71,9 +82,12 @@ test("blog index hreflang includes every shop language and English x-default", (
   assert.equal(languages["x-default"], languages.en);
   const sitemap = blogSitemapEntries("https://playcityadventures.com");
   assert.equal(sitemap.filter((entry) => entry.url.endsWith("/blog")).length, 4);
+  assert.equal(sitemap.filter((entry) => entry.url.includes("/blog/")).length, 12);
 });
 
 test("language switcher keeps non-article paths and falls back to the blog index", () => {
   assert.equal(blogAlternatePath("/destinations", "nl"), "/destinations");
   assert.equal(blogAlternatePath("/blog/missing-article", "fr"), "/blog");
+  assert.equal(blogAlternatePath("/blog/bruges-with-kids", "nl"), "/blog/bruges-with-kids");
+  assert.equal(getBlogPost("en", "bruges-with-kids")?.citySlug, "bruges");
 });
