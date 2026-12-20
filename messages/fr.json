@@ -32,7 +32,8 @@
     "myAdventures": "Mes aventures",
     "settings": "Langue et devise",
     "currency": "Devise",
-    "faq": "Questions fréquentes"
+    "faq": "Questions fréquentes",
+    "blog": "Blog"
   },
   "footer": {
     "note": "Jeux de ville autonomes à imprimer ou à ouvrir sur votre téléphone. Préparés à Knokke-Heist.",
@@ -922,7 +923,26 @@
     "partnerResetDescription": "Choisissez un nouveau mot de passe pour votre compte partenaire City Adventures grâce au lien reçu par e-mail.",
     "partnerResetTitle": "Nouveau mot de passe",
     "faqTitle": "Questions fréquentes sur City Adventures",
-    "faqDescription": "Réponses sur nos jeux de ville à imprimer : âges, durée, impression ou téléphone, langues, liens de téléchargement, cadeaux, page d’essai gratuite et paiement."
+    "faqDescription": "Réponses sur nos jeux de ville à imprimer : âges, durée, impression ou téléphone, langues, liens de téléchargement, cadeaux, page d’essai gratuite et paiement.",
+    "blogTitle": "Blog des jeux de ville : balades, villes et conseils",
+    "blogDescription": "Récits et guides pratiques pour des jeux de ville en autonomie à Bruges, Amsterdam, Paris, Londres, Rome et ailleurs. Pour les familles, les enfants et les adultes."
+  },
+  "blog": {
+    "eyebrow": "Depuis les villes",
+    "title": "Balades, secrets et conseils de jeu",
+    "lead": "Des guides pour les familles et les adultes qui veulent découvrir une ville à pied, un jeu à la main.",
+    "read": "Lire l’article",
+    "readingTime": "{minutes} min de lecture",
+    "updated": "Mis à jour le {date}",
+    "emptyTitle": "Les premiers articles arrivent",
+    "emptyLead": "Nous écrivons des guides pour les villes où vous pouvez déjà jouer. En attendant, choisissez une destination et lancez une partie.",
+    "emptyCta": "Voir les villes",
+    "faqTitle": "Questions sur cette balade",
+    "cityEyebrow": "Jouer dans cette ville",
+    "cityTitle": "Un jeu City Adventures à {city}",
+    "cityCta": "Voir {city}",
+    "gamesTitle": "Jeux à faire à {city}",
+    "gamesTitleGeneric": "Jeux de cet article"
   },
   "giftMail": {
     "subject": "{name} vous offre un jeu de ville City Adventures",

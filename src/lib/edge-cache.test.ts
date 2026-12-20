@@ -6,7 +6,7 @@ const ok = (path: string, headers: Record<string, string> = {}, method = "GET") 
   isEdgeCacheable(method, new URL(`https://playcityadventures.com${path}`), new Headers(headers));
 
 test("public pages without a query are cached", () => {
-  for (const path of ["/nl", "/en/destinations/italy/venice", "/fr/adventures/rome-kids", "/de/legal/terms", "/sitemap.xml", "/llms.txt", "/api/search-index/nl"]) {
+  for (const path of ["/nl", "/en/destinations/italy/venice", "/fr/adventures/rome-kids", "/de/legal/terms", "/en/blog", "/nl/blog/bruges-with-kids", "/sitemap.xml", "/llms.txt", "/api/search-index/nl"]) {
     assert.equal(ok(path), true, path);
   }
   assert.equal(ok("/nl", {}, "HEAD"), true);

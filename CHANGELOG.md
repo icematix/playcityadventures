@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20
+
+- Multilingual blog at `/[locale]/blog` and `/[locale]/blog/[slug]`. Articles are Markdown with YAML frontmatter in `content/blog/<locale>/<slug>.md`, bundled at build time so the Cloudflare Worker never reads the filesystem. Index and article pages carry canonical URLs, hreflang for the translations that exist, Open Graph, Twitter cards, and BlogPosting / BreadcrumbList / FAQPage JSON-LD. Blog URLs are listed in `/sitemap.xml` (IndexNow reads that sitemap). Header and footer link to the blog. Empty locales show a short empty state; no placeholder articles are published.
+- `/robots.txt` is answered by the Worker as `text/plain` with cache headers, without a Next.js cold start. Middleware no longer runs on `/robots.txt` or `/sitemap.xml`.
+
 ## 2026-12-19
 
 - `/llms.txt` is a plain-text summary of the shop. The sitemap lists `x-default` (English) and `lastmod`. City pages use city-specific questions and TouristTrip structured data from catalog start and finish points. Barcelona and Venice destination intros follow the same family-guide style as the other cities. Organization JSON-LD lists the Pinterest, Etsy, WordPress and Quora profiles. IndexNow: `/{key}.txt` plus `npm run seo:indexnow`.

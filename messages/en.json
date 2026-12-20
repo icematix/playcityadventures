@@ -32,7 +32,8 @@
     "myAdventures": "My adventures",
     "settings": "Language and currency",
     "currency": "Currency",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "blog": "Blog"
   },
   "footer": {
     "note": "Self-guided city games to print or open on your phone. Made in Knokke-Heist.",
@@ -922,7 +923,26 @@
     "partnerResetDescription": "Choose a new password for your City Adventures partner account using the link from your email.",
     "partnerResetTitle": "New password",
     "faqTitle": "Frequently asked questions about City Adventures",
-    "faqDescription": "Answers about our printable city games: ages, play time, printing or phone, languages, download links, gifts, the free sample page and payment."
+    "faqDescription": "Answers about our printable city games: ages, play time, printing or phone, languages, download links, gifts, the free sample page and payment.",
+    "blogTitle": "City games blog: walks, cities and play tips",
+    "blogDescription": "Stories and practical guides for self-guided city games in Bruges, Amsterdam, Paris, London, Rome and more. For families, kids and grown-ups."
+  },
+  "blog": {
+    "eyebrow": "From the cities",
+    "title": "Walks, secrets and play tips",
+    "lead": "Guides for families and grown-ups who want to see a city on foot, with a game in hand.",
+    "read": "Read the article",
+    "readingTime": "{minutes} min read",
+    "updated": "Updated {date}",
+    "emptyTitle": "The first city articles are on their way",
+    "emptyLead": "We are writing guides for the cities where you can already play. Meanwhile, pick a destination and start a game.",
+    "emptyCta": "See the cities",
+    "faqTitle": "Questions about this walk",
+    "cityEyebrow": "Play this city",
+    "cityTitle": "A City Adventures game in {city}",
+    "cityCta": "See {city}",
+    "gamesTitle": "Games to play in {city}",
+    "gamesTitleGeneric": "Games from this article"
   },
   "giftMail": {
     "subject": "{name} is giving you a City Adventures city game",
