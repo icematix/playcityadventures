@@ -41,7 +41,9 @@
     "legal": "Legal",
     "rights": "City Adventures is a brand of The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist, Belgium.",
     "explore": "Explore",
-    "tagline": "Every city has a secret. We turn it into a game."
+    "tagline": "Every city has a secret. We turn it into a game.",
+    "follow": "Follow",
+    "newTab": "opens in a new tab"
   },
   "home": {
     "eyebrow": "Every city has a secret",
@@ -168,7 +170,31 @@
     "mockClueText": "Find the detail above the old door. The number is the first digit of the code.",
     "mockCase": "Case file",
     "mockStops": "12 stops",
-    "faqLead": "Question not here? Just send us an email."
+    "faqLead": "Question not here? Just send us an email.",
+    "preview": {
+      "eyebrow": "Look inside",
+      "title": "Try a sample clue",
+      "lead": "Real pages from a City Adventures booklet, plus one riddle from the free Bruges sample. No account needed.",
+      "booklet": "From the Bruges kids game",
+      "realPages": "Real pages from the files you download.",
+      "coverAlt": "Cover of The Secret of the Golden Dragon, the Bruges kids game",
+      "stopAlt": "Sample stop from The Secret of the Golden Dragon: the Fish Market Pump",
+      "ctaGame": "See this game",
+      "ctaSample": "Download the free sample",
+      "tryRiddle": "Try a sample riddle",
+      "pick": "Choose the piece that fits. On the walk you look at the real pump.",
+      "hint": "Show hint",
+      "hideHint": "Hide hint",
+      "reveal": "Reveal answer",
+      "hideAnswer": "Hide answer",
+      "codeLetter": "The code letter on this sample page is {letter}.",
+      "facts": {
+        "kids": "Kids games: ages 6–12 with an adult · €9.95",
+        "adult": "Detective games: ages 16+ · €14.95",
+        "bundle": "Family bundle · €19.95",
+        "play": "Instant download. One purchase per group. Play on paper or phone."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Catalog",

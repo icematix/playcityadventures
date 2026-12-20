@@ -2,6 +2,9 @@
 
 ## 2026-12-20
 
+- Footer links to the official Instagram and Substack profiles (`rel="noopener noreferrer"`, new tab). Organization JSON-LD `sameAs` keeps the existing Pinterest, Etsy, WordPress and Quora URLs and adds those two profiles.
+- Homepage “Look inside / Try a sample clue” section: real Bruges kids booklet pages from `public/previews/`, plus a client-only sample riddle from the free sample PDF (hint and answer toggles, no account). Copy states kids 6–12 with an adult (€9.95), detective games 16+ (€14.95), bundle €19.95, instant download, one purchase per group, paper or phone.
+- Blog batch 2: Amsterdam, Paris and London family guides in English, Dutch, French and German (12 articles). The blog index in each language now lists six city articles, and the sitemap includes 28 blog URLs.
 - Multilingual blog at `/[locale]/blog` and `/[locale]/blog/[slug]`. Articles are Markdown with YAML frontmatter in `content/blog/<locale>/<slug>.md`, bundled at build time so the Cloudflare Worker never reads the filesystem. Index and article pages carry canonical URLs, hreflang for the translations that exist, Open Graph, Twitter cards, and BlogPosting / BreadcrumbList / FAQPage JSON-LD. Blog URLs are listed in `/sitemap.xml` (IndexNow reads that sitemap). Header and footer link to the blog. Empty locales show a short empty state.
 - First city articles: Bruges, Rome and Edinburgh in English, Dutch, French and German. The page template supplies the H1 and FAQ block, so those duplicates were removed from the Markdown bodies.
 - `/robots.txt` is answered by the Worker as `text/plain` with cache headers, without a Next.js cold start. Middleware no longer runs on `/robots.txt` or `/sitemap.xml`.

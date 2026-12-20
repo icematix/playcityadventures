@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { getDestinations } from "@/lib/catalog";
 import { company } from "@/lib/company";
 import { destinationPath } from "@/lib/places";
+import { SOCIAL_PROFILES } from "@/lib/social";
 import { Mark } from "./site-header";
 
 export async function SiteFooter({ locale }: { locale: string }) {
@@ -44,6 +45,24 @@ export async function SiteFooter({ locale }: { locale: string }) {
             </Link>
             <p className="mt-5 max-w-sm font-serif text-xl leading-snug text-paper/90">{t("tagline")}</p>
             <p className="mt-3 max-w-sm text-sm leading-6 text-paper/60">{t("note")}</p>
+            <nav className="mt-5" aria-label={t("follow")}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brass">{t("follow")}</p>
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                {SOCIAL_PROFILES.map((profile) => (
+                  <li key={profile.id}>
+                    <a
+                      href={profile.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-paper/80 underline decoration-brass/50 underline-offset-4 transition hover:text-paper"
+                    >
+                      {profile.label}
+                      <span className="sr-only"> ({t("newTab")})</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             <Link
               href="/adventures"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-sea-night transition hover:bg-paper"

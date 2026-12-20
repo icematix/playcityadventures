@@ -56,8 +56,15 @@ test("reading time is at least one minute", () => {
   assert.ok(readingTimeMinutes(Array.from({ length: 450 }, () => "word").join(" ")) >= 3);
 });
 
-test("the first city articles are published in every shop language", () => {
-  const slugs = ["bruges-with-kids", "rome-with-kids", "edinburgh-with-kids"];
+test("city articles are published in every shop language", () => {
+  const slugs = [
+    "amsterdam-with-kids",
+    "bruges-with-kids",
+    "edinburgh-with-kids",
+    "london-with-kids",
+    "paris-with-kids",
+    "rome-with-kids",
+  ];
   for (const locale of ["en", "nl", "fr", "de"] as const) {
     const names = readdirSync(join("content/blog", locale));
     assert.ok(names.includes(".gitkeep") || names.some((name) => name.endsWith(".md")));
@@ -71,6 +78,10 @@ test("the first city articles are published in every shop language", () => {
       assert.equal(post.html.includes("<h1"), false, `${locale}/${post.slug} html h1`);
       assert.equal(/Frequently Asked Questions|Veelgestelde vragen|Foire aux questions|Häufige Fragen/.test(post.html), false, `${locale}/${post.slug} faq in body`);
       assert.equal(post.faqs?.length, 5, `${locale}/${post.slug} faqs`);
+      assert.ok(post.citySlug, `${locale}/${post.slug} citySlug`);
+      assert.ok(post.countrySlug, `${locale}/${post.slug} countrySlug`);
+      assert.ok(post.adventureSlugs?.length, `${locale}/${post.slug} adventureSlugs`);
+      assert.ok(post.coverImage, `${locale}/${post.slug} coverImage`);
     }
   }
 });
@@ -82,7 +93,8 @@ test("blog index hreflang includes every shop language and English x-default", (
   assert.equal(languages["x-default"], languages.en);
   const sitemap = blogSitemapEntries("https://playcityadventures.com");
   assert.equal(sitemap.filter((entry) => entry.url.endsWith("/blog")).length, 4);
-  assert.equal(sitemap.filter((entry) => entry.url.includes("/blog/")).length, 12);
+  assert.equal(sitemap.filter((entry) => entry.url.includes("/blog/")).length, 24);
+  assert.equal(sitemap.length, 28);
 });
 
 test("language switcher keeps non-article paths and falls back to the blog index", () => {

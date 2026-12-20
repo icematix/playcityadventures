@@ -41,7 +41,9 @@
     "legal": "Rechtliches",
     "rights": "City Adventures ist eine Marke der The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist, Belgien.",
     "explore": "Entdecken",
-    "tagline": "Jede Stadt hat ein Geheimnis. Wir machen ein Spiel daraus."
+    "tagline": "Jede Stadt hat ein Geheimnis. Wir machen ein Spiel daraus.",
+    "follow": "Folgen",
+    "newTab": "öffnet in einem neuen Tab"
   },
   "home": {
     "eyebrow": "Jede Stadt hat ein Geheimnis",
@@ -168,7 +170,31 @@
     "mockClueText": "Finde das Detail über der alten Tür. Die Zahl ist die erste Ziffer des Codes.",
     "mockCase": "Akte",
     "mockStops": "12 Stationen",
-    "faqLead": "Deine Frage ist nicht dabei? Schreib uns einfach."
+    "faqLead": "Deine Frage ist nicht dabei? Schreib uns einfach.",
+    "preview": {
+      "eyebrow": "Reinschauen",
+      "title": "Probier einen Beispielhinweis",
+      "lead": "Echte Seiten aus einem City-Adventures-Heft, plus ein Rätsel aus dem kostenlosen Brügge-Muster. Kein Konto nötig.",
+      "booklet": "Aus dem Brügger Kinderspiel",
+      "realPages": "Echte Seiten aus den Dateien, die du herunterlädst.",
+      "coverAlt": "Cover von Das Geheimnis des Goldenen Drachen, dem Brügger Kinderspiel",
+      "stopAlt": "Beispielstation aus Das Geheimnis des Goldenen Drachen: die Pumpe am Fischmarkt",
+      "ctaGame": "Dieses Spiel ansehen",
+      "ctaSample": "Kostenloses Muster herunterladen",
+      "tryRiddle": "Probier ein Beispielrätsel",
+      "pick": "Wähle das passende Teil. Auf dem Weg schaut ihr euch die echte Pumpe an.",
+      "hint": "Hinweis zeigen",
+      "hideHint": "Hinweis ausblenden",
+      "reveal": "Antwort zeigen",
+      "hideAnswer": "Antwort ausblenden",
+      "codeLetter": "Der Codebuchstabe auf dieser Musterseite ist {letter}.",
+      "facts": {
+        "kids": "Kinderspiele: 6–12 Jahre mit einem Erwachsenen · 9,95 €",
+        "adult": "Detektivspiele: ab 16 · 14,95 €",
+        "bundle": "Familien-Bundle · 19,95 €",
+        "play": "Sofort-Download. Ein Kauf pro Gruppe. Auf Papier oder Handy."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Katalog",
