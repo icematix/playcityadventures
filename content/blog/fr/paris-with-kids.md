@@ -30,6 +30,15 @@ faqs:
     answer: "Le métro est rapide et dessert toute la ville, mais la majorité des stations comportent des escaliers sans ascenseur. Avec une poussette ou des jambes fatiguées, les bus RATP et la navette fluviale Batobus sont souvent plus confortables, tout en offrant une belle vue sur la ville."
 ---
 
+## City Adventures Paris en un coup d'œil
+
+- **Âge :** Enfants 6–12 ans (avec un adulte), Adultes 16+ et Pack Famille (les deux jeux)
+- **Durée :** Chasse au trésor enfants 2–3 h avec pauses (12 étapes, env. 3,9 km ; un parcours court d'env. 1 h–1 h 30 / 1,9 km est inclus) ; Jeu d'enquête adultes 3–3 h 30 avec pauses (12 étapes, env. 5,8 km)
+- **Prix :** Enfants 9,95 € · Adultes 14,95 € · Pack Famille 19,95 €
+- **Point de départ :** Le jeu enfants démarre devant **Notre-Dame** (arrivée au **jardin des Tuileries**) ; le jeu adultes démarre au **pont Alexandre III** (arrivée à **Notre-Dame**)
+- **Jouable hors ligne :** Oui — téléchargement immédiat en PDF imprimable (A4 et US Letter, couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
+- **Langues du jeu :** Français, anglais, néerlandais et allemand (FR / EN / NL / DE)
+
 Sur le papier, visiter Paris avec des enfants peut sembler ambitieux : immenses musées, files d'attente et longues avenues qui fatiguent vite les petites jambes. Pourtant, dès que l'on renonce à vouloir tout voir en un week-end, la capitale devient un terrain d'exploration passionnant pour les enfants de 6 à 12 ans.
 
 Avant même d'arriver, les enfants imaginent déjà la silhouette de la tour Eiffel, les gargouilles perchées au-dessus de la Seine, les bateaux glissant sous les ponts et les crêpes chaudes dégustées en chemin. En organisant vos journées par quartier, en misant sur les grands jardins et en rendant la marche ludique, toute la famille profite de Paris sans stress.

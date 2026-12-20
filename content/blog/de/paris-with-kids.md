@@ -30,6 +30,15 @@ faqs:
     answer: "Die Metro ist schnell und dicht vernetzt, allerdings haben die meisten älteren Stationen nur Treppen und keine Aufzüge. Mit Buggy oder müden Kinderbeinen sind die RATP-Busse mit stufenlosem Einstieg und guter Aussicht sowie das Batobus-Flussshuttle auf der Seine oft noch angenehmer."
 ---
 
+## City Adventures Paris auf einen Blick
+
+- **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
+- **Dauer:** Kinderschatzsuche 2–3 Stunden mit Pausen (12 Stationen, ca. 3,9 km; eine kürzere Route von ca. 1–1,5 Stunden / 1,9 km ist enthalten); Detektivspiel für Erwachsene 3–3,5 Stunden mit Pausen (12 Stationen, ca. 5,8 km)
+- **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
+- **Startpunkt:** Das Kinderspiel startet an **Notre-Dame** (Ziel: **Jardin des Tuileries**); das Erwachsenenspiel startet am **Pont Alexandre III** (Ziel: **Notre-Dame**)
+- **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
+- **Spielsprachen:** Deutsch, Englisch, Niederländisch und Französisch (DE / EN / NL / FR)
+
 Auf dem Stadtplan wirkt Paris für eine Familienreise manchmal riesig: weltberühmte Kunstmuseen, lange Warteschlangen und endlose Boulevards, die für Kinderbeine deutlich anstrengender sind als für Erwachsene. Sobald man jedoch den Anspruch ablegt, an einem Wochenende jede einzelne Sehenswürdigkeit abzuhaken, wird Paris zu einem faszinierenden Abenteuer für Kinder von 6 bis 12 Jahren.
 
 Viele Kinder haben schon vor der Ankunft ein klares Bild von Paris im Kopf: den riesigen Eiffelturm, geheimnisvolle Wasserspeier hoch oben an den Türmen, Ausflugsboote auf der Seine und duftende Crêpes aus kleinen Straßenständen. Wer Stadtteil für Stadtteil erkundet, regelmäßig Parkpausen einplant und die Wege dazwischen spielerisch gestaltet, erlebt eine wunderbar entspannte Städtereise.

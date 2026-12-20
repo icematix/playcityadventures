@@ -30,6 +30,15 @@ faqs:
     answer: "The city is flat, which helps, though older canal bridges have short steps or steeper humps and pavements can be narrow. Low-floor trams and the metro are easy to board with a foldable stroller, and the free GVB ferries behind Centraal Station are a fun, effortless ride across the IJ."
 ---
 
+## City Adventures Amsterdam: At a Glance
+
+- **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
+- **Duration:** Kids' trail 2–3 hours with breaks (7 stops, ~2.2 km / 1.4 miles); Adults' cipher mystery 2.5–3.5 hours with breaks (8 stops, ~3.0 km / 1.9 miles)
+- **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
+- **Starting point:** Kids' game starts at **Dam Square** (finishes at **Magere Brug / Skinny Bridge**); Adults' game starts at **Centraal Station** (finishes in the **Jordaan**)
+- **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
+- **Game languages:** English, Dutch, French, and German (EN / NL / FR / DE)
+
 Amsterdam has a reputation for narrow canals, world-class art, and non-stop bicycle traffic, which sometimes makes parents wonder whether the Dutch capital is relaxed enough for a family trip. Once you step away from the busiest tourist corridors around Damrak and the Red Light District, however, Amsterdam turns into one of Europe's easiest and most rewarding cities to explore with children aged 6 to 12.
 
 The historic centre is flat and compact, the architecture looks straight out of a storybook—complete with crooked gabled houses, hoisting hooks sticking out of roofs, and floating houseboats—and there are genuinely interactive museums and green parks tucked between the canals. The secret to enjoying Amsterdam with kids is pacing: mixing short, engaging walks with hands-on stops, boat rides, and plenty of snack breaks.

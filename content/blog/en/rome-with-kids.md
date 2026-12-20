@@ -30,6 +30,15 @@ faqs:
     answer: "Rome's historic centre is packed with uneven sampietrini cobblestones, narrow pavements, and occasional steps. A sturdy stroller with good suspension handles the main piazzas fine, while a baby carrier is much easier inside the Roman Forum, on crowded buses, and in older metro stations without lifts."
 ---
 
+## City Adventures Rome: At a Glance
+
+- **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
+- **Duration:** Kids' trail about 2 hours with breaks (6 stops, ~1.9 km / 1.2 miles); Adults' puzzle hunt 2.5–3.5 hours with breaks (9 stops, ~2.7 km / 1.7 miles)
+- **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
+- **Starting point:** Kids' game starts at **Piazza Navona** (finishes at the **Trevi Fountain**); Adults' game runs through the **historic centre**
+- **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
+- **Game languages:** English, Dutch, French, and German (EN / NL / FR / DE)
+
 Visiting **Rome with kids** can be either magical or exhausting, and the difference almost always comes down to pacing. Rome is vast, loud, sunny, and overflowing with two millennia of history. Trying to cram the Colosseum, the Vatican Museums, and four churches into a single day is the fastest way to trigger meltdowns—for children and adults alike.
 
 The smarter approach is the **one-anchor rule**: pick one major ticketed sight for the morning when energy is high and queues are shorter, then spend the afternoon outdoors in pedestrian piazzas, parks, or neighbourhood streets with plenty of space for gelato and play. Here is how to build a relaxed, memorable family itinerary in Rome, especially for kids aged 6 to 12.
@@ -107,4 +116,3 @@ Give your kids a reason to look up at every statue, fountain, and inscription. B
 - **Family Bundle:** [Rome Bundle](https://playcityadventures.com/en/adventures/rome-bundle) — both games together for €19.95
 
 Instant digital access on your phone or as a printable PDF, available in English, Dutch, French, and German. Play entirely at your family's pace—no guide, no fixed schedule.
-

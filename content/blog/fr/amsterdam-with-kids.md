@@ -30,6 +30,15 @@ faqs:
     answer: "Le terrain entièrement plat facilite la marche avec une poussette pliable légère, même si certains trottoirs et ponts anciens sont étroits. Les tramways à plancher bas, le métro et les ferries gratuits derrière la gare centrale rendent les déplacements très simples en famille."
 ---
 
+## City Adventures Amsterdam en un coup d'œil
+
+- **Âge :** Enfants 6–12 ans (avec un adulte), Adultes 16+ et Pack Famille (les deux jeux)
+- **Durée :** Chasse au trésor enfants 2–3 h avec pauses (7 étapes, env. 2,2 km) ; Jeu d'enquête adultes 2 h 30–3 h 30 avec pauses (8 étapes, env. 3,0 km)
+- **Prix :** Enfants 9,95 € · Adultes 14,95 € · Pack Famille 19,95 €
+- **Point de départ :** Le jeu enfants démarre sur la **place du Dam** (arrivée au **Magere Brug**) ; le jeu adultes démarre à **Centraal Station** (arrivée dans le **Jordaan**)
+- **Jouable hors ligne :** Oui — téléchargement immédiat en PDF imprimable (A4 et US Letter, couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
+- **Langues du jeu :** Français, anglais, néerlandais et allemand (FR / EN / NL / DE)
+
 Amsterdam évoque souvent les vélos qui filent à toute allure et l'effervescence touristique autour de la gare centrale. Pourtant, dès que l'on s'éloigne de quelques rues du Damrak et du quartier rouge, la capitale néerlandaise se révèle remarquablement douce, compacte et passionnante à découvrir avec des enfants de 6 à 12 ans.
 
 Tout ici est plat et facile à arpenter à pied. Le décor a de quoi captiver les plus jeunes sans effort : des maisons étroites légèrement penchées vers l'avant, des crochets de levage sous les pignons, des péniches fleuries amarrées le long des quais et des ponts qui s'ouvrent pour laisser passer les bateaux. Ajoutez des musées pensés pour expérimenter et de grands parcs verdoyants, et vous obtenez une escapade urbaine particulièrement réussie.

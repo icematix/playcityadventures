@@ -30,6 +30,15 @@ faqs:
     answer: "Les musées de South Kensington — Natural History Museum, Science Museum et V&A — sont parfaits par temps de pluie et reliés au métro par un passage souterrain. Le London Transport Museum à Covent Garden, le British Museum et les bateaux couverts Thames Clippers sont aussi d'excellentes options."
 ---
 
+## City Adventures Londres en un coup d'œil
+
+- **Âge :** Enfants 6–12 ans (avec un adulte), Adultes 16+ et Pack Famille (les deux jeux)
+- **Durée :** Chasse au trésor enfants 2–3 h avec pauses (7 étapes, env. 2,6 km) ; Enquête d'espionnage adultes 3–4 h avec pauses (11 étapes, env. 4,4 km)
+- **Prix :** Enfants 9,95 € · Adultes 14,95 € · Pack Famille 19,95 €
+- **Point de départ :** Le jeu enfants démarre à **Trafalgar Square** (arrivée au **London Eye**) ; le jeu adultes suit un parcours distinct dans la **City de Londres**
+- **Jouable hors ligne :** Oui — téléchargement immédiat en PDF imprimable (A4 et US Letter, couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
+- **Langues du jeu :** Français, anglais, néerlandais et allemand (FR / EN / NL / DE)
+
 Londres est l'une des villes les plus enthousiasmantes d'Europe à découvrir avec des enfants de 6 à 12 ans. Avant même de pousser la porte d'un musée, le décor quotidien fascine les plus jeunes : bus rouges à impériale, taxis noirs, gardes royaux en bonnet à poil, forteresse médiévale au pied des gratte-ciel et grands ponts qui enjambent la Tamise.
 
 Le seul véritable piège à Londres, c'est son étendue. Le centre est bien plus vaste que celui d'Amsterdam ou de Bruges, et vouloir relier Kensington, Camden, Westminster et Greenwich dans la même journée épuise rapidement toute la famille. La réussite d'un séjour repose sur trois réflexes simples : regrouper ses visites par quartier, profiter des musées gratuits et des parcs royaux, et rendre les déplacements à pied ludiques.

@@ -30,6 +30,15 @@ faqs:
     answer: "Zwiebellook und wasserdichte Regenjacken mit Kapuze gehören selbst im Sommer ins Gepäck, weil das schottische Wetter schnell wechselt und Wind Regenschirme unhandlich macht. Bequeme Sneaker mit gutem Profil sind auf nassem Kopfsteinpflaster unverzichtbar."
 ---
 
+## City Adventures Edinburgh auf einen Blick
+
+- **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
+- **Dauer:** Kinderschatzsuche 2–3 Stunden mit Pausen (10 Stationen, ca. 2,2 km); Ermittlung für Erwachsene 2,5–3,5 Stunden mit Pausen (12 Stationen, ca. 2,9 km)
+- **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
+- **Startpunkt:** Das Kinderspiel startet an der **Greyfriars-Bobby-Statue** (Ziel: **Dunbar's Close Garden, Canongate**); das Erwachsenenspiel startet am **Top of the Vennel (Flodden Wall)** (Ziel: **Dunbar's Close Garden, Canongate**)
+- **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
+- **Spielsprachen:** Nur Englisch (EN)
+
 Eine Städtereise nach **Edinburgh mit Kindern** gehört zu den eindrucksvollsten Familienzielen in Europa. Kaum eine andere Hauptstadt vereint eine Burg auf einem Vulkanfelsen, verwinkelte Gassen, kostenlose Mitmachmuseen der Extraklasse und grüne Spazierwege am Fluss auf so kompaktem Raum. Kinder zwischen 6 und 12 Jahren sind hier meist sofort begeistert — ganz ohne Freizeitpark-Trubel.
 
 Zwei Dinge sollten Eltern bei der Planung im Blick behalten: **Steigungen und Wetter**. Die historische Old Town zieht sich über einen steilen Bergrücken, und aus blauem Himmel kann in fünfzehn Minuten ein kräftiger Schauer werden. Wer möglichst bergab plant und Außenstopps klug mit warmen Indoor-Zielen abwechselt, erlebt eine herrlich entspannte Zeit.
@@ -109,4 +118,3 @@ Verwandelt Edinburghs *Closes*, Legenden und Wahrzeichen in eine gemeinsame Miss
 - **Familienpaket:** [Edinburgh-Paket](https://playcityadventures.com/de/adventures/edinburgh-bundle) — beide Spiele zusammen für 19,95 €
 
 Sofort digital verfügbar fürs Handy oder als druckbares PDF, ohne Führung und ohne festen Zeitplan. **Hinweis:** Die Edinburgh-Spiele selbst sind derzeit **nur auf Englisch** verfügbar.
-

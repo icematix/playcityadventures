@@ -30,6 +30,15 @@ faqs:
     answer: "Prévoyez toujours plusieurs couches et des vestes imperméables à capuche, même en été, car le temps écossais change vite et le vent rend les parapluies peu pratiques. Des baskets confortables à semelle adhérente sont indispensables sur les pavés humides."
 ---
 
+## City Adventures Édimbourg en un coup d'œil
+
+- **Âge :** Enfants 6–12 ans (avec un adulte), Adultes 16+ et Pack Famille (les deux jeux)
+- **Durée :** Chasse au trésor enfants 2–3 h avec pauses (10 étapes, env. 2,2 km) ; Enquête adultes 2 h 30–3 h 30 avec pauses (12 étapes, env. 2,9 km)
+- **Prix :** Enfants 9,95 € · Adultes 14,95 € · Pack Famille 19,95 €
+- **Point de départ :** Le jeu enfants démarre à la **statue de Greyfriars Bobby** (arrivée : **Dunbar's Close Garden, Canongate**) ; le jeu adultes démarre en haut de **The Vennel (Flodden Wall)** (arrivée : **Dunbar's Close Garden, Canongate**)
+- **Jouable hors ligne :** Oui — téléchargement immédiat en PDF imprimable (A4 et US Letter, couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
+- **Langues du jeu :** Anglais uniquement (EN)
+
 Visiter **Édimbourg avec des enfants** fait partie des séjours urbains les plus réussis d'Europe. Rares sont les capitales qui réunissent sur un espace aussi compact une forteresse juchée sur un piton rocheux, des ruelles médiévales pleines de légendes, des musées interactifs gratuits et des balades verdoyantes au bord de l'eau. Les enfants de 6 à 12 ans accrochent presque instantanément au décor.
 
 Les deux paramètres à apprivoiser en famille sont le **relief et la météo**. La vieille ville (Old Town) s'étire sur une crête escarpée et une belle éclaircie peut vite céder la place à une averse. En organisant votre marche autant que possible en descente et en gardant deux ou trois adresses couvertes sous la main, la journée reste fluide et agréable.
@@ -109,4 +118,3 @@ Transformez les *closes*, les légendes et les monuments d'Édimbourg en vérita
 - **Pack famille :** [Pack Édimbourg](https://playcityadventures.com/fr/adventures/edinburgh-bundle) — les deux jeux réunis pour 19,95 €
 
 Accès numérique immédiat sur téléphone ou en PDF imprimable, sans guide ni horaire fixe. **À noter :** les jeux d'Édimbourg eux-mêmes sont actuellement disponibles **uniquement en anglais**.
-

@@ -30,6 +30,15 @@ faqs:
     answer: "Neem altijd laagjes en waterdichte regenjassen met kap mee, zelfs in de zomer, want het Schotse weer slaat snel om en bij wind is een paraplu onhandig. Comfortabele sneakers met goede grip zijn onmisbaar op natte kasseien en hellende stoepen."
 ---
 
+## City Adventures Edinburgh in het kort
+
+- **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
+- **Duur:** Kinderspeurtocht 2–3 uur met pauzes (10 haltes, ca. 2,2 km); Detectivespel volwassenen 2,5–3,5 uur met pauzes (12 haltes, ca. 2,9 km)
+- **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
+- **Vertrekpunt:** Het kinderspel start aan het **standbeeld van Greyfriars Bobby** (eindpunt: **Dunbar's Close Garden, Canongate**); het volwassenenspel start aan **Top of the Vennel (Flodden Wall)** (eindpunt: **Dunbar's Close Garden, Canongate**)
+- **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
+- **Speltalen:** Enkel Engels (EN)
+
 Een citytrip naar **Edinburgh met kinderen** is een van de meest verrassende gezinsreizen van Europa. Weinig hoofdsteden combineren een middeleeuws kasteel op een rots, mysterieuze steegjes, gratis doe-musea van wereldniveau en rustige rivierwandelingen op zo'n compacte oppervlakte. Zeker voor kinderen van 6 tot 12 jaar spreekt Edinburgh meteen tot de verbeelding — zonder dat je er pretparkdrukte voor nodig hebt.
 
 Waar je als ouder wél rekening mee moet houden, zijn het **reliëf en het weer**. De historische Old Town ligt op een steile heuvelrug en een stralende ochtend kan in een kwartier omslaan in een frisse regenbui. Met een logische volgorde — zoveel mogelijk bergaf wandelen en buitenstops afwisselen met warme binnenlocaties — blijft de sfeer de hele dag ontspannen.
@@ -109,4 +118,3 @@ Maak van de steegjes, legendes en uitzichten van Edinburgh een interactieve miss
 - **Gezinsbundel:** [Bundel Edinburgh](https://playcityadventures.com/nl/adventures/edinburgh-bundle) — beide spellen samen voor €19,95
 
 Direct digitaal beschikbaar op je gsm of als printbare pdf, zonder gids en zonder vast tijdschema. **Let op:** de Edinburgh-spellen zelf zijn momenteel uitsluitend **in het Engels** beschikbaar.
-

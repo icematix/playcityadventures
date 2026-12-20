@@ -59,11 +59,14 @@ test("reading time is at least one minute", () => {
 test("city articles are published in every shop language", () => {
   const slugs = [
     "amsterdam-with-kids",
+    "barcelona-with-kids",
     "bruges-with-kids",
     "edinburgh-with-kids",
     "london-with-kids",
+    "new-york-with-kids",
     "paris-with-kids",
     "rome-with-kids",
+    "venice-with-kids",
   ];
   for (const locale of ["en", "nl", "fr", "de"] as const) {
     const names = readdirSync(join("content/blog", locale));
@@ -93,8 +96,8 @@ test("blog index hreflang includes every shop language and English x-default", (
   assert.equal(languages["x-default"], languages.en);
   const sitemap = blogSitemapEntries("https://playcityadventures.com");
   assert.equal(sitemap.filter((entry) => entry.url.endsWith("/blog")).length, 4);
-  assert.equal(sitemap.filter((entry) => entry.url.includes("/blog/")).length, 24);
-  assert.equal(sitemap.length, 28);
+  assert.equal(sitemap.filter((entry) => entry.url.includes("/blog/")).length, 36);
+  assert.equal(sitemap.length, 40);
 });
 
 test("language switcher keeps non-article paths and falls back to the blog index", () => {

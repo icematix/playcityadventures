@@ -30,6 +30,15 @@ faqs:
     answer: "Ja, de wandeling van het station naar de Markt duurt ongeveer 15 tot 20 minuten over vlakke paden en loopt dwars door het Minnewaterpark, waar kinderen meteen zwanen kunnen spotten. Zijn de benen op de terugweg moe, dan rijden er frequent bussen van De Lijn tussen het centrum en het station."
 ---
 
+## City Adventures Brugge in het kort
+
+- **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
+- **Duur:** Kinderspeurtocht 60–90 minuten (12 haltes, ca. 1,8 km); Detectivespel volwassenen 90–150 minuten (12 haltes + proloog, ca. 2,1 km)
+- **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
+- **Vertrekpunt:** Het kinderspel start op de **Markt** (eindpunt: het **Minnewater**); het volwassenenspel loopt door de **oude koopmanswijk**
+- **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
+- **Speltalen:** Nederlands, Engels, Frans en Duits (NL / EN / FR / DE)
+
 Een daguitstap naar **Brugge met kinderen** is een van de makkelijkste én leukste citytrips in België. Het historische centrum is compact, vlak en grotendeels autoluw. Je hoeft dus niet te sleuren met metro's of lange busritten: alles ligt op vijf à tien minuten wandelen van elkaar. De sleutel tot een geslaagde gezinsdag zit in het tempo. Wissel mooie pleinen af met korte, actieve stops — een boottocht, een speeltuin, een speurtocht of een chocoladepauze — zodat kinderen van 6 tot 12 jaar het gevoel hebben dat ze op ontdekking zijn in plaats van achter mama en papa aan te slenteren.
 
 In deze gids vind je een realistische dagplanning van het station tot de Markt, de fijnste speeltuinen in het centrum, regen-alternatieven en praktische tips rond parkeren, kasseien en eten.
@@ -111,4 +120,3 @@ Maak van je gezinswandeling door Brugge een avontuur waarin de kinderen de weg w
 - **Gezinsbundel:** [Bundel Brugge](https://playcityadventures.com/nl/adventures/bruges-bundle) — beide spellen samen voor €19,95
 
 Direct digitaal beschikbaar op je gsm of als printbare pdf, in het Nederlands, Engels, Frans en Duits. Zonder gids of vast uur: start gewoon wanneer jullie er klaar voor zijn.
-

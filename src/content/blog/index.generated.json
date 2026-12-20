@@ -21,6 +21,27 @@
     "readingTimeMinutes": 8
   },
   {
+    "slug": "barcelona-with-kids",
+    "translationKey": "barcelona-with-kids",
+    "locale": "de",
+    "title": "Barcelona mit Kindern: entspannte Familienroute, Gaudí & Strandtipps (2026)",
+    "metaTitle": "Barcelona mit Kindern: Familienroute, Gaudí & Tipps (2026)",
+    "metaDescription": "Barcelona mit Kindern planen? Realistische Familienroute durch das Gotische Viertel, zu Gaudí, in den Parc de la Ciutadella, an den Strand und mit Regentipps.",
+    "excerpt": "Praxisnaher Familienguide für Barcelona mit Kindern: Altstadt und Eixample klug kombinieren, Gaudí ohne Stress buchen, Parc de la Ciutadella, Stadtstrände und Mosaik-Schatzsuche.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "barcelona",
+    "countrySlug": "spain",
+    "adventureSlugs": [
+      "barcelona-kids",
+      "barcelona-adult",
+      "barcelona-bundle"
+    ],
+    "coverImage": "/og/barcelona-de.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
     "slug": "bruges-with-kids",
     "translationKey": "bruges-with-kids",
     "locale": "de",
@@ -84,6 +105,27 @@
     "readingTimeMinutes": 8
   },
   {
+    "slug": "new-york-with-kids",
+    "translationKey": "new-york-with-kids",
+    "locale": "de",
+    "title": "New York mit Kindern: entspannte Familienroute, Parks & Tipps (2026)",
+    "metaTitle": "New York mit Kindern: Familienroute & praktische Tipps (2026)",
+    "metaDescription": "New York mit Kindern planen? Realistische Familienroute durch Lower Manhattan, Central Park, über die Brooklyn Bridge, mit kostenloser Fähre und Museen.",
+    "excerpt": "Praxisnahe Familienguide für New York mit Kindern: Stadtteile klug bündeln, Spielplätze im Central Park, kostenlose Staten Island Ferry, Lower Manhattan zu Fuß und Regentipps.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "new-york",
+    "countrySlug": "united-states",
+    "adventureSlugs": [
+      "new-york-kids",
+      "new-york-adult",
+      "new-york-bundle"
+    ],
+    "coverImage": "/og/new-york-de.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
     "slug": "paris-with-kids",
     "translationKey": "paris-with-kids",
     "locale": "de",
@@ -126,6 +168,27 @@
     "readingTimeMinutes": 8
   },
   {
+    "slug": "venice-with-kids",
+    "translationKey": "venice-with-kids",
+    "locale": "de",
+    "title": "Venedig mit Kindern: entspannte Familienroute, Brücken & Vaporetto-Tipps (2026)",
+    "metaTitle": "Venedig mit Kindern: Familienroute & praktische Tipps (2026)",
+    "metaDescription": "Venedig mit Kindern planen? Realistische Familienroute durch Cannaregio, Castello, Rialto, Markusplatz, Vaporetto-Tipps, Murano und ruhige Plätze ohne Autos.",
+    "excerpt": "Praxisnaher Familienguide für Venedig mit Kindern: Brücken ohne Buggy-Stress, ruhige Viertel wie Cannaregio und Dorsoduro, Vaporetto-Tipps, Murano und Masken-Schatzsuche.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "venice",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "venice-kids",
+      "venice-adult",
+      "venice-bundle"
+    ],
+    "coverImage": "/og/venice-de.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
     "slug": "amsterdam-with-kids",
     "translationKey": "amsterdam-with-kids",
     "locale": "en",
@@ -144,6 +207,27 @@
       "amsterdam-bundle"
     ],
     "coverImage": "/og/amsterdam-en.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "barcelona-with-kids",
+    "translationKey": "barcelona-with-kids",
+    "locale": "en",
+    "title": "Barcelona with Kids: Practical Family Itinerary, Gaudí & Beach Tips (2026)",
+    "metaTitle": "Barcelona with Kids: Family Itinerary, Gaudí & Tips (2026)",
+    "metaDescription": "Planning Barcelona with kids? Get a realistic family itinerary covering the Gothic Quarter, Gaudí landmarks, Park Güell, Ciutadella Park, beaches, and rainy-day stops.",
+    "excerpt": "A parent-friendly guide to Barcelona with kids: pacing the Old Town and Eixample, booking Gaudí sights without burnout, Parc de la Ciutadella, city beaches, and self-guided mosaic hunts.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "barcelona",
+    "countrySlug": "spain",
+    "adventureSlugs": [
+      "barcelona-kids",
+      "barcelona-adult",
+      "barcelona-bundle"
+    ],
+    "coverImage": "/og/barcelona-en.jpg",
     "readingTimeMinutes": 8
   },
   {
@@ -210,6 +294,27 @@
     "readingTimeMinutes": 8
   },
   {
+    "slug": "new-york-with-kids",
+    "translationKey": "new-york-with-kids",
+    "locale": "en",
+    "title": "New York with Kids: Practical Family Itinerary, Parks & Neighbourhood Tips (2026)",
+    "metaTitle": "New York with Kids: Practical Family Itinerary & Tips (2026)",
+    "metaDescription": "Planning New York with kids? Get a realistic family itinerary covering Lower Manhattan, Central Park, Brooklyn Bridge, free ferry rides, and hands-on museums.",
+    "excerpt": "A parent-friendly guide to New York with kids: pacing Manhattan neighbourhoods, Central Park playgrounds, the free Staten Island Ferry, Lower Manhattan walks, and rainy-day museum stops.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "new-york",
+    "countrySlug": "united-states",
+    "adventureSlugs": [
+      "new-york-kids",
+      "new-york-adult",
+      "new-york-bundle"
+    ],
+    "coverImage": "/og/new-york-en.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
     "slug": "paris-with-kids",
     "translationKey": "paris-with-kids",
     "locale": "en",
@@ -252,6 +357,27 @@
     "readingTimeMinutes": 8
   },
   {
+    "slug": "venice-with-kids",
+    "translationKey": "venice-with-kids",
+    "locale": "en",
+    "title": "Venice with Kids: Practical Family Itinerary, Bridges & Vaporetto Tips (2026)",
+    "metaTitle": "Venice with Kids: Practical Family Itinerary & Tips (2026)",
+    "metaDescription": "Planning Venice with kids? Get a realistic family itinerary covering Cannaregio, Rialto, St. Mark's Square, vaporetto rides, Murano glassblowing, and quiet squares.",
+    "excerpt": "A parent-friendly guide to Venice with kids: navigating bridges without stroller stress, quiet Cannaregio and Castello walks, vaporetto tips, Murano and Burano, and a Carnival mask hunt.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "venice",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "venice-kids",
+      "venice-adult",
+      "venice-bundle"
+    ],
+    "coverImage": "/og/venice-en.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
     "slug": "amsterdam-with-kids",
     "translationKey": "amsterdam-with-kids",
     "locale": "fr",
@@ -270,6 +396,27 @@
       "amsterdam-bundle"
     ],
     "coverImage": "/og/amsterdam-fr.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "barcelona-with-kids",
+    "translationKey": "barcelona-with-kids",
+    "locale": "fr",
+    "title": "Barcelone avec des enfants : itinéraire famille, Gaudí et plages (2026)",
+    "metaTitle": "Barcelone avec des enfants : itinéraire famille & conseils (2026)",
+    "metaDescription": "Vous préparez Barcelone avec des enfants ? Itinéraire réaliste entre quartier gothique, chefs-d'œuvre de Gaudí, parc de la Ciutadella, plages et plans pluie.",
+    "excerpt": "Guide pratique pour visiter Barcelone en famille : organiser la vieille ville et l'Eixample, réserver Gaudí sans fatigue, parc de la Ciutadella, plages urbaines et jeu de piste.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "barcelona",
+    "countrySlug": "spain",
+    "adventureSlugs": [
+      "barcelona-kids",
+      "barcelona-adult",
+      "barcelona-bundle"
+    ],
+    "coverImage": "/og/barcelona-fr.jpg",
     "readingTimeMinutes": 8
   },
   {
@@ -336,6 +483,27 @@
     "readingTimeMinutes": 8
   },
   {
+    "slug": "new-york-with-kids",
+    "translationKey": "new-york-with-kids",
+    "locale": "fr",
+    "title": "New York avec des enfants : itinéraire famille, parcs et conseils (2026)",
+    "metaTitle": "New York avec des enfants : itinéraire famille & conseils (2026)",
+    "metaDescription": "Vous préparez New York avec des enfants ? Découvrez un itinéraire réaliste entre Lower Manhattan, Central Park, le pont de Brooklyn, les ferries gratuits et les musées.",
+    "excerpt": "Guide pratique pour visiter New York en famille : organiser ses journées par quartier, aires de jeux à Central Park, ferry gratuit de Staten Island, balades dans Lower Manhattan et plans pluie.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "new-york",
+    "countrySlug": "united-states",
+    "adventureSlugs": [
+      "new-york-kids",
+      "new-york-adult",
+      "new-york-bundle"
+    ],
+    "coverImage": "/og/new-york-fr.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
     "slug": "paris-with-kids",
     "translationKey": "paris-with-kids",
     "locale": "fr",
@@ -378,6 +546,27 @@
     "readingTimeMinutes": 8
   },
   {
+    "slug": "venice-with-kids",
+    "translationKey": "venice-with-kids",
+    "locale": "fr",
+    "title": "Venise avec des enfants : itinéraire famille, ponts et vaporetto (2026)",
+    "metaTitle": "Venise avec des enfants : itinéraire famille & conseils (2026)",
+    "metaDescription": "Vous préparez Venise avec des enfants ? Itinéraire réaliste entre Cannaregio, Castello, Rialto, place Saint-Marc, vaporetto, Murano et places calmes sans voitures.",
+    "excerpt": "Guide pratique pour visiter Venise en famille : gérer les ponts sans stress, quartiers paisibles de Cannaregio et Dorsoduro, conseils vaporetto, Murano et jeu de piste.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "venice",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "venice-kids",
+      "venice-adult",
+      "venice-bundle"
+    ],
+    "coverImage": "/og/venice-fr.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
     "slug": "amsterdam-with-kids",
     "translationKey": "amsterdam-with-kids",
     "locale": "nl",
@@ -396,6 +585,27 @@
       "amsterdam-bundle"
     ],
     "coverImage": "/og/amsterdam-nl.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "barcelona-with-kids",
+    "translationKey": "barcelona-with-kids",
+    "locale": "nl",
+    "title": "Barcelona met kinderen: praktische gezinsgids, Gaudí & strandtips (2026)",
+    "metaTitle": "Barcelona met kinderen: gezinsroute, Gaudí & tips (2026)",
+    "metaDescription": "Naar Barcelona met kinderen? Ontdek een haalbare gezinsplanning langs de Gotische Wijk, Gaudí, Park Güell, Parc de la Ciutadella, stranden en tips bij regen.",
+    "excerpt": "Een realistische gids voor Barcelona met kinderen: slim plannen tussen Oude Stad en Eixample, Gaudí zonder wachtrijen, Parc de la Ciutadella, stadsstranden en een mozaïekspeurtocht.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "barcelona",
+    "countrySlug": "spain",
+    "adventureSlugs": [
+      "barcelona-kids",
+      "barcelona-adult",
+      "barcelona-bundle"
+    ],
+    "coverImage": "/og/barcelona-nl.jpg",
     "readingTimeMinutes": 8
   },
   {
@@ -462,6 +672,27 @@
     "readingTimeMinutes": 8
   },
   {
+    "slug": "new-york-with-kids",
+    "translationKey": "new-york-with-kids",
+    "locale": "nl",
+    "title": "New York met kinderen: praktische gezinsgids, parken & wijk-tips (2026)",
+    "metaTitle": "New York met kinderen: gezinsroute & praktische tips (2026)",
+    "metaDescription": "Naar New York met kinderen? Ontdek een haalbare gezinsplanning langs Lower Manhattan, Central Park, de Brooklyn Bridge, gratis ferry's en kindvriendelijke musea.",
+    "excerpt": "Een realistische gids voor New York met kinderen: slimme wijkindeling in Manhattan, speeltuinen in Central Park, de gratis Staten Island Ferry, wandelen in Lower Manhattan en tips bij regen.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "new-york",
+    "countrySlug": "united-states",
+    "adventureSlugs": [
+      "new-york-kids",
+      "new-york-adult",
+      "new-york-bundle"
+    ],
+    "coverImage": "/og/new-york-nl.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
     "slug": "paris-with-kids",
     "translationKey": "paris-with-kids",
     "locale": "nl",
@@ -501,6 +732,27 @@
       "rome-bundle"
     ],
     "coverImage": "/og/rome-nl.jpg",
+    "readingTimeMinutes": 8
+  },
+  {
+    "slug": "venice-with-kids",
+    "translationKey": "venice-with-kids",
+    "locale": "nl",
+    "title": "Venetië met kinderen: praktische gezinsgids, bruggen & vaporetto-tips (2026)",
+    "metaTitle": "Venetië met kinderen: gezinsroute & praktische tips (2026)",
+    "metaDescription": "Naar Venetië met kinderen? Ontdek een haalbare gezinsplanning door Cannaregio, Castello, Rialto, het San Marcoplein, Murano en rustige autovrije pleinen.",
+    "excerpt": "Een realistische gids voor Venetië met kinderen: bruggen zonder buggystress, rustige wijken zoals Cannaregio en Dorsoduro, vaporetto-tips, Murano en een masker-speurtocht.",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "author": "City Adventures",
+    "citySlug": "venice",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "venice-kids",
+      "venice-adult",
+      "venice-bundle"
+    ],
+    "coverImage": "/og/venice-nl.jpg",
     "readingTimeMinutes": 8
   }
 ]

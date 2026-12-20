@@ -30,6 +30,15 @@ faqs:
     answer: "Het centrum ligt vol oneffen sampietrini-kasseien en smalle stoepen. Een stevige buggy met goede vering lukt op de grote pleinen, maar in het Forum Romanum, op drukke bussen en in oudere metrostations zonder lift is een draagzak een stuk praktischer."
 ---
 
+## City Adventures Rome in het kort
+
+- **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
+- **Duur:** Kinderspeurtocht ca. 2 uur met pauzes (6 haltes, ca. 1,9 km); Puzzeltocht volwassenen 2,5–3,5 uur met pauzes (9 haltes, ca. 2,7 km)
+- **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
+- **Vertrekpunt:** Het kinderspel start op **Piazza Navona** (eindpunt: **Trevifontein**); het volwassenenspel loopt door het **historische centrum**
+- **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
+- **Speltalen:** Nederlands, Engels, Frans en Duits (NL / EN / FR / DE)
+
 Een citytrip naar **Rome met kinderen** kan magisch zijn — of doodvermoeiend. Het verschil zit bijna altijd in het tempo. Rome is groot, druk, zonnig en ligt vol bezienswaardigheden uit meer dan tweeduizend jaar geschiedenis. Wie het Colosseum, de Vaticaanse Musea en vier kerken in één dag probeert te proppen, vraagt om vermoeide benen en chagrijnige gezichten.
 
 De beste regel voor gezinnen is simpel: **één groot ankerpunt per dag**, bij voorkeur in de ochtend wanneer iedereen fris is en de rijen korter zijn. De namiddag houd je bewust open voor autovrije pleinen, parken, kleine straatjes en genoeg gelato-pauzes. Met deze gids plan je een ontspannen gezinstrip naar Rome, vooral afgestemd op kinderen van 6 tot 12 jaar.
@@ -107,4 +116,3 @@ Geef je kinderen een eigen missie tussen de fonteinen, standbeelden en pleinen v
 - **Gezinsbundel:** [Bundel Rome](https://playcityadventures.com/nl/adventures/rome-bundle) — beide spellen samen voor €19,95
 
 Direct digitaal beschikbaar op je gsm of als printbare pdf, in het Nederlands, Engels, Frans en Duits. Zonder gids en zonder vast uur: helemaal in het tempo van jullie gezin.
-

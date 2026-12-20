@@ -30,6 +30,15 @@ faqs:
     answer: "South Kensington's trio of museums—the Natural History Museum, Science Museum (especially the Wonderlab gallery), and V&A—are unbeatable on wet days. The London Transport Museum in Covent Garden, the British Museum, and a covered Thames Clippers river bus ride are also great rainy-day backups."
 ---
 
+## City Adventures London: At a Glance
+
+- **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
+- **Duration:** Kids' trail 2–3 hours with breaks (7 stops, ~2.6 km / 1.6 miles); Adults' spy mystery 3–4 hours with breaks (11 stops, ~4.4 km / 2.7 miles)
+- **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
+- **Starting point:** Kids' game starts at **Trafalgar Square** (finishes at the **London Eye**); Adults' game follows a separate route in the **City of London**
+- **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
+- **Game languages:** English, Dutch, French, and German (EN / NL / FR / DE)
+
 London is one of the most exciting cities in the world to visit with children aged 6 to 12. Even before you step into a museum, everyday London feels like a movie set to kids: bright red double-decker buses, black cabs, royal guards in bearskin hats, medieval castles beside glass skyscrapers, and bridges lifting open across the Thames.
 
 The only real trap in London is scale. Central London is much bigger than compact European cities like Bruges or Amsterdam, and trying to jump between Kensington, Camden, Westminster, and Greenwich in a single day quickly leaves everyone exhausted. The key to a smooth family trip is grouping your days geographically, leaning on London's brilliant free museums and royal parks, and turning the walks between landmarks into something kids actively want to do.

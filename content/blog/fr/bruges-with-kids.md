@@ -30,6 +30,15 @@ faqs:
     answer: "Oui. Le trajet à pied entre la gare de Bruges et la Grand-Place prend environ 15 à 20 minutes sur du plat et traverse directement le parc du Minnewater, où les enfants adorent observer les cygnes. Au retour, les bus De Lijn relient le centre à la gare en quelques minutes."
 ---
 
+## City Adventures Bruges en un coup d'œil
+
+- **Âge :** Enfants 6–12 ans (avec un adulte), Adultes 16+ et Pack Famille (les deux jeux)
+- **Durée :** Chasse au trésor enfants 60–90 min (12 étapes, env. 1,8 km) ; Jeu d'enquête adultes 90–150 min (12 étapes + prologue, env. 2,1 km)
+- **Prix :** Enfants 9,95 € · Adultes 14,95 € · Pack Famille 19,95 €
+- **Point de départ :** Le jeu enfants démarre sur la **Grand-Place (Markt)** (arrivée au **Minnewater**) ; le jeu adultes parcourt l'**ancien quartier des marchands**
+- **Jouable hors ligne :** Oui — téléchargement immédiat en PDF imprimable (A4 et US Letter, couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
+- **Langues du jeu :** Français, anglais, néerlandais et allemand (FR / EN / NL / DE)
+
 Visiter **Bruges avec des enfants** fait partie des escapades familiales les plus simples et les plus agréables d'Europe. Contrairement aux grandes capitales qui demandent de longs trajets en métro, le cœur médiéval de Bruges tient dans un anneau de canaux plat et largement piétonnier. En dix minutes de marche, on passe d'un pont romantique à une chocolaterie, d'un parc arboré à un musée interactif.
 
 Pour les enfants de 6 à 12 ans, la réussite de la journée repose surtout sur le rythme : alterner découvertes visuelles, pauses gourmandes et vrais moments de jeu pour que la balade ressemble à une aventure plutôt qu'à un défilé de façades. Voici un itinéraire réaliste sur une journée, les meilleures aires de jeux du centre, les plans de repli sous la pluie et tous les conseils pratiques pour les parents.
@@ -111,4 +120,3 @@ Transformez votre promenade dans le Bruges médiéval en une mission que les enf
 - **Pack famille :** [Pack Bruges](https://playcityadventures.com/fr/adventures/bruges-bundle) — les deux jeux réunis pour 19,95 €
 
 Accès numérique immédiat sur téléphone ou en PDF imprimable, disponible en français, néerlandais, anglais et allemand. Sans guide ni horaire fixe : jouez exactement au rythme de votre famille.
-

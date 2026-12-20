@@ -30,6 +30,15 @@ faqs:
     answer: "De metro is snel en brengt je overal, maar veel oudere stations hebben enkel trappen en draaipoortjes. Met een buggy of vermoeide benen zijn de stadsbussen en de Batobus-riviershuttle op de Seine vaak nog aangenamer — en kinderen zien onderweg meteen de hele stad voorbijglijden."
 ---
 
+## City Adventures Parijs in het kort
+
+- **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
+- **Duur:** Kinderspeurtocht 2–3 uur met pauzes (12 haltes, ca. 3,9 km; inclusief kortere route van ca. 1–1,5 uur / 1,9 km); Detectivespel volwassenen 3–3,5 uur met pauzes (12 haltes, ca. 5,8 km)
+- **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
+- **Vertrekpunt:** Het kinderspel start aan de **Notre-Dame** (eindpunt: **Jardin des Tuileries**); het volwassenenspel start aan **Pont Alexandre III** (eindpunt: **Notre-Dame**)
+- **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
+- **Speltalen:** Nederlands, Engels, Frans en Duits (NL / EN / FR / DE)
+
 Op papier kan Parijs met kinderen overweldigend lijken. Grote kunstmusea, lange wachtrijen en brede boulevards die voor korte benen dubbel zo ver aanvoelen: veel ouders vragen zich af of de lichtstad wel ontspannen genoeg is voor een gezin. Zodra je het idee loslaat om in één weekend alles te moeten afvinken, verandert Parijs echter in een fantastische bestemming voor kinderen van 6 tot 12 jaar.
 
 Kinderen hebben vaak al een heel beeld van Parijs nog voor ze de trein of auto uitstappen: de Eiffeltoren, stenen waterspuwers hoog op oude gebouwen, rondvaartboten op de Seine en warme pannenkoeken uit het vuistje. Door per wijk te verkennen, geregeld een parkstop in te lassen en het wandelen zelf leuk te maken, blijft de energie de hele dag hoog.

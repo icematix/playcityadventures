@@ -30,6 +30,15 @@ faqs:
     answer: "Yes. The walk from Brugge station to the Markt takes about 15 to 20 minutes on flat paths and passes straight through Minnewaterpark, where kids can spot swans on the Lake of Love. If legs are tired on the way back, local De Lijn buses run frequently between the centre and the station."
 ---
 
+## City Adventures Bruges: At a Glance
+
+- **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
+- **Duration:** Kids' trail 60–90 minutes (12 checkpoints, ~1.8 km / 1.1 miles); Adults' detective game 90–150 minutes (12 checkpoints + prologue, ~2.1 km / 1.3 miles)
+- **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
+- **Starting point:** Kids' game starts at the **Markt** (finishes at the **Minnewater**); Adults' game runs through the **old merchant quarter**
+- **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
+- **Game languages:** English, Dutch, French, and German (EN / NL / FR / DE)
+
 Bruges is one of the easiest European cities to visit with children. The medieval centre is compact, flat, and largely pedestrianised, so you can move from canal bridges to chocolate shops, museums, and shady parks without wrestling with metro transfers or long taxi rides. For families with kids aged 6 to 12, the real trick is pacing: alternating sightseeing with short, hands-on stops so the day feels like an adventure rather than a march past old buildings.
 
 Whether you are arriving by train from Brussels, Ghent, or the Belgian coast, this guide sets out a realistic one-day itinerary, the best central playgrounds, rainy-day backups, and practical advice on cobblestones, food, and timing.
@@ -111,4 +120,3 @@ Turn your walk through medieval Bruges into a story your kids will actually want
 - **Family Bundle:** [Bruges Bundle](https://playcityadventures.com/en/adventures/bruges-bundle) — both games together for €19.95
 
 Instant digital access on your phone or as a printable PDF, available in English, Dutch, French, and German. No guide, no fixed schedule—just start whenever your family is ready.
-
