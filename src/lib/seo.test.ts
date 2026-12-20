@@ -52,6 +52,8 @@ test("Organization JSON-LD lists the exact sameAs profiles", () => {
     "https://www.etsy.com/shop/SmartFormKit",
     "https://smartformkit.wordpress.com",
     "https://www.quora.com/profile/SmartFormKit",
+    "https://www.instagram.com/playcityadventures.eu/",
+    "https://playcityadventures.substack.com",
   ]);
 });
 

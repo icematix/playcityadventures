@@ -41,7 +41,9 @@
     "legal": "Juridisch",
     "rights": "City Adventures is een merk van The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist.",
     "explore": "Ontdek",
-    "tagline": "Elke stad heeft een geheim. Wij maken er een spel van."
+    "tagline": "Elke stad heeft een geheim. Wij maken er een spel van.",
+    "follow": "Volg ons",
+    "newTab": "opent in een nieuw tabblad"
   },
   "home": {
     "eyebrow": "Elke stad heeft een geheim",
@@ -168,7 +170,31 @@
     "mockClueText": "Zoek het detail boven de oude deur. Het aantal is het eerste cijfer van de code.",
     "mockCase": "Dossier",
     "mockStops": "12 haltes",
-    "faqLead": "Staat je vraag er niet bij? Stuur ons gerust een mail."
+    "faqLead": "Staat je vraag er niet bij? Stuur ons gerust een mail.",
+    "preview": {
+      "eyebrow": "Kijk binnen",
+      "title": "Probeer een voorbeeldaanwijzing",
+      "lead": "Echte pagina’s uit een City Adventures-boekje, plus één raadsel uit het gratis Brugge-voorbeeld. Geen account nodig.",
+      "booklet": "Uit het Brugse kinderspel",
+      "realPages": "Echte pagina’s uit de bestanden die je downloadt.",
+      "coverAlt": "Cover van Het geheim van de Gouden Draak, het Brugse kinderspel",
+      "stopAlt": "Voorbeeldhalte uit Het geheim van de Gouden Draak: de pomp op de Vismarkt",
+      "ctaGame": "Bekijk dit spel",
+      "ctaSample": "Download het gratis voorbeeld",
+      "tryRiddle": "Probeer een voorbeeldraadsel",
+      "pick": "Kies het stuk dat past. Tijdens de wandeling kijk je naar de echte pomp.",
+      "hint": "Toon hint",
+      "hideHint": "Verberg hint",
+      "reveal": "Toon antwoord",
+      "hideAnswer": "Verberg antwoord",
+      "codeLetter": "De codeletter op deze voorbeeldpagina is {letter}.",
+      "facts": {
+        "kids": "Kinderspelen: 6–12 jaar met een volwassene · €9,95",
+        "adult": "Detectivespelen: 16+ · €14,95",
+        "bundle": "Gezinsbundel · €19,95",
+        "play": "Meteen downloaden. Eén aankoop per groep. Spelen op papier of telefoon."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Catalogus",

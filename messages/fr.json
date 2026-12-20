@@ -41,7 +41,9 @@
     "legal": "Mentions",
     "rights": "City Adventures est une marque de The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist, Belgique.",
     "explore": "Découvrir",
-    "tagline": "Chaque ville a un secret. Nous en faisons un jeu."
+    "tagline": "Chaque ville a un secret. Nous en faisons un jeu.",
+    "follow": "Suivre",
+    "newTab": "s’ouvre dans un nouvel onglet"
   },
   "home": {
     "eyebrow": "Chaque ville a un secret",
@@ -168,7 +170,31 @@
     "mockClueText": "Trouvez le détail au-dessus de la vieille porte. Le nombre est le premier chiffre du code.",
     "mockCase": "Dossier",
     "mockStops": "12 étapes",
-    "faqLead": "Votre question n’y est pas ? Écrivez-nous."
+    "faqLead": "Votre question n’y est pas ? Écrivez-nous.",
+    "preview": {
+      "eyebrow": "À l’intérieur",
+      "title": "Essayez un indice spécimen",
+      "lead": "De vraies pages d’un livret City Adventures, plus une énigme du spécimen gratuit de Bruges. Aucun compte n’est nécessaire.",
+      "booklet": "Du jeu enfants de Bruges",
+      "realPages": "De vraies pages des fichiers que vous téléchargez.",
+      "coverAlt": "Couverture du Secret du dragon d’or, le jeu enfants de Bruges",
+      "stopAlt": "Étape spécimen du Secret du dragon d’or : la pompe du marché aux poissons",
+      "ctaGame": "Voir ce jeu",
+      "ctaSample": "Télécharger le spécimen gratuit",
+      "tryRiddle": "Essayez une énigme spécimen",
+      "pick": "Choisissez la pièce qui va. Pendant la promenade, vous regardez la vraie pompe.",
+      "hint": "Afficher l’indice",
+      "hideHint": "Masquer l’indice",
+      "reveal": "Révéler la réponse",
+      "hideAnswer": "Masquer la réponse",
+      "codeLetter": "La lettre-code sur cette page spécimen est {letter}.",
+      "facts": {
+        "kids": "Jeux enfants : 6–12 ans avec un adulte · 9,95 €",
+        "adult": "Jeux d’enquête : 16 ans et plus · 14,95 €",
+        "bundle": "Pack famille · 19,95 €",
+        "play": "Téléchargement immédiat. Un achat par groupe. Sur papier ou téléphone."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Catalogue",

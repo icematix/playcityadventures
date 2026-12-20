@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { company, siteUrl } from "@/lib/company";
 import { LOCALES } from "@/lib/locales";
+import { ORGANIZATION_SAME_AS } from "@/lib/social";
 
 export const OG_LOCALE: Record<string, string> = { nl: "nl_BE", en: "en_GB", fr: "fr_BE", de: "de_DE" };
 
@@ -95,12 +96,7 @@ export function organizationJsonLd() {
     legalName: seller.legalName,
     vatID: seller.vatNumber || undefined,
     address: { "@type": "PostalAddress", streetAddress: "Lippenslaan 278", postalCode: "8300", addressLocality: "Knokke-Heist", addressCountry: "BE" },
-    sameAs: [
-      "https://www.pinterest.com/smartformkit/",
-      "https://www.etsy.com/shop/SmartFormKit",
-      "https://smartformkit.wordpress.com",
-      "https://www.quora.com/profile/SmartFormKit",
-    ],
+    sameAs: [...ORGANIZATION_SAME_AS],
   };
 }
 
