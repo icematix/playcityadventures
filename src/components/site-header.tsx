@@ -4,6 +4,7 @@ import { ChevronDown, Globe, Menu, ShoppingBag, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
+import { blogAlternatePath } from "@/lib/blog-nav";
 import { useCart } from "./cart-provider";
 
 const locales = ["nl", "en", "fr", "de"] as const;
@@ -66,6 +67,7 @@ export function SiteHeader() {
     ["/adventures?kind=adult", t("adults")],
     ["/adventures?kind=bundle", t("families")],
     ["/how-it-works", t("how")],
+    ["/blog", t("blog")],
   ] as const;
 
   return (
@@ -85,12 +87,13 @@ export function SiteHeader() {
 
         <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label="Main">
           {links.map(([href, label]) => {
-            const active = pathname === href.split("?")[0] && (href === "/destinations" || href === "/how-it-works");
+            const path = href.split("?")[0];
+            const active = pathname === path || (path === "/blog" && pathname.startsWith("/blog/")) || (path === "/destinations" && pathname.startsWith("/destinations"));
             return (
               <Link
                 key={href}
                 href={href}
-                className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition ${
                   active ? "bg-sea/8 text-sea" : "text-ink/70 hover:bg-ink/5 hover:text-ink"
                 }`}
               >
@@ -103,14 +106,14 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <Link
             href="/partners"
-            className="hidden rounded-full px-3 py-2 text-sm font-medium text-ink/65 transition hover:text-ink xl:inline-flex"
+            className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-ink/65 transition hover:text-ink xl:inline-flex"
           >
             {t("hosts")}
           </Link>
 
           <details ref={settingsRef} className="relative hidden sm:block">
             <summary
-              className="flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink/75 transition hover:border-ink/20"
+              className="flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink/75 transition hover:border-ink/20"
               aria-label={t("settings")}
             >
               <Globe className="h-4 w-4" aria-hidden />
@@ -123,7 +126,7 @@ export function SiteHeader() {
                 {locales.map((code) => (
                   <Link
                     key={code}
-                    href={pathname}
+                    href={blogAlternatePath(pathname, code)}
                     locale={code}
                     hrefLang={code}
                     className={`rounded-lg py-2 text-center text-xs font-semibold uppercase ${
@@ -195,7 +198,7 @@ export function SiteHeader() {
             {locales.map((code) => (
               <Link
                 key={code}
-                href={pathname}
+                href={blogAlternatePath(pathname, code)}
                 locale={code}
                 onClick={() => setOpen(false)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase ${

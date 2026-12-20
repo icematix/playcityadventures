@@ -47,6 +47,7 @@ export function llmsTxt(): string {
     `- Adventures: ${SITE}/en/adventures`,
     `- How it works: ${SITE}/en/how-it-works`,
     `- FAQ: ${SITE}/en/faq`,
+    `- Blog: ${SITE}/en/blog`,
     `- Partners (hotels and hosts): ${SITE}/en/partners`,
     `- About: ${SITE}/en/about`,
     "",

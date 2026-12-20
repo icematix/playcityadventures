@@ -48,14 +48,22 @@ export function pageMetadata(input: {
   imageAlt?: string;
   type?: "website" | "article";
   noindex?: boolean;
+  /** Override hreflang when not every locale has this URL (blog translations). */
+  languages?: Record<string, string>;
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
   const url = absoluteUrl(`/${input.locale}${input.path}`);
   const image = input.image ?? ogImage(input.locale);
   const fullTitle = input.absoluteTitle ? input.title : `${input.title} · City Adventures`;
+  const languages = input.languages ?? languageAlternates(input.path);
+  const alternateLocales = Object.keys(languages)
+    .filter((code) => code !== "x-default" && code !== input.locale && OG_LOCALE[code])
+    .map((code) => OG_LOCALE[code]);
   return {
     title: input.absoluteTitle ? { absolute: input.title } : input.title,
     description: input.description,
-    alternates: input.noindex ? undefined : { canonical: url, languages: languageAlternates(input.path) },
+    alternates: input.noindex ? undefined : { canonical: url, languages },
     robots: input.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: input.type ?? "website",
@@ -64,8 +72,11 @@ export function pageMetadata(input: {
       description: input.description,
       url,
       locale: OG_LOCALE[input.locale],
-      alternateLocale: LOCALES.filter((code) => code !== input.locale).map((code) => OG_LOCALE[code]),
+      alternateLocale: alternateLocales,
       images: [{ url: image, width: 1200, height: 630, alt: input.imageAlt ?? fullTitle }],
+      ...(input.type === "article"
+        ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime }
+        : {}),
     },
     twitter: { card: "summary_large_image", title: fullTitle, description: input.description, images: [image] },
   };
