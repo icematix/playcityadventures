@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+- Mobile LCP: the homepage hero text no longer starts at `opacity: 0`, so the H1 can paint as soon as CSS arrives. The look-inside preview images stay lazy and are no longer preloaded on first load. The header language switcher ships a slim blog slug map instead of the full article index. Preview and share images cache for a week, and the public edge cache matches the one-hour page revalidate window.
+
 - Footer links to the official Instagram and Substack profiles (`rel="noopener noreferrer"`, new tab). Organization JSON-LD `sameAs` keeps the existing Pinterest, Etsy, WordPress and Quora URLs and adds those two profiles.
 - Homepage “Look inside / Try a sample clue” section: real Bruges kids booklet pages from `public/previews/`, plus a client-only sample riddle from the free sample PDF (hint and answer toggles, no account). Copy states kids 6–12 with an adult (€9.95), detective games 16+ (€14.95), bundle €19.95, instant download, one purchase per group, paper or phone.
 - Blog batch 2: Amsterdam, Paris and London family guides in English, Dutch, French and German (12 articles). The blog index in each language now lists six city articles, and the sitemap includes 28 blog URLs.

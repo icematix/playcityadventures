@@ -3,7 +3,7 @@
  * Cloudflare Workers have no filesystem at runtime, so pages never read content/blog/.
  *
  * Source: content/blog/<locale>/<slug>.md
- * Output: src/content/blog/posts.generated.json and index.generated.json
+ * Output: src/content/blog/posts.generated.json, index.generated.json and nav.generated.json
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -53,4 +53,8 @@ posts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.locale.loca
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "posts.generated.json"), `${JSON.stringify(posts, null, 2)}\n`);
 writeFileSync(join(outDir, "index.generated.json"), `${JSON.stringify(posts.map(toBlogIndexEntry), null, 2)}\n`);
+writeFileSync(
+  join(outDir, "nav.generated.json"),
+  `${JSON.stringify(posts.map((post) => ({ slug: post.slug, locale: post.locale, translationKey: post.translationKey })))}\n`,
+);
 console.log(`Bundled ${posts.length} blog article${posts.length === 1 ? "" : "s"}`);
