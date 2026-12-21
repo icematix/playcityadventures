@@ -30,6 +30,15 @@ faqs:
     answer: "The Metro is fast and connects every major sight, though most older stations have stairs rather than lifts. For families with strollers or tired legs, Paris buses and river shuttles (Batobus) are often easier—and kids love looking out the window as landmarks roll past."
 ---
 
+## City Adventures Paris: At a Glance
+
+- **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
+- **Duration:** Kids' trail 2–3 hours with breaks (12 checkpoints, ~3.9 km / 2.4 miles; a shorter ~1–1.5-hour / 1.9 km trail is included); Adults' detective game 3–3.5 hours with breaks (12 stops, ~5.8 km / 3.6 miles)
+- **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
+- **Starting point:** Kids' game starts at **Notre-Dame** (finishes at the **Tuileries Garden**); Adults' game starts at **Pont Alexandre III** (finishes at **Notre-Dame**)
+- **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
+- **Game languages:** English, Dutch, French, and German (EN / NL / FR / DE)
+
 Paris can look intimidating on a map when you are travelling with children. The city is famous for vast art museums, long queues, and grand boulevards that feel much longer to eight-year-old legs than they do to adults. Yet once you stop trying to tick off every monument in forty-eight hours, Paris becomes an extraordinary playground for kids aged 6 to 12.
 
 Children already carry a mental picture of Paris before they arrive: the iron lattice of the Eiffel Tower, stone gargoyles perched high above the Seine, striped river boats gliding under stone bridges, and warm crêpes folded into paper cones. Lean into that sense of wonder by exploring one compact area at a time, building in regular garden breaks, and turning long walks between sights into a game.

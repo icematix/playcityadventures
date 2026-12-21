@@ -30,6 +30,15 @@ faqs:
     answer: "Le centre historique est pavé de sampietrini irréguliers, avec des trottoirs parfois étroits. Une poussette solide avec de bonnes roues s'en sort bien sur les grandes places, tandis qu'un porte-bébé reste beaucoup plus pratique dans le Forum romain, dans les bus bondés et dans les stations de métro sans ascenseur."
 ---
 
+## City Adventures Rome en un coup d'œil
+
+- **Âge :** Enfants 6–12 ans (avec un adulte), Adultes 16+ et Pack Famille (les deux jeux)
+- **Durée :** Chasse au trésor enfants env. 2 h avec pauses (6 étapes, env. 1,9 km) ; Jeu d'enquête adultes 2 h 30–3 h 30 avec pauses (9 étapes, env. 2,7 km)
+- **Prix :** Enfants 9,95 € · Adultes 14,95 € · Pack Famille 19,95 €
+- **Point de départ :** Le jeu enfants démarre sur la **Piazza Navona** (arrivée à la **fontaine de Trevi**) ; le jeu adultes parcourt le **centre historique**
+- **Jouable hors ligne :** Oui — téléchargement immédiat en PDF imprimable (A4 et US Letter, couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
+- **Langues du jeu :** Français, anglais, néerlandais et allemand (FR / EN / NL / DE)
+
 Visiter **Rome avec des enfants** peut être un souvenir inoubliable — ou une course d'obstacles épuisante. Tout se joue sur le rythme. Rome est vaste, bruyante, ensoleillée et chargée de plus de deux millénaires d'histoire. Vouloir enchaîner le Colisée, les musées du Vatican et quatre églises dans la même journée est le meilleur moyen de saturer petits et grands.
 
 La règle d'or en famille tient en une phrase : **une seule grande visite payante par matinée**, quand l'énergie est au plus haut et les files plus raisonnables. L'après-midi, place aux places piétonnes, aux parcs, aux ruelles de quartier et aux pauses gelato. Voici comment construire un itinéraire agréable et réaliste, pensé en particulier pour les enfants de 6 à 12 ans.
@@ -107,4 +116,3 @@ Donnez aux enfants une bonne raison de lever les yeux vers chaque statue, fontai
 - **Pack famille :** [Pack Rome](https://playcityadventures.com/fr/adventures/rome-bundle) — les deux jeux réunis pour 19,95 €
 
 Accès numérique immédiat sur téléphone ou en PDF imprimable, disponible en français, néerlandais, anglais et allemand. Sans guide ni horaire imposé : avancez à votre rythme.
-

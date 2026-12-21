@@ -30,6 +30,15 @@ faqs:
     answer: "De musea in South Kensington — Natural History Museum, Science Museum en V&A — zijn ideaal bij regen en zelfs ondergronds bereikbaar vanaf het metrostation. Ook het London Transport Museum in Covent Garden, het British Museum en een overdekte boottocht met de Thames Clippers zijn topalternatieven."
 ---
 
+## City Adventures Londen in het kort
+
+- **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
+- **Duur:** Kinderspeurtocht 2–3 uur met pauzes (7 haltes, ca. 2,6 km); Spionagemysterie volwassenen 3–4 uur met pauzes (11 haltes, ca. 4,4 km)
+- **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
+- **Vertrekpunt:** Het kinderspel start op **Trafalgar Square** (eindpunt: **London Eye**); het volwassenenspel volgt een aparte route door de **City of London**
+- **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
+- **Speltalen:** Nederlands, Engels, Frans en Duits (NL / EN / FR / DE)
+
 Londen is een van de spannendste steden ter wereld om te ontdekken met kinderen van 6 tot 12 jaar. Nog voor je één museum binnenstapt, voelt het straatbeeld al aan als een filmdecor: knalrode dubbeldekkers, zwarte taxi's, wachters met berenmutsen, middeleeuwse torens naast glazen wolkenkrabbers en indrukwekkende bruggen over de Theems.
 
 De enige echte valkuil in Londen is de schaal van de stad. Centraal Londen is een stuk groter dan compacte steden als Brugge of Amsterdam. Wie op één dag van Kensington naar Camden, Westminster en Greenwich wil springen, houdt vooral vermoeide benen over. De sleutel tot een heerlijke gezinsvakantie is slim groeperen per wijk, profiteren van de gratis topmusea en koninklijke parken, en het wandelen tussen de hoogtepunten speels aanpakken.

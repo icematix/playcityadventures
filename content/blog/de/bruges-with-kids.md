@@ -30,6 +30,15 @@ faqs:
     answer: "Ja, der flache Fußweg vom Bahnhof zum Markt dauert rund 15 bis 20 Minuten und führt direkt durch den Minnewaterpark, wo Kinder sofort Schwäne beobachten können. Für müde Beine am Nachmittag fahren regelmäßig De-Lijn-Busse zurück zum Bahnhof."
 ---
 
+## City Adventures Brügge auf einen Blick
+
+- **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
+- **Dauer:** Kinderschatzsuche 60–90 Minuten (12 Stationen, ca. 1,8 km); Detektivspiel für Erwachsene 90–150 Minuten (12 Stationen + Prolog, ca. 2,1 km)
+- **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
+- **Startpunkt:** Das Kinderspiel startet auf dem **Markt** (Ziel: **Minnewater**); das Erwachsenenspiel führt durch das **alte Kaufmannsviertel**
+- **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
+- **Spielsprachen:** Deutsch, Englisch, Niederländisch und Französisch (DE / EN / NL / FR)
+
 Ein Ausflug nach **Brügge mit Kindern** gehört zu den unkompliziertesten Städtetrips in Europa. Die mittelalterliche Altstadt ist flach, überschaubar und im Kern weitgehend autofrei. Statt U-Bahn-Wechseln und langen Wegen liegen Brücken, Parks, Waffelstände und familienfreundliche Museen jeweils nur fünf bis zehn Gehminuten auseinander.
 
 Gerade mit Kindern zwischen 6 und 12 Jahren entscheidet das richtige Tempo über die Stimmung: Wer Sehenswürdigkeiten bewusst mit einer Bootsfahrt, einem Spielplatz, einer Schatzsuche und einer guten Pause mischt, erlebt einen rundum entspannten Tag. Hier findest du eine realistische Tagesroute, die besten Spielplätze im Zentrum, bewährte Regenwetter-Alternativen und praktische Eltern-Tipps.
@@ -114,4 +123,3 @@ Macht aus eurem Stadtbummel eine Geschichte, bei der die Kinder den Ton angeben.
 - **Familienpaket:** [Brügge-Paket](https://playcityadventures.com/de/adventures/bruges-bundle) — beide Spiele zusammen für 19,95 €
 
 Sofort digital verfügbar fürs Handy oder als druckbares PDF, auf Deutsch, Englisch, Niederländisch und Französisch. Ohne Führung, ohne festen Zeitplan — startet einfach, wann es für euch passt.
-

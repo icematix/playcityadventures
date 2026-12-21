@@ -30,6 +30,15 @@ faqs:
     answer: "Die Museen in South Kensington — Natural History Museum, Science Museum und V&A — sind bei Regen unschlagbar und sogar über einen unterirdischen Fußgängertunnel mit der U-Bahn verbunden. Auch das London Transport Museum in Covent Garden, das British Museum und eine überdachte Fahrt mit den Thames Clippers sind tolle Optionen."
 ---
 
+## City Adventures London auf einen Blick
+
+- **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
+- **Dauer:** Kinderschatzsuche 2–3 Stunden mit Pausen (7 Stationen, ca. 2,6 km); Spionagekrimi für Erwachsene 3–4 Stunden mit Pausen (11 Stationen, ca. 4,4 km)
+- **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
+- **Startpunkt:** Das Kinderspiel startet am **Trafalgar Square** (Ziel: **London Eye**); das Erwachsenenspiel führt auf einer eigenen Route durch die **City of London**
+- **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
+- **Spielsprachen:** Deutsch, Englisch, Niederländisch und Französisch (DE / EN / NL / FR)
+
 London gehört zu den spannendsten Städten der Welt für einen Familienurlaub mit Kindern von 6 bis 12 Jahren. Noch bevor ihr überhaupt ein Museum betretet, wirkt der Londoner Alltag auf Kinder wie eine riesige Filmkulisse: knallrote Doppeldeckerbusse, schwarze Taxis, königliche Garden mit Bärenfellmützen, eine mittelalterliche Burg direkt neben modernen Wolkenkratzern und gewaltige Brücken über die Themse.
 
 Die einzige echte Falle in London ist die schiere Größe der Metropole. Das Zentrum ist deutlich weitläufiger als kompakte Städte wie Brügge oder Amsterdam, und wer an einem einzigen Tag zwischen Kensington, Camden, Westminster und Greenwich hin- und herspringt, sorgt schnell für erschöpfte Gesichter. Der Schlüssel zu einer entspannten Familienreise liegt darin, Tage nach Stadtteilen zu bündeln, Londons kostenlose Spitzenmuseen und königliche Parks klug zu nutzen und die Wege zwischen den Sehenswürdigkeiten spielerisch zu gestalten.

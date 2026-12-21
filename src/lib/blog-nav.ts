@@ -1,11 +1,13 @@
-import indexJson from "@/content/blog/index.generated.json";
-import type { BlogIndexEntry } from "@/lib/blog-markdown";
+import navJson from "@/content/blog/nav.generated.json";
 
-const INDEX = indexJson as BlogIndexEntry[];
+type BlogNavEntry = { slug: string; locale: string; translationKey: string };
+
+const INDEX = navJson as BlogNavEntry[];
 
 /**
  * Language-switch target for blog URLs. Article slugs can differ per locale;
  * missing translations fall back to that language's blog index.
+ * Uses a slim slug map so the header does not ship titles, excerpts and meta copy.
  */
 export function blogAlternatePath(pathname: string, targetLocale: string): string {
   const article = pathname.match(/^\/blog\/([^/]+)$/);

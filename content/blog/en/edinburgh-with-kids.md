@@ -30,6 +30,15 @@ faqs:
     answer: "Pack layers and waterproof jackets with hoods even in summer, because Scottish weather shifts quickly and wind makes umbrellas awkward. Comfortable grippy trainers are essential for damp cobblestones and steep Old Town pavements."
 ---
 
+## City Adventures Edinburgh: At a Glance
+
+- **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
+- **Duration:** Kids' trail 2–3 hours with breaks (10 stops, ~2.2 km / 1.4 miles); Adults' investigation 2.5–3.5 hours with breaks (12 stops, ~2.9 km / 1.8 miles)
+- **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
+- **Starting point:** Kids' game starts at the **Greyfriars Bobby statue** (finishes at **Dunbar's Close Garden, Canongate**); Adults' game starts at the **Top of the Vennel (Flodden Wall)** (finishes at **Dunbar's Close Garden, Canongate**)
+- **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
+- **Game languages:** English only (EN)
+
 Exploring **Edinburgh with kids** is one of the most rewarding city breaks in Europe. Few capitals pack a volcanic hilltop fortress, secret cobbled alleyways, free hands-on museums, and green riverside walks into such a compact area. Children aged 6 to 12 take to Edinburgh almost immediately—it feels theatrical without needing theme-park crowds.
 
 The one thing parents need to plan around is the **topography and weather**. Edinburgh's Old Town sits on a steep ridge, and sunshine can turn into a brisk shower in fifteen minutes. With smart routing—walking downhill where possible and pairing outdoor landmarks with warm indoor stops—you can enjoy the city at a relaxed family pace.
@@ -109,4 +118,3 @@ Turn Edinburgh's closes, legends, and landmarks into an interactive quest your k
 - **Family Bundle:** [Edinburgh Bundle](https://playcityadventures.com/en/adventures/edinburgh-bundle) — both games together for €19.95
 
 Instant digital access on your phone or as a printable PDF (available in English). No guide, no fixed schedule—pause for cocoa or playgrounds whenever your family wants.
-

@@ -44,10 +44,12 @@ export async function HomePreview({ locale }: { locale: string }) {
                 <img
                   src={cover.src}
                   srcSet={previewSrcSet(cover.src)}
-                  sizes="(min-width: 1024px) 280px, 55vw"
+                  sizes="(min-width: 1024px) 220px, 46vw"
                   alt={t("preview.coverAlt")}
                   width={720}
                   height={1018}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute left-[2%] top-[10%] h-[86%] w-auto rotate-[-4deg] rounded-md bg-[#f6f1e6] shadow-[0_18px_40px_-14px_rgba(10,20,15,0.5)] ring-1 ring-black/10"
                 />
               ) : null}
@@ -56,10 +58,12 @@ export async function HomePreview({ locale }: { locale: string }) {
                 <img
                   src={stop.src}
                   srcSet={previewSrcSet(stop.src)}
-                  sizes="(min-width: 1024px) 300px, 58vw"
+                  sizes="(min-width: 1024px) 240px, 46vw"
                   alt={t("preview.stopAlt")}
                   width={720}
                   height={1018}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute right-[2%] top-[2%] h-[92%] w-auto rotate-[3deg] rounded-md bg-[#f6f1e6] shadow-[0_22px_48px_-16px_rgba(10,20,15,0.55)] ring-1 ring-black/10"
                 />
               ) : null}

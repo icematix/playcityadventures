@@ -30,6 +30,15 @@ faqs:
     answer: "Omdat de stad helemaal vlak is, wandel je vlot met een compacte, inklapbare buggy. Alleen smalle stoepen en korte trappetjes bij oudere bruggen vragen soms wat stuurwerk. Trams met lage instap, de metro en de gratis pontjes achter Centraal Station maken verplaatsen met kinderen erg eenvoudig."
 ---
 
+## City Adventures Amsterdam in het kort
+
+- **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
+- **Duur:** Kinderspeurtocht 2–3 uur met pauzes (7 haltes, ca. 2,2 km); Raadselspel volwassenen 2,5–3,5 uur met pauzes (8 haltes, ca. 3,0 km)
+- **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
+- **Vertrekpunt:** Het kinderspel start op **De Dam** (eindpunt: **Magere Brug**); het volwassenenspel start aan **Centraal Station** (eindpunt: de **Jordaan**)
+- **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
+- **Speltalen:** Nederlands, Engels, Frans en Duits (NL / EN / FR / DE)
+
 Wie aan Amsterdam denkt, ziet al snel drukke winkelstraten, voorbijrazende fietsers en lange museumrijen voor zich. Toch is de Nederlandse hoofdstad verrassend leuk en overzichtelijk voor een daguitstap of weekend met kinderen van 6 tot 12 jaar — zodra je de drukste stroken rond het Damrak en de Wallen links laat liggen.
 
 Het historische centrum is volledig vlak en compact. Voor kinderen valt er op straat voortdurend iets te zien: scheve grachtenpanden met hijsbalken onder de dakrand, woonboten vol planten, ophaalbruggen die opengaan voor boten en verborgen hofjes achter kleine poortjes. Voeg daar interactieve musea en ruime stadsparken aan toe, en je hebt alle ingrediënten voor een gezinsuitstap zonder gezeur.

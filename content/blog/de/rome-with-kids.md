@@ -30,6 +30,15 @@ faqs:
     answer: "In der Altstadt prägen unebene Sampietrini-Pflastersteine und schmale Gehwege das Bild. Ein robuster Buggy mit guter Federung meistert die großen Plätze ordentlich, doch im Forum Romanum, in vollen Bussen und in älteren Metrostationen ohne Aufzug ist eine Trage deutlich entspannter."
 ---
 
+## City Adventures Rom auf einen Blick
+
+- **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
+- **Dauer:** Kinderschatzsuche ca. 2 Stunden mit Pausen (6 Stationen, ca. 1,9 km); Rätseltour für Erwachsene 2,5–3,5 Stunden mit Pausen (9 Stationen, ca. 2,7 km)
+- **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
+- **Startpunkt:** Das Kinderspiel startet auf der **Piazza Navona** (Ziel: **Trevi-Brunnen**); das Erwachsenenspiel führt durch das **historische Zentrum**
+- **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
+- **Spielsprachen:** Deutsch, Englisch, Niederländisch und Französisch (DE / EN / NL / FR)
+
 Eine Städtereise nach **Rom mit Kindern** kann großartig werden — oder völlig erschöpfend. Den Unterschied macht fast immer die Tagesplanung. Rom ist groß, lebendig, sonnig und voller Eindrücke aus über zweitausend Jahren Geschichte. Wer Kolosseum, Vatikanische Museen und vier Kirchen in einen einzigen Tag packt, überfordert Kinder genauso wie Erwachsene.
 
 Die bewährte Familienregel lautet daher: **ein großes Hauptziel pro Tag**, möglichst gleich am Vormittag, wenn alle fit und die Warteschlangen kürzer sind. Der Nachmittag gehört autofreien Plätzen, Parks, kleinen Gassen und reichlich Gelato-Pausen. Hier erfährst du, wie du eine entspannte Familienreise nach Rom aufbaust — besonders passend für Kinder von 6 bis 12 Jahren.
@@ -107,4 +116,3 @@ Gebt euren Kindern eine eigene Mission zwischen Brunnen, Statuen und Plätzen. A
 - **Familienpaket:** [Rom-Paket](https://playcityadventures.com/de/adventures/rome-bundle) — beide Spiele zusammen für 19,95 €
 
 Sofort digital verfügbar fürs Handy oder als druckbares PDF, auf Deutsch, Englisch, Niederländisch und Französisch. Ohne Führung und ohne festen Zeitplan — ganz im Rhythmus eurer Familie.
-

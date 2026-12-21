@@ -30,6 +30,15 @@ faqs:
     answer: "Da die gesamte Innenstadt flach ist, lässt sich Amsterdam mit einem leichten, klappbaren Buggy gut erkunden — lediglich manche Gehwege und ältere Brücken sind schmal. Niederflur-Straßenbahnen, die Metro und die kostenlosen Fähren hinter dem Hauptbahnhof machen Ortswechsel sehr unkompliziert."
 ---
 
+## City Adventures Amsterdam auf einen Blick
+
+- **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
+- **Dauer:** Kinderschatzsuche 2–3 Stunden mit Pausen (7 Stationen, ca. 2,2 km); Rätselspiel für Erwachsene 2,5–3,5 Stunden mit Pausen (8 Stationen, ca. 3,0 km)
+- **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
+- **Startpunkt:** Das Kinderspiel startet auf dem **Dam** (Ziel: **Magere Brug**); das Erwachsenenspiel startet an der **Centraal Station** (Ziel: im **Jordaan**)
+- **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
+- **Spielsprachen:** Deutsch, Englisch, Niederländisch und Französisch (DE / EN / NL / FR)
+
 Bei Amsterdam denken viele Eltern zunächst an dichten Fahrradverkehr, belebte Einkaufsstraßen und lange Schlangen vor berühmten Kunstmuseen. Sobald man jedoch ein paar Straßen abseits von Damrak und Rotlichtviertel abbiegt, zeigt sich die niederländische Hauptstadt als eine der entspanntesten und abwechslungsreichsten Städte Europas für Kinder zwischen 6 und 12 Jahren.
 
 Das historische Zentrum ist flach, kompakt und steckt voller Details, die Kinder sofort neugierig machen: schmale, leicht nach vorn geneigte Grachtenhäuser mit Flaschenzughaken unter dem Dach, bunte Hausboote, Zugbrücken und versteckte Innenhöfe. Kombiniert mit erstklassigen Mitmach-Museen und weitläufigen Parks entsteht ein Städtetrip, bei dem niemand das Gefühl hat, nur von Sehenswürdigkeit zu Sehenswürdigkeit geschleppt zu werden.
