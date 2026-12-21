@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21
+
+- Admin › Bezoekers: visits per day (or per week for a year), page views, pages per visit, conversion, and where visitors come from: channel (search, AI assistants, social, partners, campaigns, email, other sites, direct), referring sites, countries, landing pages, most viewed pages, utm campaigns, partner links, devices and languages, for 7, 30, 90 or 365 days. The Worker writes one anonymous `PageView` row per page view after the response (edge-cached pages included): page, Belgian day, language, country, referring host, utm codes, device type and whether it is the start of a visit. No cookie, IP address or user agent is stored; bots, prefetches, admin and the partner portal are skipped; the daily cron deletes rows older than 400 days. Privacy text updated in four languages.
+- Partner payouts: account holder, IBAN (checked with mod 97), BIC and VAT number per partner. A confirmed statement can be marked as paid with amount, date and reference (the IBAN is copied at that moment) or set back. Uitbetalingen shows what is still to pay with the bank details, balances per partner (earned, still to settle, to pay, paid) and the paid history; CSV `?kind=payouts`. Nothing transfers money: it is bookkeeping for transfers made at the bank.
+
 ## 2026-12-19
 
 - `/llms.txt` is a plain-text summary of the shop. The sitemap lists `x-default` (English) and `lastmod`. City pages use city-specific questions and TouristTrip structured data from catalog start and finish points. Barcelona and Venice destination intros follow the same family-guide style as the other cities. Organization JSON-LD lists the Pinterest, Etsy, WordPress and Quora profiles. IndexNow: `/{key}.txt` plus `npm run seo:indexnow`.

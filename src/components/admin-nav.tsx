@@ -5,6 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 
 const TABS = [
   { href: "/admin", id: "overview" },
+  { href: "/admin/visitors", id: "visitors" },
   { href: "/admin/orders", id: "orders" },
   { href: "/admin/partners", id: "partners" },
   { href: "/admin/products", id: "products" },

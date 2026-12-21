@@ -97,7 +97,35 @@ ALTER TABLE "Order" ADD COLUMN "giftSentAt" DATETIME;
 ALTER TABLE "DownloadGrant" ADD COLUMN "isGift" BOOLEAN NOT NULL DEFAULT false;
 ```
 
-Add columns to D1 before deploying code that reads them. The Worker has a daily cron trigger (`wrangler.jsonc`, 06:05 UTC) that sends gift mails whose day has come; it calls `/api/gifts/dispatch` with the `AUTH_SECRET` secret.
+A database created before 2026-12-21 needs the payout columns and the page view table (already applied to the live D1). Use `ADD COLUMN`, not the table rebuild that `prisma migrate diff` proposes:
+
+```sql
+ALTER TABLE "Partner" ADD COLUMN "payoutName" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Partner" ADD COLUMN "iban" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Partner" ADD COLUMN "bic" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Partner" ADD COLUMN "vatNumber" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Settlement" ADD COLUMN "paidAt" DATETIME;
+ALTER TABLE "Settlement" ADD COLUMN "paidCents" INTEGER;
+ALTER TABLE "Settlement" ADD COLUMN "paidReference" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Settlement" ADD COLUMN "paidIban" TEXT NOT NULL DEFAULT '';
+CREATE TABLE "PageView" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "day" TEXT NOT NULL,
+    "path" TEXT NOT NULL,
+    "locale" TEXT NOT NULL DEFAULT '',
+    "country" TEXT NOT NULL DEFAULT '',
+    "referrerHost" TEXT NOT NULL DEFAULT '',
+    "source" TEXT NOT NULL DEFAULT '',
+    "medium" TEXT NOT NULL DEFAULT '',
+    "campaign" TEXT NOT NULL DEFAULT '',
+    "device" TEXT NOT NULL DEFAULT '',
+    "isEntry" BOOLEAN NOT NULL DEFAULT false
+);
+CREATE INDEX "PageView_day_idx" ON "PageView"("day");
+```
+
+Add columns to D1 before deploying code that reads them. The Worker has a daily cron trigger (`wrangler.jsonc`, 06:05 UTC) that sends gift mails whose day has come; it calls `/api/gifts/dispatch` with the `AUTH_SECRET` secret, then deletes page views older than 400 days.
 
 ## 4. API token for a non-interactive deploy
 

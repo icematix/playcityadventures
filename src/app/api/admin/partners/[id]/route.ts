@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
+import { isValidBic, isValidIban, normalizeBic, normalizeIban } from "@/lib/iban";
 import { approvePartner, movePartner, PartnerAdminError, resetPartnerLogin } from "@/lib/partner-admin";
 import { assertSameOrigin } from "@/lib/rate-limit";
 import { isAdmin } from "@/lib/session";
@@ -10,6 +11,13 @@ const schema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("reset") }),
   z.object({ action: z.enum(["suspend", "activate", "reject"]) }),
   z.object({ action: z.literal("note"), note: z.string().max(1000) }),
+  z.object({
+    action: z.literal("payout"),
+    payoutName: z.string().max(120),
+    iban: z.string().max(50),
+    bic: z.string().max(20),
+    vatNumber: z.string().max(30),
+  }),
 ]);
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -24,6 +32,17 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (body.action === "reset") return NextResponse.json(await resetPartnerLogin(id));
     if (body.action === "note") {
       await prisma.partner.update({ where: { id }, data: { note: body.note.trim() } });
+      return NextResponse.json({ ok: true });
+    }
+    if (body.action === "payout") {
+      const iban = normalizeIban(body.iban);
+      const bic = normalizeBic(body.bic);
+      if (iban && !isValidIban(iban)) return NextResponse.json({ error: "iban" }, { status: 400 });
+      if (bic && !isValidBic(bic)) return NextResponse.json({ error: "bic" }, { status: 400 });
+      await prisma.partner.update({
+        where: { id },
+        data: { payoutName: body.payoutName.trim(), iban, bic, vatNumber: body.vatNumber.replace(/\s/g, "").toUpperCase() },
+      });
       return NextResponse.json({ ok: true });
     }
     return NextResponse.json(await movePartner(id, body.action));

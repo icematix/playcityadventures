@@ -148,6 +148,12 @@ model Partner {
   commissionBps Int
   isExample     Boolean      @default(false)
   note          String       @default("")
+  /// Payout details, filled in by the admin. Payouts stay manual bank transfers.
+  payoutName    String       @default("")
+  /// Stored without spaces, upper case.
+  iban          String       @default("")
+  bic           String       @default("")
+  vatNumber     String       @default("")
   createdAt     DateTime     @default(now())
   orders        Order[]
   commissions   Commission[]
@@ -329,6 +335,12 @@ model Settlement {
   belowThreshold Boolean          @default(false)
   note           String           @default("")
   confirmedAt    DateTime         @default(now())
+  /// Set by the admin once the bank transfer is made. Null: confirmed but not paid yet.
+  paidAt         DateTime?
+  paidCents      Int?
+  paidReference  String           @default("")
+  /// The account the money went to, copied at the time of payment.
+  paidIban       String           @default("")
   partner        Partner          @relation(fields: [partnerId], references: [id])
   items          SettlementItem[]
 
@@ -348,3 +360,29 @@ model Sequence {
   id    String @id
   value Int
 }
+
+/// One page view, written by the Worker (cloudflare/worker.ts). No cookie, no IP address,
+/// no user agent: only what the admin statistics show. Rows older than 400 days are deleted.
+model PageView {
+  id           String   @id
+  createdAt    DateTime @default(now())
+  /// Calendar day in Belgium, YYYY-MM-DD.
+  day          String
+  path         String
+  locale       String   @default("")
+  /// Two-letter country from Cloudflare, "" when unknown.
+  country      String   @default("")
+  /// Host of the referring site, "" for direct visits and links inside the shop.
+  referrerHost String   @default("")
+  /// utm_source, or the partner code from ?ref=.
+  source       String   @default("")
+  medium       String   @default("")
+  campaign     String   @default("")
+  /// mobile | tablet | desktop
+  device       String   @default("")
+  /// 1 when the visit starts here (the referrer is not this shop).
+  isEntry      Boolean  @default(false)
+
+  @@index([day])
+}
+

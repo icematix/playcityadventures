@@ -6,7 +6,7 @@ export type LegalSlug = (typeof legalSlugs)[number];
 type Doc = { title: string; paragraphs: string[] };
 
 /** The day these texts last changed. Shown at the top of each legal page. */
-export const LEGAL_UPDATED = "2026-12-11";
+export const LEGAL_UPDATED = "2026-12-21";
 
 const docs: Record<LegalSlug, Record<Locale, Doc>> = {
   terms: {
@@ -80,7 +80,7 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
         "Geef je een spel cadeau, dan bewaren we ook de naam en het e-mailadres van de ontvanger, je boodschap en de verzenddatum. We gebruiken die alleen om het cadeau te bezorgen en mailen de ontvanger verder niets. Vraag de ontvanger vooraf of dat goed is.",
         "We gebruiken die gegevens om de bestelling te leveren, de factuur en de btw op te maken, misbruik van downloadlinks te beperken en, als er een partner aan hangt, een commissie te berekenen. De rechtsgrond is de overeenkomst, de wettelijke boekhoudplicht, en voor de commissie het gerechtvaardigd belang om een afgesproken doorverwijzing toe te rekenen.",
         "Downloadlinks werken 7 dagen. Bestel- en factuurgegevens bewaren we zo lang als de Belgische boekhoudwetgeving voorschrijft (momenteel tien jaar). Gegevens van partneraanvragen die niet doorgaan, wissen we binnen een jaar.",
-        "We meten bezoeken met Cloudflare Web Analytics. Dat werkt zonder cookies en zonder persoonlijke profielen. We verkopen geen gegevens en tonen geen advertenties.",
+        "We tellen bezoeken anoniem, zonder cookies en zonder persoonlijke profielen. Per bekeken pagina bewaren we alleen de pagina, de website waarvan je kwam, het land, het soort apparaat (mobiel, tablet of computer) en eventuele campagnecodes in de link. Je IP-adres en browsergegevens bewaren we niet. Die telling wordt na 400 dagen gewist. We gebruiken daarnaast Cloudflare Web Analytics, dat ook zonder cookies werkt. We verkopen geen gegevens en tonen geen advertenties.",
         "Verwerkers die voor ons werken: Stripe (betalingen), Resend (e-mail) en Cloudflare (hosting, opslag van de bestanden en bezoekstatistieken). Met elk van hen gelden afspraken over gegevensbescherming.",
         "Je kan inzage, verbetering, wissing of overdracht van je gegevens vragen via info@playcityadventures.com. Je kan ook een klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).",
       ],
@@ -93,7 +93,7 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
         "If you give a game as a gift, we also keep the recipient’s name and email, your message and the delivery date. We use them only to deliver the gift and send the recipient nothing else. Please check with the recipient first.",
         "We use this to deliver the order, issue the invoice and account for VAT, limit abuse of download links and, where a partner is attached, calculate a commission. The legal basis is the contract, the legal duty to keep accounts, and for the commission the legitimate interest in attributing an agreed referral.",
         "Download links work for 7 days. Order and invoice records are kept as long as Belgian accounting law requires (currently ten years). Data from partner applications that do not go ahead is deleted within a year.",
-        "We count visits with Cloudflare Web Analytics, which works without cookies and without personal profiles. We do not sell data and show no advertising.",
+        "We count visits anonymously, without cookies and without personal profiles. For each page viewed we keep only the page, the website you came from, the country, the device type (mobile, tablet or computer) and any campaign codes in the link. We do not store your IP address or browser details. This count is deleted after 400 days. We also use Cloudflare Web Analytics, which works without cookies too. We do not sell data and show no advertising.",
         "Processors working for us: Stripe (payments), Resend (email) and Cloudflare (hosting, file storage and visit statistics). Data protection terms apply with each of them.",
         "You can ask for access, correction, erasure or a copy of your data via info@playcityadventures.com. You can also complain to the Belgian data protection authority (Gegevensbeschermingsautoriteit / Autorité de protection des données).",
       ],
@@ -106,7 +106,7 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
         "Si vous offrez un jeu, nous gardons aussi le nom et l’e-mail du destinataire, votre message et la date d’envoi. Nous les utilisons uniquement pour livrer le cadeau et n’envoyons rien d’autre au destinataire. Prévenez-le d’abord.",
         "Nous utilisons ces données pour livrer la commande, établir la facture et la TVA, limiter l’abus des liens de téléchargement et, s’il y a un partenaire, calculer une commission. La base légale est le contrat, l’obligation comptable légale et, pour la commission, l’intérêt légitime d’attribuer une recommandation convenue.",
         "Les liens de téléchargement fonctionnent 7 jours. Les données de commande et de facture sont conservées aussi longtemps que l’exige le droit comptable belge (actuellement dix ans). Les données des demandes de partenariat qui n’aboutissent pas sont effacées dans l’année.",
-        "Nous mesurons les visites avec Cloudflare Web Analytics, sans cookies et sans profils personnels. Nous ne vendons pas de données et n’affichons pas de publicité.",
+        "Nous comptons les visites de façon anonyme, sans cookies et sans profils personnels. Pour chaque page vue, nous gardons uniquement la page, le site d’où vous venez, le pays, le type d’appareil (mobile, tablette ou ordinateur) et les éventuels codes de campagne du lien. Nous ne conservons ni votre adresse IP ni les données de votre navigateur. Ce comptage est effacé après 400 jours. Nous utilisons aussi Cloudflare Web Analytics, qui fonctionne également sans cookies. Nous ne vendons pas de données et n’affichons pas de publicité.",
         "Sous-traitants qui travaillent pour nous : Stripe (paiements), Resend (e-mail) et Cloudflare (hébergement, stockage des fichiers et statistiques de visite). Des engagements de protection des données s’appliquent avec chacun d’eux.",
         "Vous pouvez demander l’accès, la rectification, l’effacement ou une copie de vos données via info@playcityadventures.com. Vous pouvez aussi introduire une plainte auprès de l’Autorité de protection des données (autoriteprotectiondonnees.be).",
       ],
@@ -119,7 +119,7 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
         "Verschenkst du ein Spiel, speichern wir auch Name und E-Mail der beschenkten Person, deine Nachricht und das Versanddatum. Wir nutzen sie nur, um das Geschenk zuzustellen, und senden der Person sonst nichts. Frag sie bitte vorher.",
         "Wir nutzen das, um die Bestellung zu liefern, die Rechnung und die Mehrwertsteuer zu erstellen, Missbrauch von Download-Links zu begrenzen und, wenn ein Partner beteiligt ist, eine Provision zu berechnen. Rechtsgrundlage sind der Vertrag, die gesetzliche Buchführungspflicht und für die Provision das berechtigte Interesse, eine vereinbarte Empfehlung zuzuordnen.",
         "Download-Links gelten 7 Tage. Bestell- und Rechnungsdaten bewahren wir so lange auf, wie das belgische Buchhaltungsrecht es verlangt (derzeit zehn Jahre). Daten aus Partneranfragen, die nicht zustande kommen, löschen wir innerhalb eines Jahres.",
-        "Besuche zählen wir mit Cloudflare Web Analytics, ohne Cookies und ohne persönliche Profile. Wir verkaufen keine Daten und zeigen keine Werbung.",
+        "Besuche zählen wir anonym, ohne Cookies und ohne persönliche Profile. Pro aufgerufener Seite speichern wir nur die Seite, die Website, von der du kamst, das Land, den Gerätetyp (Mobil, Tablet oder Computer) und eventuelle Kampagnencodes im Link. Deine IP-Adresse und Browserdaten speichern wir nicht. Diese Zählung wird nach 400 Tagen gelöscht. Zusätzlich nutzen wir Cloudflare Web Analytics, das ebenfalls ohne Cookies funktioniert. Wir verkaufen keine Daten und zeigen keine Werbung.",
         "Auftragsverarbeiter, die für uns arbeiten: Stripe (Zahlungen), Resend (E-Mail) und Cloudflare (Hosting, Speicherung der Dateien und Besuchsstatistik). Mit jedem von ihnen gelten Datenschutzvereinbarungen.",
         "Du kannst Auskunft, Berichtigung, Löschung oder eine Kopie deiner Daten über info@playcityadventures.com verlangen. Eine Beschwerde kannst du bei der belgischen Datenschutzbehörde (Gegevensbeschermingsautoriteit) einlegen.",
       ],

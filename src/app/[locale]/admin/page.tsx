@@ -6,6 +6,7 @@ import { byMonth, groupSum, kept, liveSales, monthStartUtc } from "@/lib/admin-s
 import { readiness } from "@/lib/company";
 import { prisma } from "@/lib/db";
 import { countryName, formatMoney } from "@/lib/money";
+import { belgianDay } from "@/lib/pageview";
 import { isAdmin } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function AdminOverview({ params }: { params: Promise<{ loca
   const yearAgo = monthStartUtc(11, now);
   const thirtyDays = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-  const [all, recent, pendingPartners, testCount, openCommission, visits, unpaid] = await Promise.all([
+  const [all, recent, pendingPartners, testCount, openCommission, visits, unpaid, siteVisits] = await Promise.all([
     liveSales(),
     prisma.order.findMany({ include: { partner: true }, orderBy: { createdAt: "desc" }, take: 8 }),
     prisma.partner.findMany({ where: { status: "pending" }, orderBy: { createdAt: "desc" } }),
@@ -34,6 +35,7 @@ export default async function AdminOverview({ params }: { params: Promise<{ loca
     }),
     prisma.referralSession.count({ where: { createdAt: { gte: thirtyDays } } }),
     prisma.order.count({ where: { status: "pending", isTest: false, createdAt: { gte: thirtyDays } } }),
+    prisma.pageView.count({ where: { isEntry: true, day: { gte: belgianDay(thirtyDays) } } }),
   ]);
 
   const month = all.filter((row) => row.createdAt >= thisMonth);
@@ -88,7 +90,7 @@ export default async function AdminOverview({ params }: { params: Promise<{ loca
         <Kpi label={t("kpi.average")} value={formatMoney(avg, locale)} note={t("kpi.allTime", { amount: formatMoney(kept(all), locale) })} />
         <Kpi label={t("kpi.viaPartners")} value={`${Math.round((kept(viaPartner) / yearCents) * 100)}%`} note={t("orderCount", { count: viaPartner.length })} href="/admin/partners" />
         <Kpi label={t("kpi.openCommission")} value={formatMoney(openCents, locale)} note={t("kpi.openCommissionNote")} href="/admin/payouts" />
-        <Kpi label={t("kpi.visits")} value={String(visits)} note={t("kpi.visitsNote")} href="/admin/partners" />
+        <Kpi label={t("kpi.siteVisits")} value={String(siteVisits)} note={t("kpi.siteVisitsNote", { count: visits })} href="/admin/visitors" />
         <Kpi label={t("kpi.abandoned")} value={String(unpaid)} note={t("kpi.abandonedNote")} href="/admin/orders?status=pending" />
       </div>
 

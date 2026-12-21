@@ -18,7 +18,32 @@ export async function GET(request: Request) {
   if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const url = new URL(request.url);
   const requested = url.searchParams.get("kind");
-  const kind = requested === "statements" || requested === "orders" ? requested : "ledger";
+  const kind = requested === "statements" || requested === "orders" || requested === "payouts" ? requested : "ledger";
+  if (kind === "payouts") {
+    const rows = await prisma.settlement.findMany({ include: { partner: true }, orderBy: [{ year: "asc" }, { month: "asc" }] });
+    return csvResponse(
+      "partner-payouts.csv",
+      toCsv(
+        ["partner", "code", "month", "confirmedAt", "amountCents", "paid", "paidAt", "paidCents", "reference", "paidIban", "currentIban", "accountHolder", "bic", "vatNumber"],
+        rows.map((row) => [
+          row.partner.name,
+          row.partner.code,
+          `${row.year}-${String(row.month).padStart(2, "0")}`,
+          row.confirmedAt.toISOString(),
+          row.amountCents,
+          row.paidAt ? "yes" : "no",
+          row.paidAt ? row.paidAt.toISOString().slice(0, 10) : "",
+          row.paidCents ?? "",
+          row.paidReference,
+          row.paidIban,
+          row.partner.iban,
+          row.partner.payoutName || row.partner.name,
+          row.partner.bic,
+          row.partner.vatNumber,
+        ]),
+      ),
+    );
+  }
   if (kind === "orders") {
     const orders = await prisma.order.findMany({
       where: { status: "paid" },

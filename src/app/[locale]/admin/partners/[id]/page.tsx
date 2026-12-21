@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PartnerActions, PartnerNote } from "@/components/admin-actions";
+import { MarkPaid, MarkUnpaid, PartnerActions, PartnerNote, PayoutDetails } from "@/components/admin-actions";
 import { Kpi, OrderStatus, Panel, partnerTone, StatusPill } from "@/components/admin-ui";
 import { Link } from "@/i18n/navigation";
 import { monthStartUtc } from "@/lib/admin-stats";
@@ -8,6 +8,7 @@ import { partnerSalesThisMonth } from "@/lib/commission";
 import { prisma } from "@/lib/db";
 import { tierBpsForSale } from "@/lib/finance";
 import { countryName, formatMoney } from "@/lib/money";
+import { belgianDay } from "@/lib/pageview";
 import { PLACEMENTS } from "@/lib/places";
 import { isAdmin } from "@/lib/session";
 
@@ -39,7 +40,9 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
   const open = partner.commissions
     .filter((row) => !row.settlementItem && !row.order.isTest)
     .reduce((sum, row) => sum + (row.entryType === "reversal" ? -row.amountCents : row.amountCents), 0);
-  const paidOut = partner.settlements.reduce((sum, row) => sum + row.amountCents, 0);
+  const paidOut = partner.settlements.reduce((sum, row) => sum + (row.paidAt ? (row.paidCents ?? 0) : 0), 0);
+  const due = partner.settlements.reduce((sum, row) => sum + (row.paidAt ? 0 : row.amountCents), 0);
+  const today = belgianDay(new Date());
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "Europe/Brussels" });
   const places = [...PLACEMENTS, "other"] as const;
 
@@ -65,7 +68,7 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Kpi label={t("kpi.salesMonth")} value={String(salesMonth)} note={t("kpi.rate", { rate: tierBpsForSale(salesMonth + 1) / 100 })} />
         <Kpi label={t("kpi.salesTotal")} value={String(liveOrders.length)} note={formatMoney(liveOrders.reduce((s, o) => s + o.grossCents - o.refundedCents, 0), locale)} />
-        <Kpi label={t("kpi.openCommission")} value={formatMoney(open, locale)} note={t("kpi.paidOut", { amount: formatMoney(paidOut, locale) })} href="/admin/payouts" />
+        <Kpi label={t("kpi.openCommission")} value={formatMoney(open, locale)} note={`${t("kpi.paidOut", { amount: formatMoney(paidOut, locale) })}${due > 0 ? ` · ${t("kpi.due", { amount: formatMoney(due, locale) })}` : ""}`} href="/admin/payouts" />
         <Kpi label={t("kpi.visitsTotal")} value={String(sessions.length)} note={t("kpi.visitsMonth", { count: sessions.filter((s) => s.createdAt >= thisMonth).length })} />
       </div>
 
@@ -184,15 +187,37 @@ export default async function AdminPartner({ params }: { params: Promise<{ local
               ))}
             </ul>
           </Panel>
+          <Panel title={t("payoutTitle")}>
+            <PayoutDetails id={partner.id} payoutName={partner.payoutName} iban={partner.iban} bic={partner.bic} vatNumber={partner.vatNumber} />
+          </Panel>
           <Panel title={t("settlementsTitle")}>
             {partner.settlements.length === 0 ? (
               <p className="text-sm text-ink/65">{t("noSettlements")}</p>
             ) : (
               <ul className="divide-y divide-line text-sm">
                 {partner.settlements.map((row) => (
-                  <li key={row.id} className="flex justify-between py-2">
-                    <span>{row.year}-{String(row.month).padStart(2, "0")}</span>
-                    <span className="tabular-nums">{formatMoney(row.amountCents, locale)}</span>
+                  <li key={row.id} className="space-y-2 py-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span>
+                        {row.year}-{String(row.month).padStart(2, "0")}
+                        <span className="ml-2">
+                          <StatusPill tone={row.paidAt ? "good" : "warn"}>{row.paidAt ? t("pay.paid") : t("pay.unpaid")}</StatusPill>
+                        </span>
+                      </span>
+                      <span className="tabular-nums">{formatMoney(row.amountCents, locale)}</span>
+                    </div>
+                    {row.paidAt ? (
+                      <p className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink/65">
+                        <span>
+                          {t("pay.paidOn", { date: date.format(row.paidAt) })} · {formatMoney(row.paidCents ?? 0, locale)}
+                          {row.paidReference ? ` · ${row.paidReference}` : ""}
+                          {row.paidIban ? ` · ${t("pay.toAccount", { last: row.paidIban.slice(-4) })}` : ""}
+                        </span>
+                        <MarkUnpaid id={row.id} />
+                      </p>
+                    ) : (
+                      <MarkPaid id={row.id} amountCents={row.amountCents} today={today} hasIban={Boolean(partner.iban)} />
+                    )}
                   </li>
                 ))}
               </ul>

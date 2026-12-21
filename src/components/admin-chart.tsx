@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 
-/** Revenue per month: one series, so no legend; hover or focus shows the value. */
+/** One series of bars (revenue per month, visits per day), so no legend; hover or focus shows the value. */
 export function MonthBars({
   data,
   label,
 }: {
-  data: { key: string; label: string; value: string; cents: number; orders: string }[];
+  data: { key: string; label: string; value: string; cents: number; orders: string; tick?: string }[];
   label: string;
 }) {
   const [active, setActive] = useState<number | null>(null);
@@ -50,7 +50,7 @@ export function MonthBars({
       <ul className="mt-2 flex gap-[2px] text-center text-[10px] text-ink/65">
         {data.map((d) => (
           <li key={d.key} className="flex-1 truncate">
-            {d.label.split(" ")[0]}
+            {d.tick ?? d.label.split(" ")[0]}
           </li>
         ))}
       </ul>
