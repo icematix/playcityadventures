@@ -7,6 +7,10 @@ const handleI18n = createMiddleware(routing);
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // Crawlers must get robots.txt and sitemap.xml without language redirects or cookies.
+  if (pathname === "/robots.txt" || pathname === "/sitemap.xml") {
+    return NextResponse.next();
+  }
   if (pathname.includes(".")) {
     // File-like paths skip the language handling. Unknown ones outside a language get the localized 404.
     const target = strayFileRewrite(pathname, request.headers.get("accept-language"));
@@ -40,5 +44,5 @@ export default function middleware(request: NextRequest) {
 
 export const config = {
   // File-like paths run through here too, so stray ones (/wp-login.php) can get a 404 instead of a 500.
-  matcher: ["/((?!api|_next).*)"],
+  matcher: ["/((?!api|_next|robots.txt|sitemap.xml).*)"],
 };

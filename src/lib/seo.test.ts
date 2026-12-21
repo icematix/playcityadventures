@@ -23,6 +23,7 @@ test("llms.txt lists the catalog cities, prices and key pages", async () => {
   assert.match(body, /€19\.95/);
   assert.match(body, /https:\/\/playcityadventures.com\/en\/how-it-works/);
   assert.match(body, /https:\/\/playcityadventures.com\/en\/faq/);
+  assert.match(body, /https:\/\/playcityadventures.com\/en\/blog/);
   assert.match(body, /https:\/\/playcityadventures.com\/en\/partners/);
   assert.match(body, /Barcelona.*English-only/);
   assert.match(body, /Venice.*English-only/);
@@ -51,6 +52,8 @@ test("Organization JSON-LD lists the exact sameAs profiles", () => {
     "https://www.etsy.com/shop/SmartFormKit",
     "https://smartformkit.wordpress.com",
     "https://www.quora.com/profile/SmartFormKit",
+    "https://www.instagram.com/playcityadventures.eu/",
+    "https://playcityadventures.substack.com",
   ]);
 });
 

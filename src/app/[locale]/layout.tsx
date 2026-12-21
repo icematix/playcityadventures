@@ -15,11 +15,13 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 const outfit = Inter({
   subsets: ["latin"],
   variable: "--font-outfit",
+  display: "swap",
 });
 
 const fraunces = Manrope({
   subsets: ["latin"],
   variable: "--font-fraunces",
+  display: "swap",
 });
 
 export function generateStaticParams() {

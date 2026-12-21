@@ -32,7 +32,8 @@
     "myAdventures": "My adventures",
     "settings": "Language and currency",
     "currency": "Currency",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "blog": "Blog"
   },
   "footer": {
     "note": "Self-guided city games to print or open on your phone. Made in Knokke-Heist.",
@@ -40,7 +41,9 @@
     "legal": "Legal",
     "rights": "City Adventures is a brand of The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist, Belgium.",
     "explore": "Explore",
-    "tagline": "Every city has a secret. We turn it into a game."
+    "tagline": "Every city has a secret. We turn it into a game.",
+    "follow": "Follow",
+    "newTab": "opens in a new tab"
   },
   "home": {
     "eyebrow": "Every city has a secret",
@@ -167,7 +170,31 @@
     "mockClueText": "Find the detail above the old door. The number is the first digit of the code.",
     "mockCase": "Case file",
     "mockStops": "12 stops",
-    "faqLead": "Question not here? Just send us an email."
+    "faqLead": "Question not here? Just send us an email.",
+    "preview": {
+      "eyebrow": "Look inside",
+      "title": "Try a sample clue",
+      "lead": "Real pages from a City Adventures booklet, plus one riddle from the free Bruges sample. No account needed.",
+      "booklet": "From the Bruges kids game",
+      "realPages": "Real pages from the files you download.",
+      "coverAlt": "Cover of The Secret of the Golden Dragon, the Bruges kids game",
+      "stopAlt": "Sample stop from The Secret of the Golden Dragon: the Fish Market Pump",
+      "ctaGame": "See this game",
+      "ctaSample": "Download the free sample",
+      "tryRiddle": "Try a sample riddle",
+      "pick": "Choose the piece that fits. On the walk you look at the real pump.",
+      "hint": "Show hint",
+      "hideHint": "Hide hint",
+      "reveal": "Reveal answer",
+      "hideAnswer": "Hide answer",
+      "codeLetter": "The code letter on this sample page is {letter}.",
+      "facts": {
+        "kids": "Kids games: ages 6–12 with an adult · €9.95",
+        "adult": "Detective games: ages 16+ · €14.95",
+        "bundle": "Family bundle · €19.95",
+        "play": "Instant download. One purchase per group. Play on paper or phone."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Catalog",
@@ -1024,7 +1051,26 @@
     "partnerResetDescription": "Choose a new password for your City Adventures partner account using the link from your email.",
     "partnerResetTitle": "New password",
     "faqTitle": "Frequently asked questions about City Adventures",
-    "faqDescription": "Answers about our printable city games: ages, play time, printing or phone, languages, download links, gifts, the free sample page and payment."
+    "faqDescription": "Answers about our printable city games: ages, play time, printing or phone, languages, download links, gifts, the free sample page and payment.",
+    "blogTitle": "City games blog: walks, cities and play tips",
+    "blogDescription": "Stories and practical guides for self-guided city games in Bruges, Amsterdam, Paris, London, Rome and more. For families, kids and grown-ups."
+  },
+  "blog": {
+    "eyebrow": "From the cities",
+    "title": "Walks, secrets and play tips",
+    "lead": "Guides for families and grown-ups who want to see a city on foot, with a game in hand.",
+    "read": "Read the article",
+    "readingTime": "{minutes} min read",
+    "updated": "Updated {date}",
+    "emptyTitle": "The first city articles are on their way",
+    "emptyLead": "We are writing guides for the cities where you can already play. Meanwhile, pick a destination and start a game.",
+    "emptyCta": "See the cities",
+    "faqTitle": "Questions about this walk",
+    "cityEyebrow": "Play this city",
+    "cityTitle": "A City Adventures game in {city}",
+    "cityCta": "See {city}",
+    "gamesTitle": "Games to play in {city}",
+    "gamesTitleGeneric": "Games from this article"
   },
   "giftMail": {
     "subject": "{name} is giving you a City Adventures city game",

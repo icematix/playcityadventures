@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { company, siteUrl } from "@/lib/company";
 import { LOCALES } from "@/lib/locales";
+import { ORGANIZATION_SAME_AS } from "@/lib/social";
 
 export const OG_LOCALE: Record<string, string> = { nl: "nl_BE", en: "en_GB", fr: "fr_BE", de: "de_DE" };
 
@@ -48,14 +49,22 @@ export function pageMetadata(input: {
   imageAlt?: string;
   type?: "website" | "article";
   noindex?: boolean;
+  /** Override hreflang when not every locale has this URL (blog translations). */
+  languages?: Record<string, string>;
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
   const url = absoluteUrl(`/${input.locale}${input.path}`);
   const image = input.image ?? ogImage(input.locale);
   const fullTitle = input.absoluteTitle ? input.title : `${input.title} · City Adventures`;
+  const languages = input.languages ?? languageAlternates(input.path);
+  const alternateLocales = Object.keys(languages)
+    .filter((code) => code !== "x-default" && code !== input.locale && OG_LOCALE[code])
+    .map((code) => OG_LOCALE[code]);
   return {
     title: input.absoluteTitle ? { absolute: input.title } : input.title,
     description: input.description,
-    alternates: input.noindex ? undefined : { canonical: url, languages: languageAlternates(input.path) },
+    alternates: input.noindex ? undefined : { canonical: url, languages },
     robots: input.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: input.type ?? "website",
@@ -64,8 +73,11 @@ export function pageMetadata(input: {
       description: input.description,
       url,
       locale: OG_LOCALE[input.locale],
-      alternateLocale: LOCALES.filter((code) => code !== input.locale).map((code) => OG_LOCALE[code]),
+      alternateLocale: alternateLocales,
       images: [{ url: image, width: 1200, height: 630, alt: input.imageAlt ?? fullTitle }],
+      ...(input.type === "article"
+        ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime }
+        : {}),
     },
     twitter: { card: "summary_large_image", title: fullTitle, description: input.description, images: [image] },
   };
@@ -84,12 +96,7 @@ export function organizationJsonLd() {
     legalName: seller.legalName,
     vatID: seller.vatNumber || undefined,
     address: { "@type": "PostalAddress", streetAddress: "Lippenslaan 278", postalCode: "8300", addressLocality: "Knokke-Heist", addressCountry: "BE" },
-    sameAs: [
-      "https://www.pinterest.com/smartformkit/",
-      "https://www.etsy.com/shop/SmartFormKit",
-      "https://smartformkit.wordpress.com",
-      "https://www.quora.com/profile/SmartFormKit",
-    ],
+    sameAs: [...ORGANIZATION_SAME_AS],
   };
 }
 

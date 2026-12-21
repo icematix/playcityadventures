@@ -8,7 +8,7 @@ import type { AbstractIntlMessages } from "next-intl";
  */
 const SHARED_KEYS: Record<string, readonly string[]> = {
   common: ["errorTitle", "errorLead", "retry"],
-  nav: ["adults", "cart", "close", "currency", "destinations", "families", "hosts", "how", "kids", "language", "menu", "myAdventures", "settings"],
+  nav: ["adults", "blog", "cart", "close", "currency", "destinations", "families", "hosts", "how", "kids", "language", "menu", "myAdventures", "settings"],
   product: ["add", "fileLanguage", "fileNote", "inCart", "viewCart"],
   home: ["searchLabel", "searchPlaceholder"],
 };

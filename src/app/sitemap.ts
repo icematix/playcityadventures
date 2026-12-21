@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogSitemapEntries } from "@/lib/blog";
 import { siteUrl } from "@/lib/company";
 import { prisma } from "@/lib/db";
 import { LOCALES } from "@/lib/locales";
@@ -38,11 +39,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...collections.map((c) => ({ path: `/collections/${c.slug}` })),
   ];
 
-  return paths.flatMap(({ path }) =>
-    LOCALES.map((locale) => ({
-      url: `${base}/${locale}${path}`,
-      lastModified: SITEMAP_LAST_MODIFIED,
-      alternates: { languages: sitemapLanguageAlternates(base, path) },
-    })),
-  );
+  return [
+    ...paths.flatMap(({ path }) =>
+      LOCALES.map((locale) => ({
+        url: `${base}/${locale}${path}`,
+        lastModified: SITEMAP_LAST_MODIFIED,
+        alternates: { languages: sitemapLanguageAlternates(base, path) },
+      })),
+    ),
+    ...blogSitemapEntries(base),
+  ];
 }

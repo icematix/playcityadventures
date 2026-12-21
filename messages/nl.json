@@ -32,7 +32,8 @@
     "myAdventures": "Mijn avonturen",
     "settings": "Taal en munt",
     "currency": "Munt",
-    "faq": "Veelgestelde vragen"
+    "faq": "Veelgestelde vragen",
+    "blog": "Blog"
   },
   "footer": {
     "note": "Zelfgeleide stadsspellen om te printen of op je telefoon te openen. Gemaakt in Knokke-Heist.",
@@ -40,7 +41,9 @@
     "legal": "Juridisch",
     "rights": "City Adventures is een merk van The Botanist BV · Lippenslaan 278, 8300 Knokke-Heist.",
     "explore": "Ontdek",
-    "tagline": "Elke stad heeft een geheim. Wij maken er een spel van."
+    "tagline": "Elke stad heeft een geheim. Wij maken er een spel van.",
+    "follow": "Volg ons",
+    "newTab": "opent in een nieuw tabblad"
   },
   "home": {
     "eyebrow": "Elke stad heeft een geheim",
@@ -167,7 +170,31 @@
     "mockClueText": "Zoek het detail boven de oude deur. Het aantal is het eerste cijfer van de code.",
     "mockCase": "Dossier",
     "mockStops": "12 haltes",
-    "faqLead": "Staat je vraag er niet bij? Stuur ons gerust een mail."
+    "faqLead": "Staat je vraag er niet bij? Stuur ons gerust een mail.",
+    "preview": {
+      "eyebrow": "Kijk binnen",
+      "title": "Probeer een voorbeeldaanwijzing",
+      "lead": "Echte pagina’s uit een City Adventures-boekje, plus één raadsel uit het gratis Brugge-voorbeeld. Geen account nodig.",
+      "booklet": "Uit het Brugse kinderspel",
+      "realPages": "Echte pagina’s uit de bestanden die je downloadt.",
+      "coverAlt": "Cover van Het geheim van de Gouden Draak, het Brugse kinderspel",
+      "stopAlt": "Voorbeeldhalte uit Het geheim van de Gouden Draak: de pomp op de Vismarkt",
+      "ctaGame": "Bekijk dit spel",
+      "ctaSample": "Download het gratis voorbeeld",
+      "tryRiddle": "Probeer een voorbeeldraadsel",
+      "pick": "Kies het stuk dat past. Tijdens de wandeling kijk je naar de echte pomp.",
+      "hint": "Toon hint",
+      "hideHint": "Verberg hint",
+      "reveal": "Toon antwoord",
+      "hideAnswer": "Verberg antwoord",
+      "codeLetter": "De codeletter op deze voorbeeldpagina is {letter}.",
+      "facts": {
+        "kids": "Kinderspelen: 6–12 jaar met een volwassene · €9,95",
+        "adult": "Detectivespelen: 16+ · €14,95",
+        "bundle": "Gezinsbundel · €19,95",
+        "play": "Meteen downloaden. Eén aankoop per groep. Spelen op papier of telefoon."
+      }
+    }
   },
   "catalog": {
     "eyebrow": "Catalogus",
@@ -1024,7 +1051,26 @@
     "partnerResetDescription": "Kies een nieuw wachtwoord voor je City Adventures-partneraccount met de link uit je e-mail.",
     "partnerResetTitle": "Nieuw wachtwoord",
     "faqTitle": "Veelgestelde vragen over City Adventures",
-    "faqDescription": "Antwoorden over onze printbare stadsspellen: leeftijden, duur, printen of gsm, talen, downloadlinks, cadeaus, gratis proefpagina en betalen."
+    "faqDescription": "Antwoorden over onze printbare stadsspellen: leeftijden, duur, printen of gsm, talen, downloadlinks, cadeaus, gratis proefpagina en betalen.",
+    "blogTitle": "Blog over stadsspellen: wandelingen, steden en speeltips",
+    "blogDescription": "Verhalen en praktische gidsen voor zelfgeleide stadsspellen in Brugge, Amsterdam, Parijs, Londen, Rome en meer. Voor gezinnen, kinderen en volwassenen."
+  },
+  "blog": {
+    "eyebrow": "Uit de steden",
+    "title": "Wandelingen, geheimen en speeltips",
+    "lead": "Gidsen voor gezinnen en volwassenen die een stad te voet willen zien, met een spel in de hand.",
+    "read": "Lees het artikel",
+    "readingTime": "{minutes} min lezen",
+    "updated": "Bijgewerkt {date}",
+    "emptyTitle": "De eerste stadsartikelen komen eraan",
+    "emptyLead": "We schrijven gidsen voor de steden waar je nu al kunt spelen. Kies intussen een bestemming en start een spel.",
+    "emptyCta": "Bekijk de steden",
+    "faqTitle": "Vragen over deze wandeling",
+    "cityEyebrow": "Speel deze stad",
+    "cityTitle": "Een City Adventures-spel in {city}",
+    "cityCta": "Bekijk {city}",
+    "gamesTitle": "Spellen om te spelen in {city}",
+    "gamesTitleGeneric": "Spellen uit dit artikel"
   },
   "giftMail": {
     "subject": "{name} geeft je een stadsspel van City Adventures",

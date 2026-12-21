@@ -3,6 +3,7 @@ import { ArrowRight, Check, Compass, Download, Map, Plus, Printer, Search, Spark
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CityCard } from "@/components/city-card";
 import { DestinationSearch } from "@/components/destination-search";
+import { HomePreview } from "@/components/home-preview";
 import { ProductCard } from "@/components/product-card";
 import { RouteArt } from "@/components/route-art";
 import { Button } from "@/components/ui/button";
@@ -105,6 +106,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </ul>
         </div>
       </section>
+
+      <HomePreview locale={locale} />
 
       {/* Choose your kind */}
       <Section eyebrow={catalog("title")} title={t("chooseTitle")} lead={t("chooseLead")}>

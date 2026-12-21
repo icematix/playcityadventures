@@ -6,9 +6,10 @@
 import { default as handler } from "../.open-next/worker.js";
 import { EDGE_TTL_SECONDS, edgeCacheKey, isEdgeCacheable, withoutTracking } from "../src/lib/edge-cache";
 import { PAGE_VIEW_DAYS, PAGE_VIEW_INSERT, pageViewFor, pageViewValues } from "../src/lib/pageview";
+import { robotsTxtResponse, siteIsIndexable } from "../src/lib/robots-txt";
 
 type D1 = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown> } } };
-type Env = { CF_VERSION_METADATA?: { id?: string }; DB?: D1 } & Record<string, unknown>;
+type Env = { CF_VERSION_METADATA?: { id?: string }; SITE_INDEXABLE?: string; DB?: D1 } & Record<string, unknown>;
 type Ctx = { waitUntil(promise: Promise<unknown>): void };
 
 const SITE = "https://playcityadventures.com";
@@ -39,6 +40,12 @@ async function respond(request: Request, env: Env, ctx: Ctx): Promise<Response> 
     url.hostname = "playcityadventures.com";
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
+  }
+
+  // Answer robots.txt in the Worker itself so Googlebot never waits on a Next.js cold start.
+  if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/robots.txt") {
+    const flag = typeof env.SITE_INDEXABLE === "string" ? env.SITE_INDEXABLE : process.env.SITE_INDEXABLE;
+    return robotsTxtResponse(siteIsIndexable(flag), `${SITE}/sitemap.xml`, request.method);
   }
 
   if (!isEdgeCacheable(request.method, url, request.headers)) {

@@ -6,7 +6,7 @@
 const LOCALES = new Set(["nl", "en", "fr", "de"]);
 
 /** Public, cookie-free sections. Cart, checkout, orders, partners, admin, guest pages and the API never are. */
-const PUBLIC_SECTIONS = new Set(["", "about", "adventures", "collections", "destinations", "faq", "how-it-works", "indoor", "legal"]);
+const PUBLIC_SECTIONS = new Set(["", "about", "adventures", "blog", "collections", "destinations", "faq", "how-it-works", "indoor", "legal"]);
 
 const PUBLIC_FILES = new Set(["/sitemap.xml", "/robots.txt", "/llms.txt"]);
 
@@ -35,8 +35,8 @@ export function withoutTracking(url: URL): URL {
   return clean;
 }
 
-/** Seconds a cached copy is served. A deploy starts a new cache (the key carries the version). */
-export const EDGE_TTL_SECONDS = 600;
+/** Seconds a cached copy is served. A deploy starts a new cache (the key carries the version). Matches the public page revalidate window. */
+export const EDGE_TTL_SECONDS = 3600;
 
 export function isEdgeCacheable(method: string, url: URL, headers: Headers): boolean {
   if (method !== "GET" && method !== "HEAD") return false;
