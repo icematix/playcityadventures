@@ -17,7 +17,7 @@ test("stray file paths go to the localized 404 instead of crashing a page", () =
 });
 
 test("app files, static folders and paths in a language are left alone", () => {
-  for (const path of ["/favicon.ico", "/apple-icon.png", "/robots.txt", "/sitemap.xml", "/logo.png", "/llms.txt", "/8b389990a084c5699161513685f0126d.txt", "/previews/venice-kids/en/1.webp", "/samples/x.pdf", "/og/site-en.jpg", "/nl/foo.php", "/en/foo.png"]) {
+  for (const path of ["/favicon.ico", "/apple-icon.png", "/robots.txt", "/sitemap.xml", "/logo.png", "/llms.txt", "/8b389990a084c5699161513685f0126d.txt", "/previews/venice-kids/en/1.webp", "/samples/x.pdf", "/teasers/City-Adventures-Bruges-3-Stop-Teaser-EN.pdf", "/og/site-en.jpg", "/nl/foo.php", "/en/foo.png"]) {
     assert.equal(strayFileRewrite(path, null), null, path);
     const response = run(path);
     assert.equal(response.headers.get("x-middleware-rewrite"), null, path);

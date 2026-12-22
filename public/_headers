@@ -13,6 +13,8 @@
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 /samples/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/teasers/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 /logo.png
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 /favicon.ico

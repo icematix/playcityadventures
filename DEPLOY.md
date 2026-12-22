@@ -125,7 +125,15 @@ CREATE TABLE "PageView" (
 CREATE INDEX "PageView_day_idx" ON "PageView"("day");
 ```
 
-Add columns to D1 before deploying code that reads them. The Worker has a daily cron trigger (`wrangler.jsonc`, 06:05 UTC) that sends gift mails whose day has come; it calls `/api/gifts/dispatch` with the `AUTH_SECRET` secret, then deletes page views older than 400 days.
+A database created before 2026-12-22 needs the teaser signup table (apply after merge, before relying on the landing pages in production):
+
+```bash
+npx wrangler d1 execute city-adventures --remote --file=prisma/teaser-signups.sql
+```
+
+The SQL is idempotent (`CREATE TABLE IF NOT EXISTS`). The app also creates the table on first signup if it is missing.
+
+Add columns to D1 before deploying code that reads them. The Worker has a daily cron trigger (`wrangler.jsonc`, 06:05 UTC) that sends gift mails whose day has come; it calls `/api/gifts/dispatch` with the `AUTH_SECRET` secret, then `POST /api/teaser/send-followups` for teaser Mail 2, then deletes page views older than 400 days.
 
 ## 4. API token for a non-interactive deploy
 
@@ -165,6 +173,7 @@ Set runtime secrets with `npx wrangler secret put <NAME>`. Do not commit the val
 | `PAYMENTS_MODE` | `simulate` until Stripe is ready, then `stripe`. |
 | `RESEND_API_KEY` | Yes, before a customer must receive the download by email. |
 | `EMAIL_FROM` | `orders@playcityadventures.com` |
+| `BREVO_OUTREACH_API_KEY` | Yes, before teaser Mail 1 / Mail 2 can leave Brevo. Never reuse this for order mail. |
 | `COMPANY_EMAIL` | `info@playcityadventures.com` |
 
 `COMPANY_EMAIL` and `EMAIL_FROM` are also in `.env.production` so a build has them. Repeat them as Worker variables if a request reads them only from the Worker environment (`npx wrangler secret put` works for both).

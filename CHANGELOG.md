@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22
+
+- Bruges 3-stop mini-teaser: landing pages at `/nl/gratis-proefspel`, `/en/free-teaser` and `/de/kostenlose-vorschau`, with the three PDFs under `public/teasers/`. Signup stores a row in `teaser_signups`, Mail 1 goes out immediately through Brevo (`BREVO_OUTREACH_API_KEY`, sender `hello@outreach.playcityadventures.com`), and the thank-you state offers the PDF at once. The daily Worker cron sends Mail 2 after 48 hours unless the visitor used the 1-click unsubscribe link. Resend stays reserved for webshop order mail.
+
 ## 2026-12-21
 
 - Admin › Bezoekers: visits per day (or per week for a year), page views, pages per visit, conversion, and where visitors come from: channel (search, AI assistants, social, partners, campaigns, email, other sites, direct), referring sites, countries, landing pages, most viewed pages, utm campaigns, partner links, devices and languages, for 7, 30, 90 or 365 days. The Worker writes one anonymous `PageView` row per page view after the response (edge-cached pages included): page, Belgian day, language, country, referring host, utm codes, device type and whether it is the start of a visit. No cookie, IP address or user agent is stored; bots, prefetches, admin and the partner portal are skipped; the daily cron deletes rows older than 400 days. Privacy text updated in four languages.

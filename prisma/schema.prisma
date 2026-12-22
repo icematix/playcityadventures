@@ -386,3 +386,20 @@ model PageView {
   @@index([day])
 }
 
+/// Free Bruges 3-stop teaser signup. Mail 1 goes out immediately; Mail 2 after 48 hours unless unsubscribed.
+model TeaserSignup {
+  id               String    @id @default(cuid())
+  email            String
+  lang             String
+  city             String    @default("bruges")
+  unsubscribeToken String    @unique @map("unsubscribe_token")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  mail1SentAt      DateTime? @map("mail1_sent_at")
+  followupSentAt   DateTime? @map("followup_sent_at")
+  unsubscribedAt   DateTime? @map("unsubscribed_at")
+
+  @@unique([email, city])
+  @@index([createdAt])
+  @@map("teaser_signups")
+}
+

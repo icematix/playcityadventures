@@ -1,4 +1,5 @@
 import navJson from "@/content/blog/nav.generated.json";
+import { teaserAlternatePath } from "@/lib/teaser";
 
 type BlogNavEntry = { slug: string; locale: string; translationKey: string };
 
@@ -10,6 +11,8 @@ const INDEX = navJson as BlogNavEntry[];
  * Uses a slim slug map so the header does not ship titles, excerpts and meta copy.
  */
 export function blogAlternatePath(pathname: string, targetLocale: string): string {
+  const teaser = teaserAlternatePath(pathname, targetLocale);
+  if (teaser) return teaser;
   const article = pathname.match(/^\/blog\/([^/]+)$/);
   if (!article) return pathname;
   const current = INDEX.find((post) => post.slug === article[1]);
