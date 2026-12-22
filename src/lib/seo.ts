@@ -27,7 +27,7 @@ export function sitemapLanguageAlternates(base: string, path: string): Record<st
 }
 
 /** Content date written to sitemap lastmod. Bump when public catalog pages change. */
-export const SITEMAP_LAST_MODIFIED = new Date("2026-12-19T00:00:00.000Z");
+export const SITEMAP_LAST_MODIFIED = new Date("2026-12-22T00:00:00.000Z");
 
 export function ogImage(locale: string, city?: string): string {
   return absoluteUrl(city ? `/og/${city}-${locale}.jpg` : `/og/site-${locale}.jpg`);

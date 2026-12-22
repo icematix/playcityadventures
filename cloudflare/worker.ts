@@ -89,7 +89,7 @@ const worker = {
     return response;
   },
 
-  /** Daily cron (wrangler.jsonc): send the gift mails whose day has come. */
+  /** Daily cron (wrangler.jsonc): gift mails whose day has come, then teaser Mail 2 after 48 hours. */
   async scheduled(_event: unknown, env: Env, ctx: Ctx): Promise<void> {
     const secret = typeof env.AUTH_SECRET === "string" ? env.AUTH_SECRET : "";
     if (!secret) return;
@@ -99,6 +99,12 @@ const worker = {
     });
     const response: Response = await handler.fetch(request, env, ctx);
     console.log("gift_dispatch_cron", response.status, await response.text().catch(() => ""));
+    const followup = new Request(`${SITE}/api/teaser/send-followups`, {
+      method: "POST",
+      headers: { "x-teaser-followup": secret },
+    });
+    const followupResponse: Response = await handler.fetch(followup, env, ctx);
+    console.log("teaser_followup_cron", followupResponse.status, await followupResponse.text().catch(() => ""));
     // Page views are kept for a limited time only.
     if (env.DB) {
       const cutoff = new Date(Date.now() - PAGE_VIEW_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);

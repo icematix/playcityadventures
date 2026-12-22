@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { LOCALES } from "@/lib/locales";
 import { countrySlug } from "@/lib/places";
 import { SITEMAP_LAST_MODIFIED, sitemapLanguageAlternates } from "@/lib/seo";
+import { TEASER_LANGS, TEASER_PATH, teaserLanguageAlternates } from "@/lib/teaser";
 
 export const dynamic = "force-dynamic";
 
@@ -48,5 +49,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ),
     ...blogSitemapEntries(base),
+    ...TEASER_LANGS.map((locale) => ({
+      url: `${base}/${locale}${TEASER_PATH[locale]}`,
+      lastModified: SITEMAP_LAST_MODIFIED,
+      alternates: { languages: teaserLanguageAlternates(base) },
+    })),
   ];
 }

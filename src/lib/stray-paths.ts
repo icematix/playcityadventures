@@ -14,7 +14,7 @@ const DEFAULT_LOCALE = "nl";
 const APP_FILES = new Set(["/favicon.ico", "/apple-icon.png", "/robots.txt", "/sitemap.xml", "/logo.png", "/llms.txt", INDEXNOW_KEY_PATH]);
 
 /** Folders of static files in public/: a missing file there stays a plain 404. */
-const FILE_FOLDERS = new Set(["previews", "og", "samples", "_next", "api"]);
+const FILE_FOLDERS = new Set(["previews", "og", "samples", "teasers", "_next", "api"]);
 
 /** The best shop language from an Accept-Language header, else Dutch. */
 export function preferredLocale(acceptLanguage: string | null): string {

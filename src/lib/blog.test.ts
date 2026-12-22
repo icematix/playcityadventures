@@ -102,6 +102,9 @@ test("blog index hreflang includes every shop language and English x-default", (
 
 test("language switcher keeps non-article paths and falls back to the blog index", () => {
   assert.equal(blogAlternatePath("/destinations", "nl"), "/destinations");
+  assert.equal(blogAlternatePath("/gratis-proefspel", "en"), "/free-teaser");
+  assert.equal(blogAlternatePath("/free-teaser", "de"), "/kostenlose-vorschau");
+  assert.equal(blogAlternatePath("/kostenlose-vorschau", "fr"), "/destinations/belgium/bruges");
   assert.equal(blogAlternatePath("/blog/missing-article", "fr"), "/blog");
   assert.equal(blogAlternatePath("/blog/bruges-with-kids", "nl"), "/blog/bruges-with-kids");
   assert.equal(getBlogPost("en", "bruges-with-kids")?.citySlug, "bruges");
