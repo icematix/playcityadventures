@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { countryName } from "@/lib/money";
-import { CHECKOUT_COUNTRIES } from "@/lib/vat";
+import { PARTNER_COUNTRIES } from "@/lib/vat";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
@@ -12,7 +12,7 @@ import { Label } from "./ui/label";
 export function PartnerApplyForm() {
   const t = useTranslations("partners");
   const locale = useLocale();
-  const countries = [...CHECKOUT_COUNTRIES].sort((a, b) => countryName(a, locale).localeCompare(countryName(b, locale)));
+  const countries = [...PARTNER_COUNTRIES].sort((a, b) => countryName(a, locale).localeCompare(countryName(b, locale)));
   const defaultCountry = locale === "de" ? "DE" : locale === "fr" ? "FR" : "BE";
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);

@@ -56,6 +56,9 @@ export const CHECKOUT_COUNTRIES = [
   "MA",
 ] as const;
 
+/** Partner applications can come from checkout countries plus Hong Kong and China. */
+export const PARTNER_COUNTRIES = [...CHECKOUT_COUNTRIES, "HK", "CN"] as const;
+
 export type VatTreatment = "standard" | "reverse_charge" | "non_eu";
 
 export type PricedAmount = {
