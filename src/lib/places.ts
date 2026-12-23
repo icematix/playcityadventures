@@ -6,6 +6,7 @@ export const COUNTRY_SLUG: Record<string, string> = {
   IT: "italy",
   NL: "netherlands",
   ES: "spain",
+  CZ: "czechia",
 };
 
 export function countrySlug(code: string): string {

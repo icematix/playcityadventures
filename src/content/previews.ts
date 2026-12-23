@@ -19,6 +19,8 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "venice-kids": { en: 6 },
   "edinburgh-adult": { en: 6 },
   "edinburgh-kids": { en: 6 },
+  "prague-adult": { en: 6 },
+  "prague-kids": { en: 6 },
 };
 
 export type PreviewKind = "kids" | "adult";
