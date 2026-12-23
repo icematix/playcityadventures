@@ -38,7 +38,18 @@ export function formatKm(km: number, locale: string): string {
   return `${value} km`;
 }
 
+/** Short Hong Kong labels used on the partner form and in admin views. */
+const HONG_KONG_NAME: Record<string, string> = {
+  en: "Hong Kong",
+  nl: "Hongkong",
+  fr: "Hong Kong",
+  de: "Hongkong",
+};
+
 export function countryName(code: string, locale: string): string {
+  if (code.toUpperCase() === "HK") {
+    return HONG_KONG_NAME[locale] ?? HONG_KONG_NAME.en;
+  }
   const name = new Intl.DisplayNames([localeTag(locale)], { type: "region" }).of(code);
   return name ?? code;
 }
