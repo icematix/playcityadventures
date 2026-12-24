@@ -31,7 +31,7 @@ export const FAQ: Record<"nl" | "en" | "fr" | "de", FaqItem[]> = {
     },
     {
       q: "In welke talen zijn de spellen beschikbaar?",
-      a: "De spellen voor Brugge, Amsterdam, Parijs, Londen, Rome en New York zijn er in het Nederlands, Engels, Frans en Duits. Barcelona, Venetië en Edinburgh zijn voorlopig alleen in het Engels. Je kiest de taal van de bestanden in je winkelmandje.",
+      a: "De spellen voor Brugge, Amsterdam, Parijs, Londen, Rome en New York zijn er in het Nederlands, Engels, Frans en Duits. Barcelona, Venetië, Edinburgh en Praag zijn voorlopig alleen in het Engels. Je kiest de taal van de bestanden in je winkelmandje.",
     },
     {
       q: "Hoe lang blijft mijn downloadlink geldig?",
@@ -87,7 +87,7 @@ export const FAQ: Record<"nl" | "en" | "fr" | "de", FaqItem[]> = {
     },
     {
       q: "Which languages are the games in?",
-      a: "The games for Bruges, Amsterdam, Paris, London, Rome and New York come in Dutch, English, French and German. Barcelona, Venice and Edinburgh are in English for now. You choose the language of the files in your cart.",
+      a: "The games for Bruges, Amsterdam, Paris, London, Rome and New York come in Dutch, English, French and German. Barcelona, Venice, Edinburgh and Prague are in English for now. You choose the language of the files in your cart.",
     },
     {
       q: "How long does my download link work?",

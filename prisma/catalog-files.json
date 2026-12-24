@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-23",
  "bucket": "city-adventures-files",
  "files": [
   {
@@ -1752,6 +1752,72 @@
    "key": "catalog/venice-kids/en/kids-letter.pdf",
    "bytes": 24151848,
    "sha256": "236bafc204fc8e5122783d41228e91a91dea13c7918cf4a9946b36e1fc2cdfd6",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-kids/en/kids-a4.pdf",
+   "bytes": 18681876,
+   "sha256": "3aa8bbb31f140b2c75c96c41d3fa86c55ed773c514eb4b35469baf1fef9c5c78",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-kids/en/kids-letter.pdf",
+   "bytes": 18681876,
+   "sha256": "3aa8bbb31f140b2c75c96c41d3fa86c55ed773c514eb4b35469baf1fef9c5c78",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-kids/en/companions.pdf",
+   "bytes": 10107745,
+   "sha256": "cc0f4c65e3514c2640e18be2fbf193c4a3a0bac54527b630b08a1e537dd876a0",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/prague-adult/en/adult-a4.pdf",
+   "bytes": 15044009,
+   "sha256": "4d19c211fff476327d0f7372479e0d849bbda7a9d71cd6066a493639e7d7d4c9",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-adult/en/adult-letter.pdf",
+   "bytes": 15044009,
+   "sha256": "4d19c211fff476327d0f7372479e0d849bbda7a9d71cd6066a493639e7d7d4c9",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-adult/en/companions.pdf",
+   "bytes": 9672533,
+   "sha256": "37b506d87aa8e9d1da9fea75e7fd227db4d8363dc56dc2feff394208c3d87950",
+   "type": "pdf"
+  },
+  {
+   "key": "catalog/prague-bundle/en/kids-a4.pdf",
+   "bytes": 18681876,
+   "sha256": "3aa8bbb31f140b2c75c96c41d3fa86c55ed773c514eb4b35469baf1fef9c5c78",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-bundle/en/kids-letter.pdf",
+   "bytes": 18681876,
+   "sha256": "3aa8bbb31f140b2c75c96c41d3fa86c55ed773c514eb4b35469baf1fef9c5c78",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-bundle/en/adult-a4.pdf",
+   "bytes": 15044009,
+   "sha256": "4d19c211fff476327d0f7372479e0d849bbda7a9d71cd6066a493639e7d7d4c9",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-bundle/en/adult-letter.pdf",
+   "bytes": 15044009,
+   "sha256": "4d19c211fff476327d0f7372479e0d849bbda7a9d71cd6066a493639e7d7d4c9",
+   "type": "zip"
+  },
+  {
+   "key": "catalog/prague-bundle/en/companions.pdf",
+   "bytes": 19003575,
+   "sha256": "f7c7d14571aea1e16831dcf426ad69afd79fab97f7e7f0fd3a706e33939e4f39",
    "type": "zip"
   }
  ]

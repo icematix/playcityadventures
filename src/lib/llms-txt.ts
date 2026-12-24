@@ -31,7 +31,7 @@ export function llmsTxt(): string {
     "",
     ...cityLines,
     "",
-    "Bruges, Amsterdam, Paris, New York, London and Rome game files are available in English, Dutch, French and German. Barcelona, Venice and Edinburgh game files are English-only.",
+    "Bruges, Amsterdam, Paris, New York, London and Rome game files are available in English, Dutch, French and German. Barcelona, Venice, Edinburgh and Prague game files are English-only.",
     "",
     "## Pricing",
     "",

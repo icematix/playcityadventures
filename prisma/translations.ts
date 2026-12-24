@@ -46,6 +46,10 @@ export const destinationSummaries: Record<string, Partial<Lang3>> = {
     fr: "Deux jeux de piste illustrés dans la vieille ville d’Édimbourg, à faire en autonomie depuis les rues, les closes et les jardins publics, sans billet : une aventure magique en famille avec Isla la licorne, de Greyfriars Bobby jusqu’à la Canongate, et The Thirteenth Close, une enquête à travers les closes du Royal Mile pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
     de: "Zwei illustrierte Stadtspiele auf eigene Faust durch die Altstadt von Edinburgh, gespielt von öffentlichen Straßen, Closes und Gärten aus, ohne Tickets: ein magisches Familienabenteuer mit dem Einhorn Isla von Greyfriars Bobby bis zur Canongate und The Thirteenth Close, eine Ermittlung durch die Closes der Royal Mile für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
   },
+  prague: {
+    fr: "Deux jeux de piste illustrés à faire en autonomie dans Prague, depuis les rues, les cours et les ponts publics, sans billet : une chasse au trésor à plat dans la Vieille Ville pour les familles, de la Tour Poudrière à la Tour du pont de la Vieille Ville, et The Alchemist’s Last Experiment, une enquête d’alchimie de 1609 en descente du château de Prague au Clementinum pour les adultes et les ados. Les fichiers du jeu sont en anglais.",
+    de: "Zwei illustrierte Stadtspiele auf eigene Faust durch Prag, gespielt von öffentlichen Straßen, Höfen und Brücken aus, ohne Tickets: eine flache Schatzsuche durch die Altstadt für Familien vom Pulverturm bis zum Altstädter Brückenturm und The Alchemist’s Last Experiment, ein Alchemie-Krimi aus dem Jahr 1609 bergab von der Prager Burg zum Clementinum für Erwachsene und Jugendliche. Die Spieldateien sind auf Englisch.",
+  },
 };
 
 export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang3 }> = {
@@ -355,6 +359,39 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       nl: "Twee wandelingen met samen 22 haltes: 2,2 km voor het kinderspel en 2,9 km voor het spel voor volwassenen.",
       fr: "Deux balades, 22 étapes au total : 2,2 km pour le jeu enfants et 2,9 km pour le jeu adultes.",
       de: "Zwei Spaziergänge mit zusammen 22 Stationen: 2,2 km für das Kinderspiel und 2,9 km für das Spiel für Erwachsene.",
+    },
+  },
+  "prague-kids": {
+    summary: {
+      fr: "Une chasse au trésor illustrée et à plat dans la Vieille Ville de Prague, de la Tour Poudrière à la Tour du pont de la Vieille Ville en passant par Ungelt, la place de la Vieille Ville et Josefov, pour les enfants de 6 à 12 ans et leurs adultes. Suivez Max, Luna et la chouette Barnaby sur onze étapes réelles pour percer le secret du Golem endormi. Inclut un PDF mobile 9:16 interactif hors ligne et des PDF A4 à imprimer. Les fichiers du jeu sont en anglais.",
+      de: "Eine illustrierte, flache Schatzsuche durch die Prager Altstadt vom Pulverturm über Ungelt, den Altstädter Ring und Josefov bis zum Altstädter Brückenturm, für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Folgt Max, Luna und der Eule Barnaby an elf echten Stationen, um das Geheimnis des Schlafenden Golems zu lüften. Enthält ein interaktives Offline-Handy-PDF im Format 9:16 sowie druckbare A4-PDFs. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "11 haltes · ongeveer 2,55 km · 1½–2 uur met opdrachten en pauzes.",
+      fr: "11 étapes · environ 2,55 km · 1 h 30 à 2 heures avec les épreuves et les pauses.",
+      de: "11 Stationen · etwa 2,55 km · 1½–2 Stunden mit Aufgaben und Pausen.",
+    },
+  },
+  "prague-adult": {
+    summary: {
+      fr: "Une enquête criminelle d’alchimie de 1609 en descente, de la porte du château de Prague jusqu’au Clementinum en passant par Nerudova, Malá Strana, Kampa et le pont Charles, pour les adultes et les ados dès 16 ans. À la cour de l’empereur Rodolphe II, un alchimiste royal est mort, quatre suspects présentent des alibis contradictoires et des ducats d’or falsifiés désignent un traître. Examinez six pièces à conviction illustrées de 1609 dans le PDF mobile 9:16 hors ligne ou le dossier A4 à imprimer. Les fichiers du jeu sont en anglais.",
+      de: "Ein Alchemie-Krimi aus dem Jahr 1609 bergab vom Tor der Prager Burg über Nerudova, Malá Strana, Kampa und die Karlsbrücke bis zum Clementinum, für Erwachsene und Jugendliche ab 16. Am Hof Kaiser Rudolfs II. ist ein königlicher Alchemist tot, vier Verdächtige haben widersprüchliche Alibis und gefälschte Golddukaten weisen auf einen Verräter hin. Untersucht sechs illustrierte Beweisstücke von 1609 im interaktiven Offline-Handy-PDF (9:16) oder im druckbaren A4-Dossier. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "12 haltes · ongeveer 3,7 km bergaf · 2¼–2¾ uur met pauzes. Voor 1 tot 5 spelers.",
+      fr: "12 étapes · environ 3,7 km en descente · 2 h 15 à 2 h 45 avec les pauses. Pour 1 à 5 joueurs.",
+      de: "12 Stationen · etwa 3,7 km bergab · 2¼–2¾ Stunden mit Pausen. Für 1 bis 5 Spieler.",
+    },
+  },
+  "prague-bundle": {
+    summary: {
+      fr: "The Secret of the Sleeping Golem et The Alchemist’s Last Experiment. Deux parcours entièrement distincts — la Vieille Ville à plat pour les enfants et la descente du Château au Clementinum pour les adultes — sans énigmes en commun, idéal pour deux jours à Prague. Les fichiers du jeu sont en anglais.",
+      de: "The Secret of the Sleeping Golem und The Alchemist’s Last Experiment. Zwei völlig getrennte Routen — die flache Altstadt für Kinder und bergab von der Burg zum Clementinum für Erwachsene — ohne doppelte Rätsel, ideal für zwei Tage in Prag. Die Spieldateien sind auf Englisch.",
+    },
+    facts: {
+      nl: "Twee wandelingen met samen 23 haltes: 2,55 km voor het kinderspel en 3,7 km voor het spel voor volwassenen.",
+      fr: "Deux balades, 23 étapes au total : 2,55 km pour le jeu enfants et 3,7 km pour le jeu adultes.",
+      de: "Zwei Spaziergänge mit zusammen 23 Stationen: 2,55 km für das Kinderspiel und 3,7 km für das Spiel für Erwachsene.",
     },
   },
 };
