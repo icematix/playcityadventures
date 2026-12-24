@@ -1,5 +1,257 @@
 [
   {
+    "slug": "berlin-with-kids",
+    "translationKey": "berlin-with-kids",
+    "locale": "de",
+    "title": "Berlin mit Kindern: praktischer Familien-Städteguide (2026)",
+    "metaTitle": "Berlin mit Kindern: praktischer Familien-Guide (2026)",
+    "metaDescription": "Berlin mit Kindern planen? Entspannte Städtereise mit Museumsinsel, Alexanderplatz, Brandenburger Tor, Parks, Regentipps und praktischen Tipps zum Nahverkehr.",
+    "excerpt": "Ein realistischer Guide für Berlin mit Kindern: Museumsinsel, Fernsehturm, Brandenburger Tor, große Parks, guter Nahverkehr, Regentipps und eine Familien-Schnitzeljagd durch die Stadt.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "berlin",
+    "countrySlug": "germany",
+    "adventureSlugs": [
+      "berlin-kids",
+      "berlin-adult",
+      "berlin-bundle"
+    ],
+    "coverImage": "/og/berlin-de.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "florence-with-kids",
+    "translationKey": "florence-with-kids",
+    "locale": "de",
+    "title": "Florenz mit Kindern: entspannter Familien-Städteguide (2026)",
+    "metaTitle": "Florenz mit Kindern: entspannter Familien-Guide (2026)",
+    "metaDescription": "Florenz mit Kindern planen? Entspannte Städtereise mit dem Dom, dem Ponte Vecchio, den Boboli-Gärten, Gelato-Pausen, Regentipps und gutem Tempo.",
+    "excerpt": "Ein realistischer Guide für Florenz mit Kindern: ein kompaktes Renaissance-Zentrum, Dom und Baptisterium, Ponte Vecchio, die Boboli-Gärten, Gelato-Pausen, Regentipps und eine Schatzsuche durch die Stadt.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "florence",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "florence-kids",
+      "florence-adult",
+      "florence-bundle"
+    ],
+    "coverImage": "/og/florence-de.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "prague-with-kids",
+    "translationKey": "prague-with-kids",
+    "locale": "de",
+    "title": "Prag mit Kindern: praktischer Familien-Städteguide (2026)",
+    "metaTitle": "Prag mit Kindern: praktischer Familien-Guide (2026)",
+    "metaDescription": "Prag mit Kindern planen? Entspannte Städtereise mit der Astronomischen Uhr, der Karlsbrücke, dem Petřín-Hügel, Straßenbahnfahrten, Regentipps und gutem Tempo.",
+    "excerpt": "Ein realistischer Guide für Prag mit Kindern: eine gut begehbare Altstadt, das Stundenspiel der Astronomischen Uhr, Ausblicke vom Petřín-Hügel, einfache Straßenbahnen, Regentipps und eine Schatzsuche durch die Stadt.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "prague",
+    "countrySlug": "czechia",
+    "adventureSlugs": [
+      "prague-kids",
+      "prague-adult",
+      "prague-bundle"
+    ],
+    "coverImage": "/og/prague-de.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "berlin-with-kids",
+    "translationKey": "berlin-with-kids",
+    "locale": "en",
+    "title": "Berlin with Kids: A Practical Family City Guide (2026)",
+    "metaTitle": "Berlin with Kids: Practical Family City Guide (2026)",
+    "metaDescription": "Visiting Berlin with kids? Plan a relaxed family trip with Museum Island, Alexanderplatz, Brandenburg Gate, parks, rainy-day ideas, and practical transport tips.",
+    "excerpt": "A realistic guide to Berlin with kids: Museum Island, the TV Tower, Brandenburg Gate, big parks, easy public transport, rainy-day backups, and a self-guided family scavenger hunt.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "berlin",
+    "countrySlug": "germany",
+    "adventureSlugs": [
+      "berlin-kids",
+      "berlin-adult",
+      "berlin-bundle"
+    ],
+    "coverImage": "/og/berlin-en.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "florence-with-kids",
+    "translationKey": "florence-with-kids",
+    "locale": "en",
+    "title": "Florence with Kids: A Relaxed Family City Guide (2026)",
+    "metaTitle": "Florence with Kids: Relaxed Family City Guide (2026)",
+    "metaDescription": "Visiting Florence with kids? Plan a relaxed family trip with the Duomo, Ponte Vecchio, Boboli Gardens, gelato stops, rainy-day ideas, and practical pacing tips.",
+    "excerpt": "A realistic guide to Florence with kids: a compact Renaissance centre, the Duomo and Baptistery, Ponte Vecchio, Boboli Gardens, gelato breaks, rainy-day backups, and a self-guided treasure hunt.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "florence",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "florence-kids",
+      "florence-adult",
+      "florence-bundle"
+    ],
+    "coverImage": "/og/florence-en.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "prague-with-kids",
+    "translationKey": "prague-with-kids",
+    "locale": "en",
+    "title": "Prague with Kids: A Practical Family City Guide (2026)",
+    "metaTitle": "Prague with Kids: Practical Family City Guide (2026)",
+    "metaDescription": "Visiting Prague with kids? Plan a relaxed family trip with the Astronomical Clock, Charles Bridge, Petřín Hill, tram rides, rainy-day ideas, and pacing tips.",
+    "excerpt": "A realistic guide to Prague with kids: a walkable Old Town, the Astronomical Clock show, views from Petřín Hill, easy trams, rainy-day backups, and how to turn sightseeing into a treasure hunt.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "prague",
+    "countrySlug": "czechia",
+    "adventureSlugs": [
+      "prague-kids",
+      "prague-adult",
+      "prague-bundle"
+    ],
+    "coverImage": "/og/prague-en.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "berlin-with-kids",
+    "translationKey": "berlin-with-kids",
+    "locale": "fr",
+    "title": "Berlin avec des enfants : guide pratique pour un séjour en famille (2026)",
+    "metaTitle": "Berlin avec des enfants : guide famille pratique (2026)",
+    "metaDescription": "Vous préparez Berlin avec des enfants ? Planifiez un séjour détendu avec l'île aux Musées, Alexanderplatz, la porte de Brandebourg, les parcs, des idées pluie et des conseils transport.",
+    "excerpt": "Un guide réaliste pour visiter Berlin en famille : l'île aux Musées, la tour de télévision, la porte de Brandebourg, de grands parcs, des transports faciles, des idées pluie et une chasse au trésor en autonomie.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "berlin",
+    "countrySlug": "germany",
+    "adventureSlugs": [
+      "berlin-kids",
+      "berlin-adult",
+      "berlin-bundle"
+    ],
+    "coverImage": "/og/berlin-fr.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "florence-with-kids",
+    "translationKey": "florence-with-kids",
+    "locale": "fr",
+    "title": "Florence avec des enfants : guide détendu pour un séjour en famille (2026)",
+    "metaTitle": "Florence avec des enfants : guide famille détendu (2026)",
+    "metaDescription": "Vous préparez Florence avec des enfants ? Planifiez un séjour détendu avec le Duomo, le Ponte Vecchio, les jardins de Boboli, des pauses gelato, des idées pluie et un rythme adapté.",
+    "excerpt": "Un guide réaliste pour visiter Florence en famille : un centre Renaissance compact, le Duomo et le Baptistère, le Ponte Vecchio, les jardins de Boboli, des pauses gelato, des idées pluie et un jeu de piste en autonomie.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "florence",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "florence-kids",
+      "florence-adult",
+      "florence-bundle"
+    ],
+    "coverImage": "/og/florence-fr.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "prague-with-kids",
+    "translationKey": "prague-with-kids",
+    "locale": "fr",
+    "title": "Prague avec des enfants : guide pratique pour un séjour en famille (2026)",
+    "metaTitle": "Prague avec des enfants : guide famille pratique (2026)",
+    "metaDescription": "Vous préparez Prague avec des enfants ? Planifiez un séjour détendu avec l'horloge astronomique, le pont Charles, la colline de Petřín, les tramways, des idées pluie et un rythme adapté.",
+    "excerpt": "Un guide réaliste pour visiter Prague en famille : une Vieille Ville facile à parcourir à pied, le spectacle de l'horloge astronomique, les vues depuis Petřín, des tramways pratiques, des idées pluie et une chasse au trésor dans la ville.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "prague",
+    "countrySlug": "czechia",
+    "adventureSlugs": [
+      "prague-kids",
+      "prague-adult",
+      "prague-bundle"
+    ],
+    "coverImage": "/og/prague-fr.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "berlin-with-kids",
+    "translationKey": "berlin-with-kids",
+    "locale": "nl",
+    "title": "Berlijn met kinderen: praktische gezinsgids voor een citytrip (2026)",
+    "metaTitle": "Berlijn met kinderen: praktische gezinsgids (2026)",
+    "metaDescription": "Op citytrip naar Berlijn met kinderen? Plan een ontspannen gezinsreis met het Museumeland, Alexanderplatz, de Brandenburger Tor, parken, regentips en vervoerstips.",
+    "excerpt": "Een realistische gids voor Berlijn met kinderen: het Museumeland, de tv-toren, de Brandenburger Tor, grote parken, makkelijk openbaar vervoer, regentips en een speurtocht door de stad.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "berlin",
+    "countrySlug": "germany",
+    "adventureSlugs": [
+      "berlin-kids",
+      "berlin-adult",
+      "berlin-bundle"
+    ],
+    "coverImage": "/og/berlin-nl.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "florence-with-kids",
+    "translationKey": "florence-with-kids",
+    "locale": "nl",
+    "title": "Florence met kinderen: ontspannen gezinsgids voor een citytrip (2026)",
+    "metaTitle": "Florence met kinderen: ontspannen gezinsgids (2026)",
+    "metaDescription": "Op citytrip naar Florence met kinderen? Plan een ontspannen gezinsreis met de Duomo, Ponte Vecchio, de Boboli-tuinen, gelatopauzes, regentips en een haalbaar tempo.",
+    "excerpt": "Een realistische gids voor Florence met kinderen: een compact renaissancecentrum, de Duomo en het Baptisterium, Ponte Vecchio, de Boboli-tuinen, gelatopauzes, regentips en een speurtocht door de stad.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "florence",
+    "countrySlug": "italy",
+    "adventureSlugs": [
+      "florence-kids",
+      "florence-adult",
+      "florence-bundle"
+    ],
+    "coverImage": "/og/florence-nl.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "prague-with-kids",
+    "translationKey": "prague-with-kids",
+    "locale": "nl",
+    "title": "Praag met kinderen: praktische gezinsgids voor een citytrip (2026)",
+    "metaTitle": "Praag met kinderen: praktische gezinsgids (2026)",
+    "metaDescription": "Op citytrip naar Praag met kinderen? Plan een ontspannen gezinsreis met de Astronomische Klok, de Karelsbrug, de Petřín-heuvel, tramritten, regentips en een haalbaar tempo.",
+    "excerpt": "Een realistische gids voor Praag met kinderen: een wandelbare Oude Stad, het uurlijkse spektakel van de Astronomische Klok, uitzichten vanaf de Petřín-heuvel, makkelijke trams, regentips en een speurtocht door de stad.",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "author": "City Adventures",
+    "citySlug": "prague",
+    "countrySlug": "czechia",
+    "adventureSlugs": [
+      "prague-kids",
+      "prague-adult",
+      "prague-bundle"
+    ],
+    "coverImage": "/og/prague-nl.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
     "slug": "amsterdam-with-kids",
     "translationKey": "amsterdam-with-kids",
     "locale": "de",

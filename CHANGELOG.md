@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24
+
+- Blog batch 4: Prague, Florence and Berlin family guides in English, Dutch, French and German (12 articles). Each language blog index lists twelve city articles, and the sitemap includes 52 blog URLs. Cover images for the three cities are under `public/og/`.
+
 ## 2026-12-22
 
 - Bruges 3-stop mini-teaser: landing pages at `/nl/gratis-proefspel`, `/en/free-teaser` and `/de/kostenlose-vorschau`, with the three PDFs under `public/teasers/`. Signup stores a row in `teaser_signups`, Mail 1 goes out immediately through Brevo (`BREVO_OUTREACH_API_KEY`, sender `hello@outreach.playcityadventures.com`), and the thank-you state offers the PDF at once. The daily Worker cron sends Mail 2 after 48 hours unless the visitor used the 1-click unsubscribe link. Resend stays reserved for webshop order mail.
