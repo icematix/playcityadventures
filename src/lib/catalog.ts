@@ -1,4 +1,4 @@
-import { productName } from "@/content/product-names";
+import { localizeBundleCopy, productName } from "@/content/product-names";
 import { staticDestination, staticDestinations, staticProduct, staticProducts } from "./catalog-static";
 import { catalogDestinationSummary } from "./destination-copy";
 import { prisma } from "./db";
@@ -160,9 +160,10 @@ function presentProduct(
     filesAreSample: row.filesAreSample ?? true,
     priceUsdCents: row.priceUsdCents ?? 0,
     name: productName(row.slug, row.kind, locale, copy.name, city.name),
-    subtitle: splitSource(copy.subtitle).text,
-    summary: splitSource(copy.summary).text,
-    detail: splitSource(copy.detail).text,
+    // A subtitle still in English is left out on pages in other languages.
+    subtitle: splitSource(copy.subtitle).english && locale !== "en" ? "" : splitSource(copy.subtitle).text,
+    summary: row.kind === "bundle" ? localizeBundleCopy(row.slug, locale, splitSource(copy.summary).text) : splitSource(copy.summary).text,
+    detail: row.kind === "bundle" ? localizeBundleCopy(row.slug, locale, splitSource(copy.detail).text) : splitSource(copy.detail).text,
     textInEnglish: splitSource(copy.summary).english || splitSource(copy.detail).english,
     includes: asList(copy.includes),
     destinationSlug: row.destination.slug,

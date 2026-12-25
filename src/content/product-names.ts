@@ -1,21 +1,25 @@
 // Game titles in the shop language, as printed on the covers of the game files in that language.
 const TITLES: Record<string, Partial<Record<string, string>>> = {
   "bruges-kids": {
+    en: "The Secret of the Golden Dragon",
     nl: "Het geheim van de Gouden Draak",
     fr: "Le secret du dragon d’or",
     de: "Das Geheimnis des Goldenen Drachen",
   },
   "bruges-adult": {
+    en: "The Mystery of the Missing Merchant",
     nl: "Het mysterie van de verdwenen koopman",
     fr: "Le mystère du marchand disparu",
     de: "Das Rätsel um den verschwundenen Kaufmann",
   },
   "amsterdam-kids": {
+    en: "The Secret Animal Society",
     nl: "De Kaartmakers van de Grachten",
     fr: "Les Cartographes des Canaux",
     de: "Die Grachten-Kartenmacher",
   },
   "amsterdam-adult": {
+    en: "The 1662 Commission",
     nl: "Het Genootschap van de Schuilnamen",
     fr: "La Société des Noms de Plume",
     de: "Die Gesellschaft der Pseudonyme",
@@ -41,21 +45,25 @@ const TITLES: Record<string, Partial<Record<string, string>>> = {
     de: "Das Treffen der Hudson-Ouvertüre",
   },
   "london-kids": {
+    en: "The Broken Time Machine",
     nl: "De kapotte Tijdmachine",
     fr: "La Machine temporelle en panne",
     de: "Die kaputte Zeitmaschine",
   },
   "london-adult": {
+    en: "The Canary Trap",
     nl: "De Kanarieval",
     fr: "Le Piège du Canari",
     de: "Die Kanarienfalle",
   },
   "rome-kids": {
+    en: "The Stone Parade",
     nl: "De Stenen Parade",
     fr: "La Parade de Pierre",
     de: "Die Steinparade",
   },
   "rome-adult": {
+    en: "The Broken Medallion",
     nl: "Het Gebroken Medaillon",
     fr: "Le Médaillon Brisé",
     de: "Das zerbrochene Medaillon",
@@ -73,4 +81,20 @@ const BUNDLE: Record<string, (city: string) => string> = {
 export function productName(slug: string, kind: string, locale: string, catalogName: string, cityName: string): string {
   if (kind === "bundle") return (BUNDLE[locale] ?? BUNDLE.en)(cityName);
   return TITLES[slug]?.[locale] ?? catalogName;
+}
+
+/**
+ * A bundle's copy names its two games by their English catalogue titles. In another shop
+ * language, use the titles printed on that language's files, and drop internal engine labels.
+ */
+export function localizeBundleCopy(bundleSlug: string, locale: string, text: string): string {
+  const city = bundleSlug.replace(/-bundle$/, "");
+  let out = text;
+  for (const part of ["kids", "adult"]) {
+    const titles = TITLES[`${city}-${part}`];
+    const from = titles?.en;
+    const to = titles?.[locale];
+    if (from && to && from !== to) out = out.split(from).join(to);
+  }
+  return out.replace(/\s*\(Engine 6\.0\)/g, "").replace(/ Engine 6\.0-/g, "-").replace(/ Engine 6\.0\b/g, "");
 }
