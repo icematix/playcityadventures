@@ -1,26 +1,29 @@
-import postsJson from "@/content/blog/posts.generated.json";
+import { cache } from "react";
+import indexJson from "@/content/blog/index.generated.json";
 import { LOCALES } from "@/lib/locales";
 import { absoluteUrl } from "@/lib/seo";
-import type { BlogPost } from "@/lib/blog-markdown";
+import { readStaticJson } from "@/lib/static-asset";
+import type { BlogIndexEntry, BlogPost } from "@/lib/blog-markdown";
 
-const POSTS = postsJson as BlogPost[];
+const INDEX = indexJson as BlogIndexEntry[];
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export type { BlogFaq, BlogIndexEntry, BlogPost } from "@/lib/blog-markdown";
 
-export function listBlogPosts(locale: string): BlogPost[] {
-  return POSTS.filter((post) => post.locale === locale);
+export function listBlogPosts(locale: string): BlogIndexEntry[] {
+  return INDEX.filter((post) => post.locale === locale);
 }
 
-export function getBlogPost(locale: string, slug: string): BlogPost | undefined {
-  return POSTS.find((post) => post.locale === locale && post.slug === slug);
+export function getBlogIndexEntry(locale: string, slug: string): BlogIndexEntry | undefined {
+  return INDEX.find((post) => post.locale === locale && post.slug === slug);
 }
 
-export function blogTranslations(translationKey: string): BlogPost[] {
-  return POSTS.filter((post) => post.translationKey === translationKey);
+export function blogTranslations(translationKey: string): BlogIndexEntry[] {
+  return INDEX.filter((post) => post.translationKey === translationKey);
 }
 
 export function blogStaticParams(): { locale: string; slug: string }[] {
-  return POSTS.map((post) => ({ locale: post.locale, slug: post.slug }));
+  return INDEX.map((post) => ({ locale: post.locale, slug: post.slug }));
 }
 
 /** hreflang map for one article: only locales that actually have this translationKey. */
@@ -42,14 +45,14 @@ export function blogIndexLanguages(): Record<string, string> {
   };
 }
 
-export function blogCoverUrl(post: Pick<BlogPost, "coverImage" | "citySlug" | "locale">, fallback: string): string {
+export function blogCoverUrl(post: Pick<BlogIndexEntry, "coverImage" | "citySlug" | "locale">, fallback: string): string {
   if (!post.coverImage) return fallback;
   if (/^https?:\/\//.test(post.coverImage)) return post.coverImage;
   return absoluteUrl(post.coverImage.startsWith("/") ? post.coverImage : `/${post.coverImage}`);
 }
 
 export function latestBlogDate(locale?: string): Date | undefined {
-  const dates = POSTS.filter((post) => !locale || post.locale === locale).map((post) => post.updatedAt);
+  const dates = INDEX.filter((post) => !locale || post.locale === locale).map((post) => post.updatedAt);
   if (dates.length === 0) return undefined;
   return new Date(`${dates.sort().at(-1)}T00:00:00.000Z`);
 }
@@ -71,8 +74,8 @@ export function blogSitemapEntries(base: string): {
     },
   }));
 
-  const articles = POSTS.map((post) => {
-    const versions = POSTS.filter((item) => item.translationKey === post.translationKey);
+  const articles = INDEX.map((post) => {
+    const versions = INDEX.filter((item) => item.translationKey === post.translationKey);
     const fallback = versions.find((item) => item.locale === "en") ?? versions[0];
     return {
       url: `${base}/${post.locale}/blog/${post.slug}`,
@@ -88,3 +91,17 @@ export function blogSitemapEntries(base: string): {
 
   return [...indexes, ...articles];
 }
+
+function blogPostPath(locale: string, slug: string): string {
+  return `/blog-posts/${locale}/${slug}.json`;
+}
+
+/**
+ * Full article (HTML + FAQs) for one locale and slug. The Worker loads a single
+ * static JSON file; cart, checkout and every other route never parse the catalogue.
+ */
+export const getBlogPost = cache(async (locale: string, slug: string): Promise<BlogPost | undefined> => {
+  if (!SLUG.test(slug) || !getBlogIndexEntry(locale, slug)) return undefined;
+  const post = await readStaticJson<BlogPost>(blogPostPath(locale, slug));
+  return post ?? undefined;
+});

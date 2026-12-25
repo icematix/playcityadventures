@@ -4,7 +4,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { parseBlogMarkdown, readingTimeMinutes } from "./blog-markdown";
 import { blogAlternatePath } from "./blog-nav";
-import { blogIndexLanguages, blogSitemapEntries, getBlogPost, listBlogPosts } from "./blog";
+import { blogIndexLanguages, blogSitemapEntries, getBlogIndexEntry, getBlogPost, listBlogPosts } from "./blog";
 
 const sample = `---
 slug: bruges-with-kids
@@ -56,7 +56,7 @@ test("reading time is at least one minute", () => {
   assert.ok(readingTimeMinutes(Array.from({ length: 450 }, () => "word").join(" ")) >= 3);
 });
 
-test("city articles are published in every shop language", () => {
+test("city articles are published in every shop language", async () => {
   const slugs = [
     "amsterdam-with-kids",
     "barcelona-with-kids",
@@ -81,7 +81,9 @@ test("city articles are published in every shop language", () => {
       [...slugs].sort(),
       locale,
     );
-    for (const post of posts) {
+    for (const entry of posts) {
+      const post = await getBlogPost(locale, entry.slug);
+      assert.ok(post, `${locale}/${entry.slug} body`);
       assert.equal(post.html.includes("<h1"), false, `${locale}/${post.slug} html h1`);
       assert.equal(/Frequently Asked Questions|Veelgestelde vragen|Foire aux questions|Häufige Fragen/.test(post.html), false, `${locale}/${post.slug} faq in body`);
       assert.equal(post.faqs?.length, 5, `${locale}/${post.slug} faqs`);
@@ -119,5 +121,12 @@ test("language switcher keeps non-article paths and falls back to the blog index
   assert.equal(blogAlternatePath("/kostenlose-vorschau", "fr"), "/destinations/belgium/bruges");
   assert.equal(blogAlternatePath("/blog/missing-article", "fr"), "/blog");
   assert.equal(blogAlternatePath("/blog/bruges-with-kids", "nl"), "/blog/bruges-with-kids");
-  assert.equal(getBlogPost("en", "bruges-with-kids")?.citySlug, "bruges");
+  assert.equal(getBlogIndexEntry("en", "bruges-with-kids")?.citySlug, "bruges");
+});
+
+test("full article bodies load from the per-slug JSON files", async () => {
+  const post = await getBlogPost("en", "bruges-with-kids");
+  assert.equal(post?.citySlug, "bruges");
+  assert.ok(post?.html.includes("<p>"));
+  assert.equal(await getBlogPost("en", "missing-article"), undefined);
 });
