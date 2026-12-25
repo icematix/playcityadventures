@@ -69,7 +69,7 @@ export function SampleClueWidget({
           type="button"
           onClick={() => setHintOpen((open) => !open)}
           aria-expanded={hintOpen}
-          className="inline-flex h-10 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold text-sea transition hover:bg-foam"
+          className="inline-flex h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold text-sea transition hover:bg-foam"
         >
           {hintOpen ? labels.hideHint : labels.hint}
         </button>
@@ -77,7 +77,7 @@ export function SampleClueWidget({
           type="button"
           onClick={() => setRevealed((open) => !open)}
           aria-expanded={revealed}
-          className="inline-flex h-10 items-center rounded-full bg-sea px-4 text-sm font-semibold text-paper transition hover:bg-sea-deep"
+          className="inline-flex h-11 items-center rounded-full bg-sea px-4 text-sm font-semibold text-paper transition hover:bg-sea-deep"
         >
           {revealed ? labels.hideAnswer : labels.reveal}
         </button>

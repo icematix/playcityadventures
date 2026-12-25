@@ -10,7 +10,7 @@ const SHARED_KEYS: Record<string, readonly string[]> = {
   common: ["errorTitle", "errorLead", "retry"],
   nav: ["adults", "blog", "cart", "close", "currency", "destinations", "families", "hosts", "how", "kids", "language", "menu", "myAdventures", "settings"],
   product: ["add", "fileLanguage", "fileNote", "inCart", "viewCart"],
-  home: ["searchLabel", "searchPlaceholder"],
+  home: ["searchLabel", "searchPlaceholder", "searchType"],
 };
 
 function pick(source: unknown, keys: readonly string[]): AbstractIntlMessages | undefined {

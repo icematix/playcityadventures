@@ -19,6 +19,16 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "venice-kids": { en: 6 },
   "edinburgh-adult": { en: 6 },
   "edinburgh-kids": { en: 6 },
+  // Newer booklets: only the cover is shown (their last pages are answer keys).
+  // Prague page 1 puts the art next to a route map, so its preview is the title band plus the art at full width.
+  "prague-kids": { en: 1 },
+  "prague-adult": { en: 1 },
+  "florence-kids": { en: 1 },
+  "florence-adult": { en: 1 },
+  "berlin-kids": { en: 1 },
+  "berlin-adult": { en: 1 },
+  "porto-kids": { en: 1 },
+  "porto-adult": { en: 1 },
 };
 
 export type PreviewKind = "kids" | "adult";

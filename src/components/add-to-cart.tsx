@@ -45,7 +45,7 @@ export function AddToCart({
               setAdded(false);
             }}
             aria-pressed={fileLocale === code}
-            className={`rounded-xl border px-2 py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
+            className={`min-h-11 rounded-xl border px-2 py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
               fileLocale === code ? "border-sea bg-sea text-paper" : "border-line bg-paper hover:border-sea/40"
             }`}
           >
@@ -65,6 +65,9 @@ export function AddToCart({
         {added ? <Check className="h-5 w-5" aria-hidden /> : <ShoppingBag className="h-5 w-5" aria-hidden />}
         {added ? t("inCart") : t("add")}
       </Button>
+      <p className="sr-only" aria-live="polite">
+        {added ? t("inCart") : ""}
+      </p>
       {added ? (
         <Link
           href="/cart"

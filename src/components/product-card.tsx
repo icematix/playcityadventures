@@ -35,28 +35,28 @@ export async function ProductCard({
   return (
     <Link
       href={`/adventures/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white/60 shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-sea/25 hover:shadow-[var(--shadow-lift)]"
+      className="group flex flex-row overflow-hidden rounded-2xl border border-line bg-white/60 sm:flex-col sm:rounded-3xl shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-sea/25 hover:shadow-[var(--shadow-lift)]"
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative min-h-[11.5rem] w-[42%] shrink-0 overflow-hidden bg-gradient-to-br from-sand to-foam sm:aspect-[4/3] sm:min-h-0 sm:w-auto">
         <RouteArt
           seed={product.slug}
           stops={product.stops}
           variant={kind}
-          className={`h-full w-full transition duration-700 group-hover:scale-[1.04] ${covers.length > 0 ? "opacity-60" : ""}`}
+          className={`absolute inset-0 h-full w-full transition duration-700 group-hover:scale-[1.04] ${covers.length > 0 ? "opacity-45" : ""}`}
         />
         {covers.length > 0 ? (
           <CoverStack
             covers={covers}
             alt={product.name}
-            size="sm"
-            sizes="(min-width: 1024px) 150px, 35vw"
-            className={`absolute inset-0 pt-6 transition duration-500 group-hover:-translate-y-1 ${showCity ? "pb-10" : "pb-2"}`}
+            size="lg"
+            sizes="(min-width: 1024px) 170px, (min-width: 640px) 30vw, 120px"
+            className="absolute inset-0 pb-2 pt-9 transition duration-500 group-hover:-translate-y-1 sm:py-4"
           />
         ) : null}
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
+        <div className="absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-1.5 p-2 sm:gap-2 sm:p-3">
           <span
-            className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur ${
-              kind === "kids" ? "bg-paper/90 text-stamp" : "bg-paper/95 text-sea-deep"
+            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] shadow-sm backdrop-blur sm:px-2.5 sm:py-1 sm:text-[11px] sm:tracking-[0.14em] ${
+              kind === "kids" ? "bg-paper/95 text-stamp" : "bg-paper/95 text-sea-deep"
             }`}
           >
             {catalog(kind)}
@@ -67,15 +67,13 @@ export async function ProductCard({
             </span>
           ) : null}
         </div>
-        {showCity ? (
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/55 to-transparent px-4 pb-3 pt-10">
-            <p className="font-serif text-2xl font-semibold tracking-tight text-paper">{product.destinationName}</p>
-          </div>
-        ) : null}
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-serif text-xl font-semibold leading-snug tracking-tight">{product.name}</h3>
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-ink/65">
+      <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-5">
+        {showCity ? (
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass-deep">{product.destinationName}</p>
+        ) : null}
+        <h3 className={`${showCity ? "mt-1" : ""} font-serif text-lg font-semibold leading-snug tracking-tight sm:text-xl`}>{product.name}</h3>
+        <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink/65 sm:mt-3 sm:gap-x-4 sm:gap-y-1.5 sm:text-[13px]">
           <li className="flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5 text-brass-deep" aria-hidden />
             {product.stops} {locale === "de" ? t("stops") : t("stops").toLowerCase()}
@@ -91,12 +89,12 @@ export async function ProductCard({
             {age}
           </li>
         </ul>
-        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-          <p className="font-serif text-2xl font-semibold tracking-tight">
+        <div className="mt-auto flex items-end justify-between gap-3 pt-4 sm:pt-5">
+          <p className="font-serif text-xl font-semibold tracking-tight sm:text-2xl">
             <Price cents={product.priceGrossBeCents} />
           </p>
-          <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-sea px-4 text-sm font-medium text-paper transition group-hover:bg-sea-deep">
-            {t("view")}
+          <span className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full bg-sea px-3 text-sm font-medium text-paper transition group-hover:bg-sea-deep sm:px-4">
+            <span className="sr-only sm:not-sr-only">{t("view")}</span>
             <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
           </span>
         </div>

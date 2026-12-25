@@ -194,12 +194,19 @@
         "bundle": "Pack famille · 19,95 €",
         "play": "Téléchargement immédiat. Un achat par groupe. Sur papier ou téléphone."
       }
-    }
+    },
+    "searchType": {
+      "destination": "Ville",
+      "adventure": "Aventure"
+    },
+    "allCities": "Les {count} villes",
+    "moreCities": "{count, plural, one {# autre ville} other {# autres villes}}",
+    "cityCount": "{count, plural, one {# ville} other {# villes}}"
   },
   "catalog": {
     "eyebrow": "Catalogue",
     "title": "Aventures",
-    "lead": "Bruges, Amsterdam, Paris, New York, Londres, Rome, Barcelone, Venise et Édimbourg. Le prix belge comprend la TVA : 9,95 € pour les enfants, 14,95 € pour les adultes, 19,95 € pour un lot.",
+    "lead": "Des jeux de piste dans {count} villes, à imprimer ou à jouer sur votre téléphone. Le prix belge comprend la TVA : 9,95 € pour les enfants, 14,95 € pour les adultes, 19,95 € pour un lot.",
     "allCities": "Toutes les villes",
     "allKinds": "Tout",
     "bundle": "Lot",
@@ -216,7 +223,11 @@
     "indoorEmpty": "Aucune aventure d’intérieur n’est publiée. Cette page est volontairement vide et n’est pas indexée.",
     "cityLead": "Choisissez votre aventure à {city}.",
     "filterCity": "Ville",
-    "filterKind": "Type"
+    "filterKind": "Type",
+    "countries": "Pays",
+    "filterTitle": "Filtrer",
+    "filterDone": "OK",
+    "filterCitySearch": "Chercher une ville"
   },
   "product": {
     "fileLanguage": "Langue des fichiers",
@@ -306,7 +317,9 @@
     "giftMessage": "Message personnel (facultatif)",
     "giftSendOn": "Date d’envoi",
     "giftSendOnHint": "Laissez vide pour envoyer juste après le paiement. Nous envoyons le matin (heure belge).",
-    "giftSummary": "Cadeau pour {name}"
+    "giftSummary": "Cadeau pour {name}",
+    "business": "J'achète en tant qu'entreprise",
+    "summaryToggle": "Votre commande ({count, plural, one {# article} other {# articles}})"
   },
   "simulate": {
     "kicker": "Pas un vrai paiement",

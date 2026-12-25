@@ -2,6 +2,7 @@ import { Check, ChevronRight, Clock, Download, Flag, Footprints, Gift, Info, Lan
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AddToCart } from "@/components/add-to-cart";
+import { MobileBuyAction } from "@/components/mobile-buy-action";
 import { ageLabel, ProductCard } from "@/components/product-card";
 import { CoverStack } from "@/components/cover-stack";
 import { DocGallery } from "@/components/doc-gallery";
@@ -132,12 +133,12 @@ export default async function AdventurePage({
     <div className="pb-20 lg:pb-0">
       <JsonLd data={structured} />
       <div className="border-b border-line bg-sand/60">
-        <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-5 py-3.5 text-sm text-ink/65 sm:px-8" aria-label="Breadcrumb">
-          <Link href="/adventures" className="hover:text-ink">
+        <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-5 py-0.5 text-sm text-ink/65 sm:px-8" aria-label="Breadcrumb">
+          <Link href="/adventures" className="inline-flex min-h-11 items-center hover:text-ink">
             {catalog("title")}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-          <Link href={destinationPath(product.countryCode, product.destinationSlug)} className="hover:text-ink">
+          <Link href={destinationPath(product.countryCode, product.destinationSlug)} className="inline-flex min-h-11 items-center hover:text-ink">
             {product.destinationName}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
@@ -322,9 +323,7 @@ export default async function AdventurePage({
             <p className="truncate text-xs text-ink/65">{product.name}</p>
             <p className="font-serif text-xl font-semibold text-sea-night">{formatMoney(product.priceGrossBeCents, locale)}</p>
           </div>
-          <a href="#buy" className="inline-flex h-11 shrink-0 items-center rounded-full bg-sea px-6 text-sm font-semibold text-paper">
-            {t("add")}
-          </a>
+          <MobileBuyAction slug={product.slug} addLabel={t("add")} cartLabel={t("viewCart")} />
         </div>
       </div>
 

@@ -194,12 +194,19 @@
         "bundle": "Gezinsbundel · €19,95",
         "play": "Meteen downloaden. Eén aankoop per groep. Spelen op papier of telefoon."
       }
-    }
+    },
+    "searchType": {
+      "destination": "Stad",
+      "adventure": "Avontuur"
+    },
+    "allCities": "Alle {count} steden",
+    "moreCities": "Nog {count, plural, one {# stad} other {# steden}}",
+    "cityCount": "{count, plural, one {# stad} other {# steden}}"
   },
   "catalog": {
     "eyebrow": "Catalogus",
     "title": "Avonturen",
-    "lead": "Brugge, Amsterdam, Parijs, New York, Londen, Rome, Barcelona, Venetië en Edinburgh. De Belgische prijs is inclusief btw: €9,95 voor kinderen, €14,95 voor volwassenen, €19,95 voor een bundel.",
+    "lead": "Speurtochten in {count} steden, om te printen of op je telefoon te spelen. De Belgische prijs is inclusief btw: €9,95 voor kinderen, €14,95 voor volwassenen, €19,95 voor een bundel.",
     "allCities": "Alle steden",
     "allKinds": "Alles",
     "bundle": "Bundel",
@@ -216,7 +223,11 @@
     "indoorEmpty": "Er is nog geen binnenavontuur gepubliceerd. Deze pagina is bewust leeg en wordt niet geïndexeerd.",
     "cityLead": "Kies je avontuur in {city}.",
     "filterCity": "Stad",
-    "filterKind": "Soort"
+    "filterKind": "Soort",
+    "countries": "Landen",
+    "filterTitle": "Filteren",
+    "filterDone": "Klaar",
+    "filterCitySearch": "Zoek een stad"
   },
   "product": {
     "fileLanguage": "Taal van de bestanden",
@@ -306,7 +317,9 @@
     "giftMessage": "Persoonlijke boodschap (optioneel)",
     "giftSendOn": "Verzenddatum",
     "giftSendOnHint": "Laat leeg om meteen na betaling te versturen. We versturen in de ochtend (Belgische tijd).",
-    "giftSummary": "Cadeau voor {name}"
+    "giftSummary": "Cadeau voor {name}",
+    "business": "Ik koop als bedrijf",
+    "summaryToggle": "Je bestelling ({count, plural, one {# item} other {# items}})"
   },
   "simulate": {
     "kicker": "Geen echte betaling",
