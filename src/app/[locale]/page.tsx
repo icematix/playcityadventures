@@ -16,7 +16,7 @@ import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 const KIND_PRICE = { kids: 995, adult: 1495, bundle: 1995 } as const;
 
@@ -33,7 +33,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const catalog = await getTranslations("catalog");
-  const destinations = (await getDestinations(locale)).filter((city) => city.status === "ready");
+  const destinations = (await getDestinations(locale)).filter((city) => city.status === "ready" && city.productCount > 0);
   const products = await listProducts(locale);
   const lowest = (slug: string) =>
     Math.min(...products.filter((product) => product.destinationSlug === slug).map((product) => product.priceGrossBeCents));
@@ -151,7 +151,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </Section>
 
       {/* Cities */}
-      <Section id="cities" eyebrow={catalog("destinations")} title={t("popular")} lead={t("citiesLead")} action={{ href: "/destinations", label: t("viewAll") }}>
+      <Section id="cities" eyebrow={catalog("destinations")} title={t("popular")} lead={t("citiesLead", { count: destinations.length })} action={{ href: "/destinations", label: t("viewAll") }}>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {destinations.map((city) => (
             <CityCard key={city.slug} city={city} locale={locale} fromCents={lowest(city.slug)} />

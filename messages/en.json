@@ -135,7 +135,7 @@
     },
     "ctaExplore": "Choose your city",
     "fromPrice": "from {price}",
-    "citiesLead": "Nine cities. In each one: a treasure hunt for kids, a detective case for grown-ups and a money-saving bundle.",
+    "citiesLead": "{count} cities. In each one: a treasure hunt for kids, a detective case for grown-ups and a money-saving bundle.",
     "adventuresCount": "{count} adventures",
     "trust": {
       "1": "Instant download",

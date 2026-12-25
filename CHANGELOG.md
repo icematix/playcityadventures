@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- Homepage, destinations overview and the city-count sentence now list every live city with published games from D1, including Florence, Prague, Berlin and Porto. Country pages resolve `cz`, `de` and `pt`, and the footer follows the same live catalog. If the database is unavailable, the shop falls back to the checked-in catalog.
 - Blog batch 5: Porto family guides in English, Dutch, French and German (4 articles). Each language blog index lists thirteen city articles, and the sitemap includes 56 blog URLs. Cover images for Porto are under `public/og/`.
 
 ## 2026-12-24

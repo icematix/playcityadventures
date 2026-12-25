@@ -47,9 +47,10 @@ const HONG_KONG_NAME: Record<string, string> = {
 };
 
 export function countryName(code: string, locale: string): string {
-  if (code.toUpperCase() === "HK") {
+  const normalized = code.toUpperCase();
+  if (normalized === "HK") {
     return HONG_KONG_NAME[locale] ?? HONG_KONG_NAME.en;
   }
-  const name = new Intl.DisplayNames([localeTag(locale)], { type: "region" }).of(code);
-  return name ?? code;
+  const name = new Intl.DisplayNames([localeTag(locale)], { type: "region" }).of(normalized);
+  return name ?? normalized;
 }

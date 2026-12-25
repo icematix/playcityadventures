@@ -135,7 +135,7 @@
     },
     "ctaExplore": "Stadt wählen",
     "fromPrice": "ab {price}",
-    "citiesLead": "Neun Städte. In jeder: eine Schatzsuche für Kinder, ein Detektivfall für Erwachsene und ein günstiges Bundle.",
+    "citiesLead": "{count} Städte. In jeder: eine Schatzsuche für Kinder, ein Detektivfall für Erwachsene und ein günstiges Bundle.",
     "adventuresCount": "{count} Abenteuer",
     "trust": {
       "1": "Sofort herunterladen",

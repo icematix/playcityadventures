@@ -1,6 +1,6 @@
 import { redirect } from "@/i18n/navigation";
 import { getDestination, getDestinations, listProducts } from "@/lib/catalog";
-import { countryCodeFromSlug, destinationPath } from "@/lib/places";
+import { countryCodeFromSlug, countrySlug, destinationPath } from "@/lib/places";
 import { countryName } from "@/lib/money";
 import { CityCard } from "@/components/city-card";
 import { PageHero } from "@/components/page-hero";
@@ -8,6 +8,8 @@ import { Link } from "@/i18n/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
@@ -37,10 +39,15 @@ export default async function CountryPage({
   }
   if (!code) {
     redirect({ href: "/destinations", locale });
+    return null;
+  }
+  if (countrySlug(code) !== slug) {
+    redirect({ href: `/destinations/${countrySlug(code)}`, locale });
+    return null;
   }
   const t = await getTranslations("catalog");
   const cities = (await getDestinations(locale)).filter(
-    (item) => item.countryCode === code && item.status === "ready",
+    (item) => item.countryCode.toUpperCase() === code && item.status === "ready" && item.productCount > 0,
   );
   const products = await listProducts(locale);
   const lowest = (citySlug: string) =>
@@ -53,7 +60,7 @@ export default async function CountryPage({
             {t("destinations")}
           </Link>
         }
-        title={countryName(code!, locale)}
+        title={countryName(code, locale)}
         seed={`country-${slug}`}
       />
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">

@@ -28,6 +28,9 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+/** Catalog pages and the footer read live D1 cities, so a newly published city appears without a rebuild. */
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   themeColor: "#10241D",
 };
