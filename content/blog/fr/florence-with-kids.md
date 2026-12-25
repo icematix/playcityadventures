@@ -4,7 +4,7 @@ translationKey: florence-with-kids
 locale: fr
 title: "Florence avec des enfants : guide détendu pour un séjour en famille (2026)"
 metaTitle: "Florence avec des enfants : guide famille détendu (2026)"
-metaDescription: "Vous préparez Florence avec des enfants ? Planifiez un séjour détendu avec le Duomo, le Ponte Vecchio, les jardins de Boboli, des pauses gelato, des idées pluie et un rythme adapté."
+metaDescription: "Vous préparez Florence avec des enfants ? Planifiez un séjour détendu avec le Duomo, le Ponte Vecchio, les jardins de Boboli et des idées pluie."
 excerpt: "Un guide réaliste pour visiter Florence en famille : un centre Renaissance compact, le Duomo et le Baptistère, le Ponte Vecchio, les jardins de Boboli, des pauses gelato, des idées pluie et un jeu de piste en autonomie."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

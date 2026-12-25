@@ -61,7 +61,28 @@ export function isEdgeCacheable(method: string, url: URL, headers: Headers): boo
   if (/^\/api\/search-index\/(nl|en|fr|de)$/.test(url.pathname)) return true;
   const parts = url.pathname.split("/").filter(Boolean);
   if (parts.length === 0 || !LOCALES.has(parts[0])) return false;
+  return isPublicPage(parts);
+}
+
+function isPublicPage(parts: string[]): boolean {
+  // The partner programme page itself is public; everything below it is personal.
+  if (parts[1] === "partners") return parts.length === 2;
   return PUBLIC_SECTIONS.has(parts[1] ?? "");
+}
+
+/** Request headers that decide what a page navigation or prefetch inside the shop returns. */
+const RSC_HEADERS = ["rsc", "next-router-prefetch", "next-router-segment-prefetch", "next-router-state-tree", "next-url"];
+
+/**
+ * The cache key for a navigation or prefetch to a public page, else null. The headers themselves are
+ * in the key, not the ?_rsc= hash the browser sends, so nobody can store a wrong answer under it.
+ */
+export function rscVariant(method: string, url: URL, headers: Headers): string | null {
+  if (method !== "GET" || headers.get("rsc") !== "1" || headers.has("next-action")) return null;
+  for (const name of url.searchParams.keys()) if (name !== "_rsc") return null;
+  const parts = url.pathname.split("/").filter(Boolean);
+  if (!LOCALES.has(parts[0]) || !isPublicPage(parts)) return null;
+  return RSC_HEADERS.map((name) => headers.get(name) ?? "").join("\n");
 }
 
 /** The cache key: the page URL plus the deployed version, so a new deploy never serves old pages. */

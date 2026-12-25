@@ -7,7 +7,8 @@
   "observability": { "enabled": true },
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
   // Daily at 06:05 UTC (07:05 or 08:05 in Belgium): gift mails whose send day has come.
-  "triggers": { "crons": ["5 6 * * *"] },
+  // Every minute: renews the stored copies of pages after a deploy, a few at a time (src/lib/page-store.ts).
+  "triggers": { "crons": ["5 6 * * *", "* * * * *"] },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

@@ -4,7 +4,7 @@ translationKey: porto-with-kids
 locale: nl
 title: "Porto met kinderen: praktische gezinsgids voor een citytrip (2026)"
 metaTitle: "Porto met kinderen: praktische gezinsgids (2026)"
-metaDescription: "Op citytrip naar Porto met kinderen? Plan een ontspannen gezinsreis met de Ribeira, de tegels van São Bento, de Clérigostoren, de Dom Luís I-brug, Gaia, trams en regentips."
+metaDescription: "Op citytrip naar Porto met kinderen? Plan een ontspannen gezinsreis met de Ribeira, de tegels van São Bento, de Clérigostoren, de Dom Luís I-brug en regentips."
 excerpt: "Een realistische gids voor Porto met kinderen: de kleurrijke Ribeira, blauw-witte azulejos, uitzichten vanaf de Dom Luís I-brug, historische trams, pauwen in de Cristalpaleistuinen, regentips en een speurtocht door de stad."
 publishedAt: 2026-12-25
 updatedAt: 2026-12-25

@@ -4,7 +4,7 @@ translationKey: new-york-with-kids
 locale: fr
 title: "New York avec des enfants : itinéraire famille, parcs et conseils (2026)"
 metaTitle: "New York avec des enfants : itinéraire famille & conseils (2026)"
-metaDescription: "Vous préparez New York avec des enfants ? Découvrez un itinéraire réaliste entre Lower Manhattan, Central Park, le pont de Brooklyn, les ferries gratuits et les musées."
+metaDescription: "Vous préparez New York avec des enfants ? Découvrez un itinéraire réaliste entre Lower Manhattan, Central Park, le pont de Brooklyn et les musées."
 excerpt: "Guide pratique pour visiter New York en famille : organiser ses journées par quartier, aires de jeux à Central Park, ferry gratuit de Staten Island, balades dans Lower Manhattan et plans pluie."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

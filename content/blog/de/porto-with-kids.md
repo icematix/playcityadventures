@@ -4,7 +4,7 @@ translationKey: porto-with-kids
 locale: de
 title: "Porto mit Kindern: praktischer Familienreiseführer für einen Städtetrip (2026)"
 metaTitle: "Porto mit Kindern: praktischer Familienreiseführer (2026)"
-metaDescription: "Städtetrip nach Porto mit Kindern? Plant eine entspannte Familienreise mit der Ribeira, den Azulejos von São Bento, dem Clérigos-Turm, der Dom-Luís-I.-Brücke, Gaia und Regentipps."
+metaDescription: "Städtetrip nach Porto mit Kindern? Plant eine entspannte Familienreise mit der Ribeira, den Azulejos von São Bento, der Dom-Luís-I.-Brücke und Regentipps."
 excerpt: "Ein realistischer Reiseführer für Porto mit Kindern: die bunte Ribeira, blau-weiße Azulejos, Ausblicke von der Dom-Luís-I.-Brücke, historische Straßenbahnen, Pfauen in den Kristallpalastgärten, Regentipps und eine Schatzsuche durch die Stadt."
 publishedAt: 2026-12-25
 updatedAt: 2026-12-25

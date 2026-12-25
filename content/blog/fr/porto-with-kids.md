@@ -4,7 +4,7 @@ translationKey: porto-with-kids
 locale: fr
 title: "Porto avec des enfants : guide pratique pour un séjour en famille (2026)"
 metaTitle: "Porto avec des enfants : guide famille pratique (2026)"
-metaDescription: "Vous préparez Porto avec des enfants ? Planifiez un séjour détendu avec la Ribeira, les azulejos de São Bento, la tour des Clérigos, le pont Dom Luís I, Gaia et des idées pluie."
+metaDescription: "Vous préparez Porto avec des enfants ? Planifiez un séjour détendu avec la Ribeira, les azulejos de São Bento, le pont Dom Luís I et des idées pluie."
 excerpt: "Un guide réaliste pour visiter Porto en famille : la Ribeira colorée, les azulejos bleus et blancs, les vues depuis le pont Dom Luís I, les tramways historiques, les paons des jardins du Palais de Cristal, des idées pluie et une chasse au trésor."
 publishedAt: 2026-12-25
 updatedAt: 2026-12-25
