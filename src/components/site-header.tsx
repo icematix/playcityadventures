@@ -162,11 +162,13 @@ export function SiteHeader() {
           >
             <ShoppingBag className="h-4 w-4" aria-hidden />
             <span className="hidden sm:inline">{t("cart")}</span>
-            {count > 0 ? (
-              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-brass px-1 text-[11px] font-bold tabular-nums text-sea-night">
-                {count}
-              </span>
-            ) : null}
+            {/* Always there, so the button keeps its width when the cart count arrives in the browser. */}
+            <span
+              className={`grid h-5 min-w-5 place-items-center rounded-full bg-brass px-1 text-[11px] font-bold tabular-nums text-sea-night ${count > 0 ? "" : "invisible"}`}
+              aria-hidden={count > 0 ? undefined : true}
+            >
+              {count > 0 ? count : 0}
+            </span>
           </Link>
 
           <button

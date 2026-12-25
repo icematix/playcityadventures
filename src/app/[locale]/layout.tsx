@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { clientMessages } from "@/lib/client-messages";
@@ -11,18 +10,6 @@ import { SiteHeader } from "@/components/site-header";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/company";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
-
-const outfit = Inter({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const fraunces = Manrope({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -64,7 +51,12 @@ export default async function LocaleLayout({
   const meta = await getTranslations("meta");
 
   return (
-    <html lang={locale} className={`${outfit.variable} ${fraunces.variable}`} data-scroll-behavior="smooth">
+    <html lang={locale} data-scroll-behavior="smooth">
+      <head>
+        {/* Fonts are known before the stylesheet is read, so they are there for the first paint. */}
+        <link rel="preload" href="/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen font-sans antialiased">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd(locale, meta("siteName"), meta("defaultDescription"))]} />
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
