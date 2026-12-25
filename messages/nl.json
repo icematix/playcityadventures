@@ -135,7 +135,7 @@
     },
     "ctaExplore": "Kies je stad",
     "fromPrice": "vanaf {price}",
-    "citiesLead": "Negen steden. In elke stad een speurtocht voor kinderen, een detectivezaak voor volwassenen en een voordelige bundel.",
+    "citiesLead": "{count} steden. In elke stad een speurtocht voor kinderen, een detectivezaak voor volwassenen en een voordelige bundel.",
     "adventuresCount": "{count} avonturen",
     "trust": {
       "1": "Meteen downloaden",

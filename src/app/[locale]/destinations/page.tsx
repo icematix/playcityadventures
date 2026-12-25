@@ -8,6 +8,8 @@ import { countrySlug } from "@/lib/places";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getMetaTranslations({ locale, namespace: "meta" });
@@ -23,15 +25,15 @@ export default async function DestinationsPage({
   setRequestLocale(locale);
   const t = await getTranslations("catalog");
   const home = await getTranslations("home");
-  const cities = (await getDestinations(locale)).filter((city) => city.status === "ready");
+  const cities = (await getDestinations(locale)).filter((city) => city.status === "ready" && city.productCount > 0);
   const products = await listProducts(locale);
-  const countries = [...new Set(cities.map((city) => city.countryCode))];
+  const countries = [...new Set(cities.map((city) => city.countryCode.toUpperCase()))];
   const lowest = (slug: string) =>
     Math.min(...products.filter((product) => product.destinationSlug === slug).map((product) => product.priceGrossBeCents));
 
   return (
     <div>
-      <PageHero eyebrow={t("eyebrow")} title={t("destinations")} lead={home("citiesLead")} seed="destinations">
+      <PageHero eyebrow={t("eyebrow")} title={t("destinations")} lead={home("citiesLead", { count: cities.length })} seed="destinations">
         <div className="mt-7 flex flex-wrap gap-2">
           {countries.map((code) => (
             <Link

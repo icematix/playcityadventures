@@ -1,6 +1,7 @@
 import { Price } from "@/components/price";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Download, Info, Languages, Map, Printer, Puzzle, Ticket } from "lucide-react";
 import { notFound } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CoverStack } from "@/components/cover-stack";
 import { DocGallery } from "@/components/doc-gallery";
@@ -16,7 +17,7 @@ import { LOCALES, localeTag } from "@/lib/locales";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, touristTripJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { countryName, formatMoney } from "@/lib/money";
-import { countrySlug } from "@/lib/places";
+import { countryCodeFromSlug, countrySlug, destinationPath } from "@/lib/places";
 
 export const revalidate = 3600;
 
@@ -31,16 +32,17 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string; city: string }> }) {
-  const { locale, slug, city } = await params;
+  const { locale, city } = await params;
   const destination = await getDestination(city, locale);
   if (!destination) return {};
+  const canonical = countrySlug(destination.countryCode);
   const t = await getTranslations({ locale, namespace: "meta" });
   const products = (await listProducts(locale)).filter((item) => item.destinationSlug === city);
   const lowest = products.length > 0 ? Math.min(...products.map((item) => item.priceGrossBeCents)) : 995;
   const stops = products.find((item) => item.kind === "kids")?.stops ?? products[0]?.stops ?? 12;
   return pageMetadata({
     locale,
-    path: `/destinations/${slug}/${city}`,
+    path: `/destinations/${canonical}/${city}`,
     title: t("cityTitle", { city: destination.name }),
     description: t("cityDescription", { city: destination.name, stops, price: formatMoney(lowest, locale) }),
     image: ogImage(locale, city),
@@ -61,7 +63,15 @@ export default async function CityPage({
   const { locale, slug, city } = await params;
   setRequestLocale(locale);
   const destination = await getDestination(city, locale);
-  if (!destination || destination.status !== "ready" || countrySlug(destination.countryCode) !== slug) {
+  if (!destination || destination.status !== "ready") {
+    notFound();
+  }
+  const canonical = countrySlug(destination.countryCode);
+  if (canonical !== slug) {
+    const alias = countryCodeFromSlug(slug);
+    if (alias && alias === destination.countryCode.toUpperCase()) {
+      redirect({ href: destinationPath(destination.countryCode, destination.slug), locale });
+    }
     notFound();
   }
   const t = await getTranslations("city");

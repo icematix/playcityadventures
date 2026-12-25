@@ -11,7 +11,7 @@ import { localeTag } from "@/lib/locales";
 import { countrySlug, destinationPath } from "@/lib/places";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata } from "@/lib/seo";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export const dynamicParams = false;
 
 export function generateStaticParams() {

@@ -1,8 +1,19 @@
 import { productName } from "@/content/product-names";
+import { staticDestination, staticDestinations, staticProduct, staticProducts } from "./catalog-static";
 import { catalogDestinationSummary } from "./destination-copy";
 import { prisma } from "./db";
 import { formatKm } from "./money";
 import { isLocale, localeTag } from "./locales";
+
+/** Live D1/SQLite first. The checked-in catalog is only for local, test and build setups without a database. */
+async function fromDatabaseOrCatalog<T>(read: () => Promise<T>, fallback: () => T): Promise<T> {
+  try {
+    return await read();
+  } catch (error) {
+    console.error("catalog_db_unavailable", error instanceof Error ? error.message : error);
+    return fallback();
+  }
+}
 
 export function asList(value: unknown): string[] {
   if (Array.isArray(value) && value.every((item) => typeof item === "string")) return value;
@@ -46,49 +57,53 @@ export function routeCaption(
 }
 
 export async function getDestinations(locale: string) {
-  const rows = await prisma.destination.findMany({
-    include: { translations: true, products: { where: { published: true } } },
-    orderBy: [{ sortOrder: "asc" }, { slug: "asc" }],
-  });
-  return rows
-    .map((row) => {
-      const copy = pickLocale(row.translations, locale);
-      const catalog = catalogDestinationSummary(row.slug, locale);
-      const stored = splitSource(copy.summary);
-      return {
-        slug: row.slug,
-        countryCode: row.countryCode,
-        status: row.status,
-        isExample: row.isExample,
-        productCount: row.products.length,
-        name: copy.name,
-        tagline: copy.tagline,
-        summary: catalog?.text ?? stored.text,
-        summaryInEnglish: catalog ? catalog.english : stored.english,
-      };
-    })
-    .sort((a, b) => Number(a.status === "planned") - Number(b.status === "planned"));
+  return fromDatabaseOrCatalog(async () => {
+    const rows = await prisma.destination.findMany({
+      include: { translations: true, products: { where: { published: true } } },
+      orderBy: [{ sortOrder: "asc" }, { slug: "asc" }],
+    });
+    return rows
+      .map((row) => {
+        const copy = pickLocale(row.translations, locale);
+        const catalog = catalogDestinationSummary(row.slug, locale);
+        const stored = splitSource(copy.summary);
+        return {
+          slug: row.slug,
+          countryCode: row.countryCode,
+          status: row.status,
+          isExample: row.isExample,
+          productCount: row.products.length,
+          name: copy.name,
+          tagline: copy.tagline,
+          summary: catalog?.text ?? stored.text,
+          summaryInEnglish: catalog ? catalog.english : stored.english,
+        };
+      })
+      .sort((a, b) => Number(a.status === "planned") - Number(b.status === "planned"));
+  }, () => staticDestinations(locale));
 }
 
 export async function getDestination(slug: string, locale: string) {
-  const row = await prisma.destination.findUnique({
-    where: { slug },
-    include: { translations: true },
-  });
-  if (!row) return null;
-  const copy = pickLocale(row.translations, locale);
-  const catalog = catalogDestinationSummary(row.slug, locale);
-  const stored = splitSource(copy.summary);
-  return {
-    slug: row.slug,
-    countryCode: row.countryCode,
-    status: row.status,
-    isExample: row.isExample,
-    name: copy.name,
-    tagline: copy.tagline,
-    summary: catalog?.text ?? stored.text,
-    summaryInEnglish: catalog ? catalog.english : stored.english,
-  };
+  return fromDatabaseOrCatalog(async () => {
+    const row = await prisma.destination.findUnique({
+      where: { slug },
+      include: { translations: true },
+    });
+    if (!row) return null;
+    const copy = pickLocale(row.translations, locale);
+    const catalog = catalogDestinationSummary(row.slug, locale);
+    const stored = splitSource(copy.summary);
+    return {
+      slug: row.slug,
+      countryCode: row.countryCode,
+      status: row.status,
+      isExample: row.isExample,
+      name: copy.name,
+      tagline: copy.tagline,
+      summary: catalog?.text ?? stored.text,
+      summaryInEnglish: catalog ? catalog.english : stored.english,
+    };
+  }, () => staticDestination(slug, locale));
 }
 
 function presentProduct(
@@ -164,24 +179,28 @@ function presentProduct(
 }
 
 export async function listProducts(locale: string) {
-  const rows = await prisma.product.findMany({
-    where: { published: true },
-    include: productInclude,
-  });
-  const order = { bundle: 0, kids: 1, adult: 2 } as Record<string, number>;
-  const sortLocale = isLocale(locale) ? locale : "en";
-  return rows
-    .map((row) => presentProduct(row, locale))
-    .sort((a, b) => a.destinationName.localeCompare(b.destinationName, sortLocale) || (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
+  return fromDatabaseOrCatalog(async () => {
+    const rows = await prisma.product.findMany({
+      where: { published: true },
+      include: productInclude,
+    });
+    const order = { bundle: 0, kids: 1, adult: 2 } as Record<string, number>;
+    const sortLocale = isLocale(locale) ? locale : "en";
+    return rows
+      .map((row) => presentProduct(row, locale))
+      .sort((a, b) => a.destinationName.localeCompare(b.destinationName, sortLocale) || (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
+  }, () => staticProducts(locale));
 }
 
 export async function getProduct(slug: string, locale: string) {
-  const row = await prisma.product.findUnique({
-    where: { slug },
-    include: productInclude,
-  });
-  if (!row || !row.published) return null;
-  return presentProduct(row, locale);
+  return fromDatabaseOrCatalog(async () => {
+    const row = await prisma.product.findUnique({
+      where: { slug },
+      include: productInclude,
+    });
+    if (!row || !row.published) return null;
+    return presentProduct(row, locale);
+  }, () => staticProduct(slug, locale));
 }
 
 export function formatHours(min: number, max: number, locale: string): string {

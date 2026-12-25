@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { destinations, products, SHELF_CENTS } from "../../prisma/games";
 
-test("nine cities, Bruges first", () => {
+test("static seed catalog lists the original nine cities, Bruges first", () => {
   assert.deepEqual(
     destinations.map((city) => city.slug),
     ["bruges", "amsterdam", "paris", "new-york", "london", "rome", "barcelona", "venice", "edinburgh"],

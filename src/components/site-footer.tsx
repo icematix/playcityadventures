@@ -13,7 +13,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
   const product = await getTranslations({ locale, namespace: "product" });
   const home = await getTranslations({ locale, namespace: "home" });
   const seller = company();
-  const cities = (await getDestinations(locale)).filter((city) => city.status === "ready");
+  const cities = (await getDestinations(locale)).filter((city) => city.status === "ready" && city.productCount > 0);
 
   return (
     <footer className="grain relative mt-16 overflow-hidden bg-sea-night text-paper">

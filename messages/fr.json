@@ -135,7 +135,7 @@
     },
     "ctaExplore": "Choisir ma ville",
     "fromPrice": "dès {price}",
-    "citiesLead": "Neuf villes. Dans chacune : une chasse au trésor pour les enfants, une enquête pour les adultes et un pack avantageux.",
+    "citiesLead": "{count} villes. Dans chacune : une chasse au trésor pour les enfants, une enquête pour les adultes et un pack avantageux.",
     "adventuresCount": "{count} aventures",
     "trust": {
       "1": "Téléchargement immédiat",
