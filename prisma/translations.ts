@@ -12,8 +12,8 @@ export const destinationSummaries: Record<string, Partial<Lang3>> = {
     de: "Ein kurzer, praktischer Familienführer durch das mittelalterliche Zentrum von Brügge, dazu eine Schatzsuche zum Ausdrucken, die den Spaziergang in eine Geschichte verwandelt. Der Führer folgt der Route des Kinderspiels, vom Markt bis zum Minnewater.",
   },
   amsterdam: {
-    fr: "Un petit guide pratique pour les familles dans le vieux centre d’Amsterdam, avec un jeu de piste à imprimer. Le guide suit le parcours du jeu enfants, de la place du Dam au Magere Brug sur l’Amstel. Les jeux existent en français, anglais, néerlandais et allemand.",
-    de: "Ein kurzer, praktischer Familienführer durch die Altstadt von Amsterdam, dazu eine Schnitzeljagd zum Ausdrucken. Der Führer folgt der Route des Kinderspiels, vom Dam bis zur Magere Brug über der Amstel. Die Spiele gibt es auf Deutsch, Englisch, Niederländisch und Französisch.",
+    fr: "Un petit guide pratique pour les familles dans le vieux centre d’Amsterdam, avec un jeu de piste à imprimer. Le jeu enfants va de la gare centrale au Jordaan. Les fichiers du jeu sont en anglais.",
+    de: "Ein kurzer, praktischer Familienführer durch die Altstadt von Amsterdam, dazu eine Schnitzeljagd zum Ausdrucken. Das Kinderspiel führt von Amsterdam Centraal bis in den Jordaan. Die Spieldateien sind auf Englisch.",
   },
   paris: {
     nl: "Een korte, praktische gezinsgids voor een klassieke wandeling door het centrum van Parijs, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van de Notre-Dame tot de Tuilerieëntuin.",
@@ -73,35 +73,35 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "amsterdam-kids": {
     summary: {
-      fr: "Une aventure illustrée à imprimer pour les enfants de 6 à 12 ans et leurs adultes. Capitaine Gull, la cartographe des canaux, a perdu sa carte : un vent nommé Gale l’a déchirée en sept morceaux. La balade va de la place du Dam au Magere Brug. Disponible en français, anglais, néerlandais et allemand.",
-      de: "Ein illustriertes Geschichtenabenteuer zum Ausdrucken für Kinder von 6 bis 12 Jahren und ihre Erwachsenen. Kapitänin Gull, die Grachten-Kartografin, hat ihre Karte verloren: Ein Wind namens Gale hat sie in sieben Teile gerissen. Der Weg führt vom Dam bis zur Magere Brug. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
+      fr: "Une balade illustrée à imprimer pour les enfants de 7 à 10 ans et un adulte. Kruim, un petit caillou de grès, n’a pas de façade à lui. Suivez les indices de The Secret Animal Society, de la gare centrale au Jordaan. Les fichiers du jeu sont en anglais.",
+      de: "Ein illustrierter Geschichten-Spaziergang zum Ausdrucken für Kinder von 7 bis 10 Jahren und einen Erwachsenen. Kruim, ein kleiner Sandstein, hat keinen eigenen Giebel. Folgt den Hinweisen der Secret Animal Society von Amsterdam Centraal bis in den Jordaan. Die Spieldateien sind auf Englisch.",
     },
     facts: {
-      nl: "7 haltes · ongeveer 2,2 km · 2–3 uur met pauzes. Twee leeftijdsniveaus op dezelfde pagina.",
-      fr: "7 étapes · environ 2,2 km · 2 à 3 heures avec les pauses. Deux niveaux d’âge sur la même page.",
-      de: "7 Stationen · etwa 2,2 km · 2–3 Stunden mit Pausen. Zwei Altersstufen auf derselben Seite.",
+      nl: "12 haltes · ongeveer 2,7 km · 1½–2 uur met pauzes.",
+      fr: "12 étapes · environ 2,7 km · 1 h 30 à 2 h avec les pauses.",
+      de: "12 Stationen · etwa 2,7 km · 1½–2 Stunden mit Pausen.",
     },
   },
   "amsterdam-adult": {
     summary: {
-      fr: "Un mystère à codes de la gare centrale au Jordaan. Une société fictive d’écrivains qui ne signent que sous pseudonyme se réunit ce soir, et l’une des six lettres est un faux. Disponible en français, anglais, néerlandais et allemand.",
-      de: "Ein Chiffren-Krimi vom Hauptbahnhof bis in den Jordaan. Eine erfundene Gesellschaft von Schriftstellern, die nur mit Pseudonym unterschreiben, trifft sich heute Abend, und einer von sechs Briefen ist gefälscht. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
+      fr: "Un mystère d’architecture, de la gare centrale aux Cromhouthuizen sur le Herengracht. La fictive Stichting 1662 a une dernière parcelle à bâtir, et votre balade sert d’examen. Les fichiers du jeu sont en anglais.",
+      de: "Ein Architekturrätsel von Amsterdam Centraal bis zu den Cromhouthuizen an der Herengracht. Die fiktive Stichting 1662 hat noch ein letztes Baugrundstück, und euer Spaziergang ist die Prüfung. Die Spieldateien sind auf Englisch.",
     },
     facts: {
-      nl: "8 haltes · ongeveer 3,0 km · 2½–3½ uur met pauzes.",
-      fr: "8 étapes · environ 3,0 km · 2 h 30 à 3 h 30 avec les pauses.",
-      de: "8 Stationen · etwa 3,0 km · 2½–3½ Stunden mit Pausen.",
+      nl: "13 haltes · ongeveer 4,0 km · 2–3 uur met pauzes.",
+      fr: "13 étapes · environ 4,0 km · 2 à 3 heures avec les pauses.",
+      de: "13 Stationen · etwa 4,0 km · 2–3 Stunden mit Pausen.",
     },
   },
   "amsterdam-bundle": {
     summary: {
-      fr: "Les Cartographes des Canaux et La Société des Noms de Plume. Disponible en français, anglais, néerlandais et allemand.",
-      de: "Die Grachten-Kartenmacher und Die Gesellschaft der Pseudonyme. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
+      fr: "The Secret Animal Society et The 1662 Commission. Les fichiers du jeu sont en anglais.",
+      de: "The Secret Animal Society und The 1662 Commission. Die Spieldateien sind auf Englisch.",
     },
     facts: {
-      nl: "Twee wandelingen met samen 15 haltes: 2,2 km voor het kinderspel en 3,0 km voor het spel voor volwassenen.",
-      fr: "Deux balades, 15 étapes au total : 2,2 km pour le jeu enfants et 3,0 km pour le jeu adultes.",
-      de: "Zwei Spaziergänge mit zusammen 15 Stationen: 2,2 km für das Kinderspiel und 3,0 km für das Spiel für Erwachsene.",
+      nl: "Twee wandelingen met samen 25 haltes: 2,7 km voor het kinderspel en 4,0 km voor het spel voor volwassenen.",
+      fr: "Deux balades, 25 étapes au total : 2,7 km pour le jeu enfants et 4,0 km pour le jeu adultes.",
+      de: "Zwei Spaziergänge mit zusammen 25 Stationen: 2,7 km für das Kinderspiel und 4,0 km für das Spiel für Erwachsene.",
     },
   },
   "paris-kids": {
@@ -362,6 +362,7 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
 /** The ages line from games.ts, in the other shop languages. */
 export const ageTexts: Record<string, Lang3> = {
   "6–12 with a grown-up": { nl: "6–12 jaar, met een volwassene", fr: "6 à 12 ans, avec un adulte", de: "6–12 Jahre, mit einem Erwachsenen" },
+  "7–10 with a grown-up": { nl: "7–10 jaar, met een volwassene", fr: "7 à 10 ans, avec un adulte", de: "7–10 Jahre, mit einem Erwachsenen" },
   "adults and teens from 16": { nl: "volwassenen en tieners vanaf 16 jaar", fr: "adultes et ados dès 16 ans", de: "Erwachsene und Jugendliche ab 16" },
   "families with older kids, teens and adults": { nl: "gezinnen met oudere kinderen, tieners en volwassenen", fr: "familles avec grands enfants, ados et adultes", de: "Familien mit älteren Kindern, Jugendliche und Erwachsene" },
 };

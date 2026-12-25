@@ -12,18 +12,6 @@ const TITLES: Record<string, Partial<Record<string, string>>> = {
     fr: "Le mystère du marchand disparu",
     de: "Das Rätsel um den verschwundenen Kaufmann",
   },
-  "amsterdam-kids": {
-    en: "The Secret Animal Society",
-    nl: "De Kaartmakers van de Grachten",
-    fr: "Les Cartographes des Canaux",
-    de: "Die Grachten-Kartenmacher",
-  },
-  "amsterdam-adult": {
-    en: "The 1662 Commission",
-    nl: "Het Genootschap van de Schuilnamen",
-    fr: "La Société des Noms de Plume",
-    de: "Die Gesellschaft der Pseudonyme",
-  },
   "paris-kids": {
     nl: "De waterspuwer en de gouden ster",
     fr: "La gargouille et l’étoile d’or",

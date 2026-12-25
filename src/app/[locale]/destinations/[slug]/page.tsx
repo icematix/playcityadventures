@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { getDestination, getDestinations, listProducts } from "@/lib/catalog";
 import { countryCodeFromSlug, countrySlug, destinationPath } from "@/lib/places";
@@ -11,10 +12,17 @@ import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+/** The cities of a country with games on sale. */
+async function liveCities(code: string, locale: string) {
+  return (await getDestinations(locale)).filter(
+    (item) => item.countryCode.toUpperCase() === code && item.status === "ready" && item.productCount > 0,
+  );
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   const code = countryCodeFromSlug(slug);
-  if (!code) return {};
+  if (!code || (await liveCities(code, locale)).length === 0) return {};
   const t = await getMetaTranslations({ locale, namespace: "meta" });
   const country = countryName(code, locale);
   return pageMetadata({
@@ -46,9 +54,8 @@ export default async function CountryPage({
     return null;
   }
   const t = await getTranslations("catalog");
-  const cities = (await getDestinations(locale)).filter(
-    (item) => item.countryCode.toUpperCase() === code && item.status === "ready" && item.productCount > 0,
-  );
+  const cities = await liveCities(code, locale);
+  if (cities.length === 0) notFound();
   const products = await listProducts(locale);
   const lowest = (citySlug: string) =>
     Math.min(...products.filter((product) => product.destinationSlug === citySlug).map((product) => product.priceGrossBeCents));

@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const [products, destinations, collections] = await Promise.all([
     prisma.product.findMany({ where: { published: true }, select: { slug: true } }),
-    prisma.destination.findMany({ where: { status: "ready" }, select: { slug: true, countryCode: true } }),
+    prisma.destination.findMany({ where: { status: "ready", products: { some: { published: true } } }, select: { slug: true, countryCode: true } }),
     prisma.collection.findMany({ where: { isExample: false }, select: { slug: true } }),
   ]);
 

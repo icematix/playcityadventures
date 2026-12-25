@@ -6,7 +6,8 @@ import { ProductCard } from "@/components/product-card";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { blogArticleLanguages, blogCoverUrl, blogStaticParams, getBlogPost } from "@/lib/blog";
-import { getDestination, listProducts } from "@/lib/catalog";
+import { getDestination, getDestinations, listProducts } from "@/lib/catalog";
+import { unlinkOffline } from "@/lib/live-links";
 import { localeTag } from "@/lib/locales";
 import { countrySlug, destinationPath } from "@/lib/places";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata } from "@/lib/seo";
@@ -46,9 +47,19 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ lo
 
   const t = await getTranslations("blog");
   const nav = await getTranslations("nav");
-  const destination = post.citySlug ? await getDestination(post.citySlug, locale) : null;
+  const catalog = await listProducts(locale);
+  const liveCities = (await getDestinations(locale)).filter((city) => city.status === "ready" && city.productCount > 0);
+  const live = {
+    products: new Set(catalog.map((item) => item.slug)),
+    cities: new Set(liveCities.map((city) => city.slug)),
+    countries: new Set(liveCities.map((city) => city.countryCode.toUpperCase())),
+  };
+  const found = post.citySlug ? await getDestination(post.citySlug, locale) : null;
+  // A city can be offline for a while: its page and games are not linked until it is back.
+  const destination = found && live.cities.has(found.slug) ? found : null;
+  const offline = found && !destination ? found : null;
   const country = destination ? countrySlug(destination.countryCode) : post.countrySlug;
-  const products = (await listProducts(locale)).filter((item) => {
+  const products = catalog.filter((item) => {
     if (post.adventureSlugs?.length) return post.adventureSlugs.includes(item.slug);
     if (post.citySlug) return item.destinationSlug === post.citySlug;
     return false;
@@ -124,7 +135,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ lo
       ) : null}
 
       <div className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
-        <div className="blog-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div className="blog-prose" dangerouslySetInnerHTML={{ __html: unlinkOffline(post.html, live) }} />
 
         {faqs.length > 0 ? (
           <section className="mt-14">
@@ -143,6 +154,18 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ lo
           </section>
         ) : null}
       </div>
+
+      {offline ? (
+        <section className="border-t border-line bg-sand/60">
+          <div className="mx-auto flex max-w-3xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p className="text-lg text-ink/80">{t("offlineTitle", { city: offline.name })}</p>
+            <Link href="/destinations" className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-sea hover:underline">
+              {t("offlineCta")}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       {destination && country ? (
         <section className="border-t border-line bg-sand/60">

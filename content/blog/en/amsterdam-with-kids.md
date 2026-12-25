@@ -7,7 +7,7 @@ metaTitle: "Amsterdam with Kids: Practical Family City Guide (2026)"
 metaDescription: "Planning Amsterdam with kids? Get a realistic family itinerary, top canal walks, NEMO and Vondelpark tips, rainy-day backups, and pacing advice for ages 6-12."
 excerpt: "Everything parents need for a smooth, fun trip to Amsterdam with kids: walkable neighbourhoods, realistic pacing, playgrounds, rainy-day backups, and how to turn sightseeing into a game."
 publishedAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-25
 author: City Adventures
 citySlug: amsterdam
 countrySlug: netherlands
@@ -32,12 +32,12 @@ faqs:
 
 ## City Adventures Amsterdam: At a Glance
 
-- **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
-- **Duration:** Kids' trail 2–3 hours with breaks (7 stops, ~2.2 km / 1.4 miles); Adults' cipher mystery 2.5–3.5 hours with breaks (8 stops, ~3.0 km / 1.9 miles)
+- **Age:** Kids 7–10 (with a grown-up), Adults 16+, and Family Bundle (both games)
+- **Duration:** Kids' trail 1.5–2 hours with breaks (12 stops, ~2.7 km / 1.7 miles); Adults' architecture mystery 2–3 hours with breaks (13 stops, ~4.0 km / 2.5 miles)
 - **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
-- **Starting point:** Kids' game starts at **Dam Square** (finishes at **Magere Brug / Skinny Bridge**); Adults' game starts at **Centraal Station** (finishes in the **Jordaan**)
+- **Starting point:** Both games start at **Amsterdam Centraal**; the kids' game finishes in the **Jordaan**, the adults' game at the **Cromhouthuizen** on the Herengracht
 - **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
-- **Game languages:** English, Dutch, French, and German (EN / NL / FR / DE)
+- **Game language:** English
 
 Amsterdam has a reputation for narrow canals, world-class art, and non-stop bicycle traffic, which sometimes makes parents wonder whether the Dutch capital is relaxed enough for a family trip. Once you step away from the busiest tourist corridors around Damrak and the Red Light District, however, Amsterdam turns into one of Europe's easiest and most rewarding cities to explore with children aged 6 to 12.
 
@@ -103,11 +103,11 @@ Turning your canal walk into a self-guided treasure hunt solves that problem imm
 
 With [City Adventures in Amsterdam](https://playcityadventures.com/en/destinations/netherlands/amsterdam), you can choose an adventure tailored to your group's ages and play either with a printable PDF booklet or directly on a smartphone, with no fixed start time or guide needed:
 
-- **For kids aged 6–12 (€9.95):** [The Canal Map Makers](https://playcityadventures.com/en/adventures/amsterdam-kids) turns a walk through central Amsterdam into a story-driven treasure hunt with kid-friendly puzzles and challenges along the route.
-- **For teens & adults aged 16+ (€14.95):** [The Pen-Name Society](https://playcityadventures.com/en/adventures/amsterdam-adult) offers an atmospheric detective mystery woven into the city's historic streets and landmarks.
+- **For kids aged 7–10 (€9.95):** [The Secret Animal Society](https://playcityadventures.com/en/adventures/amsterdam-kids) follows Kruim, a little sandstone pebble without a gable of his own, on a story-driven treasure hunt from Amsterdam Centraal to the Jordaan.
+- **For teens & adults aged 16+ (€14.95):** [The 1662 Commission](https://playcityadventures.com/en/adventures/amsterdam-adult) is an architecture mystery: a fictional canal trust has one last building plot, and your walk along 13 landmarks is the examination.
 - **For mixed-age families (€19.95):** The [Amsterdam bundle](https://playcityadventures.com/en/adventures/amsterdam-bundle) combines both games so younger children and older siblings or parents can all play along at a better value.
 
-All Amsterdam games are available in English, Dutch, French, and German, and because they are completely self-guided, you can pause whenever you want for a *stroopwafel*, a playground stop, or a canal boat ride.
+The Amsterdam game files are in English, and because the games are completely self-guided, you can pause whenever you want for a *stroopwafel*, a playground stop, or a canal boat ride.
 
 ## Rainy-Day Backups in Amsterdam
 
@@ -136,4 +136,4 @@ Above all, resist over-scheduling: one museum, one canal walk, a boat ride, and 
 
 ## Ready to Explore Amsterdam as a Family?
 
-Whether you are visiting for a weekend or adding Amsterdam to a wider European trip, the city shines brightest when you slow down and explore its canals at kid height. Browse all self-guided routes on the [Amsterdam destination page](https://playcityadventures.com/en/destinations/netherlands/amsterdam) and pick [The Canal Map Makers](https://playcityadventures.com/en/adventures/amsterdam-kids), [The Pen-Name Society](https://playcityadventures.com/en/adventures/amsterdam-adult), or the [Amsterdam bundle](https://playcityadventures.com/en/adventures/amsterdam-bundle) to turn your next family walk into a city-wide adventure.
+Whether you are visiting for a weekend or adding Amsterdam to a wider European trip, the city shines brightest when you slow down and explore its canals at kid height. Browse all self-guided routes on the [Amsterdam destination page](https://playcityadventures.com/en/destinations/netherlands/amsterdam) and pick [The Secret Animal Society](https://playcityadventures.com/en/adventures/amsterdam-kids), [The 1662 Commission](https://playcityadventures.com/en/adventures/amsterdam-adult), or the [Amsterdam bundle](https://playcityadventures.com/en/adventures/amsterdam-bundle) to turn your next family walk into a city-wide adventure.

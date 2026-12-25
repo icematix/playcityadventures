@@ -60,7 +60,7 @@ export default async function AdventuresPage({
             closeLabel={t("filterDone")}
             summary={
               <>
-                <SheetButton label={t("filterCity")} value={<FilterValue dimension="city" labels={cityLabels} />} />
+                <SheetButton label={t("filterCity")} value={<FilterValue dimension="city" labels={{ ...cityLabels, "": t("allCitiesShort") }} />} />
                 <SheetButton label={t("filterKind")} value={<FilterValue dimension="kind" labels={kindLabels} />} />
               </>
             }

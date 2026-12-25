@@ -1,8 +1,8 @@
 // Real pages from the game files, rendered once from the A4 colour PDFs in R2 into public/previews/<game>/<lang>/<n>.webp.
 // Page n plays the role in GAME_ROLES for that game, else in PAGE_ROLES.
 export const PREVIEW_SETS: Record<string, Record<string, number>> = {
-  "amsterdam-adult": { de: 6, en: 6, fr: 6, nl: 6 },
-  "amsterdam-kids": { de: 6, en: 6, fr: 6, nl: 6 },
+  "amsterdam-adult": { en: 3 },
+  "amsterdam-kids": { en: 3 },
   "barcelona-adult": { en: 6 },
   "barcelona-kids": { en: 6 },
   "bruges-adult": { de: 6, en: 6, fr: 6, nl: 6 },
@@ -45,6 +45,8 @@ export const PAGE_ROLES: Record<PreviewKind, readonly string[]> = {
  * The same order holds in every language a game has.
  */
 export const GAME_ROLES: Record<string, readonly string[]> = {
+  "amsterdam-kids": ["cover", "map", "stop"],
+  "amsterdam-adult": ["cover", "map", "stop"],
   "venice-kids": ["cover", "story", "map", "stop", "stop", "certificate"],
   "barcelona-adult": ["cover", "dossier", "map", "stop", "stop", "certificate"],
   "venice-adult": ["cover", "brief", "map", "stop", "stop", "certificate"],

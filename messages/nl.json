@@ -227,7 +227,8 @@
     "countries": "Landen",
     "filterTitle": "Filteren",
     "filterDone": "Klaar",
-    "filterCitySearch": "Zoek een stad"
+    "filterCitySearch": "Zoek een stad",
+    "allCitiesShort": "Alle"
   },
   "product": {
     "fileLanguage": "Taal van de bestanden",
@@ -318,7 +319,16 @@
     "cityCardTitle": "Alles over {city}",
     "cityCardText": "Alle spellen in {city} op één pagina.",
     "blogCardEyebrow": "Gids",
-    "blogCardCta": "Lees de gids"
+    "blogCardCta": "Lees de gids",
+    "missionTitle": "De missie",
+    "missionFor": "Voor wie",
+    "seeTitle": "Wat je onderweg ziet",
+    "expectTitle": "Wat je mag verwachten",
+    "faqLangOneQ": "In welke taal zijn de bestanden?",
+    "faqLangOneA": "De spelbestanden zijn in het {lang}.",
+    "fileLangOne": "Taal",
+    "routeBundle": "Twee wandelingen met samen {count} haltes: {kids} voor het kinderspel en {adult} voor het spel voor volwassenen.",
+    "faqDuration": "Reken op {duration}."
   },
   "cart": {
     "title": "Mandje",
@@ -1082,11 +1092,11 @@
     "defaultTitle": "City Adventures – zelfgeleide stadsspellen voor kinderen en volwassenen",
     "defaultDescription": "Printbare stadsspellen en detectivezaken voor gezinnen, tieners en volwassenen. Zonder gids, meteen downloaden, op papier of op je telefoon.",
     "homeTitle": "Stadsspellen en speurtochten om zelf te spelen",
-    "homeDescription": "Speel in Brugge, Amsterdam, Parijs, Londen, Rome, Barcelona, Venetië, Edinburgh of New York een speurtocht of detectivezaak. Vanaf €9,95.",
+    "homeDescription": "Printbare speurtochten voor kinderen en detectivezaken voor volwassenen in Europese steden en New York. Start wanneer je wilt, zonder gids. Vanaf € 9,95.",
     "adventuresTitle": "Alle stadsspellen en speurtochten",
     "adventuresDescription": "Kies je stadsspel: speurtochten voor kinderen van 6 tot 12, detectivezaken voor tieners en volwassenen, of de voordelige bundel. Print of speel op je gsm.",
     "destinationsTitle": "Steden met een stadsspel",
-    "destinationsDescription": "Brugge, Amsterdam, Parijs, Londen, Rome, Barcelona, Venetië, Edinburgh en New York: een speurtocht voor kinderen en een zaak voor volwassenen.",
+    "destinationsDescription": "Kies je stad in Europa of New York: telkens een speurtocht voor kinderen en een detectivezaak voor volwassenen, om te printen of op je gsm te spelen.",
     "countryTitle": "Stadsspellen in {country}",
     "countryDescription": "Zelfgeleide stadsspellen in {country}: speurtochten voor kinderen en detectivezaken voor volwassenen. Download, print of speel op je gsm.",
     "cityTitle": "{city}: stadsspel en speurtocht voor kinderen en volwassenen",
@@ -1141,7 +1151,9 @@
     "cityTitle": "Een City Adventures-spel in {city}",
     "cityCta": "Bekijk {city}",
     "gamesTitle": "Spellen om te spelen in {city}",
-    "gamesTitleGeneric": "Spellen uit dit artikel"
+    "gamesTitleGeneric": "Spellen uit dit artikel",
+    "offlineTitle": "De spellen voor {city} zijn even niet te koop. Ze komen binnenkort terug.",
+    "offlineCta": "Bekijk de andere steden"
   },
   "giftMail": {
     "subject": "{name} geeft je een stadsspel van City Adventures",

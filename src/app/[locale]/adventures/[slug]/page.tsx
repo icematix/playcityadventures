@@ -10,11 +10,13 @@ import { RouteArt } from "@/components/route-art";
 import { SampleDownload } from "@/components/sample-download";
 import { kindsOf, previewPages, productCovers, smallSrc } from "@/content/previews";
 import { sampleFor } from "@/content/samples";
+import { getGameHighlights } from "@/content/game-highlights";
 import { getBlogPost } from "@/lib/blog";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, formatHours, getProduct, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
-import { LOCALES, localeTag } from "@/lib/locales";
+import { LOCALES, localeTag, type Locale } from "@/lib/locales";
+import { routeExtras } from "@/lib/route-facts";
 import { formatMoney } from "@/lib/money";
 import { countrySlug, destinationPath } from "@/lib/places";
 import { JsonLd } from "@/components/json-ld";
@@ -46,13 +48,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     path: `/adventures/${slug}`,
     title: t("productTitle", { name: product.name, kind: t(`kind${kind}`), city: product.destinationName }),
-    description: t(`productDescription${kind}`, {
-      city: product.destinationName,
-      min: product.ageMin,
-      max: product.ageMax ?? 12,
-      stops: product.stops,
-      price,
-    }),
+    description:
+      getGameHighlights(slug, locale as Locale)?.metaDescriptionSuggestion ??
+      t(`productDescription${kind}`, {
+        city: product.destinationName,
+        min: product.ageMin,
+        max: product.ageMax ?? 12,
+        stops: product.stops,
+        price,
+      }),
     image: ogImage(locale, product.destinationSlug),
   });
 }
@@ -87,6 +91,7 @@ export default async function AdventurePage({
   const languageNames = new Intl.DisplayNames([tag], { type: "language" });
   const list = new Intl.ListFormat(tag, { type: "conjunction" });
   const langList = list.format((fileLocales.length ? fileLocales : ["en"]).map((code) => languageNames.of(code) ?? code.toUpperCase()));
+  const oneLanguage = fileLocales.length <= 1;
   const kidsGame = siblings.find((item) => item.kind === "kids");
   const adultGame = siblings.find((item) => item.kind === "adult");
   const bundle = siblings.find((item) => item.kind === "bundle");
@@ -100,15 +105,32 @@ export default async function AdventurePage({
   const slides = parts.flatMap((part) =>
     part.pages.map((page) => {
       const caption = pageRoles[page.role] ?? page.role;
-      const label = kind === "bundle" ? `${city(part.kind === "kids" ? "kidsTitle" : "adultTitle")} · ${caption}` : caption;
+      const label = kind === "bundle" ? `${catalog(part.kind)} · ${caption}` : caption;
       return { src: page.src, caption: label, alt: `${part.name}: ${caption}` };
     }),
   );
   const hasCertificate = parts.some((part) => part.pages.some((page) => page.role === "certificate"));
   const sample = kind !== "adult" ? sampleFor(product.destinationSlug, locale) : null;
   const blog = getBlogPost(locale, `${product.destinationSlug}-with-kids`);
-  const duration = product.durationMin > 0 || product.durationMax > 0 ? t("hoursValue", { range: formatHours(product.durationMin, product.durationMax, locale) }) : null;
+  const highlights = getGameHighlights(product.slug, locale as Locale);
+  // Stops, distance and duration come from the product record (a bundle adds up its two games), so the
+  // facts, the practical details, the FAQ and its JSON-LD always name the same numbers.
+  const twoGames = kind === "bundle" && kidsGame && adultGame ? { kids: kidsGame, adult: adultGame } : null;
+  const stops = twoGames ? twoGames.kids.stops + twoGames.adult.stops : product.stops;
+  const extras = routeExtras(product.textInEnglish ? "" : product.detail, product);
+  const duration =
+    product.durationMin > 0 || product.durationMax > 0 ? t("hoursValue", { range: formatHours(product.durationMin, product.durationMax, locale) }) : extras.duration;
   const distance = product.distanceKm > 0 ? distanceLabel(product.distanceKm, locale) : null;
+  const bundleRoute =
+    twoGames && twoGames.kids.distanceKm > 0 && twoGames.adult.distanceKm > 0
+      ? t("routeBundle", { count: stops, kids: distanceLabel(twoGames.kids.distanceKm, locale), adult: distanceLabel(twoGames.adult.distanceKm, locale) })
+      : null;
+  const routeAnswer = [
+    bundleRoute ?? (distance ? t("faqRouteA", { count: stops, distance }) : t("faqRouteStopsA", { count: stops })),
+    duration ? t("faqDuration", { duration }) : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
   const route = hasRoute ? t("routeValue", { from: product.routeFrom, to: product.routeTo }) : null;
   const players = product.playersMax > 0 ? t("playersRange", { min: product.playersMin, max: product.playersMax }) : null;
   const shorter =
@@ -117,7 +139,7 @@ export default async function AdventurePage({
       : null;
 
   const facts = [
-    { icon: MapPin, label: t("stops"), value: String(product.stops) },
+    { icon: MapPin, label: t("stops"), value: String(stops) },
     distance ? { icon: Footprints, label: t("distance"), value: distance } : null,
     duration ? { icon: Clock, label: t("time"), value: duration } : null,
     { icon: Users, label: t("ages"), value: age },
@@ -128,7 +150,7 @@ export default async function AdventurePage({
 
   const steps = [
     hasRoute ? t("howStart", { from: product.routeFrom }) : null,
-    t("howStops", { count: product.stops }),
+    t("howStops", { count: stops }),
     t("howHints"),
     hasRoute ? t("howFinish", { to: product.routeTo }) : null,
     hasCertificate ? t("howCertificate") : null,
@@ -138,13 +160,15 @@ export default async function AdventurePage({
     hasA4 ? { icon: Printer, title: t("fileA4"), text: t("fileA4Text") } : null,
     hasLetter ? { icon: FileText, title: t("fileLetter"), text: t("fileLetterText") } : null,
     hasPhone ? { icon: Smartphone, title: t("filePhone"), text: t("filePhoneText") } : null,
-    { icon: Languages, title: t("fileLangs"), text: `${langList}. ${t("fileLangsText")}` },
+    oneLanguage
+      ? { icon: Languages, title: t("fileLangOne"), text: t("faqLangOneA", { lang: langList }) }
+      : { icon: Languages, title: t("fileLangs"), text: `${langList}. ${t("fileLangsText")}` },
   ].filter(Boolean) as { icon: typeof Printer; title: string; text: string }[];
 
   const practical = [
     duration ? [t("time"), duration] : null,
     distance ? [t("distance"), distance] : null,
-    [t("stops"), String(product.stops)],
+    [t("stops"), String(stops)],
     route ? [t("route"), route] : null,
     [t("ages"), age],
     players ? [t("players"), players] : null,
@@ -166,11 +190,8 @@ export default async function AdventurePage({
 
   const faq = [
     { q: t("faqWhoQ", { name: product.name }), a: players ? t("faqWhoPlayersA", { age, min: product.playersMin, max: product.playersMax }) : t("faqWhoA", { age }) },
-    {
-      q: t("faqRouteQ"),
-      a: product.detail && !product.textInEnglish ? product.detail : distance ? t("faqRouteA", { count: product.stops, distance }) : t("faqRouteStopsA", { count: product.stops }),
-    },
-    { q: t("faqLangQ"), a: t("faqLangA", { langs: langList }) },
+    { q: t("faqRouteQ"), a: routeAnswer },
+    oneLanguage ? { q: t("faqLangOneQ"), a: t("faqLangOneA", { lang: langList }) } : { q: t("faqLangQ"), a: t("faqLangA", { langs: langList }) },
     { q: t("faqPrintQ"), a: hasPhone ? t("faqPrintPhoneA") : t("faqPrintA") },
     { q: t("faqWhenQ"), a: t("faqWhenA") },
     { q: t("faqGroupQ"), a: t("faqGroupA") },
@@ -245,8 +266,11 @@ export default async function AdventurePage({
           <Link href={destinationPath(product.countryCode, product.destinationSlug)} className="inline-flex min-h-11 items-center hover:text-ink">
             {product.destinationName}
           </Link>
-          <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-          <span className="text-ink/80">{product.name}</span>
+          {/* The h1 right below names the game; on a phone the crumb would only repeat it. */}
+          <ChevronRight className="hidden h-3.5 w-3.5 sm:block" aria-hidden />
+          <span className="hidden text-ink/80 sm:inline" aria-current="page">
+            {product.name}
+          </span>
         </nav>
       </div>
 
@@ -309,27 +333,79 @@ export default async function AdventurePage({
             ))}
           </dl>
 
-          {/* 1. How the game works */}
-          <section className="mt-12" aria-labelledby="how">
-            <h2 id="how" className={h2}>
-              {t("howTitle")}
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-ink/80">{product.summary}</p>
-            {product.textInEnglish ? (
-              <p className="mt-3 inline-flex items-center gap-2 text-xs text-ink/65">
-                <Info className="h-3.5 w-3.5" aria-hidden />
-                {t("englishText")}
-              </p>
-            ) : null}
-            <ol className="mt-6 space-y-3">
-              {steps.map((step, index) => (
-                <li key={step} className="flex gap-3 leading-7 text-ink/80">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sea text-sm font-semibold text-paper">{index + 1}</span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-          </section>
+          {/* 1. The mission, the landmarks and what to expect; a game without them gets the general steps. */}
+          {highlights ? (
+            <>
+              <section className="mt-12" aria-labelledby="mission">
+                <h2 id="mission" className={h2}>
+                  {t("missionTitle")}
+                </h2>
+                <p className="mt-4 font-serif text-lg leading-8 text-sea-night/90 sm:text-xl sm:leading-9">{highlights.missionHook}</p>
+                <div className="mt-5 flex gap-3 rounded-2xl border border-brass/40 bg-[#f6eedd] p-4">
+                  <Users className="mt-0.5 h-5 w-5 shrink-0 text-brass-deep" aria-hidden />
+                  <p className="leading-7 text-ink/80">
+                    <strong className="font-semibold text-sea-night">{t("missionFor")}:</strong> {highlights.whoIsItFor}
+                  </p>
+                </div>
+              </section>
+
+              <section className="mt-12" aria-labelledby="see">
+                <h2 id="see" className={h2}>
+                  {t("seeTitle")}
+                </h2>
+                <ul className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                  {highlights.whatYouWillSee.map((place) => (
+                    <li key={place.name} className="flex gap-3">
+                      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sea/10 text-sea">
+                        <MapPin className="h-4 w-4" aria-hidden />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-semibold leading-snug text-sea-night">{place.name}</h3>
+                        <p className="mt-0.5 text-sm leading-6 text-ink/70">{place.note}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="mt-12" aria-labelledby="expect">
+                <h2 id="expect" className={h2}>
+                  {t("expectTitle")}
+                </h2>
+                <ul className="mt-5 grid gap-3">
+                  {highlights.whatToExpect.map((item) => (
+                    <li key={item} className="flex gap-3 leading-7 text-ink/80">
+                      <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sea text-paper">
+                        <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </>
+          ) : (
+            <section className="mt-12" aria-labelledby="how">
+              <h2 id="how" className={h2}>
+                {t("howTitle")}
+              </h2>
+              <p className="mt-4 text-lg leading-8 text-ink/80">{product.summary}</p>
+              {product.textInEnglish ? (
+                <p className="mt-3 inline-flex items-center gap-2 text-xs text-ink/65">
+                  <Info className="h-3.5 w-3.5" aria-hidden />
+                  {t("englishText")}
+                </p>
+              ) : null}
+              <ol className="mt-6 space-y-3">
+                {steps.map((step, index) => (
+                  <li key={step} className="flex gap-3 leading-7 text-ink/80">
+                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sea text-sm font-semibold text-paper">{index + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           {/* 2. Look inside & free sample */}
           {slides.length > 0 || sample ? (
@@ -394,7 +470,9 @@ export default async function AdventurePage({
               <Clock className="h-5 w-5 text-brass-deep" aria-hidden />
               {t("practicalTitle")}
             </h2>
-            {product.detail ? <p className="mt-3 leading-7 text-ink/75">{product.detail}</p> : null}
+            {bundleRoute || extras.notes.length > 0 ? (
+              <p className="mt-3 leading-7 text-ink/75">{[bundleRoute, ...extras.notes].filter(Boolean).join(" ")}</p>
+            ) : null}
             <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
               {practical.map(([label, value]) => (
                 <div key={label} className="grid grid-cols-[8.5rem_1fr] gap-3 py-2.5 sm:grid-cols-[11rem_1fr]">
