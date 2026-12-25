@@ -227,7 +227,8 @@
     "countries": "Länder",
     "filterTitle": "Filtern",
     "filterDone": "Fertig",
-    "filterCitySearch": "Stadt suchen"
+    "filterCitySearch": "Stadt suchen",
+    "allCitiesShort": "Alle"
   },
   "product": {
     "fileLanguage": "Sprache der Dateien",
@@ -318,7 +319,16 @@
     "cityCardTitle": "Alles über {city}",
     "cityCardText": "Alle Spiele in {city} auf einer Seite.",
     "blogCardEyebrow": "Ratgeber",
-    "blogCardCta": "Ratgeber lesen"
+    "blogCardCta": "Ratgeber lesen",
+    "missionTitle": "Die Mission",
+    "missionFor": "Für wen",
+    "seeTitle": "Was ihr unterwegs seht",
+    "expectTitle": "Was euch erwartet",
+    "faqLangOneQ": "In welcher Sprache sind die Dateien?",
+    "faqLangOneA": "Die Spieldateien sind auf {lang}.",
+    "fileLangOne": "Sprache",
+    "routeBundle": "Zwei Spaziergänge mit zusammen {count} Stationen: {kids} für das Kinderspiel und {adult} für das Spiel für Erwachsene.",
+    "faqDuration": "Plant {duration} ein."
   },
   "cart": {
     "title": "Korb",
@@ -1082,11 +1092,11 @@
     "defaultTitle": "City Adventures – Stadtspiele zum Selberspielen für Kinder und Erwachsene",
     "defaultDescription": "Stadtspiele und Detektivfälle zum Ausdrucken für Familien, Jugendliche und Erwachsene. Ohne Führung, sofort zum Download, auf Papier oder auf dem Handy.",
     "homeTitle": "Stadtspiele und Schnitzeljagden zum Selberspielen",
-    "homeDescription": "Brügge, Amsterdam, Paris, London, Rom, Barcelona, Venedig, Edinburgh oder New York: Schatzsuche für Kinder oder Detektivfall für Erwachsene. Ab 9,95 €.",
+    "homeDescription": "Schatzsuchen für Kinder und Detektivfälle für Erwachsene zum Ausdrucken, in Europas Städten und New York. Start jederzeit, ohne Führung. Ab 9,95 €.",
     "adventuresTitle": "Alle Stadtspiele und Schnitzeljagden",
     "adventuresDescription": "Wähle dein Stadtspiel: Schatzsuchen für Kinder von 6 bis 12, Detektivfälle für Jugendliche und Erwachsene oder das günstige Paket. Zum Drucken oder am Handy.",
     "destinationsTitle": "Städte mit Stadtspiel",
-    "destinationsDescription": "Brügge, Amsterdam, Paris, London, Rom, Barcelona, Venedig, Edinburgh und New York: je eine Schatzsuche für Kinder und ein Fall für Erwachsene.",
+    "destinationsDescription": "Wähle deine Stadt in Europa oder New York: überall eine Schatzsuche für Kinder und ein Detektivfall für Erwachsene, zum Ausdrucken oder fürs Handy.",
     "countryTitle": "Stadtspiele in {country}",
     "countryDescription": "Stadtspiele zum Selberspielen in {country}: Schatzsuchen für Kinder und Detektivfälle für Erwachsene. Herunterladen, drucken oder am Handy spielen.",
     "cityTitle": "{city}: Stadtspiel und Schnitzeljagd zum Selberspielen",
@@ -1141,7 +1151,9 @@
     "cityTitle": "Ein City-Adventures-Spiel in {city}",
     "cityCta": "{city} ansehen",
     "gamesTitle": "Spiele für {city}",
-    "gamesTitleGeneric": "Spiele aus diesem Artikel"
+    "gamesTitleGeneric": "Spiele aus diesem Artikel",
+    "offlineTitle": "Die Spiele für {city} sind gerade nicht erhältlich. Sie kommen bald zurück.",
+    "offlineCta": "Andere Städte ansehen"
   },
   "giftMail": {
     "subject": "{name} schenkt dir ein Stadtspiel von City Adventures",

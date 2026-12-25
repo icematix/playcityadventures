@@ -33,7 +33,7 @@ export function illustrativeCents(eurCents: number, currency: Currency): number 
 export function formatKm(km: number, locale: string): string {
   const value = new Intl.NumberFormat(localeTag(locale), {
     minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
+    maximumFractionDigits: 2,
   }).format(km);
   return `${value} km`;
 }

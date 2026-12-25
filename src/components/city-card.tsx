@@ -69,7 +69,7 @@ export async function CityCard({
         </div>
         <div className="flex flex-1 flex-col px-3 pb-3 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3">
           {showCountry ? (
-            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-brass-deep sm:text-[11px]">
+            <p className="text-[10px] font-semibold uppercase leading-4 tracking-[0.06em] sm:tracking-[0.16em] text-brass-deep sm:text-[11px]">
               {countryName(city.countryCode, locale)}
             </p>
           ) : null}

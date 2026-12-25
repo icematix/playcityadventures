@@ -227,7 +227,8 @@
     "countries": "Countries",
     "filterTitle": "Filter",
     "filterDone": "Done",
-    "filterCitySearch": "Find a city"
+    "filterCitySearch": "Find a city",
+    "allCitiesShort": "All"
   },
   "product": {
     "fileLanguage": "Language of the files",
@@ -318,7 +319,16 @@
     "cityCardTitle": "All about {city}",
     "cityCardText": "Every game in {city} on one page.",
     "blogCardEyebrow": "Guide",
-    "blogCardCta": "Read the guide"
+    "blogCardCta": "Read the guide",
+    "missionTitle": "The mission",
+    "missionFor": "Who it's for",
+    "seeTitle": "What you'll see along the way",
+    "expectTitle": "What to expect",
+    "faqLangOneQ": "Which language are the files in?",
+    "faqLangOneA": "The game files are in {lang}.",
+    "fileLangOne": "Language",
+    "routeBundle": "Two walks with {count} stops in total: {kids} for the kids' game and {adult} for the adult game.",
+    "faqDuration": "Allow {duration}."
   },
   "cart": {
     "title": "Basket",
@@ -1082,11 +1092,11 @@
     "defaultTitle": "City Adventures – self-guided city games for kids and adults",
     "defaultDescription": "Printable city games and detective cases for families, teens and adults. No guide, instant download, on paper or on your phone.",
     "homeTitle": "Self-guided city games and treasure hunts",
-    "homeDescription": "Explore Bruges, Amsterdam, Paris, London, Rome, Barcelona, Venice, Edinburgh or New York with a kids' treasure hunt or adult detective case. From €9.95.",
+    "homeDescription": "Printable treasure hunts for kids and detective cases for adults in European cities and New York. Start whenever you like, no guide needed. From €9.95.",
     "adventuresTitle": "All city games and treasure hunts",
     "adventuresDescription": "Choose your city game: treasure hunts for kids aged 6 to 12, detective cases for teens and adults, or the money-saving bundle. Print or play on your phone.",
     "destinationsTitle": "Cities with a city game",
-    "destinationsDescription": "Bruges, Amsterdam, Paris, London, Rome, Barcelona, Venice, Edinburgh and New York: in every city a treasure hunt for kids and a detective case for adults.",
+    "destinationsDescription": "Choose your city in Europe or New York: each one has a treasure hunt for kids and a detective case for adults, to print at home or play on your phone.",
     "countryTitle": "City games in {country}",
     "countryDescription": "Self-guided city games in {country}: treasure hunts for kids and detective cases for adults. Download, print or play on your phone.",
     "cityTitle": "{city}: self-guided city game and treasure hunt",
@@ -1141,7 +1151,9 @@
     "cityTitle": "A City Adventures game in {city}",
     "cityCta": "See {city}",
     "gamesTitle": "Games to play in {city}",
-    "gamesTitleGeneric": "Games from this article"
+    "gamesTitleGeneric": "Games from this article",
+    "offlineTitle": "The games for {city} are not on sale right now. They will be back soon.",
+    "offlineCta": "See the other cities"
   },
   "giftMail": {
     "subject": "{name} is giving you a City Adventures city game",

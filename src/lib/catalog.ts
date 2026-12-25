@@ -40,6 +40,15 @@ const productInclude = {
   destination: { include: { translations: true } },
 } as const;
 
+/** The subtitle, unless it is still English on another language's page or names other ages than the product. */
+function visibleSubtitle(source: string, locale: string, product: { ageMin: number; ageMax: number | null }): string {
+  const { text, english } = splitSource(source);
+  if (english && locale !== "en") return "";
+  const ages = /(\d+)\s*(?:–|-|à|to|tot|bis)\s*(\d+)/.exec(text);
+  if (ages && product.ageMax && (Number(ages[1]) !== product.ageMin || Number(ages[2]) !== product.ageMax)) return "";
+  return text;
+}
+
 export function routeCaption(
   product: { routeFrom: string; routeTo: string; distanceKm: number; durationMin: number; durationMax: number },
   locale: string,
@@ -160,8 +169,7 @@ function presentProduct(
     filesAreSample: row.filesAreSample ?? true,
     priceUsdCents: row.priceUsdCents ?? 0,
     name: productName(row.slug, row.kind, locale, copy.name, city.name),
-    // A subtitle still in English is left out on pages in other languages.
-    subtitle: splitSource(copy.subtitle).english && locale !== "en" ? "" : splitSource(copy.subtitle).text,
+    subtitle: visibleSubtitle(copy.subtitle, locale, row),
     summary: row.kind === "bundle" ? localizeBundleCopy(row.slug, locale, splitSource(copy.summary).text) : splitSource(copy.summary).text,
     detail: row.kind === "bundle" ? localizeBundleCopy(row.slug, locale, splitSource(copy.detail).text) : splitSource(copy.detail).text,
     textInEnglish: splitSource(copy.summary).english || splitSource(copy.detail).english,

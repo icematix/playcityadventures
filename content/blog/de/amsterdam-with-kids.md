@@ -7,7 +7,7 @@ metaTitle: "Amsterdam mit Kindern: Praktischer Familien-Guide (2026)"
 metaDescription: "Amsterdam mit Kindern planen? Entdecke einen realistischen Tagesplan, entspannte Viertel, NEMO, Vondelpark, Regentipps und spielerische Grachtentouren (6-12 J.)."
 excerpt: "Alles, was Eltern für einen entspannten Städtetrip nach Amsterdam mit Kindern brauchen: familienfreundliche Viertel, Spielplätze, Regentipps und spielerisches Sightseeing."
 publishedAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-25
 author: City Adventures
 citySlug: amsterdam
 countrySlug: netherlands
@@ -32,12 +32,12 @@ faqs:
 
 ## City Adventures Amsterdam auf einen Blick
 
-- **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
-- **Dauer:** Kinderschatzsuche 2–3 Stunden mit Pausen (7 Stationen, ca. 2,2 km); Rätselspiel für Erwachsene 2,5–3,5 Stunden mit Pausen (8 Stationen, ca. 3,0 km)
+- **Alter:** Kinder 7–10 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
+- **Dauer:** Kinderschatzsuche 1,5–2 Stunden mit Pausen (12 Stationen, ca. 2,7 km); Architekturrätsel für Erwachsene 2–3 Stunden mit Pausen (13 Stationen, ca. 4,0 km)
 - **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
-- **Startpunkt:** Das Kinderspiel startet auf dem **Dam** (Ziel: **Magere Brug**); das Erwachsenenspiel startet an der **Centraal Station** (Ziel: im **Jordaan**)
+- **Startpunkt:** Beide Spiele starten an der Station **Amsterdam Centraal**; das Kinderspiel endet im **Jordaan**, das Erwachsenenspiel bei den **Cromhouthuizen** an der Herengracht
 - **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
-- **Spielsprachen:** Deutsch, Englisch, Niederländisch und Französisch (DE / EN / NL / FR)
+- **Spielsprache:** Englisch
 
 Bei Amsterdam denken viele Eltern zunächst an dichten Fahrradverkehr, belebte Einkaufsstraßen und lange Schlangen vor berühmten Kunstmuseen. Sobald man jedoch ein paar Straßen abseits von Damrak und Rotlichtviertel abbiegt, zeigt sich die niederländische Hauptstadt als eine der entspanntesten und abwechslungsreichsten Städte Europas für Kinder zwischen 6 und 12 Jahren.
 
@@ -103,11 +103,11 @@ Eine selbstgeführte Schatzsuche dreht diese Dynamik sofort um: Kinder übernehm
 
 Auf der [Amsterdam-Seite von City Adventures](https://playcityadventures.com/de/destinations/netherlands/amsterdam) findest du selbstgeführte Stadtspiele, die ihr als druckbares PDF-Heft oder direkt auf dem Smartphone spielt — ohne feste Startzeit und ohne Guide:
 
-- **Für Kinder von 6–12 Jahren (9,95 €):** [Die Grachten-Kartenmacher](https://playcityadventures.com/de/adventures/amsterdam-kids) macht aus dem Spaziergang durch das Zentrum von Amsterdam eine kindgerechte Schatzsuche voller Rätsel und kleiner Aufgaben.
-- **Für Jugendliche & Erwachsene ab 16 Jahren (14,95 €):** [Die Gesellschaft der Pseudonyme](https://playcityadventures.com/de/adventures/amsterdam-adult) bietet ein atmosphärisches Detektivspiel durch Amsterdams historische Straßen.
+- **Für Kinder von 7–10 Jahren (9,95 €):** [The Secret Animal Society](https://playcityadventures.com/de/adventures/amsterdam-kids) begleitet Kruim, einen kleinen Sandstein ohne eigenen Giebel, auf einer Schatzsuche von Amsterdam Centraal bis in den Jordaan.
+- **Für Jugendliche & Erwachsene ab 16 Jahren (14,95 €):** [The 1662 Commission](https://playcityadventures.com/de/adventures/amsterdam-adult) ist ein Architekturrätsel: Eine fiktive Stiftung hat noch ein letztes Baugrundstück, und euer Spaziergang zu 13 Orten ist die Prüfung.
 - **Für Familien mit gemischtem Alter (19,95 €):** Das [Amsterdam-Paket](https://playcityadventures.com/de/adventures/amsterdam-bundle) kombiniert beide Spiele zu einem Vorteilspreis, damit jüngere Kinder ebenso wie ältere Geschwister oder Eltern miträtseln können.
 
-Alle Amsterdam-Spiele sind auf Deutsch, Niederländisch, Englisch und Französisch erhältlich. Da ihr völlig frei in eurem Tempo unterwegs seid, könnt ihr jederzeit für eine *Stroopwafel*, einen Spielplatz oder eine Bootsfahrt pausieren.
+Die Spieldateien für Amsterdam sind auf Englisch. Da ihr völlig frei in eurem Tempo unterwegs seid, könnt ihr jederzeit für eine *Stroopwafel*, einen Spielplatz oder eine Bootsfahrt pausieren.
 
 ## Regentipps für Amsterdam mit Kindern
 
@@ -137,4 +137,4 @@ Mit Kindern zwischen 6 und 8 Jahren funktionieren kürzere Etappen von 30 bis 45
 
 ## Bereit, Amsterdam spielerisch zu entdecken?
 
-Macht aus eurem nächsten Stadtspaziergang ein gemeinsames Familienabenteuer. Entdecke alle selbstgeführten Routen auf der [Amsterdam-Seite von City Adventures](https://playcityadventures.com/de/destinations/netherlands/amsterdam) und wähle [Die Grachten-Kartenmacher](https://playcityadventures.com/de/adventures/amsterdam-kids), [Die Gesellschaft der Pseudonyme](https://playcityadventures.com/de/adventures/amsterdam-adult) oder das [Amsterdam-Paket](https://playcityadventures.com/de/adventures/amsterdam-bundle).
+Macht aus eurem nächsten Stadtspaziergang ein gemeinsames Familienabenteuer. Entdecke alle selbstgeführten Routen auf der [Amsterdam-Seite von City Adventures](https://playcityadventures.com/de/destinations/netherlands/amsterdam) und wähle [The Secret Animal Society](https://playcityadventures.com/de/adventures/amsterdam-kids), [The 1662 Commission](https://playcityadventures.com/de/adventures/amsterdam-adult) oder das [Amsterdam-Paket](https://playcityadventures.com/de/adventures/amsterdam-bundle).

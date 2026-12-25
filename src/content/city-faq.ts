@@ -97,19 +97,20 @@ function routeAnswer(locale: Locale, city: string, kids: GameProduct, adult: Gam
 }
 
 function ageAnswer(locale: Locale, city: string, kids: GameProduct, adult: GameProduct, bundle: GameProduct): string {
+  const { ageMin, ageMax } = kids;
   const kidsTitle = title(kids, locale, city);
   const adultTitle = title(adult, locale, city);
   const bundleTitle = title(bundle, locale, city);
   if (locale === "nl") {
-    return `${kidsTitle} is voor kinderen van 6 tot 12, samen met een volwassene. ${adultTitle} is voor volwassenen en tieners vanaf 16. ${bundleTitle} bevat beide spellen.`;
+    return `${kidsTitle} is voor kinderen van ${ageMin} tot ${ageMax}, samen met een volwassene. ${adultTitle} is voor volwassenen en tieners vanaf 16. ${bundleTitle} bevat beide spellen.`;
   }
   if (locale === "fr") {
-    return `${kidsTitle} s’adresse aux enfants de 6 à 12 ans, avec un adulte. ${adultTitle} est pour les adultes et les ados dès 16 ans. ${bundleTitle} réunit les deux jeux.`;
+    return `${kidsTitle} s’adresse aux enfants de ${ageMin} à ${ageMax} ans, avec un adulte. ${adultTitle} est pour les adultes et les ados dès 16 ans. ${bundleTitle} réunit les deux jeux.`;
   }
   if (locale === "de") {
-    return `${kidsTitle} ist für Kinder von 6 bis 12 Jahren mit einem Erwachsenen. ${adultTitle} ist für Erwachsene und Jugendliche ab 16. ${bundleTitle} enthält beide Spiele.`;
+    return `${kidsTitle} ist für Kinder von ${ageMin} bis ${ageMax} Jahren mit einem Erwachsenen. ${adultTitle} ist für Erwachsene und Jugendliche ab 16. ${bundleTitle} enthält beide Spiele.`;
   }
-  return `${kidsTitle} is for children aged 6 to 12, with a grown-up. ${adultTitle} is for adults and teens from 16. ${bundleTitle} includes both games.`;
+  return `${kidsTitle} is for children aged ${ageMin} to ${ageMax}, with a grown-up. ${adultTitle} is for adults and teens from 16. ${bundleTitle} includes both games.`;
 }
 
 function languageAnswer(locale: Locale, city: string, kids: GameProduct, adult: GameProduct, bundle: GameProduct): string {

@@ -7,7 +7,7 @@ metaTitle: "Amsterdam met kinderen: praktische gezinsgids (2026)"
 metaDescription: "Naar Amsterdam met kinderen? Ontdek een haalbare dagindeling, de leukste buurten, NEMO, Vondelpark, tips bij regen en speelse wandelingen voor 6-12 jaar."
 excerpt: "Alles wat ouders nodig hebben voor een ontspannen dag of weekend in Amsterdam met kinderen: kindvriendelijke buurten, speeltuinen, regentips en een speelse grachtenwandeling."
 publishedAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-25
 author: City Adventures
 citySlug: amsterdam
 countrySlug: netherlands
@@ -32,12 +32,12 @@ faqs:
 
 ## City Adventures Amsterdam in het kort
 
-- **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
-- **Duur:** Kinderspeurtocht 2–3 uur met pauzes (7 haltes, ca. 2,2 km); Raadselspel volwassenen 2,5–3,5 uur met pauzes (8 haltes, ca. 3,0 km)
+- **Leeftijd:** Kinderen 7–10 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
+- **Duur:** Kinderspeurtocht 1,5–2 uur met pauzes (12 haltes, ca. 2,7 km); Architectuurmysterie voor volwassenen 2–3 uur met pauzes (13 haltes, ca. 4,0 km)
 - **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
-- **Vertrekpunt:** Het kinderspel start op **De Dam** (eindpunt: **Magere Brug**); het volwassenenspel start aan **Centraal Station** (eindpunt: de **Jordaan**)
+- **Vertrekpunt:** Beide spellen starten aan **Amsterdam Centraal**; het kinderspel eindigt in de **Jordaan**, het volwassenenspel bij de **Cromhouthuizen** aan de Herengracht
 - **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
-- **Speltalen:** Nederlands, Engels, Frans en Duits (NL / EN / FR / DE)
+- **Speltaal:** Engels
 
 Wie aan Amsterdam denkt, ziet al snel drukke winkelstraten, voorbijrazende fietsers en lange museumrijen voor zich. Toch is de Nederlandse hoofdstad verrassend leuk en overzichtelijk voor een daguitstap of weekend met kinderen van 6 tot 12 jaar — zodra je de drukste stroken rond het Damrak en de Wallen links laat liggen.
 
@@ -103,11 +103,11 @@ Een zelfgeleide speurtocht draait die rollen meteen om. Kinderen worden de gids 
 
 Op de [Amsterdam-pagina van City Adventures](https://playcityadventures.com/nl/destinations/netherlands/amsterdam) vind je zelfgeleide stadsspellen die je op je smartphone of als printbaar PDF-boekje speelt, zonder vaste starttijd of gids:
 
-- **Voor kinderen van 6–12 jaar (€9,95):** [De Kaartmakers van de Grachten](https://playcityadventures.com/nl/adventures/amsterdam-kids) verandert een wandeling door het centrum van Amsterdam in een schattenjacht vol verhalen, puzzels en opdrachten op kindermaat.
-- **Voor tieners & volwassenen vanaf 16 jaar (€14,95):** [Het Genootschap van de Schuilnamen](https://playcityadventures.com/nl/adventures/amsterdam-adult) is een meeslepend detectivespel langs historische straten en verborgen verhalen.
+- **Voor kinderen van 7–10 jaar (€9,95):** [The Secret Animal Society](https://playcityadventures.com/nl/adventures/amsterdam-kids) volgt Kruim, een klein zandstenen keitje zonder eigen gevel, op een schattenjacht vol verhalen van Amsterdam Centraal tot de Jordaan.
+- **Voor tieners & volwassenen vanaf 16 jaar (€14,95):** [The 1662 Commission](https://playcityadventures.com/nl/adventures/amsterdam-adult) is een architectuurmysterie: een fictieve stichting heeft nog één bouwkavel, en jullie wandeling langs 13 plekken is het examen.
 - **Voor gezinnen met verschillende leeftijden (€19,95):** De [Bundel Amsterdam](https://playcityadventures.com/nl/adventures/amsterdam-bundle) combineert beide spellen samen, ideaal wanneer jongere kinderen én oudere broers, zussen of ouders allemaal willen meespelen.
 
-Alle Amsterdam-spellen zijn beschikbaar in het Nederlands, Engels, Frans en Duits. Doordat je op je eigen tempo speelt, pauzeer je gewoon wanneer jullie zin hebben in een pannenkoek, speeltuin of boottocht.
+De spelbestanden voor Amsterdam zijn in het Engels. Doordat je op je eigen tempo speelt, pauzeer je gewoon wanneer jullie zin hebben in een pannenkoek, speeltuin of boottocht.
 
 ## Wat te doen in Amsterdam bij regen?
 
@@ -136,4 +136,4 @@ En de beste tip van allemaal: prop je dag niet te vol. Eén groot museum, één 
 
 ## Klaar om Amsterdam spelenderwijs te ontdekken?
 
-Wil je van jullie gezinswandeling door de grachten een echt avontuur maken? Bekijk alle mogelijkheden op de [Amsterdam-pagina van City Adventures](https://playcityadventures.com/nl/destinations/netherlands/amsterdam) en kies voor [De Kaartmakers van de Grachten](https://playcityadventures.com/nl/adventures/amsterdam-kids), [Het Genootschap van de Schuilnamen](https://playcityadventures.com/nl/adventures/amsterdam-adult) of de [Bundel Amsterdam](https://playcityadventures.com/nl/adventures/amsterdam-bundle).
+Wil je van jullie gezinswandeling door de grachten een echt avontuur maken? Bekijk alle mogelijkheden op de [Amsterdam-pagina van City Adventures](https://playcityadventures.com/nl/destinations/netherlands/amsterdam) en kies voor [The Secret Animal Society](https://playcityadventures.com/nl/adventures/amsterdam-kids), [The 1662 Commission](https://playcityadventures.com/nl/adventures/amsterdam-adult) of de [Bundel Amsterdam](https://playcityadventures.com/nl/adventures/amsterdam-bundle).

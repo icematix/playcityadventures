@@ -34,6 +34,8 @@ export function ProductGallery({
 }) {
   const track = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
+  // Captions show only under pages that are fully in view, so none is ever cut off at the edge.
+  const [inView, setInView] = useState<number[]>([0]);
   const [open, setOpen] = useState<number | null>(null);
 
   const slideAt = useCallback((index: number) => track.current?.children[index] as HTMLElement | undefined, []);
@@ -59,21 +61,31 @@ export function ProductGallery({
         const center = list.scrollLeft + list.clientWidth / 2;
         let best = 0;
         let distance = Infinity;
+        const full: number[] = [];
         Array.from(list.children).forEach((child, index) => {
           const element = child as HTMLElement;
+          const left = element.offsetLeft - list.scrollLeft;
+          if (left >= -4 && left + element.clientWidth <= list.clientWidth + 4) full.push(index);
           const d = Math.abs(element.offsetLeft + element.clientWidth / 2 - center);
           if (d < distance) {
             distance = d;
             best = index;
           }
         });
+        // On a wide screen the first and last page can never reach the centre.
+        if (list.scrollLeft < 8) best = 0;
+        else if (list.scrollLeft + list.clientWidth > list.scrollWidth - 8) best = list.children.length - 1;
         setActive(best);
+        setInView((now) => (now.join() === full.join() ? now : full));
       });
     };
+    onScroll();
     list.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(frame);
       list.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
@@ -90,7 +102,7 @@ export function ProductGallery({
       <div className="relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-sand via-foam/70 to-sand py-5 shadow-[var(--shadow-card)] sm:py-7">
         <ul
           ref={track}
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-[12%] [scrollbar-width:none] sm:gap-5 sm:px-[20%] lg:px-[6%] [&::-webkit-scrollbar]:hidden"
+          className="relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-[12%] [scrollbar-width:none] sm:gap-5 sm:px-[20%] lg:px-[6%] [&::-webkit-scrollbar]:hidden"
         >
           {slides.map((slide, index) => (
             <li key={slide.src} className="w-[76%] shrink-0 snap-center sm:w-[60%] lg:w-[44%]">
@@ -112,7 +124,7 @@ export function ProductGallery({
                   <ZoomIn className="h-4 w-4" aria-hidden />
                 </span>
               </button>
-              <p className="mt-2 text-center text-xs font-medium text-ink/70 sm:text-sm">{slide.caption}</p>
+              <p className={`mt-2 text-balance text-center text-xs font-medium text-ink/70 transition-opacity sm:text-sm ${inView.includes(index) || active === index ? "" : "opacity-0"}`}>{slide.caption}</p>
             </li>
           ))}
         </ul>

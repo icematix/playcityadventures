@@ -1,7 +1,7 @@
 // Free sample pages: public/samples/<city>-kids-<lang>.pdf, an intro page plus one real
-// page from the kids' game (stop 1, the same page the gallery already shows).
+// page from the kids' game (stop 1, the same page the gallery already shows). Amsterdam also has the story page.
 export const SAMPLE_SETS: Record<string, readonly string[]> = {
-  amsterdam: ["de", "en", "fr", "nl"],
+  amsterdam: ["en"],
   barcelona: ["en"],
   bruges: ["de", "en", "fr", "nl"],
   london: ["de", "en", "fr", "nl"],

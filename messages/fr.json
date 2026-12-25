@@ -227,7 +227,8 @@
     "countries": "Pays",
     "filterTitle": "Filtrer",
     "filterDone": "OK",
-    "filterCitySearch": "Chercher une ville"
+    "filterCitySearch": "Chercher une ville",
+    "allCitiesShort": "Toutes"
   },
   "product": {
     "fileLanguage": "Langue des fichiers",
@@ -318,7 +319,16 @@
     "cityCardTitle": "Tout sur {city}",
     "cityCardText": "Tous les jeux à {city} sur une seule page.",
     "blogCardEyebrow": "Guide",
-    "blogCardCta": "Lire le guide"
+    "blogCardCta": "Lire le guide",
+    "missionTitle": "La mission",
+    "missionFor": "Pour qui",
+    "seeTitle": "Ce que vous verrez en chemin",
+    "expectTitle": "À quoi vous attendre",
+    "faqLangOneQ": "En quelle langue sont les fichiers ?",
+    "faqLangOneA": "Les fichiers du jeu sont en {lang}.",
+    "fileLangOne": "Langue",
+    "routeBundle": "Deux balades, {count} étapes au total : {kids} pour le jeu enfants et {adult} pour le jeu adultes.",
+    "faqDuration": "Comptez {duration}."
   },
   "cart": {
     "title": "Panier",
@@ -1082,11 +1092,11 @@
     "defaultTitle": "City Adventures – jeux de piste en ville pour enfants et adultes",
     "defaultDescription": "Jeux de piste et enquêtes à imprimer pour les familles, les ados et les adultes. Sans guide, téléchargement immédiat, sur papier ou sur votre téléphone.",
     "homeTitle": "Jeux de piste et chasses au trésor en ville, en autonomie",
-    "homeDescription": "Bruges, Amsterdam, Paris, Londres, Rome, Barcelone, Venise, Édimbourg ou New York : chasse au trésor pour enfants ou enquête pour adultes. Dès 9,95 €.",
+    "homeDescription": "Chasses au trésor pour enfants et enquêtes pour adultes à imprimer, dans des villes d'Europe et à New York. Partez à votre heure, sans guide. Dès 9,95 €.",
     "adventuresTitle": "Tous les jeux de piste et chasses au trésor",
     "adventuresDescription": "Choisissez votre jeu : chasses au trésor pour enfants de 6 à 12 ans, enquêtes pour ados et adultes, ou le pack avantageux. À imprimer ou sur téléphone.",
     "destinationsTitle": "Villes avec un jeu de piste",
-    "destinationsDescription": "Bruges, Amsterdam, Paris, Londres, Rome, Barcelone, Venise, Édimbourg et New York : une chasse au trésor pour enfants et une enquête pour adultes.",
+    "destinationsDescription": "Choisissez votre ville en Europe ou New York : une chasse au trésor pour enfants et une enquête pour adultes, à imprimer ou à jouer sur votre téléphone.",
     "countryTitle": "Jeux de piste en {country}",
     "countryDescription": "Jeux de piste en autonomie en {country} : chasses au trésor pour enfants et enquêtes pour adultes. À télécharger, imprimer ou jouer sur téléphone.",
     "cityTitle": "{city} : jeu de piste et chasse au trésor en autonomie",
@@ -1141,7 +1151,9 @@
     "cityTitle": "Un jeu City Adventures à {city}",
     "cityCta": "Voir {city}",
     "gamesTitle": "Jeux à faire à {city}",
-    "gamesTitleGeneric": "Jeux de cet article"
+    "gamesTitleGeneric": "Jeux de cet article",
+    "offlineTitle": "Les jeux de {city} ne sont pas en vente pour le moment. Ils reviennent bientôt.",
+    "offlineCta": "Voir les autres villes"
   },
   "giftMail": {
     "subject": "{name} vous offre un jeu de ville City Adventures",
