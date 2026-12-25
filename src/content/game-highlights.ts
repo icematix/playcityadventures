@@ -1,17 +1,17 @@
 import type { Locale } from "@/lib/locales";
+import type { GameHighlights } from "./game-highlights-types";
+
+export type { GameHighlights };
 
 /**
  * Story, landmarks and expectations per game and shop language, without spoilers.
  * Checked by scripts/check-game-highlights.mjs (npm run check:highlights).
  * Prague stays here while its games are offline.
+ *
+ * The Worker never imports this module. `scripts/bundle-game-highlights.ts`
+ * writes one JSON file per game and language under public/game-highlights/,
+ * and the product page loads only that file.
  */
-export type GameHighlights = {
-  missionHook: string;
-  whatYouWillSee: { name: string; note: string }[];
-  whatToExpect: string[];
-  whoIsItFor: string;
-  metaDescriptionSuggestion: string;
-};
 
 export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
   "bruges-kids": {
@@ -6022,6 +6022,3 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
   }
 };
 
-export function getGameHighlights(slug: string, locale: Locale): GameHighlights | null {
-  return GAME_HIGHLIGHTS[slug]?.[locale] ?? null;
-}
