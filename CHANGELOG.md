@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- Game story copy stays on the product pages, but the Worker no longer bundles `src/content/game-highlights.ts`. Each request for `/{locale}/adventures/{slug}` reads one JSON file from static assets, so cart, checkout and the other routes stay inside the Free plan CPU and memory limits.
 - Game pages tell the story: "De missie" (with "Voor wie"), "Wat je onderweg ziet" (six places) and "Wat je mag verwachten" for all 39 games in four languages, from `src/content/game-highlights.ts`. The meta description comes from the same file. `scripts/check-game-highlights.mjs` checks the texts and runs with `npm test`. The route answer in the FAQ, its JSON-LD and the practical details use the product record; duration only shows when the catalogue text matches that record.
 - Amsterdam matches the files on sale: The Secret Animal Society (12 stops, 2.7 km, ages 7–10) and The 1662 Commission (13 stops, 4.0 km), in English. Corrected titles, covers, preview pages, share images, the free sample, the city questions, the family guide and the fallback catalogue and seed, which still described the earlier games. A subtitle that names other ages than the product is left out.
 - Country pages and the sitemap skip cities without published games, and guides for those cities show a short note instead of links to missing pages. Home and destinations descriptions no longer list cities.

@@ -53,3 +53,6 @@ next-env.d.ts
 /src/generated/prisma
 .dev.vars
 /prisma/d1/
+
+# generated from src/content/game-highlights.ts so the Worker can load one game at a time
+/public/game-highlights/
