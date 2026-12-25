@@ -67,6 +67,7 @@ test("city articles are published in every shop language", () => {
     "london-with-kids",
     "new-york-with-kids",
     "paris-with-kids",
+    "porto-with-kids",
     "prague-with-kids",
     "rome-with-kids",
     "venice-with-kids",
@@ -99,10 +100,10 @@ test("blog index hreflang includes every shop language and English x-default", (
   assert.equal(languages["x-default"], languages.en);
   const sitemap = blogSitemapEntries("https://playcityadventures.com");
   assert.equal(sitemap.filter((entry) => entry.url.endsWith("/blog")).length, 4);
-  assert.equal(sitemap.filter((entry) => entry.url.includes("/blog/")).length, 48);
-  assert.equal(sitemap.length, 52);
+  assert.equal(sitemap.filter((entry) => entry.url.includes("/blog/")).length, 52);
+  assert.equal(sitemap.length, 56);
   for (const locale of ["en", "nl", "fr", "de"] as const) {
-    for (const slug of ["prague-with-kids", "florence-with-kids", "berlin-with-kids"]) {
+    for (const slug of ["prague-with-kids", "florence-with-kids", "berlin-with-kids", "porto-with-kids"]) {
       assert.ok(
         sitemap.some((entry) => entry.url === `https://playcityadventures.com/${locale}/blog/${slug}`),
         `${locale}/${slug}`,

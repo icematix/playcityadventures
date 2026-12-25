@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- Blog batch 5: Porto family guides in English, Dutch, French and German (4 articles). Each language blog index lists thirteen city articles, and the sitemap includes 56 blog URLs. Cover images for Porto are under `public/og/`.
+
 ## 2026-12-24
 
 - Blog batch 4: Prague, Florence and Berlin family guides in English, Dutch, French and German (12 articles). Each language blog index lists twelve city articles, and the sitemap includes 52 blog URLs. Cover images for the three cities are under `public/og/`.

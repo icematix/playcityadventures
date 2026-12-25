@@ -1,5 +1,89 @@
 [
   {
+    "slug": "porto-with-kids",
+    "translationKey": "porto-with-kids",
+    "locale": "de",
+    "title": "Porto mit Kindern: praktischer Familienreiseführer für einen Städtetrip (2026)",
+    "metaTitle": "Porto mit Kindern: praktischer Familienreiseführer (2026)",
+    "metaDescription": "Städtetrip nach Porto mit Kindern? Plant eine entspannte Familienreise mit der Ribeira, den Azulejos von São Bento, dem Clérigos-Turm, der Dom-Luís-I.-Brücke, Gaia und Regentipps.",
+    "excerpt": "Ein realistischer Reiseführer für Porto mit Kindern: die bunte Ribeira, blau-weiße Azulejos, Ausblicke von der Dom-Luís-I.-Brücke, historische Straßenbahnen, Pfauen in den Kristallpalastgärten, Regentipps und eine Schatzsuche durch die Stadt.",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "author": "City Adventures",
+    "citySlug": "porto",
+    "countrySlug": "portugal",
+    "adventureSlugs": [
+      "porto-kids",
+      "porto-adult",
+      "porto-bundle"
+    ],
+    "coverImage": "/og/porto-de.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "porto-with-kids",
+    "translationKey": "porto-with-kids",
+    "locale": "en",
+    "title": "Porto with Kids: A Practical Family City Guide (2026)",
+    "metaTitle": "Porto with Kids: Practical Family City Guide (2026)",
+    "metaDescription": "Visiting Porto with kids? Plan a relaxed family trip with the Ribeira, São Bento's tiles, Clérigos Tower, the Dom Luís I Bridge, Gaia, trams, parks and rainy-day ideas.",
+    "excerpt": "A realistic guide to Porto with kids: the colourful Ribeira, blue-and-white azulejos, views from the Dom Luís I Bridge, historic trams, peacocks in the Crystal Palace Gardens, rainy-day backups, and how to turn sightseeing into a treasure hunt.",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "author": "City Adventures",
+    "citySlug": "porto",
+    "countrySlug": "portugal",
+    "adventureSlugs": [
+      "porto-kids",
+      "porto-adult",
+      "porto-bundle"
+    ],
+    "coverImage": "/og/porto-en.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "porto-with-kids",
+    "translationKey": "porto-with-kids",
+    "locale": "fr",
+    "title": "Porto avec des enfants : guide pratique pour un séjour en famille (2026)",
+    "metaTitle": "Porto avec des enfants : guide famille pratique (2026)",
+    "metaDescription": "Vous préparez Porto avec des enfants ? Planifiez un séjour détendu avec la Ribeira, les azulejos de São Bento, la tour des Clérigos, le pont Dom Luís I, Gaia et des idées pluie.",
+    "excerpt": "Un guide réaliste pour visiter Porto en famille : la Ribeira colorée, les azulejos bleus et blancs, les vues depuis le pont Dom Luís I, les tramways historiques, les paons des jardins du Palais de Cristal, des idées pluie et une chasse au trésor.",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "author": "City Adventures",
+    "citySlug": "porto",
+    "countrySlug": "portugal",
+    "adventureSlugs": [
+      "porto-kids",
+      "porto-adult",
+      "porto-bundle"
+    ],
+    "coverImage": "/og/porto-fr.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
+    "slug": "porto-with-kids",
+    "translationKey": "porto-with-kids",
+    "locale": "nl",
+    "title": "Porto met kinderen: praktische gezinsgids voor een citytrip (2026)",
+    "metaTitle": "Porto met kinderen: praktische gezinsgids (2026)",
+    "metaDescription": "Op citytrip naar Porto met kinderen? Plan een ontspannen gezinsreis met de Ribeira, de tegels van São Bento, de Clérigostoren, de Dom Luís I-brug, Gaia, trams en regentips.",
+    "excerpt": "Een realistische gids voor Porto met kinderen: de kleurrijke Ribeira, blauw-witte azulejos, uitzichten vanaf de Dom Luís I-brug, historische trams, pauwen in de Cristalpaleistuinen, regentips en een speurtocht door de stad.",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "author": "City Adventures",
+    "citySlug": "porto",
+    "countrySlug": "portugal",
+    "adventureSlugs": [
+      "porto-kids",
+      "porto-adult",
+      "porto-bundle"
+    ],
+    "coverImage": "/og/porto-nl.jpg",
+    "readingTimeMinutes": 9
+  },
+  {
     "slug": "berlin-with-kids",
     "translationKey": "berlin-with-kids",
     "locale": "de",
