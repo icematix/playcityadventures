@@ -1,5 +1,5 @@
 // Real pages from the game files, rendered once from the A4 colour PDFs in R2 into public/previews/<game>/<lang>/<n>.webp.
-// Page n always plays the same role (see PAGE_ROLES); a set without a certificate simply has one page fewer.
+// Page n plays the role in GAME_ROLES for that game, else in PAGE_ROLES.
 export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "amsterdam-adult": { de: 6, en: 6, fr: 6, nl: 6 },
   "amsterdam-kids": { de: 6, en: 6, fr: 6, nl: 6 },
@@ -19,24 +19,50 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "venice-kids": { en: 6 },
   "edinburgh-adult": { en: 6 },
   "edinburgh-kids": { en: 6 },
-  // Newer booklets: only the cover is shown (their last pages are answer keys).
-  // Prague page 1 puts the art next to a route map, so its preview is the title band plus the art at full width.
-  "prague-kids": { en: 1 },
-  "prague-adult": { en: 1 },
-  "florence-kids": { en: 1 },
-  "florence-adult": { en: 1 },
-  "berlin-kids": { en: 1 },
-  "berlin-adult": { en: 1 },
-  "porto-kids": { en: 1 },
-  "porto-adult": { en: 1 },
+  // Newer booklets: three pages each (cover, route map or briefing, one stop). Pages with hints,
+  // solutions, answer keys or a certificate that names an answer are never used.
+  // Prague page 1 puts the art next to a route map, so its cover is the title band plus the art at full width.
+  "prague-kids": { en: 3 },
+  "prague-adult": { en: 3 },
+  "florence-kids": { en: 3 },
+  "florence-adult": { en: 3 },
+  "berlin-kids": { en: 3 },
+  "berlin-adult": { en: 3 },
+  "porto-kids": { en: 3 },
+  "porto-adult": { en: 3 },
 };
 
 export type PreviewKind = "kids" | "adult";
 
+/** What each preview page shows, in order, for most games. */
 export const PAGE_ROLES: Record<PreviewKind, readonly string[]> = {
   kids: ["cover", "story", "map", "stop", "tools", "certificate"],
   adult: ["cover", "brief", "map", "stop", "suspects", "certificate"],
 };
+
+/**
+ * Games whose pages differ from PAGE_ROLES, checked page by page against the images.
+ * The same order holds in every language a game has.
+ */
+export const GAME_ROLES: Record<string, readonly string[]> = {
+  "venice-kids": ["cover", "story", "map", "stop", "stop", "certificate"],
+  "barcelona-adult": ["cover", "dossier", "map", "stop", "stop", "certificate"],
+  "venice-adult": ["cover", "brief", "map", "stop", "stop", "certificate"],
+  "edinburgh-adult": ["cover", "brief", "map", "stop", "evidence", "certificate"],
+  "prague-kids": ["cover", "stop", "stop"],
+  "prague-adult": ["cover", "stop", "stop"],
+  "florence-kids": ["cover", "map", "stop"],
+  "florence-adult": ["cover", "brief", "suspects"],
+  "berlin-kids": ["cover", "map", "stop"],
+  "berlin-adult": ["cover", "map", "suspects"],
+  "porto-kids": ["cover", "map", "stop"],
+  "porto-adult": ["cover", "map", "stop"],
+};
+
+/** The role of page `index` (0-based) of a game. */
+export function pageRole(citySlug: string, kind: PreviewKind, index: number): string {
+  return (GAME_ROLES[`${citySlug}-${kind}`] ?? PAGE_ROLES[kind])[index] ?? "stop";
+}
 
 export type PreviewPage = { src: string; role: string; kind: PreviewKind; lang: string };
 
@@ -47,7 +73,7 @@ export function previewPages(citySlug: string, kind: PreviewKind, locale: string
   const lang = set[locale] ? locale : set.en ? "en" : Object.keys(set)[0];
   return Array.from({ length: set[lang] }, (_, index) => ({
     src: `/previews/${citySlug}-${kind}/${lang}/${index + 1}.webp`,
-    role: PAGE_ROLES[kind][index],
+    role: pageRole(citySlug, kind, index),
     kind,
     lang,
   }));
