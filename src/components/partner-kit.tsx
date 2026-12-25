@@ -10,7 +10,7 @@ import {
   fillKit,
 } from "@/content/kit";
 import { CopyButton } from "@/components/copy-button";
-import { KitImage } from "@/components/kit-image";
+import { KitImage } from "@/components/kit-image-lazy";
 import { QrPngButton } from "@/components/qr-png-button";
 import { productCovers } from "@/content/previews";
 import { siteUrl } from "@/lib/company";

@@ -11,7 +11,7 @@ import { SampleDownload } from "@/components/sample-download";
 import { kindsOf, previewPages, productCovers, smallSrc } from "@/content/previews";
 import { sampleFor } from "@/content/samples";
 import { getGameHighlights } from "@/lib/game-highlights";
-import { getBlogPost } from "@/lib/blog";
+import { getBlogIndexEntry } from "@/lib/blog";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, formatHours, getProduct, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
@@ -111,7 +111,7 @@ export default async function AdventurePage({
   );
   const hasCertificate = parts.some((part) => part.pages.some((page) => page.role === "certificate"));
   const sample = kind !== "adult" ? sampleFor(product.destinationSlug, locale) : null;
-  const blog = getBlogPost(locale, `${product.destinationSlug}-with-kids`);
+  const blog = getBlogIndexEntry(locale, `${product.destinationSlug}-with-kids`);
   const highlights = await getGameHighlights(product.slug, locale);
   // Stops, distance and duration come from the product record (a bundle adds up its two games), so the
   // facts, the practical details, the FAQ and its JSON-LD always name the same numbers.

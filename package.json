@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npm run bundle:highlights && next dev --turbopack -H 0.0.0.0 -p 4317",
+    "dev": "npm run bundle:blog && npm run bundle:highlights && next dev --turbopack -H 0.0.0.0 -p 4317",
     "bundle:blog": "tsx scripts/bundle-blog.ts",
     "bundle:highlights": "tsx scripts/bundle-game-highlights.ts",
     "build": "npm run bundle:blog && npm run bundle:highlights && next build",
@@ -11,7 +11,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check:highlights": "node scripts/check-game-highlights.mjs",
-    "test": "tsx scripts/check-game-highlights.mjs && tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts src/lib/kit-digital.test.ts src/lib/games-catalog.test.ts src/lib/catalog-static.test.ts src/lib/places.test.ts src/lib/password.test.ts src/lib/partner-reset.test.ts src/lib/partner-countries.test.ts src/lib/edge-cache.test.ts src/lib/stray-paths.test.ts src/lib/pageview.test.ts src/lib/iban.test.ts src/lib/visitor-stats.test.ts src/lib/ingest-pdfs.test.ts src/lib/order-mail.test.ts src/lib/gift.test.ts src/content/product-names.test.ts src/content/sample-clue.test.ts src/content/previews.test.ts src/lib/seo.test.ts src/lib/seo-http.test.ts src/lib/route-facts.test.ts src/lib/live-links.test.ts src/lib/blog.test.ts src/lib/robots-txt.test.ts src/lib/teaser.test.ts",
+    "test": "npm run bundle:blog && npm run bundle:highlights && tsx scripts/check-game-highlights.mjs && tsx --test src/lib/vat.test.ts src/lib/storage.test.ts src/lib/finance.test.ts src/lib/settlement.test.ts src/lib/kit-digital.test.ts src/lib/games-catalog.test.ts src/lib/catalog-static.test.ts src/lib/places.test.ts src/lib/password.test.ts src/lib/partner-reset.test.ts src/lib/partner-countries.test.ts src/lib/edge-cache.test.ts src/lib/stray-paths.test.ts src/lib/pageview.test.ts src/lib/iban.test.ts src/lib/visitor-stats.test.ts src/lib/ingest-pdfs.test.ts src/lib/order-mail.test.ts src/lib/gift.test.ts src/content/product-names.test.ts src/content/sample-clue.test.ts src/content/previews.test.ts src/lib/seo.test.ts src/lib/seo-http.test.ts src/lib/route-facts.test.ts src/lib/live-links.test.ts src/lib/blog.test.ts src/lib/robots-txt.test.ts src/lib/teaser.test.ts",
     "seo:indexnow": "node scripts/ping-indexnow.mjs",
     "cf:build": "npm run bundle:blog && npm run bundle:highlights && opennextjs-cloudflare build",
     "db:setup": "prisma db push && tsx prisma/seed.ts",

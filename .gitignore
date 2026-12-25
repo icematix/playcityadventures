@@ -56,3 +56,5 @@ next-env.d.ts
 
 # generated from src/content/game-highlights.ts so the Worker can load one game at a time
 /public/game-highlights/
+# generated from content/blog so the Worker can load one article at a time
+/public/blog-posts/
