@@ -194,12 +194,19 @@
         "bundle": "Familien-Bundle · 19,95 €",
         "play": "Sofort-Download. Ein Kauf pro Gruppe. Auf Papier oder Handy."
       }
-    }
+    },
+    "searchType": {
+      "destination": "Stadt",
+      "adventure": "Abenteuer"
+    },
+    "allCities": "Alle {count} Städte",
+    "moreCities": "{count, plural, one {# weitere Stadt} other {# weitere Städte}}",
+    "cityCount": "{count, plural, one {# Stadt} other {# Städte}}"
   },
   "catalog": {
     "eyebrow": "Katalog",
     "title": "Abenteuer",
-    "lead": "Brügge, Amsterdam, Paris, New York, London, Rom, Barcelona, Venedig und Edinburgh. Der belgische Preis enthält die MwSt.: 9,95 € für Kinder, 14,95 € für Erwachsene, 19,95 € für ein Paket.",
+    "lead": "Schnitzeljagden in {count} Städten, zum Ausdrucken oder auf dem Handy. Der belgische Preis enthält die MwSt.: 9,95 € für Kinder, 14,95 € für Erwachsene, 19,95 € für ein Paket.",
     "allCities": "Alle Städte",
     "allKinds": "Alles",
     "bundle": "Paket",
@@ -216,7 +223,11 @@
     "indoorEmpty": "Es ist noch kein Indoor-Abenteuer veröffentlicht. Diese Seite ist absichtlich leer und wird nicht indexiert.",
     "cityLead": "Wähle dein Abenteuer in {city}.",
     "filterCity": "Stadt",
-    "filterKind": "Art"
+    "filterKind": "Art",
+    "countries": "Länder",
+    "filterTitle": "Filtern",
+    "filterDone": "Fertig",
+    "filterCitySearch": "Stadt suchen"
   },
   "product": {
     "fileLanguage": "Sprache der Dateien",
@@ -306,7 +317,9 @@
     "giftMessage": "Persönliche Nachricht (optional)",
     "giftSendOn": "Versanddatum",
     "giftSendOnHint": "Leer lassen, um direkt nach der Zahlung zu senden. Wir versenden morgens (belgische Zeit).",
-    "giftSummary": "Geschenk für {name}"
+    "giftSummary": "Geschenk für {name}",
+    "business": "Ich kaufe als Unternehmen",
+    "summaryToggle": "Deine Bestellung ({count, plural, one {# Artikel} other {# Artikel}})"
   },
   "simulate": {
     "kicker": "Keine echte Zahlung",

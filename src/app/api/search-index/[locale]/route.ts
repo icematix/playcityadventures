@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { isLocale } from "@/lib/locales";
 import { countryName } from "@/lib/money";
 import { countrySlug } from "@/lib/places";
+import { productName } from "@/content/product-names";
 
 export type SearchEntry = { type: "destination" | "adventure"; label: string; href: string; terms: string };
 
@@ -21,7 +22,12 @@ export async function GET(_request: Request, context: { params: Promise<{ locale
     }),
     prisma.product.findMany({
       where: { published: true },
-      select: { slug: true, translations: { select: { locale: true, name: true } } },
+      select: {
+        slug: true,
+        kind: true,
+        translations: { select: { locale: true, name: true } },
+        destination: { select: { translations: { select: { locale: true, name: true } } } },
+      },
     }),
   ]);
   const pick = (rows: { locale: string; name: string }[]) =>
@@ -38,8 +44,10 @@ export async function GET(_request: Request, context: { params: Promise<{ locale
       };
     }),
     ...products.map((product) => {
-      const label = pick(product.translations);
-      return { type: "adventure" as const, label, href: `/adventures/${product.slug}`, terms: label.toLowerCase() };
+      // The same localized title the shop shows (catalog names in D1 are often English only).
+      const city = pick(product.destination.translations);
+      const label = productName(product.slug, product.kind, locale, pick(product.translations), city);
+      return { type: "adventure" as const, label, href: `/adventures/${product.slug}`, terms: `${label} ${city}`.toLowerCase() };
     }),
   ];
   return NextResponse.json({ entries }, { headers: { "cache-control": "public, max-age=300" } });

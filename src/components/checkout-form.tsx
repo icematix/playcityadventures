@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Gift } from "lucide-react";
+import { Building2, ChevronDown, Gift, ShoppingBag } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { countryName, formatMoney } from "@/lib/money";
@@ -32,6 +32,7 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
   const [countryCode, setCountryCode] = useState(locale === "de" ? "DE" : locale === "fr" ? "FR" : locale === "en" ? "BE" : "BE");
   const [companyName, setCompanyName] = useState("");
   const [vatNumber, setVatNumber] = useState("");
+  const [business, setBusiness] = useState(false);
   const [consent, setConsent] = useState(false);
   const [isGift, setIsGift] = useState(false);
   const [giftName, setGiftName] = useState("");
@@ -125,95 +126,8 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
     countryName(a, locale).localeCompare(countryName(b, locale)),
   );
 
-  return (
-    <form onSubmit={submit} className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-      <div className="space-y-5 rounded-[1.75rem] border border-line bg-white/70 p-6 shadow-[var(--shadow-card)] sm:p-8">
-        {cancelled ? <p className="rounded-xl bg-stamp/10 px-3 py-2 text-sm text-stamp">{t("cancelled")}</p> : null}
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="name">{t("name")}</Label>
-            <Input id="name" required minLength={2} value={buyerName} onChange={(event) => setBuyerName(event.target.value)} autoComplete="name" />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">{t("email")}</Label>
-            <Input id="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
-          </div>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="country">{t("country")}</Label>
-          <select
-            id="country"
-            className="h-12 w-full rounded-xl border border-line bg-white px-4 text-sm outline-none focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
-            value={countryCode}
-            onChange={(event) => setCountryCode(event.target.value)}
-          >
-            {countries.map((code) => (
-              <option key={code} value={code}>
-                {countryName(code, locale)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="company">{t("company")}</Label>
-            <Input id="company" value={companyName} onChange={(event) => setCompanyName(event.target.value)} autoComplete="organization" />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="vat">{t("vat")}</Label>
-            <Input id="vat" value={vatNumber} onChange={(event) => setVatNumber(event.target.value)} autoComplete="off" spellCheck={false} />
-          </div>
-        </div>
-        <div className="rounded-2xl border border-line bg-paper/70 p-4 sm:p-5">
-          <label className="flex items-start gap-3 text-sm font-semibold leading-6 text-sea-night">
-            <Checkbox checked={isGift} onCheckedChange={(value) => setIsGift(value === true)} className="mt-0.5" />
-            <span className="inline-flex items-center gap-2">
-              <Gift className="h-4 w-4 text-brass-deep" aria-hidden />
-              {t("gift")}
-            </span>
-          </label>
-          {isGift ? (
-            <div className="mt-4 space-y-4">
-              <p className="text-sm leading-6 text-ink/70">{t("giftLead")}</p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="giftName">{t("giftName")}</Label>
-                  <Input id="giftName" required maxLength={120} value={giftName} onChange={(event) => setGiftName(event.target.value)} autoComplete="off" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="giftEmail">{t("giftEmail")}</Label>
-                  <Input id="giftEmail" type="email" required maxLength={200} value={giftEmail} onChange={(event) => setGiftEmail(event.target.value)} autoComplete="off" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="giftMessage">{t("giftMessage")}</Label>
-                <textarea
-                  id="giftMessage"
-                  rows={3}
-                  maxLength={600}
-                  value={giftMessage}
-                  onChange={(event) => setGiftMessage(event.target.value)}
-                  className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="giftSendOn">{t("giftSendOn")}</Label>
-                <Input id="giftSendOn" type="date" min={minDay} max={maxDay} value={giftSendOn} onChange={(event) => setGiftSendOn(event.target.value)} className="sm:max-w-56" aria-describedby="giftSendOnHint" />
-                <p id="giftSendOnHint" className="text-xs leading-5 text-ink/65">{t("giftSendOnHint")}</p>
-              </div>
-            </div>
-          ) : null}
-        </div>
-        <label className="flex items-start gap-3 text-sm leading-6">
-          <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5" />
-          <span>{t("consent")}</span>
-        </label>
-        {error ? <p className="text-sm text-stamp">{error}</p> : null}
-        <Button type="submit" size="lg" className="h-14 w-full rounded-full text-base shadow-[var(--shadow-lift)]" disabled={pending || !consent}>
-          {pending ? t("sending") : quote ? t("pay", { amount: formatMoney(quote.grossCents, locale) }) : t("payPending")}
-        </Button>
-      </div>
-      <aside className="h-fit rounded-[1.75rem] border border-line bg-sand p-6 sm:p-7 lg:sticky lg:top-24">
+  const summary = (
+    <>
         <ul className="space-y-3 text-sm">
           {cart.lines.map((line) => (
             <li key={line.slug} className="flex justify-between gap-4">
@@ -259,6 +173,127 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
               : t("standardNote")}
         </p>
         {simulate ? <p className="mt-3 text-xs leading-5 text-ink/65">{t("modeNote")}</p> : null}
+    </>
+  );
+  const count = cart.lines.reduce((sum, line) => sum + line.qty, 0);
+
+  return (
+    <form onSubmit={submit} className="grid items-start gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+      {/* Phone: the order comes first, folded to one line. */}
+      <details className="group rounded-2xl border border-line bg-sand lg:hidden">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 text-sm font-semibold text-sea-night [&::-webkit-details-marker]:hidden">
+          <span className="inline-flex items-center gap-2">
+            <ShoppingBag className="h-4 w-4 text-brass-deep" aria-hidden />
+            {t("summaryToggle", { count })}
+          </span>
+          <span className="inline-flex items-center gap-2 font-serif text-lg tabular-nums">
+            {quote ? formatMoney(quote.grossCents, locale) : formatMoney(cart.lines.reduce((sum, line) => sum + line.priceGrossBeCents * line.qty, 0), locale)}
+            <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden />
+          </span>
+        </summary>
+        <div className="border-t border-line px-5 pb-5 pt-4">{summary}</div>
+      </details>
+      <div className="space-y-5 rounded-[1.75rem] border border-line bg-white/70 p-5 shadow-[var(--shadow-card)] sm:p-8">
+        {cancelled ? <p className="rounded-xl bg-stamp/10 px-3 py-2 text-sm text-stamp">{t("cancelled")}</p> : null}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-2">
+            <Label htmlFor="name">{t("name")}</Label>
+            <Input id="name" required minLength={2} value={buyerName} onChange={(event) => setBuyerName(event.target.value)} autoComplete="name" />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="email">{t("email")}</Label>
+            <Input id="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="country">{t("country")}</Label>
+          <select
+            id="country"
+            className="h-12 w-full rounded-xl border border-line bg-white px-4 text-base outline-none focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
+            value={countryCode}
+            onChange={(event) => setCountryCode(event.target.value)}
+          >
+            {countries.map((code) => (
+              <option key={code} value={code}>
+                {countryName(code, locale)}
+              </option>
+            ))}
+          </select>
+        </div>
+        <details
+          open={business}
+          onToggle={(event) => setBusiness((event.currentTarget as HTMLDetailsElement).open)}
+          className="group rounded-2xl border border-line bg-paper/70"
+        >
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-sea-night sm:px-5 [&::-webkit-details-marker]:hidden">
+            <span className="inline-flex items-center gap-2">
+              <Building2 className="h-4 w-4 text-brass-deep" aria-hidden />
+              {t("business")}
+            </span>
+            <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden />
+          </summary>
+          <div className="grid gap-4 px-4 pb-4 sm:grid-cols-2 sm:px-5 sm:pb-5">
+            <div className="space-y-2">
+              <Label htmlFor="company">{t("company")}</Label>
+              <Input id="company" value={companyName} onChange={(event) => setCompanyName(event.target.value)} autoComplete="organization" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="vat">{t("vat")}</Label>
+              <Input id="vat" value={vatNumber} onChange={(event) => setVatNumber(event.target.value)} autoComplete="off" spellCheck={false} />
+            </div>
+          </div>
+        </details>
+        <div className="rounded-2xl border border-line bg-paper/70 p-4 sm:p-5">
+          <label className="-m-2 flex min-h-12 cursor-pointer items-center gap-3 rounded-xl p-2 text-sm font-semibold leading-6 text-sea-night">
+            <Checkbox checked={isGift} onCheckedChange={(value) => setIsGift(value === true)} className="h-6 w-6" />
+            <span className="inline-flex items-center gap-2">
+              <Gift className="h-4 w-4 text-brass-deep" aria-hidden />
+              {t("gift")}
+            </span>
+          </label>
+          {isGift ? (
+            <div className="mt-4 space-y-4">
+              <p className="text-sm leading-6 text-ink/70">{t("giftLead")}</p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="giftName">{t("giftName")}</Label>
+                  <Input id="giftName" required maxLength={120} value={giftName} onChange={(event) => setGiftName(event.target.value)} autoComplete="off" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="giftEmail">{t("giftEmail")}</Label>
+                  <Input id="giftEmail" type="email" required maxLength={200} value={giftEmail} onChange={(event) => setGiftEmail(event.target.value)} autoComplete="off" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="giftMessage">{t("giftMessage")}</Label>
+                <textarea
+                  id="giftMessage"
+                  rows={3}
+                  maxLength={600}
+                  value={giftMessage}
+                  onChange={(event) => setGiftMessage(event.target.value)}
+                  className="w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="giftSendOn">{t("giftSendOn")}</Label>
+                <Input id="giftSendOn" type="date" min={minDay} max={maxDay} value={giftSendOn} onChange={(event) => setGiftSendOn(event.target.value)} className="sm:max-w-56" aria-describedby="giftSendOnHint" />
+                <p id="giftSendOnHint" className="text-xs leading-5 text-ink/65">{t("giftSendOnHint")}</p>
+              </div>
+            </div>
+          ) : null}
+        </div>
+        <label className="-mx-2 flex min-h-11 cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5 text-sm leading-6">
+          <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5 h-6 w-6" />
+          <span>{t("consent")}</span>
+        </label>
+        {error ? <p className="text-sm text-stamp">{error}</p> : null}
+        <Button type="submit" size="lg" className="h-14 w-full rounded-full text-base shadow-[var(--shadow-lift)]" disabled={pending || !consent}>
+          {pending ? t("sending") : quote ? t("pay", { amount: formatMoney(quote.grossCents, locale) }) : t("payPending")}
+        </Button>
+      </div>
+      <aside className="hidden h-fit rounded-[1.75rem] border border-line bg-sand p-7 lg:sticky lg:top-24 lg:block">
+        {summary}
       </aside>
     </form>
   );

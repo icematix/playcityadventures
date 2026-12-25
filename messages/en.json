@@ -194,12 +194,19 @@
         "bundle": "Family bundle · €19.95",
         "play": "Instant download. One purchase per group. Play on paper or phone."
       }
-    }
+    },
+    "searchType": {
+      "destination": "City",
+      "adventure": "Adventure"
+    },
+    "allCities": "All {count} cities",
+    "moreCities": "{count, plural, one {# more city} other {# more cities}}",
+    "cityCount": "{count, plural, one {# city} other {# cities}}"
   },
   "catalog": {
     "eyebrow": "Catalog",
     "title": "Adventures",
-    "lead": "Bruges, Amsterdam, Paris, New York, London, Rome, Barcelona, Venice and Edinburgh. The Belgian price includes VAT: €9.95 for children, €14.95 for adults, €19.95 for a bundle.",
+    "lead": "City adventures in {count} cities, to print or play on your phone. The Belgian price includes VAT: €9.95 for children, €14.95 for adults, €19.95 for a bundle.",
     "allCities": "All cities",
     "allKinds": "All",
     "bundle": "Bundle",
@@ -216,7 +223,11 @@
     "indoorEmpty": "No indoor adventure is published yet. This page is deliberately empty and is not indexed.",
     "cityLead": "Choose your adventure in {city}.",
     "filterCity": "City",
-    "filterKind": "Type"
+    "filterKind": "Type",
+    "countries": "Countries",
+    "filterTitle": "Filter",
+    "filterDone": "Done",
+    "filterCitySearch": "Find a city"
   },
   "product": {
     "fileLanguage": "Language of the files",
@@ -306,7 +317,9 @@
     "giftMessage": "Personal message (optional)",
     "giftSendOn": "Delivery date",
     "giftSendOnHint": "Leave empty to send right after payment. We send in the morning (Belgian time).",
-    "giftSummary": "Gift for {name}"
+    "giftSummary": "Gift for {name}",
+    "business": "I'm buying as a business",
+    "summaryToggle": "Your order ({count, plural, one {# item} other {# items}})"
   },
   "simulate": {
     "kicker": "Not a real payment",

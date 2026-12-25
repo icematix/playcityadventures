@@ -136,3 +136,90 @@ export function FilterHeroArt() {
   const { filter } = useFilter();
   return <RouteArt seed={`list-${filter.kind || "all"}`} {...heroArtProps(false)} />;
 }
+
+/** The current choice for one dimension, as a label ("Alle steden", "Rome"). */
+export function FilterValue({ dimension, labels }: { dimension: "city" | "kind"; labels: Record<string, string> }) {
+  const { filter } = useFilter();
+  return <>{labels[filter[dimension]] ?? labels[""]}</>;
+}
+
+/**
+ * The phone filter: one slim bar whose buttons open a bottom sheet with the same links as the desktop chips.
+ * Built on <details>, so the sheet and its links are in the server HTML and it also opens without JavaScript.
+ * A choice closes the sheet.
+ */
+export function FilterSheet({
+  summary,
+  title,
+  closeLabel,
+  children,
+}: {
+  summary: React.ReactNode;
+  title: string;
+  closeLabel: string;
+  children: React.ReactNode;
+}) {
+  const { filter } = useFilter();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [filter]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [open]);
+  return (
+    <details
+      open={open}
+      onToggle={(event) => setOpen((event.currentTarget as HTMLDetailsElement).open)}
+      className="group lg:hidden"
+    >
+      <summary className="flex list-none gap-2 [&::-webkit-details-marker]:hidden">{summary}</summary>
+      <div className="fixed inset-0 z-40 bg-ink/40" aria-hidden onClick={() => setOpen(false)} />
+      <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-3xl border-t border-line bg-paper px-5 pb-8 pt-3 shadow-[0_-20px_60px_-20px_rgba(16,36,29,0.45)]">
+        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-line" aria-hidden />
+        <div className="mb-4 flex items-center justify-between">
+          <p className="font-serif text-2xl font-semibold">{title}</p>
+          <button type="button" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-medium">
+            {closeLabel}
+          </button>
+        </div>
+        {children}
+      </div>
+    </details>
+  );
+}
+
+/** Narrows a long city list in the sheet as you type. Links that do not match are only hidden. */
+export function CityListFilter({ placeholder, children }: { placeholder: string; children: React.ReactNode }) {
+  const [q, setQ] = useState("");
+  const query = q.trim().toLowerCase();
+  return (
+    <div>
+      <input
+        type="search"
+        value={q}
+        onChange={(event) => setQ(event.target.value)}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        className="mb-3 h-12 w-full rounded-full border border-line bg-white px-5 text-base outline-none focus-visible:border-sea/40 focus-visible:ring-4 focus-visible:ring-sea/10"
+      />
+      <div data-query={query} className="city-filter-list">
+        <CityQueryContext.Provider value={query}>{children}</CityQueryContext.Provider>
+      </div>
+    </div>
+  );
+}
+
+const CityQueryContext = createContext("");
+
+/** One city in the sheet; hidden when it does not match the typed text. */
+export function CityOption({ terms, children }: { terms: string; children: React.ReactNode }) {
+  const query = useContext(CityQueryContext);
+  return <li className={!query || terms.includes(query) ? "" : "hidden"}>{children}</li>;
+}

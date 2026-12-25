@@ -76,12 +76,12 @@ export function SiteHeader() {
         scrolled ? "border-b border-line/80 bg-paper/85 shadow-[0_8px_30px_-20px_rgba(36,40,36,0.35)] backdrop-blur-xl" : "border-b border-transparent bg-paper"
       }`}
     >
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-6 px-5 sm:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <Mark />
-          <span className="leading-none">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-3 px-4 sm:gap-6 sm:px-8">
+        <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2.5 sm:shrink-0 sm:gap-3" onClick={() => setOpen(false)}>
+          <Mark className="h-10 w-10 shrink-0" />
+          <span className="min-w-0 leading-none">
             <span className="block font-serif text-lg font-bold tracking-tight text-sea-night">City Adventures</span>
-            <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.22em] text-ink/65">Self-guided city games</span>
+            <span className="mt-1 block truncate text-[10px] font-medium uppercase tracking-[0.1em] text-ink/65 sm:tracking-[0.22em]">Self-guided city games</span>
           </span>
         </Link>
 
@@ -103,7 +103,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <Link
             href="/partners"
             className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-ink/65 transition hover:text-ink xl:inline-flex"
@@ -113,7 +113,7 @@ export function SiteHeader() {
 
           <details ref={settingsRef} className="relative hidden sm:block">
             <summary
-              className="flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink/75 transition hover:border-ink/20"
+              className="flex h-11 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink/75 transition hover:border-ink/20"
               aria-label={t("settings")}
             >
               <Globe className="h-4 w-4" aria-hidden />
@@ -158,7 +158,7 @@ export function SiteHeader() {
           <Link
             href="/cart"
             aria-label={`${t("cart")} (${count})`}
-            className="relative inline-flex h-10 items-center gap-2 rounded-full bg-sea px-4 text-sm font-medium text-paper transition hover:bg-sea-deep"
+            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-sea px-4 text-sm font-medium text-paper transition hover:bg-sea-deep"
           >
             <ShoppingBag className="h-4 w-4" aria-hidden />
             <span className="hidden sm:inline">{t("cart")}</span>
@@ -170,7 +170,7 @@ export function SiteHeader() {
           </Link>
 
           <button
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/70 lg:hidden"
             aria-expanded={open}
             aria-label={open ? t("close") : t("menu")}
             onClick={() => setOpen((value) => !value)}

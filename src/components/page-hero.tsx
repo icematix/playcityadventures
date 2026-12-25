@@ -23,7 +23,7 @@ export function PageHero({
   return (
     <section className={`grain relative overflow-hidden border-b ${dark ? "border-sea-night bg-sea-night text-paper" : "border-line bg-sand"}`}>
       {art ?? <RouteArt seed={seed} {...heroArtProps(dark)} />}
-      <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+      <div className="relative mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-20">
         <div className="max-w-2xl">
           {eyebrow ? (
             <div className={`text-xs font-semibold uppercase tracking-[0.22em] ${dark ? "text-brass" : "text-sea"}`}>{eyebrow}</div>

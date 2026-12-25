@@ -1,7 +1,7 @@
 import { Price } from "@/components/price";
 import { ArrowRight, Check, Compass, Download, Map, Plus, Printer, Search, Sparkles, Trophy, Users } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CityCard } from "@/components/city-card";
+import { CityGrid } from "@/components/city-grid";
 import { DestinationSearch } from "@/components/destination-search";
 import { HomePreview } from "@/components/home-preview";
 import { ProductCard } from "@/components/product-card";
@@ -93,17 +93,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* City strip + search */}
-      <section className="border-b border-line bg-sand">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="w-full max-w-md">
+      {/* Cities: the city finder sits right under the hero ("Kies je stad" jumps here). */}
+      <section id="cities" className="scroll-mt-20 border-b border-line bg-sand/70">
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <h2 className="font-serif text-3xl font-semibold tracking-tight text-sea-night sm:text-5xl">{t("popular")}</h2>
+              <p className="mt-3 text-base leading-7 text-ink/65 sm:text-lg">{t("citiesLead", { count: destinations.length })}</p>
+            </div>
+            <Link href="/destinations" className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sea">
+              {t("allCities", { count: destinations.length })}
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </div>
+          <div className="mt-6 max-w-xl">
             <DestinationSearch />
           </div>
-          <ul className="flex flex-wrap items-center gap-x-7 gap-y-2 font-serif text-xl font-semibold tracking-tight text-sea/80 sm:text-2xl">
-            {destinations.map((city) => (
-              <li key={city.slug}>{city.name}</li>
-            ))}
-          </ul>
+          <div className="mt-6">
+            <CityGrid cities={destinations} locale={locale} fromCents={lowest} />
+          </div>
         </div>
       </section>
 
@@ -111,12 +119,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Choose your kind */}
       <Section eyebrow={catalog("title")} title={t("chooseTitle")} lead={t("chooseLead")}>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {kinds.map((kind) => (
             <Link
               key={kind}
               href={`/adventures?kind=${kind}`}
-              className={`grain group relative flex min-h-[23rem] flex-col overflow-hidden rounded-3xl p-7 shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${
+              className={`grain group relative flex flex-col overflow-hidden rounded-3xl p-5 pt-16 md:min-h-[23rem] md:p-7 shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${
                 kind === "kids" ? "bg-foam text-ink" : kind === "adult" ? "bg-sea-deep text-paper" : "bg-sea text-paper"
               }`}
             >
@@ -125,19 +133,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 stops={8}
                 variant={kind}
                 showNumbers={false}
-                className="absolute inset-x-0 top-0 h-44 w-full opacity-90 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+                className="absolute inset-x-0 top-0 h-20 w-full opacity-90 [mask-image:linear-gradient(to_bottom,black_40%,transparent)] md:h-44"
               />
               <div className="relative mt-auto">
                 <span
-                  className={`grid h-12 w-12 place-items-center rounded-2xl ${
+                  className={`grid h-10 w-10 place-items-center rounded-2xl md:h-12 md:w-12 ${
                     kind === "kids" ? "bg-stamp text-paper" : "bg-brass text-sea-night"
                   }`}
                 >
                   {kind === "kids" ? <Map className="h-6 w-6" aria-hidden /> : kind === "adult" ? <Search className="h-6 w-6" aria-hidden /> : <Users className="h-6 w-6" aria-hidden />}
                 </span>
-                <h3 className="mt-5 font-serif text-2xl font-semibold tracking-tight">{t(`choose.${kind}.title`)}</h3>
+                <h3 className="mt-3 font-serif text-xl font-semibold tracking-tight md:mt-5 md:text-2xl">{t(`choose.${kind}.title`)}</h3>
                 <p className={`mt-2 text-sm leading-6 ${kind === "kids" ? "text-ink/70" : "text-paper/75"}`}>{t(`choose.${kind}.text`)}</p>
-                <div className="mt-6 flex items-center justify-between">
+                <div className="mt-4 flex items-center justify-between md:mt-6">
                   <p className="font-serif text-2xl font-semibold"><Price cents={KIND_PRICE[kind]} /></p>
                   <span className={`inline-flex items-center gap-1.5 text-sm font-medium ${kind === "kids" ? "text-sea" : "text-brass"}`}>
                     {t("choose.cta")}
@@ -150,18 +158,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </Section>
 
-      {/* Cities */}
-      <Section id="cities" eyebrow={catalog("destinations")} title={t("popular")} lead={t("citiesLead", { count: destinations.length })} action={{ href: "/destinations", label: t("viewAll") }}>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {destinations.map((city) => (
-            <CityCard key={city.slug} city={city} locale={locale} fromCents={lowest(city.slug)} />
-          ))}
-        </div>
-      </Section>
-
       {/* Featured */}
       <Section eyebrow={t("all")} title={t("featuredTitle")} action={{ href: "/adventures", label: t("viewAll") }}>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 [&>*:nth-child(3)]:hidden lg:[&>*:nth-child(3)]:flex">
           {featured.map((product) => (
             <ProductCard key={product.slug} product={product} locale={locale} />
           ))}
@@ -169,31 +168,31 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </Section>
 
       {/* How it works */}
-      <section className="grain relative overflow-hidden bg-sea-night py-20 text-paper sm:py-28">
+      <section className="grain relative overflow-hidden bg-sea-night py-12 text-paper sm:py-28">
         <div className="map-dots-light absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brass">{t("day")}</p>
-            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">{t("dayLead")}</h2>
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-5xl">{t("dayLead")}</h2>
           </div>
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-paper/10 bg-paper/10 md:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid gap-px sm:mt-14 overflow-hidden rounded-3xl border border-paper/10 bg-paper/10 md:grid-cols-2 lg:grid-cols-4">
             {(["1", "2", "3", "4"] as const).map((step, index) => {
               const Icon = [Download, Printer, Compass, Trophy][index];
               return (
-                <li key={step} className="bg-sea-night/95 p-7">
-                  <div className="flex items-center justify-between">
+                <li key={step} className="grid grid-cols-[auto_1fr] gap-x-4 bg-sea-night/95 p-5 sm:block sm:p-7">
+                  <div className="row-span-2 flex items-center justify-between">
                     <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brass/15 text-brass">
                       <Icon className="h-6 w-6" aria-hidden />
                     </span>
-                    <span className="font-serif text-5xl font-semibold text-paper/10">0{step}</span>
+                    <span className="hidden font-serif text-5xl font-semibold text-paper/10 sm:inline">0{step}</span>
                   </div>
-                  <h3 className="mt-6 font-serif text-xl font-semibold">{t(`steps.${step}.title`)}</h3>
-                  <p className="mt-2 text-sm leading-6 text-paper/65">{t(`steps.${step}.text`)}</p>
+                  <h3 className="font-serif text-lg font-semibold sm:mt-6 sm:text-xl">{t(`steps.${step}.title`)}</h3>
+                  <p className="mt-1 text-sm leading-6 text-paper/65 sm:mt-2">{t(`steps.${step}.text`)}</p>
                 </li>
               );
             })}
           </ol>
-          <Button asChild variant="brass" size="lg" className="mt-10 rounded-full px-7">
+          <Button asChild variant="brass" size="lg" className="mt-8 rounded-full px-7 sm:mt-10">
             <Link href="/how-it-works">
               {t("day")}
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -204,13 +203,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Why */}
       <Section eyebrow="City Adventures" title={t("whyTitle")} lead={t("whyLead")}>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {(["one", "two", "three"] as const).map((key, index) => (
-            <article key={key} className="rounded-3xl border border-line bg-white/60 p-7 shadow-[var(--shadow-card)]">
+            <article key={key} className="rounded-3xl border border-line bg-white/60 p-5 shadow-[var(--shadow-card)] sm:p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stamp">{t(`facts.${key}.kicker`)}</p>
-              <h3 className="mt-3 font-serif text-2xl font-semibold tracking-tight">{t(`facts.${key}.title`)}</h3>
-              <p className="mt-3 text-sm leading-6 text-ink/70">{t(`facts.${key}.text`)}</p>
-              <div className="mt-6 h-1 w-12 rounded-full" style={{ background: ["#203D32", "#E7BD79", "#BF7055"][index] }} />
+              <h3 className="mt-2 font-serif text-xl font-semibold tracking-tight sm:mt-3 sm:text-2xl">{t(`facts.${key}.title`)}</h3>
+              <p className="mt-2 sm:mt-3 text-sm leading-6 text-ink/70">{t(`facts.${key}.text`)}</p>
+              <div className="mt-6 hidden h-1 w-12 rounded-full sm:block" style={{ background: ["#203D32", "#E7BD79", "#BF7055"][index] }} />
             </article>
           ))}
         </div>
@@ -218,7 +217,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Hosts */}
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-        <div className="grain relative overflow-hidden rounded-[2rem] bg-sea px-7 py-12 text-paper sm:px-12 sm:py-16">
+        <div className="grain relative overflow-hidden rounded-[2rem] bg-sea px-6 py-9 text-paper sm:px-12 sm:py-16">
           <RouteArt
             seed="hosts"
             stops={10}
@@ -228,9 +227,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           />
           <div className="relative max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brass">{t("hotelKicker")}</p>
-            <h2 className="mt-3 font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("hotelTitle")}</h2>
+            <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{t("hotelTitle")}</h2>
             <p className="mt-4 text-base leading-7 text-paper/80">{t("hotelText")}</p>
-            <Button asChild variant="brass" size="lg" className="mt-8 rounded-full px-7">
+            <Button asChild variant="brass" size="lg" className="mt-6 rounded-full px-7 sm:mt-8">
               <Link href="/partners">
                 {t("ctaPartners")}
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -247,7 +246,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight">{t("faqTitle")}</h2>
           <p className="mt-4 max-w-sm text-ink/65">{t("faqLead")}</p>
           {email ? (
-            <a href={`mailto:${email}`} className="mt-4 inline-block font-medium text-sea underline decoration-brass decoration-2 underline-offset-4">
+            <a href={`mailto:${email}`} className="mt-2 inline-flex min-h-11 items-center font-medium text-sea underline decoration-brass decoration-2 underline-offset-4">
               {email}
             </a>
           ) : null}
@@ -255,7 +254,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="divide-y divide-line rounded-3xl border border-line bg-white/60 shadow-[var(--shadow-card)]">
           {(["1", "2", "3", "4"] as const).map((item) => (
             <details key={item} className="group px-6 py-5">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 font-serif text-lg font-semibold">
+              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-serif text-lg font-semibold">
                 {t(`faq.${item}.q`)}
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foam transition group-open:rotate-45 group-open:bg-sea group-open:text-paper">
                   <Plus className="h-4 w-4" aria-hidden />
@@ -269,11 +268,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Final CTA */}
       <section className="mx-auto max-w-7xl px-5 pb-6 sm:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] border border-line bg-foam px-7 py-14 text-center sm:px-12">
+        <div className="relative overflow-hidden rounded-[2rem] border border-line bg-foam px-6 py-10 text-center sm:px-12 sm:py-14">
           <div className="map-dots absolute inset-0" aria-hidden />
           <div className="relative mx-auto max-w-2xl">
             <Compass className="mx-auto h-10 w-10 text-stamp" aria-hidden />
-            <h2 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">{t("finalTitle")}</h2>
+            <h2 className="mt-4 font-serif text-3xl font-semibold tracking-tight sm:text-5xl">{t("finalTitle")}</h2>
             <p className="mx-auto mt-4 max-w-lg text-ink/70">{t("finalText")}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button asChild size="lg" className="rounded-full px-7">
@@ -307,21 +306,21 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+    <section id={id} className="mx-auto max-w-7xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-20">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
           {eyebrow ? <p className="text-xs font-semibold uppercase tracking-[0.22em] text-sea">{eyebrow}</p> : null}
-          <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-sea-night sm:text-5xl">{title}</h2>
-          {lead ? <p className="mt-4 text-lg leading-8 text-ink/65">{lead}</p> : null}
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-sea-night sm:text-5xl">{title}</h2>
+          {lead ? <p className="mt-3 text-base leading-7 text-ink/65 sm:mt-4 sm:text-lg sm:leading-8">{lead}</p> : null}
         </div>
         {action ? (
-          <Link href={action.href} className="group inline-flex items-center gap-2 text-sm font-semibold text-sea">
+          <Link href={action.href} className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sea">
             {action.label}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
           </Link>
         ) : null}
       </div>
-      <div className="mt-10">{children}</div>
+      <div className="mt-8 sm:mt-10">{children}</div>
     </section>
   );
 }
