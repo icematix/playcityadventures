@@ -4,6 +4,11 @@ import { renderGiftMail } from "./gift-mail";
 import { renderOrderMail, type OrderMailLine } from "./order-mail";
 import { partnerLocale, renderPartnerReset, renderPartnerWelcome } from "./partner-mail";
 
+/** Workers keep a fetch alive until the body is read or cancelled. */
+async function drain(response: Response): Promise<string> {
+  return (await response.text().catch(() => "")).slice(0, 300);
+}
+
 export type OrderMail = {
   to: string;
   orderNumber: string;
@@ -52,8 +57,8 @@ export async function sendOrderMail(mail: OrderMail): Promise<{ sent: boolean; r
     }),
   });
 
+  const detail = await drain(response);
   if (!response.ok) {
-    const detail = (await response.text().catch(() => "")).slice(0, 300);
     console.error("order_mail_rejected", { order: mail.orderNumber, status: response.status, detail });
     return { sent: false, reason: "email_provider_rejected" };
   }
@@ -97,8 +102,8 @@ export async function sendPartnerWelcome(input: {
       text: message.text,
     }),
   });
+  const detail = await drain(response);
   if (!response.ok) {
-    const detail = (await response.text().catch(() => "")).slice(0, 300);
     console.error("partner_mail_rejected", { code: input.code, status: response.status, detail });
   }
   return response.ok;
@@ -127,7 +132,8 @@ export async function sendPartnerReset(input: { to: string; venue: string; local
       text: message.text,
     }),
   });
-  if (!response.ok) console.error("partner_reset_mail_rejected", { status: response.status });
+  const detail = await drain(response);
+  if (!response.ok) console.error("partner_reset_mail_rejected", { status: response.status, detail });
   return response.ok;
 }
 
@@ -140,7 +146,7 @@ export async function sendPartnerApplicationNotice(input: {
   const from = process.env.EMAIL_FROM;
   const to = company().email;
   if (!key || !from || !to) return;
-  await fetch("https://api.resend.com/emails", {
+  const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${key}`,
@@ -157,6 +163,7 @@ export async function sendPartnerApplicationNotice(input: {
       ].join("\n"),
     }),
   }).catch(() => undefined);
+  if (response) await drain(response);
 }
 
 export async function sendGiftMail(input: {
@@ -198,8 +205,8 @@ export async function sendGiftMail(input: {
       text: message.text,
     }),
   });
+  const detail = await drain(response);
   if (!response.ok) {
-    const detail = (await response.text().catch(() => "")).slice(0, 300);
     console.error("gift_mail_rejected", { order: input.orderNumber, status: response.status, detail });
     return false;
   }
