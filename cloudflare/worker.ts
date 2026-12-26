@@ -59,7 +59,11 @@ async function respond(request: Request, env: Env, ctx: Ctx): Promise<Response> 
     // Browsers must ask again each time; only the edge keeps the copy.
     const headers = new Headers(hit.headers);
     headers.set("cache-control", "public, max-age=0, must-revalidate");
-    return new Response(request.method === "HEAD" ? null : hit.body, { status: hit.status, headers });
+    if (request.method === "HEAD") {
+      await hit.body?.cancel();
+      return new Response(null, { status: hit.status, headers });
+    }
+    return new Response(hit.body, { status: hit.status, headers });
   }
 
   // Rendered for the address without tracking parameters (utm_*, gclid, …), which is also what is cached.
@@ -72,13 +76,21 @@ async function respond(request: Request, env: Env, ctx: Ctx): Promise<Response> 
   headers.set("cache-control", "public, max-age=0, must-revalidate");
   headers.set("x-edge-cache", "MISS");
   const forClient = new Response(request.method === "HEAD" ? null : response.body, { status: 200, headers });
-  if (request.method === "HEAD") return forClient;
+  if (request.method === "HEAD") {
+    // The origin GET still produced a body; leaving it unread can stall the isolate.
+    await response.body?.cancel();
+    return forClient;
+  }
 
   const stored = forClient.clone();
   const storedHeaders = new Headers(stored.headers);
   storedHeaders.set("cache-control", `public, max-age=${EDGE_TTL_SECONDS}`);
   storedHeaders.set("x-edge-cache", "HIT");
-  ctx.waitUntil(cache.put(key, new Response(stored.body, { status: 200, headers: storedHeaders })));
+  ctx.waitUntil(
+    cache.put(key, new Response(stored.body, { status: 200, headers: storedHeaders })).catch((error: unknown) => {
+      console.log("edge_cache_put_failed", String(error));
+    }),
+  );
   return forClient;
 }
 

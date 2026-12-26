@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26
+
+- Cart, checkout, quote and uncached pages no longer reuse one D1 `PrismaClient` for the life of a Worker isolate. Each request opens its own client, so Prisma I/O cannot hang a later request with Cloudflare 1101. Teaser table setup no longer stores a Promise across requests, unused mail and cache-miss `HEAD` bodies are consumed, and a failed edge-cache write is logged instead of left hanging.
+
 ## 2026-12-25
 
 - Game story copy stays on the product pages, but the Worker no longer bundles `src/content/game-highlights.ts`. Each request for `/{locale}/adventures/{slug}` reads one JSON file from static assets, so cart, checkout and the other routes stay inside the Free plan CPU and memory limits.
