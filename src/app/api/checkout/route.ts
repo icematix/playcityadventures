@@ -7,6 +7,7 @@ import { createPendingOrder, OrderError } from "@/lib/orders";
 import { paymentsMode } from "@/lib/company";
 import { CHECKOUT_COUNTRIES } from "@/lib/vat";
 import { createStripeCheckout } from "@/lib/stripe-fulfill";
+import { parseUtmRecord, utmFromCookieHeader } from "@/lib/utm";
 
 const schema = z.object({
   locale: z.enum(["nl", "en", "fr", "de"]),
@@ -34,6 +35,16 @@ const schema = z.object({
     )
     .min(1)
     .max(12),
+  marketingConsent: z.boolean().optional(),
+  utm: z
+    .object({
+      utm_source: z.string().max(100).optional(),
+      utm_medium: z.string().max(100).optional(),
+      utm_campaign: z.string().max(100).optional(),
+      utm_content: z.string().max(100).optional(),
+      utm_term: z.string().max(100).optional(),
+    })
+    .optional(),
 });
 
 export async function POST(request: Request) {
@@ -65,7 +76,11 @@ export async function POST(request: Request) {
       gift: parsed.data.gift ? { ...parsed.data.gift, sendOn } : null,
     });
     if (paymentsMode() === "stripe") {
-      const url = await createStripeCheckout(order.orderNumber, parsed.data.locale);
+      const cookieHeader = request.headers.get("cookie");
+      const url = await createStripeCheckout(order.orderNumber, parsed.data.locale, {
+        marketingConsent: parsed.data.marketingConsent === true,
+        utm: { ...utmFromCookieHeader(cookieHeader), ...parseUtmRecord(parsed.data.utm) },
+      });
       return NextResponse.json({ ...order, url });
     }
     return NextResponse.json(order);

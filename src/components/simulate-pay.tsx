@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { hasMarketingConsent, readBrowserConsent } from "@/lib/cookie-consent";
 import { Button } from "./ui/button";
 
 export function SimulatePay({ orderNumber, nonce }: { orderNumber: string; nonce: string }) {
@@ -21,7 +22,11 @@ export function SimulatePay({ orderNumber, nonce }: { orderNumber: string; nonce
         const response = await fetch("/api/checkout/simulate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderNumber, nonce }),
+          body: JSON.stringify({
+            orderNumber,
+            nonce,
+            marketingConsent: hasMarketingConsent(readBrowserConsent()),
+          }),
         });
         const body = await response.json();
         if (!response.ok) {

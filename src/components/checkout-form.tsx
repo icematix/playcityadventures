@@ -6,7 +6,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { countryName, formatMoney } from "@/lib/money";
 import { CHECKOUT_COUNTRIES } from "@/lib/vat";
+import { hasMarketingConsent, readBrowserConsent } from "@/lib/cookie-consent";
+import { centsToEur, trackMetaEvent } from "@/lib/meta-pixel";
+import { readStoredUtm } from "@/lib/utm";
 import { useCart } from "./cart-provider";
+import { useMetaPixelId } from "./meta-pixel";
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
 import { Input } from "./ui/input";
@@ -27,6 +31,7 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
   const locale = useLocale();
   const router = useRouter();
   const cart = useCart();
+  const pixelId = useMetaPixelId();
   const [email, setEmail] = useState("");
   const [buyerName, setBuyerName] = useState("");
   const [countryCode, setCountryCode] = useState(locale === "de" ? "DE" : locale === "fr" ? "FR" : locale === "en" ? "BE" : "BE");
@@ -88,6 +93,8 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
           companyName,
           vatNumber,
           withdrawalConsent: consent,
+          marketingConsent: hasMarketingConsent(readBrowserConsent()),
+          utm: readStoredUtm(),
           gift: isGift
             ? { recipientName: giftName, recipientEmail: giftEmail, message: giftMessage, sendOn: giftSendOn || undefined }
             : null,
@@ -104,6 +111,18 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
         setPending(false);
         return;
       }
+      const value = centsToEur(quote?.grossCents ?? cart.lines.reduce((sum, line) => sum + line.priceGrossBeCents * line.qty, 0));
+      trackMetaEvent(
+        pixelId,
+        "InitiateCheckout",
+        {
+          value,
+          currency: "EUR",
+          num_items: cart.lines.reduce((sum, line) => sum + line.qty, 0),
+          content_ids: cart.lines.map((line) => line.slug),
+          content_type: "product",
+        },
+      );
       cart.clear();
       if (body.mode === "stripe" && body.url) {
         window.location.href = body.url;

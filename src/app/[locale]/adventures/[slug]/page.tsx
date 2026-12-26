@@ -20,6 +20,7 @@ import { routeExtras } from "@/lib/route-facts";
 import { formatMoney } from "@/lib/money";
 import { countrySlug, destinationPath } from "@/lib/places";
 import { JsonLd } from "@/components/json-ld";
+import { MetaViewContent } from "@/components/meta-view-content";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, touristTripJsonLd } from "@/lib/seo";
 import { countryName } from "@/lib/money";
 
@@ -256,6 +257,12 @@ export default async function AdventurePage({
 
   return (
     <div className="pb-20 lg:pb-0">
+      <MetaViewContent
+        contentName={product.name}
+        contentIds={[product.slug]}
+        contentType="product"
+        value={product.priceGrossBeCents / 100}
+      />
       <JsonLd data={structured} />
       <div className="border-b border-line bg-sand/60">
         <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-5 py-0.5 text-sm text-ink/65 sm:px-8" aria-label="Breadcrumb">

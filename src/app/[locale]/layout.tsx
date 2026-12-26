@@ -4,11 +4,15 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { clientMessages } from "@/lib/client-messages";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { CartProvider } from "@/components/cart-provider";
+import { CookieBanner } from "@/components/cookie-banner";
 import { JsonLd } from "@/components/json-ld";
+import { MetaPixel } from "@/components/meta-pixel";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { UtmCapture } from "@/components/utm-capture";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/company";
+import { normalizePixelId } from "@/lib/meta-pixel";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -49,9 +53,10 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const t = await getTranslations("common");
   const meta = await getTranslations("meta");
+  const pixelId = normalizePixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID || process.env.META_PIXEL_ID);
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth">
+    <html lang={locale} data-scroll-behavior="smooth" data-meta-pixel-id={pixelId || undefined}>
       <head>
         {/* Fonts are known before the stylesheet is read, so they are there for the first paint. */}
         <link rel="preload" href="/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -61,6 +66,9 @@ export default async function LocaleLayout({
         <JsonLd data={[organizationJsonLd(), websiteJsonLd(locale, meta("siteName"), meta("defaultDescription"))]} />
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)}>
           <CartProvider>
+            <UtmCapture />
+            <MetaPixel pixelId={pixelId} />
+            <CookieBanner />
             <div className="flex min-h-screen flex-col">
               <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-3 focus:py-2 focus:text-foam">
                 {t("skip")}

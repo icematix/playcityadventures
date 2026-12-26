@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Meta Ads readiness: a four-language cookie banner (Accept / Necessary only), optional Meta Pixel after marketing consent, optional server-side Conversions API for Purchase and Lead, and UTM capture into Stripe Checkout metadata and Bruges teaser signups. Pixel and CAPI stay off when `NEXT_PUBLIC_META_PIXEL_ID` / `META_PIXEL_ID` or `META_CAPI_ACCESS_TOKEN` are unset. CAPI events are sent only when the visitor accepted marketing cookies. Configure `NEXT_PUBLIC_META_PIXEL_ID`, optional `META_PIXEL_ID`, optional `META_CAPI_ACCESS_TOKEN` and optional `META_CAPI_TEST_EVENT_CODE`.
 - Homepage, the Bruges city page and the Bruges family guides in Dutch, English and German now link to the free 3-stop mini-teaser (`/nl/gratis-proefspel`, `/en/free-teaser`, `/de/kostenlose-vorschau`). French pages stay without a teaser link.
 - Cart, checkout, quote and uncached pages no longer reuse one D1 `PrismaClient` for the life of a Worker isolate. Each request opens its own client, so Prisma I/O cannot hang a later request with Cloudflare 1101. Teaser table setup no longer stores a Promise across requests, unused mail and cache-miss `HEAD` bodies are consumed, and a failed edge-cache write is logged instead of left hanging.
 

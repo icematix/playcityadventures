@@ -6,7 +6,7 @@ export type LegalSlug = (typeof legalSlugs)[number];
 type Doc = { title: string; paragraphs: string[] };
 
 /** The day these texts last changed. Shown at the top of each legal page. */
-export const LEGAL_UPDATED = "2026-12-22";
+export const LEGAL_UPDATED = "2026-12-26";
 
 const docs: Record<LegalSlug, Record<Locale, Doc>> = {
   terms: {
@@ -81,8 +81,9 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
         "Vraag je het gratis Brugge-proefspel aan, dan bewaren we je e-mailadres, de taal, de stad en het tijdstip. We sturen het proefspel meteen en na twee dagen één opvolgmail over de Brugge-spellen. Uitschrijven kan met 1 klik in die mails. De rechtsgrond is jouw vraag om het proefspel. Na uitschrijving bewaren we het bewijs daarvan zodat we je niet opnieuw mailen.",
         "We gebruiken die gegevens om de bestelling te leveren, de factuur en de btw op te maken, misbruik van downloadlinks te beperken en, als er een partner aan hangt, een commissie te berekenen. De rechtsgrond is de overeenkomst, de wettelijke boekhoudplicht, en voor de commissie het gerechtvaardigd belang om een afgesproken doorverwijzing toe te rekenen.",
         "Downloadlinks werken 7 dagen. Bestel- en factuurgegevens bewaren we zo lang als de Belgische boekhoudwetgeving voorschrijft (momenteel tien jaar). Gegevens van partneraanvragen die niet doorgaan, wissen we binnen een jaar.",
-        "We tellen bezoeken anoniem, zonder cookies en zonder persoonlijke profielen. Per bekeken pagina bewaren we alleen de pagina, de website waarvan je kwam, het land, het soort apparaat (mobiel, tablet of computer) en eventuele campagnecodes in de link. Je IP-adres en browsergegevens bewaren we niet. Die telling wordt na 400 dagen gewist. We gebruiken daarnaast Cloudflare Web Analytics, dat ook zonder cookies werkt. We verkopen geen gegevens en tonen geen advertenties.",
-        "Verwerkers die voor ons werken: Stripe (betalingen), Resend (bestel- en partnermail), Brevo (proefspel-mails) en Cloudflare (hosting, opslag van de bestanden en bezoekstatistieken). Met elk van hen gelden afspraken over gegevensbescherming.",
+        "We tellen bezoeken anoniem, zonder cookies en zonder persoonlijke profielen. Per bekeken pagina bewaren we alleen de pagina, de website waarvan je kwam, het land, het soort apparaat (mobiel, tablet of computer) en eventuele campagnecodes in de link. Je IP-adres en browsergegevens bewaren we niet. Die telling wordt na 400 dagen gewist. We gebruiken daarnaast Cloudflare Web Analytics, dat ook zonder cookies werkt. We verkopen geen gegevens.",
+        "Als je marketingcookies aanvaardt, kunnen we Meta Pixel in je browser laden en, bij een aankoop of een aanvraag van het gratis proefspel, een bijhorend serverevenement via de Meta Conversions API sturen. Daarvoor hashen we je e-mailadres. Zonder die toestemming laden we de Pixel niet en sturen we geen Conversions API-evenement. Je kan je keuze later intrekken via Cookie-instellingen in de voettekst. Campagnecodes uit een advertentielink (utm_source, utm_medium, utm_campaign, utm_content) bewaren we first-party in je browsersessie, zodat een bestelling of proefspelaanvraag aan die campagne gekoppeld kan worden.",
+        "Verwerkers die voor ons werken: Stripe (betalingen), Resend (bestel- en partnermail), Brevo (proefspel-mails), Cloudflare (hosting, opslag van de bestanden en bezoekstatistieken) en, alleen na marketingtoestemming, Meta Platforms Ireland Ltd. (Pixel en Conversions API). Met elk van hen gelden afspraken over gegevensbescherming.",
         "Je kan inzage, verbetering, wissing of overdracht van je gegevens vragen via info@playcityadventures.com. Je kan ook een klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).",
       ],
     },
@@ -95,8 +96,9 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
         "If you request the free Bruges teaser, we keep your email address, language, city and the time of signup. We send the teaser immediately and one follow-up email about the Bruges games after two days. You can unsubscribe in 1 click from those emails. The legal basis is your request for the teaser. After you unsubscribe we keep a record of that so we do not mail you again.",
         "We use this to deliver the order, issue the invoice and account for VAT, limit abuse of download links and, where a partner is attached, calculate a commission. The legal basis is the contract, the legal duty to keep accounts, and for the commission the legitimate interest in attributing an agreed referral.",
         "Download links work for 7 days. Order and invoice records are kept as long as Belgian accounting law requires (currently ten years). Data from partner applications that do not go ahead is deleted within a year.",
-        "We count visits anonymously, without cookies and without personal profiles. For each page viewed we keep only the page, the website you came from, the country, the device type (mobile, tablet or computer) and any campaign codes in the link. We do not store your IP address or browser details. This count is deleted after 400 days. We also use Cloudflare Web Analytics, which works without cookies too. We do not sell data and show no advertising.",
-        "Processors working for us: Stripe (payments), Resend (order and partner email), Brevo (teaser emails) and Cloudflare (hosting, file storage and visit statistics). Data protection terms apply with each of them.",
+        "We count visits anonymously, without cookies and without personal profiles. For each page viewed we keep only the page, the website you came from, the country, the device type (mobile, tablet or computer) and any campaign codes in the link. We do not store your IP address or browser details. This count is deleted after 400 days. We also use Cloudflare Web Analytics, which works without cookies too. We do not sell data.",
+        "If you accept marketing cookies, we may load the Meta Pixel in your browser and, after a purchase or a free-teaser signup, send a matching server event through the Meta Conversions API. We hash your email address for that. Without that consent we do not load the Pixel and we do not send Conversions API events. You can withdraw consent later under Cookie settings in the footer. Campaign codes from an ad link (utm_source, utm_medium, utm_campaign, utm_content) stay in first-party session storage so an order or teaser signup can be attributed to that campaign.",
+        "Processors working for us: Stripe (payments), Resend (order and partner email), Brevo (teaser emails), Cloudflare (hosting, file storage and visit statistics) and, only after marketing consent, Meta Platforms Ireland Ltd. (Pixel and Conversions API). Data protection terms apply with each of them.",
         "You can ask for access, correction, erasure or a copy of your data via info@playcityadventures.com. You can also complain to the Belgian data protection authority (Gegevensbeschermingsautoriteit / Autorité de protection des données).",
       ],
     },
@@ -109,8 +111,9 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
         "Si vous demandez l’extrait gratuit de Bruges, nous gardons votre adresse e-mail, la langue, la ville et l’heure d’inscription. Nous envoyons l’extrait tout de suite et un seul e-mail de suivi sur les jeux de Bruges après deux jours. Vous pouvez vous désinscrire en 1 clic depuis ces e-mails. La base légale est votre demande de l’extrait. Après désinscription, nous gardons une trace afin de ne plus vous écrire.",
         "Nous utilisons ces données pour livrer la commande, établir la facture et la TVA, limiter l’abus des liens de téléchargement et, s’il y a un partenaire, calculer une commission. La base légale est le contrat, l’obligation comptable légale et, pour la commission, l’intérêt légitime d’attribuer une recommandation convenue.",
         "Les liens de téléchargement fonctionnent 7 jours. Les données de commande et de facture sont conservées aussi longtemps que l’exige le droit comptable belge (actuellement dix ans). Les données des demandes de partenariat qui n’aboutissent pas sont effacées dans l’année.",
-        "Nous comptons les visites de façon anonyme, sans cookies et sans profils personnels. Pour chaque page vue, nous gardons uniquement la page, le site d’où vous venez, le pays, le type d’appareil (mobile, tablette ou ordinateur) et les éventuels codes de campagne du lien. Nous ne conservons ni votre adresse IP ni les données de votre navigateur. Ce comptage est effacé après 400 jours. Nous utilisons aussi Cloudflare Web Analytics, qui fonctionne également sans cookies. Nous ne vendons pas de données et n’affichons pas de publicité.",
-        "Sous-traitants qui travaillent pour nous : Stripe (paiements), Resend (e-mails de commande et partenaires), Brevo (e-mails de l’extrait) et Cloudflare (hébergement, stockage des fichiers et statistiques de visite). Des engagements de protection des données s’appliquent avec chacun d’eux.",
+        "Nous comptons les visites de façon anonyme, sans cookies et sans profils personnels. Pour chaque page vue, nous gardons uniquement la page, le site d’où vous venez, le pays, le type d’appareil (mobile, tablette ou ordinateur) et les éventuels codes de campagne du lien. Nous ne conservons ni votre adresse IP ni les données de votre navigateur. Ce comptage est effacé après 400 jours. Nous utilisons aussi Cloudflare Web Analytics, qui fonctionne également sans cookies. Nous ne vendons pas de données.",
+        "Si vous acceptez les cookies marketing, nous pouvons charger le Pixel Meta dans votre navigateur et, après un achat ou une demande de l’extrait gratuit, envoyer un événement serveur correspondant via l’API Conversions de Meta. Nous hachons alors votre adresse e-mail. Sans ce consentement, nous ne chargeons pas le Pixel et nous n’envoyons pas d’événement Conversions API. Vous pouvez retirer votre choix plus tard via Paramètres des cookies dans le pied de page. Les codes de campagne d’un lien publicitaire (utm_source, utm_medium, utm_campaign, utm_content) restent dans le stockage de session first-party, pour attribuer une commande ou une demande d’extrait à cette campagne.",
+        "Sous-traitants qui travaillent pour nous : Stripe (paiements), Resend (e-mails de commande et partenaires), Brevo (e-mails de l’extrait), Cloudflare (hébergement, stockage des fichiers et statistiques de visite) et, uniquement après consentement marketing, Meta Platforms Ireland Ltd. (Pixel et API Conversions). Des engagements de protection des données s’appliquent avec chacun d’eux.",
         "Vous pouvez demander l’accès, la rectification, l’effacement ou une copie de vos données via info@playcityadventures.com. Vous pouvez aussi introduire une plainte auprès de l’Autorité de protection des données (autoriteprotectiondonnees.be).",
       ],
     },
@@ -123,8 +126,9 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
         "Wenn du die kostenlose Brügge-Vorschau anforderst, speichern wir deine E-Mail-Adresse, die Sprache, die Stadt und den Zeitpunkt. Wir senden die Vorschau sofort und nach zwei Tagen eine einmalige E-Mail zu unseren Brügge-Spielen. Abmelden kannst du dich mit 1 Klick in diesen E-Mails. Rechtsgrundlage ist deine Anfrage der Vorschau. Nach der Abmeldung speichern wir diesen Nachweis, damit wir dich nicht erneut anschreiben.",
         "Wir nutzen das, um die Bestellung zu liefern, die Rechnung und die Mehrwertsteuer zu erstellen, Missbrauch von Download-Links zu begrenzen und, wenn ein Partner beteiligt ist, eine Provision zu berechnen. Rechtsgrundlage sind der Vertrag, die gesetzliche Buchführungspflicht und für die Provision das berechtigte Interesse, eine vereinbarte Empfehlung zuzuordnen.",
         "Download-Links gelten 7 Tage. Bestell- und Rechnungsdaten bewahren wir so lange auf, wie das belgische Buchhaltungsrecht es verlangt (derzeit zehn Jahre). Daten aus Partneranfragen, die nicht zustande kommen, löschen wir innerhalb eines Jahres.",
-        "Besuche zählen wir anonym, ohne Cookies und ohne persönliche Profile. Pro aufgerufener Seite speichern wir nur die Seite, die Website, von der du kamst, das Land, den Gerätetyp (Mobil, Tablet oder Computer) und eventuelle Kampagnencodes im Link. Deine IP-Adresse und Browserdaten speichern wir nicht. Diese Zählung wird nach 400 Tagen gelöscht. Zusätzlich nutzen wir Cloudflare Web Analytics, das ebenfalls ohne Cookies funktioniert. Wir verkaufen keine Daten und zeigen keine Werbung.",
-        "Auftragsverarbeiter, die für uns arbeiten: Stripe (Zahlungen), Resend (Bestell- und Partner-E-Mail), Brevo (Vorschau-E-Mails) und Cloudflare (Hosting, Speicherung der Dateien und Besuchsstatistik). Mit jedem von ihnen gelten Datenschutzvereinbarungen.",
+        "Besuche zählen wir anonym, ohne Cookies und ohne persönliche Profile. Pro aufgerufener Seite speichern wir nur die Seite, die Website, von der du kamst, das Land, den Gerätetyp (Mobil, Tablet oder Computer) und eventuelle Kampagnencodes im Link. Deine IP-Adresse und Browserdaten speichern wir nicht. Diese Zählung wird nach 400 Tagen gelöscht. Zusätzlich nutzen wir Cloudflare Web Analytics, das ebenfalls ohne Cookies funktioniert. Wir verkaufen keine Daten.",
+        "Wenn du Marketing-Cookies akzeptierst, können wir das Meta-Pixel in deinem Browser laden und nach einem Kauf oder einer Anfrage der kostenlosen Vorschau ein passendes Server-Ereignis über die Meta Conversions API senden. Dafür hashen wir deine E-Mail-Adresse. Ohne diese Einwilligung laden wir das Pixel nicht und senden keine Conversions-API-Ereignisse. Du kannst die Wahl später unter Cookie-Einstellungen in der Fußzeile widerrufen. Kampagnencodes aus einem Anzeigenlink (utm_source, utm_medium, utm_campaign, utm_content) bleiben im first-party Sitzungsspeicher, damit eine Bestellung oder Vorschau-Anfrage dieser Kampagne zugeordnet werden kann.",
+        "Auftragsverarbeiter, die für uns arbeiten: Stripe (Zahlungen), Resend (Bestell- und Partner-E-Mail), Brevo (Vorschau-E-Mails), Cloudflare (Hosting, Speicherung der Dateien und Besuchsstatistik) und, nur nach Marketing-Einwilligung, Meta Platforms Ireland Ltd. (Pixel und Conversions API). Mit jedem von ihnen gelten Datenschutzvereinbarungen.",
         "Du kannst Auskunft, Berichtigung, Löschung oder eine Kopie deiner Daten über info@playcityadventures.com verlangen. Eine Beschwerde kannst du bei der belgischen Datenschutzbehörde (Gegevensbeschermingsautoriteit) einlegen.",
       ],
     },
@@ -133,40 +137,52 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
     nl: {
       title: "Cookies",
       paragraphs: [
-        "We gebruiken geen analysecookies en geen advertentiecookies. Alleen de functionele cookies hieronder.",
+        "Noodzakelijke cookies laten de winkel werken. Marketingcookies van Meta laden we alleen als je daarvoor kiest in de cookiebanner.",
+        "pca_cookie_consent onthoudt 6 maanden of je marketingcookies aanvaardde (all) of enkel noodzakelijke cookies koos (necessary). SameSite=Lax, first-party.",
         "NEXT_LOCALE onthoudt de taal die je koos. ca_cur onthoudt de munt waarin je de prijzen wilt zien (je betaalt altijd in euro).",
         "ca_ref en ca_sid onthouden 30 dagen de partnercode van een logies als je via hun link of QR-code kwam, zodat een bestelling aan dat logies toegerekend kan worden. Ze zijn httpOnly en bevatten geen persoonsgegevens.",
         "ca_partner is een sessiecookie voor het partnerportaal en wordt pas gezet nadat een partner inlogt.",
+        "pca_utm en de sessieopslag van je browser onthouden campagnecodes (utm_source, utm_medium, utm_campaign, utm_content) van de link waarmee je binnenkwam, zodat een bestelling of proefspelaanvraag aan die campagne gekoppeld kan worden. Dat is first-party attributie, geen advertentieprofiel.",
+        "Als je Aanvaarden kiest, kan Meta Pixel cookies zoals _fbp zetten en meten we paginabezoeken, productweergaven, proefspelaanvragen, checkout en aankopen. We sturen dan ook, waar nodig, een serverevenement via de Meta Conversions API. Kies je Enkel noodzakelijke, of trek je later je keuze in via Cookie-instellingen in de voettekst, dan laden we de Pixel niet en sturen we geen marketingevenementen.",
         "Je mandje staat in de lokale opslag van je browser, niet in een cookie. Je kan cookies en lokale opslag altijd wissen in je browser; zonder ca_ref wordt een volgende bestelling niet aan een partner toegerekend.",
       ],
     },
     en: {
       title: "Cookies",
       paragraphs: [
-        "We use no analytics cookies and no advertising cookies. Only the functional cookies below.",
+        "Necessary cookies keep the shop working. We load Meta marketing cookies only if you choose that in the cookie banner.",
+        "pca_cookie_consent remembers for 6 months whether you accepted marketing cookies (all) or chose necessary cookies only (necessary). SameSite=Lax, first-party.",
         "NEXT_LOCALE remembers the language you chose. ca_cur remembers the currency you want to see prices in (you always pay in euros).",
         "ca_ref and ca_sid remember for 30 days the partner code of a property if you came through its link or QR code, so an order can be attributed to that property. They are httpOnly and hold no personal data.",
         "ca_partner is a session cookie for the partner portal and is set only after a partner logs in.",
+        "pca_utm and your browser’s session storage remember campaign codes (utm_source, utm_medium, utm_campaign, utm_content) from the link you arrived on, so an order or teaser signup can be attributed to that campaign. That is first-party attribution, not an advertising profile.",
+        "If you choose Accept, the Meta Pixel may set cookies such as _fbp and we measure page views, product views, teaser signups, checkout and purchases. Where needed we also send a server event through the Meta Conversions API. If you choose Necessary only, or later withdraw consent under Cookie settings in the footer, we do not load the Pixel and we do not send marketing events.",
         "Your cart is kept in your browser’s local storage, not in a cookie. You can always clear cookies and local storage in your browser; without ca_ref, a later order is not attributed to a partner.",
       ],
     },
     fr: {
       title: "Cookies",
       paragraphs: [
-        "Nous n’utilisons ni cookie d’analyse ni cookie publicitaire. Uniquement les cookies fonctionnels ci-dessous.",
+        "Les cookies nécessaires font fonctionner la boutique. Nous ne chargeons les cookies marketing Meta que si vous le choisissez dans le bandeau cookies.",
+        "pca_cookie_consent retient 6 mois si vous avez accepté les cookies marketing (all) ou seulement les cookies nécessaires (necessary). SameSite=Lax, first-party.",
         "NEXT_LOCALE retient la langue choisie. ca_cur retient la devise dans laquelle vous voulez voir les prix (vous payez toujours en euros).",
         "ca_ref et ca_sid retiennent 30 jours le code partenaire d’un hébergement si vous êtes arrivé par son lien ou son code QR, pour qu’une commande puisse lui être attribuée. Ils sont httpOnly et ne contiennent pas de données personnelles.",
         "ca_partner est un cookie de session pour le portail partenaire, posé uniquement après la connexion d’un partenaire.",
+        "pca_utm et le stockage de session de votre navigateur retiennent les codes de campagne (utm_source, utm_medium, utm_campaign, utm_content) du lien d’arrivée, pour attribuer une commande ou une demande d’extrait à cette campagne. C’est une attribution first-party, pas un profil publicitaire.",
+        "Si vous choisissez Accepter, le Pixel Meta peut poser des cookies comme _fbp et nous mesurons les pages vues, les vues produit, les demandes d’extrait, le paiement et les achats. Au besoin, nous envoyons aussi un événement serveur via l’API Conversions de Meta. Si vous choisissez Nécessaires uniquement, ou si vous retirez plus tard votre choix via Paramètres des cookies dans le pied de page, nous ne chargeons pas le Pixel et nous n’envoyons pas d’événements marketing.",
         "Votre panier est conservé dans le stockage local de votre navigateur, pas dans un cookie. Vous pouvez toujours effacer les cookies et le stockage local dans votre navigateur ; sans ca_ref, une commande suivante n’est pas attribuée à un partenaire.",
       ],
     },
     de: {
       title: "Cookies",
       paragraphs: [
-        "Wir verwenden keine Analyse- und keine Werbe-Cookies. Nur die folgenden funktionalen Cookies.",
+        "Notwendige Cookies halten den Shop am Laufen. Marketing-Cookies von Meta laden wir nur, wenn du das im Cookie-Banner wählst.",
+        "pca_cookie_consent merkt sich 6 Monate, ob du Marketing-Cookies akzeptiert hast (all) oder nur notwendige Cookies gewählt hast (necessary). SameSite=Lax, first-party.",
         "NEXT_LOCALE merkt sich die gewählte Sprache. ca_cur merkt sich die Währung, in der du Preise sehen möchtest (du bezahlst immer in Euro).",
         "ca_ref und ca_sid merken sich 30 Tage den Partnercode einer Unterkunft, wenn du über deren Link oder QR-Code kamst, damit eine Bestellung ihr zugeordnet werden kann. Sie sind httpOnly und enthalten keine personenbezogenen Daten.",
         "ca_partner ist ein Sitzungs-Cookie für das Partnerportal und wird erst nach der Anmeldung eines Partners gesetzt.",
+        "pca_utm und der Sitzungsspeicher deines Browsers merken sich Kampagnencodes (utm_source, utm_medium, utm_campaign, utm_content) aus dem Link, über den du kamst, damit eine Bestellung oder Vorschau-Anfrage dieser Kampagne zugeordnet werden kann. Das ist first-party Zuordnung, kein Werbeprofil.",
+        "Wählst du Akzeptieren, kann das Meta-Pixel Cookies wie _fbp setzen und wir messen Seitenaufrufe, Produktansichten, Vorschau-Anfragen, Checkout und Käufe. Wo nötig senden wir auch ein Server-Ereignis über die Meta Conversions API. Wählst du Nur notwendige, oder widerrufst du später unter Cookie-Einstellungen in der Fußzeile, laden wir das Pixel nicht und senden keine Marketing-Ereignisse.",
         "Dein Warenkorb liegt im lokalen Speicher deines Browsers, nicht in einem Cookie. Du kannst Cookies und lokalen Speicher jederzeit im Browser löschen; ohne ca_ref wird eine spätere Bestellung keinem Partner zugeordnet.",
       ],
     },

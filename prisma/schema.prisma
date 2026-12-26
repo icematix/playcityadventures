@@ -397,6 +397,10 @@ model TeaserSignup {
   mail1SentAt      DateTime? @map("mail1_sent_at")
   followupSentAt   DateTime? @map("followup_sent_at")
   unsubscribedAt   DateTime? @map("unsubscribed_at")
+  utmSource        String?   @map("utm_source")
+  utmMedium        String?   @map("utm_medium")
+  utmCampaign      String?   @map("utm_campaign")
+  utmContent       String?   @map("utm_content")
 
   @@unique([email, city])
   @@index([createdAt])

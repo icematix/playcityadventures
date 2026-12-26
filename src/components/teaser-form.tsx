@@ -6,12 +6,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { TeaserLandingCopy, TeaserLang } from "@/lib/teaser";
+import { hasMarketingConsent, readBrowserConsent } from "@/lib/cookie-consent";
+import { leadEventId, trackMetaEvent } from "@/lib/meta-pixel";
+import { readStoredUtm } from "@/lib/utm";
+import { useMetaPixelId } from "./meta-pixel";
 
 export function TeaserForm({ lang, copy, downloadPath }: { lang: TeaserLang; copy: TeaserLandingCopy; downloadPath: string }) {
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
   const [pdfHref, setPdfHref] = useState(downloadPath);
+  const pixelId = useMetaPixelId();
 
   if (done) {
     return (
@@ -38,6 +43,7 @@ export function TeaserForm({ lang, copy, downloadPath }: { lang: TeaserLang; cop
         setPending(true);
         setError("");
         const form = new FormData(event.currentTarget);
+        const eventId = leadEventId();
         const response = await fetch("/api/teaser/signup", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -45,6 +51,9 @@ export function TeaserForm({ lang, copy, downloadPath }: { lang: TeaserLang; cop
             email: String(form.get("email") ?? ""),
             lang,
             website: String(form.get("website") ?? ""),
+            marketingConsent: hasMarketingConsent(readBrowserConsent()),
+            eventId,
+            utm: readStoredUtm(),
           }),
         });
         setPending(false);
@@ -52,9 +61,24 @@ export function TeaserForm({ lang, copy, downloadPath }: { lang: TeaserLang; cop
           setError(response.status === 429 ? copy.rateError : copy.error);
           return;
         }
-        const data = (await response.json().catch(() => null)) as { downloadPath?: string; pdfUrl?: string } | null;
+        const data = (await response.json().catch(() => null)) as {
+          downloadPath?: string;
+          pdfUrl?: string;
+          eventId?: string;
+        } | null;
         if (data?.downloadPath) setPdfHref(data.downloadPath);
         else if (data?.pdfUrl) setPdfHref(data.pdfUrl);
+        if (data?.eventId) {
+          trackMetaEvent(
+            pixelId,
+            "Lead",
+            {
+              content_name: "Bruges 3-Stop Free Teaser",
+              content_category: "free-teaser",
+            },
+            data.eventId,
+          );
+        }
         setDone(true);
       }}
     >
