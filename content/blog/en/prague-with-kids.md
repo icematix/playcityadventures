@@ -7,7 +7,7 @@ metaTitle: "Prague with Kids: Practical Family City Guide (2026)"
 metaDescription: "Visiting Prague with kids? Plan a relaxed family trip with the Astronomical Clock, Charles Bridge, Petřín Hill, tram rides, rainy-day ideas, and pacing tips."
 excerpt: "A realistic guide to Prague with kids: a walkable Old Town, the Astronomical Clock show, views from Petřín Hill, easy trams, rainy-day backups, and how to turn sightseeing into a treasure hunt."
 publishedAt: 2026-12-24
-updatedAt: 2026-12-24
+updatedAt: 2026-12-26
 author: City Adventures
 citySlug: prague
 countrySlug: czechia
@@ -27,16 +27,16 @@ faqs:
   - question: "What can you do in Prague with kids when it rains?"
     answer: "Good indoor options include the National Technical Museum with its transport halls, the National Museum on Wenceslas Square, and the Museum of Prague, plus cafés and covered arcades in the Old Town and Malá Strana. Check current opening days before you go."
   - question: "In which language are the City Adventures games for Prague available?"
-    answer: "The Prague game files are in English. The Secret of the Sleeping Golem (ages 6–12, with a grown-up) and The Alchemist's Last Experiment (ages 16+) are instant downloads as printable PDFs and a mobile-friendly PDF that works offline."
+    answer: "The Prague game files are in English. The Great Creature Escape (ages 6–12, with a grown-up) and The Emperor's Missing Cabinet (ages 16+) are instant downloads as printable A4 PDFs and a mobile-friendly PDF that works offline."
 ---
 
 ## City Adventures Prague: At a Glance
 
 - **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
-- **Duration:** Kids' treasure hunt 1½–2 hours with tasks and breaks (11 stops, ~2.55 km / 1.6 miles); Adults' detective case 2¼–2¾ hours with breaks (12 stops, ~3.7 km / 2.3 miles, downhill)
+- **Duration:** Kids' treasure hunt 95–115 minutes with tasks and breaks (11 stops, 2.23 km / 1.4 miles standard, or 2.74 km / 1.7 miles on the stroller step-free route); Adults' city thriller 2h15–2h30 (11 stops, 2.87 km / 1.8 miles)
 - **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
-- **Starting point:** Kids' game starts at **Powder Tower (Prašná brána)** (finishes at **Old Town Bridge Tower**); Adults' game starts at **Hradčanské náměstí (Prague Castle Gate)** (finishes at **Clementinum Courtyard**)
-- **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
+- **Starting point:** Kids' game starts at the **Old Town Astronomical Clock (Staroměstské náměstí)** (finishes at **Kampa Park**); Adults' game starts in **Malá Strana** (finishes at **Ungelt Courtyard**)
+- **Offline playable:** Yes — instant-download printable A4 PDF (colour + ink-saving) and mobile-friendly PDF; no app or internet connection needed while playing
 - **Game languages:** English only (EN)
 
 Visiting **Prague with kids** feels a little like walking into a fairy tale: pointed Gothic towers, pastel Baroque facades, a medieval bridge lined with statues, and a castle watching over everything from the hill. For children aged 6 to 12, the city is full of small mysteries—astronomical dials, stone saints, hidden courtyards, and legends about a clay giant called the Golem.
@@ -91,11 +91,11 @@ South of the castle, **Petřín Hill** is one of the best places in Prague for f
 
 Prague's lanes, towers, and legends are made for a walking game. A self-guided city game gives children a clear mission, so instead of asking "Are we there yet?" they look for details on buildings, bridges, and squares.
 
-On the [City Adventures Prague page](https://playcityadventures.com/en/destinations/czechia/prague), both games are played from public streets, courtyards and bridges, with no tickets, and the game files are in **English**. They work offline as a printable PDF (A4 or US Letter) or on your phone:
+On the [City Adventures Prague page](https://playcityadventures.com/en/destinations/czechia/prague), both games are played from public streets, courtyards and bridges, with no tickets, and the game files are in **English**. They work offline as a printable A4 PDF or on your phone:
 
-- **For kids aged 6–12, with a grown-up (€9.95):** [The Secret of the Sleeping Golem](https://playcityadventures.com/en/adventures/prague-kids) is an illustrated, flat Old Town treasure hunt with 11 stops (about 2.55 km / 1.6 miles, 1½–2 hours with tasks and breaks), from **Powder Tower** through Ungelt, Old Town Square and Josefov to **Old Town Bridge Tower**. Children follow Max, Luna and Barnaby the owl to find the missing pieces of the Sleeping Golem's legend, and the game includes a finisher's certificate.
-- **For adults and teens 16+ (€14.95):** [The Alchemist's Last Experiment](https://playcityadventures.com/en/adventures/prague-adult) is a 1609 alchemy murder mystery with 12 stops (about 3.7 km / 2.3 miles, downhill, 2¼–2¾ hours with breaks), from **Prague Castle Gate** through Nerudova, Malá Strana, Kampa and Charles Bridge to **Clementinum Courtyard**.
-- **For mixed-age families (€19.95):** The [Prague bundle](https://playcityadventures.com/en/adventures/prague-bundle) includes both games on two separate routes, 23 stops in total.
+- **For kids aged 6–12, with a grown-up (€9.95):** [The Great Creature Escape](https://playcityadventures.com/en/adventures/prague-kids) is an illustrated family treasure hunt with 11 stops (2.23 km / 1.4 miles on the standard route, or 2.74 km / 1.7 miles on the stroller step-free route with 0 stairs, 95–115 minutes), from the **Old Town Astronomical Clock** on Old Town Square to **Kampa Park**. Children follow real carvings, statues, gilded signs and river landmarks, with a Master Explorer Bonus for ages 9–12, and the game includes printable Explorer Certificates.
+- **For adults 16+ (€14.95):** [The Emperor's Missing Cabinet](https://playcityadventures.com/en/adventures/prague-adult) is a self-guided city thriller with 11 stops (2.87 km / 1.8 miles, 2h15–2h30), from **Malá Strana** via Kampa Island, Charles Bridge, Karlova Street and Old Town Square to **Ungelt Courtyard**. It is built for solo or cooperative play.
+- **For mixed-age families (€19.95):** The [Prague Complete Bundle](https://playcityadventures.com/en/adventures/prague-bundle) includes both games, 22 stops in total, and all 6 English PDFs.
 
 ## Practical Tips for Visiting Prague with Kids
 
@@ -118,4 +118,4 @@ Check current opening days and hours before visiting any museum.
 
 ## Ready to Explore Prague as a Family?
 
-Prague is at its best when families slow down, look up at the towers, and follow the stories hidden in its streets. Explore the [Prague destination page](https://playcityadventures.com/en/destinations/czechia/prague), download [The Secret of the Sleeping Golem](https://playcityadventures.com/en/adventures/prague-kids) for the kids, try [The Alchemist's Last Experiment](https://playcityadventures.com/en/adventures/prague-adult) for teens and adults, or get both in the [Prague bundle](https://playcityadventures.com/en/adventures/prague-bundle) (all in English).
+Prague is at its best when families slow down, look up at the towers, and follow the stories hidden in its streets. Explore the [Prague destination page](https://playcityadventures.com/en/destinations/czechia/prague), download [The Great Creature Escape](https://playcityadventures.com/en/adventures/prague-kids) for the kids, try [The Emperor's Missing Cabinet](https://playcityadventures.com/en/adventures/prague-adult) for adults, or get both in the [Prague Complete Bundle](https://playcityadventures.com/en/adventures/prague-bundle) (all in English).

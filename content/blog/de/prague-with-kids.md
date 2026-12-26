@@ -7,7 +7,7 @@ metaTitle: "Prag mit Kindern: praktischer Familien-Guide (2026)"
 metaDescription: "Prag mit Kindern planen? Entspannte Städtereise mit der Astronomischen Uhr, der Karlsbrücke, dem Petřín-Hügel, Straßenbahnfahrten, Regentipps und gutem Tempo."
 excerpt: "Ein realistischer Guide für Prag mit Kindern: eine gut begehbare Altstadt, das Stundenspiel der Astronomischen Uhr, Ausblicke vom Petřín-Hügel, einfache Straßenbahnen, Regentipps und eine Schatzsuche durch die Stadt."
 publishedAt: 2026-12-24
-updatedAt: 2026-12-24
+updatedAt: 2026-12-26
 author: City Adventures
 citySlug: prague
 countrySlug: czechia
@@ -27,16 +27,16 @@ faqs:
   - question: "Was kann man in Prag mit Kindern bei Regen unternehmen?"
     answer: "Gute Indoor-Ziele sind das Nationale Technikmuseum mit seinen Verkehrshallen, das Nationalmuseum am Wenzelsplatz und das Museum der Stadt Prag sowie Cafés und überdachte Passagen in der Altstadt und auf der Kleinseite. Prüft vorab die Öffnungstage."
   - question: "In welcher Sprache sind die City-Adventures-Spiele für Prag erhältlich?"
-    answer: "Die Spieldateien für Prag sind auf Englisch. The Secret of the Sleeping Golem (6–12 Jahre, mit einem Erwachsenen) und The Alchemist's Last Experiment (ab 16 Jahren) gibt es sofort als druckbares PDF und als Smartphone-PDF, das offline funktioniert."
+    answer: "Die Spieldateien für Prag sind auf Englisch. The Great Creature Escape (6–12 Jahre, mit einem Erwachsenen) und The Emperor's Missing Cabinet (ab 16 Jahren) gibt es sofort als druckbares A4-PDF und als Smartphone-PDF, das offline funktioniert."
 ---
 
 ## City Adventures Prag auf einen Blick
 
 - **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
-- **Dauer:** Kinderschatzsuche 1½–2 Stunden mit Aufgaben und Pausen (11 Stationen, ca. 2,55 km); Detektivfall für Erwachsene 2¼–2¾ Stunden mit Pausen (12 Stationen, ca. 3,7 km bergab)
+- **Dauer:** Kinderschatzsuche 95–115 Minuten mit Aufgaben und Pausen (11 Stationen, 2,23 km Standardroute oder 2,74 km stufenfreie Kinderwagenroute); Stadtthriller für Erwachsene 2 Std. 15 Min. bis 2 Std. 30 Min. (11 Stationen, 2,87 km)
 - **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
-- **Startpunkt:** Das Kinderspiel startet am **Pulverturm (Prašná brána)** (Ziel: **Altstädter Brückenturm**); das Erwachsenenspiel startet auf dem **Hradčanské náměstí (Tor der Prager Burg)** (Ziel: **Hof des Clementinums**)
-- **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
+- **Startpunkt:** Das Kinderspiel startet an der **Astronomischen Uhr der Altstadt (Staroměstské náměstí)** (Ziel: **Kampa-Park**); das Erwachsenenspiel startet auf der **Kleinseite (Malá Strana)** (Ziel: **Ungelt-Hof**)
+- **Offline spielbar:** Ja — sofortiger Download als druckbares A4-PDF (in Farbe und tintensparend) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
 - **Spielsprachen:** Nur Englisch (EN)
 
 Eine Städtereise nach **Prag mit Kindern** fühlt sich ein wenig an, als würde man ein Märchen betreten: spitze gotische Türme, pastellfarbene Barockfassaden, eine mittelalterliche Brücke voller Statuen und eine Burg, die vom Hügel über alles wacht. Für Kinder von 6 bis 12 Jahren steckt die Stadt voller kleiner Geheimnisse – astronomische Zifferblätter, steinerne Heilige, versteckte Höfe und Legenden über einen Lehmriesen namens Golem.
@@ -91,11 +91,11 @@ Südlich der Burg ist der **Petřín-Hügel** einer der besten Orte in Prag für
 
 Die Gassen, Türme und Legenden von Prag sind wie gemacht für ein Laufspiel. Ein Stadtspiel auf eigene Faust gibt Kindern eine klare Aufgabe: Statt zu fragen „Sind wir bald da?“, suchen sie Details an Gebäuden, Brücken und Plätzen.
 
-Auf der [Prag-Seite von City Adventures](https://playcityadventures.com/de/destinations/czechia/prague) spielt ihr beide Spiele von öffentlichen Straßen, Höfen und Brücken aus, ohne Tickets, und die Spieldateien sind **auf Englisch**. Sie funktionieren offline als druckbares PDF (A4 oder US Letter) oder auf dem Handy:
+Auf der [Prag-Seite von City Adventures](https://playcityadventures.com/de/destinations/czechia/prague) spielt ihr beide Spiele von öffentlichen Straßen, Höfen und Brücken aus, ohne Tickets, und die Spieldateien sind **auf Englisch**. Sie funktionieren offline als druckbares A4-PDF oder auf dem Handy:
 
-- **Für Kinder von 6 bis 12 Jahren, mit einem Erwachsenen (9,95 €):** [The Secret of the Sleeping Golem](https://playcityadventures.com/de/adventures/prague-kids) (auf Englisch) ist eine illustrierte, flache Schatzsuche durch die Altstadt mit 11 Stationen (etwa 2,55 km, 1½–2 Stunden mit Aufgaben und Pausen), vom **Pulverturm** über Ungelt, den Altstädter Ring und Josefov bis zum **Altstädter Brückenturm**. Die Kinder folgen Max, Luna und der Eule Barnaby, um das Geheimnis des Schlafenden Golems zu lüften, und das Spiel enthält eine Urkunde.
-- **Für Erwachsene und Jugendliche ab 16 Jahren (14,95 €):** [The Alchemist's Last Experiment](https://playcityadventures.com/de/adventures/prague-adult) (auf Englisch) ist ein Alchemie-Krimi aus dem Jahr 1609 mit 12 Stationen (etwa 3,7 km bergab, 2¼–2¾ Stunden mit Pausen), vom **Tor der Prager Burg** über die Nerudagasse, die Kleinseite, Kampa und die Karlsbrücke bis zum **Clementinum**.
-- **Für Familien mit gemischten Altersgruppen (19,95 €):** Das [Prag-Bundle](https://playcityadventures.com/de/adventures/prague-bundle) enthält beide englischsprachigen Spiele auf zwei getrennten Routen, insgesamt 23 Stationen.
+- **Für Kinder von 6 bis 12 Jahren, mit einem Erwachsenen (9,95 €):** [The Great Creature Escape](https://playcityadventures.com/de/adventures/prague-kids) (auf Englisch) ist eine illustrierte Familien-Schatzsuche mit 11 Stationen (2,23 km auf der Standardroute oder 2,74 km auf der stufenfreien Kinderwagenroute ohne Treppen, 95–115 Minuten), von der **Astronomischen Uhr** am Altstädter Ring bis zum **Kampa-Park**. Die Kinder folgen echten Steinmetzarbeiten, Statuen, vergoldeten Schildern und Orientierungspunkten am Fluss, mit Master-Explorer-Bonus für 9–12 Jahre, und das Spiel enthält druckbare Entdeckerurkunden.
+- **Für Erwachsene ab 16 Jahren (14,95 €):** [The Emperor's Missing Cabinet](https://playcityadventures.com/de/adventures/prague-adult) (auf Englisch) ist ein Stadtthriller zum Selbstspielen mit 11 Stationen (2,87 km, 2 Std. 15 Min. bis 2 Std. 30 Min.), von der **Kleinseite** über die Insel Kampa, die Karlsbrücke, die Karlsgasse und den Altstädter Ring bis zum **Ungelt-Hof**. Gespielt wird allein oder zu zweit.
+- **Für Familien mit gemischten Altersgruppen (19,95 €):** Das [komplette Prag-Bundle](https://playcityadventures.com/de/adventures/prague-bundle) enthält beide englischsprachigen Spiele, insgesamt 22 Stationen und alle 6 PDFs.
 
 ## Praktische Eltern-Tipps für Prag
 
@@ -118,4 +118,4 @@ Prüft vor dem Besuch die Öffnungstage und -zeiten der Museen.
 
 ## Bereit, Prag als Familie zu entdecken?
 
-Prag zeigt sich von seiner schönsten Seite, wenn Familien langsamer werden, zu den Türmen hinaufschauen und den Geschichten folgen, die in seinen Straßen verborgen sind. Entdeckt die [Prag-Übersichtsseite](https://playcityadventures.com/de/destinations/czechia/prague), ladet die [englischsprachige Kinderschatzsuche The Secret of the Sleeping Golem](https://playcityadventures.com/de/adventures/prague-kids) herunter, probiert den [englischsprachigen Detektivfall The Alchemist's Last Experiment](https://playcityadventures.com/de/adventures/prague-adult) für Jugendliche und Erwachsene oder holt euch beide zusammen im [Prag-Bundle](https://playcityadventures.com/de/adventures/prague-bundle).
+Prag zeigt sich von seiner schönsten Seite, wenn Familien langsamer werden, zu den Türmen hinaufschauen und den Geschichten folgen, die in seinen Straßen verborgen sind. Entdeckt die [Prag-Übersichtsseite](https://playcityadventures.com/de/destinations/czechia/prague), ladet die [englischsprachige Kinderschatzsuche The Great Creature Escape](https://playcityadventures.com/de/adventures/prague-kids) herunter, probiert den [englischsprachigen Stadtthriller The Emperor's Missing Cabinet](https://playcityadventures.com/de/adventures/prague-adult) für Erwachsene oder holt euch beide zusammen im [kompletten Prag-Bundle](https://playcityadventures.com/de/adventures/prague-bundle).

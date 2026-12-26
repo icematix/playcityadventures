@@ -6,7 +6,6 @@ export type { GameHighlights };
 /**
  * Story, landmarks and expectations per game and shop language, without spoilers.
  * Checked by scripts/check-game-highlights.mjs (npm run check:highlights).
- * Prague stays here while its games are offline.
  *
  * The Worker never imports this module. `scripts/bundle-game-highlights.ts`
  * writes one JSON file per game and language under public/game-highlights/,
@@ -4174,464 +4173,464 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
   },
   "prague-kids": {
     "nl": {
-      "missionHook": "BONG! Vannacht luidde de beroemde klok van Praag een geheime middernachtsklank, en een schimmige vreemdeling, Herr Schatten, kwam met zijn mechanische raven op zoek naar de Slapende Golem. Leo zet zijn kleine stenen borst op naast de donkere Kruittoren: het magische StadsZegel moet op slot voor Herr Schatten het vindt. Volg samen met Mila het spoor door de Oude Stad, langs binnenhoven, torens en stille pleinen, tot bij de stenen wachters van de brug.",
+      "missionHook": "Voor zonsopgang glipte een ondeugend magisch wezen uit het geheime Bestiarium van Praag en verdween in de historische straten. Met jullie interactieve gsm-gids of printbare A4-boekje volgt het gezin echte beeldhouwwerken, standbeelden, vergulde uithangborden en bakens langs de rivier. Verzamel vier wezensaanwijzingen en kraak samen de finale van het Bestiarium met twaalf kandidaten.",
       "whatYouWillSee": [
         {
-          "name": "De Kruittoren",
-          "note": "De donkere stenen poort van de Oude Stad aan náměstí Republiky, waar Leo wacht."
+          "name": "De Astronomische Klok van de Oude Stad",
+          "note": "Het startpunt op het Oudestadsplein (Staroměstské náměstí), waar het avontuur begint."
         },
         {
-          "name": "Celetná en het Ungelt-hof",
-          "note": "Een huis met muren die gevouwen zijn als een papieren ster, en het warmgele paleis in Týnský dvůr."
+          "name": "Het Huis bij de Stenen Klok",
+          "note": "Een gotisch huis in de Oude Stad, een van de echte haltes onderweg."
         },
         {
-          "name": "Het Oude Stadsplein",
-          "note": "De ongelijke tweelingtorens van de kerk en de beroemde astronomische klok."
+          "name": "De Gouden Beren",
+          "note": "Vergulde geveltekens die kinderen onderweg kunnen zoeken."
         },
         {
-          "name": "Malé náměstí",
-          "note": "Het kleine plein met zijn huis met muurschilderingen en ijzeren details."
+          "name": "De Oudestadsbrugtoren",
+          "note": "De toren aan de Oude Stad-kant van de Karelsbrug."
         },
         {
-          "name": "Josefov en náměstí Jana Palacha",
-          "note": "De getrapte bakstenen muur van de oude Joodse wijk en de statige zuilen bij de rivier."
+          "name": "De Karelsbrug",
+          "note": "De stenen brug over de Moldau, met beelden langs de borstwering."
         },
         {
-          "name": "Mariánské náměstí en de Karelsbrug",
-          "note": "Het stille plein bij het Nieuwe Stadhuis en de stenen wachters van de brug."
+          "name": "Kampa Park",
+          "note": "Het eindpunt van de wandeling, bij het eiland Kampa aan de rivier."
         }
       ],
       "whatToExpect": [
-        "Wandel langs 11 haltes over ongeveer 2,55 km op een vlakke route door de Oude Stad.",
-        "Bij elke halte kijken de kinderen omhoog naar echte torens, beelden, klokken en gevels en lossen ze een puzzel op.",
-        "De opdrachten bestaan uit tellen, vormen vergelijken en tekeningen naast de echte gebouwen leggen.",
-        "Sommige haltes zijn teamopdrachten waarbij iedereen naar andere aanwijzingen zoekt.",
-        "Reken op 1,5 tot 2 uur met opdrachten en pauzes. Er zijn plan B-opties als een zicht geblokkeerd is, en hints en oplossingen staan achteraan."
+        "Wandel 11 haltes van de Astronomische Klok naar Kampa Park: 2,23 km op de standaardroute, of 2,74 km op de trapvrije buggyroute zonder trappen.",
+        "Kinderen van 6 tot 8 volgen een kort voorleesverhaal en een visuele hoofdopdracht; voor 9 tot 12 is er bij elke halte een optionele Master Explorer-bonus.",
+        "Onderweg verzamelen jullie vier wezensaanwijzingen voor de finale met twaalf kandidaten in het Bestiarium.",
+        "Reken op 95 tot 115 minuten in een rustig gezinstempo, met pauzes voor chocolademelk of een snack.",
+        "Alle 11 haltes liggen op openbare straten en pleinen, zonder toegangstickets. Print op A4 of speel offline op je gsm; de spelbestanden zijn in het Engels."
       ],
-      "whoIsItFor": "Voor gezinnen met kinderen van 6 tot 12 jaar en een volwassene, zeker voor kinderen die dol zijn op legendes, torens en mysterieuze vreemdelingen.",
-      "metaDescriptionSuggestion": "Speurtocht in Praag voor kinderen van 6 tot 12: help Leo en Mila het StadsZegel sluiten voor Herr Schatten de Slapende Golem vindt, tot de Karelsbrug."
+      "whoIsItFor": "Voor gezinnen met kinderen van 6 tot 12 jaar en een volwassene, ook met een buggy, die graag echte gevels, beelden en rivierplekken in Praag bekijken.",
+      "metaDescriptionSuggestion": "Speurtocht in Praag voor kinderen van 6 tot 12: volg The Great Creature Escape van de Astronomische Klok tot Kampa Park, met buggyroute."
     },
     "en": {
-      "missionHook": "BONG! Last night, Prague's famous clock rang a secret midnight chime, and a shadowy stranger called Herr Schatten arrived with his clockwork ravens to hunt for the Sleeping Golem. Leo puffs out his little stone chest beside the dark Powder Tower: the magic City Seal must be locked before Herr Schatten finds it. Together with Mila, follow the trail through the Old Town, past courtyards, towers and quiet squares, to the stone guardians of the bridge.",
+      "missionHook": "Before sunrise, a mischievous magical creature slipped out of Prague’s secret Bestiary and vanished into the historic streets. With your interactive phone guide or printable A4 booklet, your family follows real carvings, statues, gilded signs and river landmarks. Collect four creature clues and crack the 12-creature Bestiary finale together.",
       "whatYouWillSee": [
         {
-          "name": "The Powder Tower",
-          "note": "The dark stone gate of the Old Town on náměstí Republiky, where Leo waits."
+          "name": "The Old Town Astronomical Clock",
+          "note": "The starting point on Old Town Square (Staroměstské náměstí), where the adventure begins."
         },
         {
-          "name": "Celetná and the Ungelt courtyard",
-          "note": "A house with walls folded like a paper star, and the warm yellow palace in Týnský dvůr."
+          "name": "The House at the Stone Bell",
+          "note": "A Gothic house in the Old Town, one of the real stops along the walk."
         },
         {
-          "name": "Old Town Square",
-          "note": "The uneven twins of the church towers and the famous astronomical clock."
+          "name": "The Golden Bears",
+          "note": "Gilded house signs that children can look for along the route."
         },
         {
-          "name": "Malé náměstí",
-          "note": "The little square with its picture house and iron details."
+          "name": "The Old Town Bridge Tower",
+          "note": "The tower on the Old Town side of Charles Bridge."
         },
         {
-          "name": "Josefov and náměstí Jana Palacha",
-          "note": "The stepped brick wall of the old Jewish quarter and the grand columns by the river."
+          "name": "Charles Bridge",
+          "note": "The stone bridge over the Vltava, lined with statues."
         },
         {
-          "name": "Mariánské náměstí and Charles Bridge",
-          "note": "The quiet square by the New City Hall and the stone guardians of the bridge."
+          "name": "Kampa Park",
+          "note": "The finish of the walk, by Kampa Island on the river."
         }
       ],
       "whatToExpect": [
-        "Walk 11 stops over about 2.55 km on a flat route through the Old Town.",
-        "At each stop the children look up at real towers, statues, clocks and facades and solve a puzzle.",
-        "Tasks include counting, matching shapes and comparing drawings with the real buildings.",
-        "Some stops are team missions where everyone looks for different clues.",
-        "Allow 1½–2 hours with tasks and breaks. Plan B options are included if a view is blocked, and hints and solutions are at the back."
+        "Walk 11 stops from the Astronomical Clock to Kampa Park: 2.23 km on the standard route, or 2.74 km on the stroller step-free route with 0 stairs.",
+        "Ages 6 to 8 follow a short read-aloud story and a visual main challenge; ages 9 to 12 can try the optional Master Explorer Bonus at each stop.",
+        "Along the way you collect four creature clues for the 12-creature Bestiary finale.",
+        "Allow 95 to 115 minutes at a relaxed family pace, with pauses for hot chocolate or a snack.",
+        "All 11 stops are on open public streets and squares, with no entry tickets. Print on A4 or play offline on your phone; the game files are in English."
       ],
-      "whoIsItFor": "For families with children aged 6–12 and a grown-up, especially kids who love legends, towers and mysterious strangers.",
-      "metaDescriptionSuggestion": "Prague treasure hunt for kids aged 6–12: help Leo and Mila lock the City Seal before Herr Schatten finds the Sleeping Golem, from the Powder Tower."
+      "whoIsItFor": "For families with children aged 6–12 and a grown-up, including families with a stroller, who like looking closely at real facades, statues and riverside spots in Prague.",
+      "metaDescriptionSuggestion": "Prague treasure hunt for kids aged 6–12: follow The Great Creature Escape from the Astronomical Clock to Kampa Park, with a stroller route."
     },
     "fr": {
-      "missionHook": "BONG ! La nuit dernière, la célèbre horloge de Prague a sonné un mystérieux coup de minuit, et un étranger inquiétant, Herr Schatten, est arrivé avec ses corbeaux mécaniques pour chercher le Golem endormi. Leo gonfle sa petite poitrine de pierre près de la sombre Tour poudrière : le Sceau magique de la ville doit être verrouillé avant que Herr Schatten ne le trouve. Avec Mila, suivez la piste à travers la vieille ville, entre cours, tours et places tranquilles, jusqu'aux gardiens de pierre du pont.",
+      "missionHook": "Avant le lever du soleil, une créature magique espiègle s’est échappée du Bestiaire secret de Prague et a disparu dans les rues historiques. Avec votre guide interactif sur téléphone ou votre livret A4 à imprimer, la famille suit de vraies sculptures, statues, enseignes dorées et points de repère au bord de l’eau. Rassemblez quatre indices de créature et percez ensemble le final du Bestiaire à douze candidats.",
       "whatYouWillSee": [
         {
-          "name": "La Tour poudrière",
-          "note": "La sombre porte de pierre de la vieille ville, sur náměstí Republiky, où Leo vous attend."
+          "name": "L’horloge astronomique de la Vieille Ville",
+          "note": "Le point de départ sur la place de la Vieille Ville (Staroměstské náměstí), où commence l’aventure."
         },
         {
-          "name": "Celetná et la cour de l'Ungelt",
-          "note": "Une maison aux murs pliés comme une étoile en papier, et le palais jaune chaleureux de Týnský dvůr."
+          "name": "La maison à la Cloche de pierre",
+          "note": "Une maison gothique de la Vieille Ville, l’une des vraies étapes du parcours."
         },
         {
-          "name": "La place de la Vieille-Ville",
-          "note": "Les tours jumelles inégales de l'église et la célèbre horloge astronomique."
+          "name": "Les Ours d’or",
+          "note": "Des enseignes dorées que les enfants peuvent chercher en chemin."
         },
         {
-          "name": "Malé náměstí",
-          "note": "La petite place avec sa maison aux peintures murales et ses détails en fer."
+          "name": "La tour du pont de la Vieille Ville",
+          "note": "La tour côté Vieille Ville du pont Charles."
         },
         {
-          "name": "Josefov et náměstí Jana Palacha",
-          "note": "Le mur de brique à redans de l'ancien quartier juif et les grandes colonnes près de la rivière."
+          "name": "Le pont Charles",
+          "note": "Le pont de pierre sur la Vltava, bordé de statues."
         },
         {
-          "name": "Mariánské náměstí et le pont Charles",
-          "note": "La place tranquille près du Nouvel Hôtel de Ville et les gardiens de pierre du pont."
+          "name": "Le parc Kampa",
+          "note": "L’arrivée de la promenade, près de l’île de Kampa au bord de la rivière."
         }
       ],
       "whatToExpect": [
-        "Parcourez 11 étapes sur environ 2,55 km, sur un itinéraire plat à travers la vieille ville.",
-        "À chaque étape, les enfants lèvent les yeux vers de vraies tours, statues, horloges et façades, et résolvent une énigme.",
-        "Les défis consistent à compter, comparer des formes et confronter des dessins aux vrais bâtiments.",
-        "Certaines étapes sont des missions d'équipe où chacun cherche des indices différents.",
-        "Comptez 1 h 30 à 2 h avec les défis et les pauses. Des options plan B sont prévues si une vue est bloquée, et les indices et solutions sont à la fin."
+        "Parcourez 11 étapes de l’horloge astronomique au parc Kampa : 2,23 km sur l’itinéraire standard, ou 2,74 km sur l’itinéraire poussette sans marches.",
+        "Les 6–8 ans suivent une courte histoire lue à voix haute et un défi visuel principal ; les 9–12 ans peuvent tenter le bonus Master Explorer à chaque étape.",
+        "En chemin, vous rassemblez quatre indices de créature pour le final du Bestiaire à douze candidats.",
+        "Comptez 95 à 115 minutes à un rythme familial tranquille, avec des pauses chocolat chaud ou goûter.",
+        "Les 11 étapes se trouvent dans des rues et places publiques, sans billet d’entrée. Imprimez en A4 ou jouez hors ligne sur votre téléphone ; les fichiers du jeu sont en anglais."
       ],
-      "whoIsItFor": "Pour les familles avec des enfants de 6 à 12 ans et un adulte, surtout les enfants qui adorent les légendes, les tours et les étrangers mystérieux.",
-      "metaDescriptionSuggestion": "Chasse au trésor à Prague pour enfants de 6 à 12 ans : aidez Leo et Mila à verrouiller le Sceau de la ville avant que Herr Schatten ne trouve le Golem."
+      "whoIsItFor": "Pour les familles avec des enfants de 6 à 12 ans et un adulte, y compris avec une poussette, qui aiment observer de vraies façades, statues et lieux au bord de l’eau à Prague.",
+      "metaDescriptionSuggestion": "Chasse au trésor à Prague pour enfants de 6 à 12 ans : suivez The Great Creature Escape de l’horloge astronomique jusqu’au parc Kampa, à pied."
     },
     "de": {
-      "missionHook": "BONG! Letzte Nacht schlug Prags berühmte Uhr einen geheimen Mitternachtsschlag, und ein schattenhafter Fremder namens Herr Schatten kam mit seinen mechanischen Raben, um den schlafenden Golem zu jagen. Leo pustet neben dem dunklen Pulverturm seine kleine steinerne Brust auf: Das magische Stadtsiegel muss verschlossen werden, bevor Herr Schatten es findet. Folgt zusammen mit Mila der Spur durch die Altstadt, vorbei an Höfen, Türmen und stillen Plätzen, bis zu den steinernen Wächtern der Brücke.",
+      "missionHook": "Vor Sonnenaufgang schlüpfte ein schelmisches magisches Wesen aus Prags geheimem Bestiarium und verschwand in den historischen Gassen. Mit dem interaktiven Handyführer oder dem druckbaren A4-Heft folgt die Familie echten Steinmetzarbeiten, Statuen, vergoldeten Schildern und Orientierungspunkten am Fluss. Sammelt vier Wesenshinweise und knackt gemeinsam das Finale des Bestiariums mit zwölf Kandidaten.",
       "whatYouWillSee": [
         {
-          "name": "Der Pulverturm",
-          "note": "Das dunkle steinerne Tor der Altstadt am náměstí Republiky, wo Leo wartet."
+          "name": "Die Astronomische Uhr der Altstadt",
+          "note": "Der Startpunkt am Altstädter Ring (Staroměstské náměstí), wo das Abenteuer beginnt."
         },
         {
-          "name": "Celetná und der Ungelt-Hof",
-          "note": "Ein Haus mit Wänden, die wie ein Papierstern gefaltet sind, und der warme gelbe Palast im Týnský dvůr."
+          "name": "Das Haus zur Steinernen Glocke",
+          "note": "Ein gotisches Haus in der Altstadt, eine der echten Stationen unterwegs."
         },
         {
-          "name": "Der Altstädter Ring",
-          "note": "Die ungleichen Zwillinge der Kirchtürme und die berühmte astronomische Uhr."
+          "name": "Die Goldenen Bären",
+          "note": "Vergoldete Hauszeichen, nach denen Kinder unterwegs Ausschau halten können."
         },
         {
-          "name": "Malé náměstí",
-          "note": "Der kleine Platz mit seinem Bilderhaus und eisernen Details."
+          "name": "Der Altstädter Brückenturm",
+          "note": "Der Turm auf der Altstadtseite der Karlsbrücke."
         },
         {
-          "name": "Josefov und náměstí Jana Palacha",
-          "note": "Die gestufte Ziegelmauer des alten jüdischen Viertels und die prächtigen Säulen am Fluss."
+          "name": "Die Karlsbrücke",
+          "note": "Die steinerne Brücke über die Moldau, gesäumt von Statuen."
         },
         {
-          "name": "Mariánské náměstí und die Karlsbrücke",
-          "note": "Der stille Platz beim Neuen Rathaus und die steinernen Wächter der Brücke."
+          "name": "Der Kampa-Park",
+          "note": "Das Ziel des Spaziergangs, bei der Insel Kampa am Fluss."
         }
       ],
       "whatToExpect": [
-        "Geht 11 Stationen über etwa 2,55 km auf einer flachen Route durch die Altstadt.",
-        "An jeder Station schauen die Kinder zu echten Türmen, Statuen, Uhren und Fassaden hinauf und lösen ein Rätsel.",
-        "Zu den Aufgaben gehören Zählen, Formen zuordnen und Zeichnungen mit den echten Gebäuden vergleichen.",
-        "Manche Stationen sind Teammissionen, bei denen jeder nach anderen Hinweisen sucht.",
-        "Plant 1,5 bis 2 Stunden mit Aufgaben und Pausen ein. Plan-B-Optionen sind enthalten, falls eine Sicht versperrt ist, und Hinweise und Lösungen stehen hinten."
+        "Geht 11 Stationen von der Astronomischen Uhr zum Kampa-Park: 2,23 km auf der Standardroute oder 2,74 km auf der stufenfreien Kinderwagenroute ohne Treppen.",
+        "Kinder von 6 bis 8 folgen einer kurzen Vorlesegeschichte und einer visuellen Hauptaufgabe; für 9 bis 12 gibt es an jeder Station den optionalen Master-Explorer-Bonus.",
+        "Unterwegs sammelt ihr vier Wesenshinweise für das Finale des Bestiariums mit zwölf Kandidaten.",
+        "Plant 95 bis 115 Minuten in ruhigem Familientempo ein, mit Pausen für heiße Schokolade oder einen Snack.",
+        "Alle 11 Stationen liegen auf öffentlichen Straßen und Plätzen, ohne Eintrittskarten. Druckt auf A4 oder spielt offline auf dem Handy; die Spieldateien sind auf Englisch."
       ],
-      "whoIsItFor": "Für Familien mit Kindern von 6 bis 12 Jahren und einer erwachsenen Begleitung, besonders für Kinder, die Legenden, Türme und geheimnisvolle Fremde mögen.",
-      "metaDescriptionSuggestion": "Schatzsuche in Prag für Kinder von 6 bis 12: Helft Leo und Mila, das Stadtsiegel zu verschließen, bevor Herr Schatten den schlafenden Golem findet."
+      "whoIsItFor": "Für Familien mit Kindern von 6 bis 12 Jahren und einer erwachsenen Begleitung, auch mit Kinderwagen, die echte Fassaden, Statuen und Orte am Fluss in Prag genau anschauen möchten.",
+      "metaDescriptionSuggestion": "Schatzsuche in Prag für Kinder von 6 bis 12: Folgt The Great Creature Escape von der Astronomischen Uhr bis zum Kampa-Park, mit Kinderwagenroute."
     }
   },
   "prague-adult": {
     "nl": {
-      "missionHook": "Praag, november 1609, aan het hof van keizer Rudolf II. Enkele ogenblikken voor middernacht verdwijnt hofalchemist meester Matyáš z Krumlova uit zijn afgesloten studeerkamer onder de Praagse Burcht. Een kaars brandt nog naast een gebarsten koperen weegschaal, drie gouden dukaten en een halfverbrande brief. Vier verdachten, de keizerlijke astronoom, de hofgoudsmid, de Habsburgse gezant en de eigen dochter van Matyáš, hadden die nacht allemaal een reden om bij de Burcht te zijn. Volg het spoor bergaf naar het Clementinum, en zoek uit wie liegt.",
+      "missionHook": "In 1612 stierf keizer Rudolf II op de Praagse Burcht en liet hij Europa’s grootste rariteitenkabinet na. Vanavond wil een privéveilinghuis uit Zürich vier betwiste loten verkopen in de Ungelt-binnenplaats. Met archiefplaten, waszegels en onderschepte briefjes bekijk je echte Praagse architectuur, scheid je vervalsing van geschiedenis en kies je hoe de nacht eindigt.",
       "whatYouWillSee": [
         {
-          "name": "Hradčanské náměstí",
-          "note": "De monumentale poort van de Praagse Burcht, waar de zaak begint."
-        },
-        {
-          "name": "De Sint-Vituskathedraal",
-          "note": "De Gouden Poort aan de zuidkant van de kathedraal."
-        },
-        {
-          "name": "Het Schwarzenbergpaleis en Nerudova",
-          "note": "Een gevel met optische illusies en de gilde-uithangborden van de steile straat."
-        },
-        {
           "name": "Malá Strana",
-          "note": "De koepel van de Sint-Nicolaaskerk en de lange gevel van het Wallensteinpaleis."
+          "note": "De wijk waar de wandeling van 2,87 km begint, onder meer bij Nerudova."
         },
         {
-          "name": "Kampa en de Čertovka",
-          "note": "Het plein van de grootpriorij, de molenbeek en het geplaveide plein op het eiland Kampa."
+          "name": "Het eiland Kampa",
+          "note": "Het eiland onder de brug, met de Čertovka en de molen bij het Grootpriorijplein."
         },
         {
-          "name": "De Karelsbrug en het Clementinum",
-          "note": "Het standbeeld van Sint-Jan Nepomucenus, een overwelfde doorgang en de binnenhoven van het Clementinum."
+          "name": "De Karelsbrug",
+          "note": "De oversteek over de Moldau, langs het beeld van Sint-Jan Nepomucenus."
+        },
+        {
+          "name": "De Karlova-straat",
+          "note": "De oude straat van de brug naar het Oude Stadsplein."
+        },
+        {
+          "name": "Het Oude Stadsplein",
+          "note": "Het plein met historische huizen zoals het Huis bij de Minuut."
+        },
+        {
+          "name": "De Ungelt-binnenplaats",
+          "note": "De historische koopmanshof waar de avond in de finale samenkomt."
         }
       ],
       "whatToExpect": [
-        "Wandel langs 12 plekken over ongeveer 3,7 km bergaf, van de Praagse Burcht naar het Clementinum.",
-        "Je bestudeert geïllustreerde bewijsstukken uit 1609: verbrande brieven, muntboeken, vergelijkingen van dukaten, waszegels en cijfermanuscripten.",
-        "Bij elke plek toets je een document aan het echte gebouw voor je.",
-        "Vier verdachten hebben tegenstrijdige alibi's, en valse gouden dukaten wijzen naar een verborgen verrader.",
-        "Reken op 2,25 tot 2,75 uur met pauzes. Speel met het printbare A4-dossier of de offline gsm-pdf in 9:16."
+        "Wandel 11 haltes over 2,87 km van Malá Strana via het eiland Kampa, de Karelsbrug, Karlova en het Oude Stadsplein naar de Ungelt-binnenplaats.",
+        "Je bekijkt archiefplaten, waszegels en onderschepte briefjes en toetst ze aan echte gevels, torens en binnenplaatsen.",
+        "Het spel is bedoeld voor solo of coöperatief spel, met Partner A- en Partner B-opdrachten op één gsm plus solo-instructies bij elke halte.",
+        "Reken op 2u15 tot 2u30 in een rustig tempo; je kunt altijd pauzeren voor koffie.",
+        "Alle 11 haltes liggen op openbare straten en pleinen, zonder museumtickets. Speel met de printbare A4-boekjes of de offline gsm-pdf van 98 pagina’s; de bestanden zijn in het Engels."
       ],
-      "whoIsItFor": "Voor volwassenen en tieners vanaf 16 jaar die houden van historische mysteries, cijferschrift en de sfeer van het Praag van Rudolf II.",
-      "metaDescriptionSuggestion": "Detectivezaak in Praag voor 16+: onderzoek de verdwijning van een alchemist in 1609, van de Praagse Burcht tot het Clementinum, met bewijs en alibi's."
+      "whoIsItFor": "Voor volwassenen vanaf 16 jaar, solo of samen, die houden van een historische stadsthriller, echte architectuur en een avondwandeling door Praag.",
+      "metaDescriptionSuggestion": "Stadsthriller in Praag voor 16+: The Emperor’s Missing Cabinet, 11 haltes en 2,87 km van Malá Strana via de Karelsbrug tot Ungelt, zonder app."
     },
     "en": {
-      "missionHook": "Prague, November 1609, at the court of Emperor Rudolf II. Moments before midnight, court alchemist Master Matyáš z Krumlova vanishes from his locked study beneath Prague Castle. A tallow candle still burns beside a cracked brass balance, three gold ducats and a charred letter. Four suspects, the Imperial Astronomer, the Court Goldsmith, the Habsburg Envoy and Matyáš's own daughter, all had reason to be near the Castle that night. Follow the trail downhill to the Clementinum, and find out who is lying.",
+      "missionHook": "In 1612, Emperor Rudolf II died in Prague Castle, leaving behind Europe’s greatest cabinet of curiosities. Tonight, a private Zurich auction house plans to sell four disputed lots in Ungelt Courtyard. Armed with archival plates, wax seals and intercepted notes, you inspect real Prague architecture to separate forgery from history and decide how the night ends.",
       "whatYouWillSee": [
         {
-          "name": "Hradčanské náměstí",
-          "note": "The monumental gate of Prague Castle, where the case begins."
-        },
-        {
-          "name": "St Vitus Cathedral",
-          "note": "The Golden Portal on the south side of the cathedral."
-        },
-        {
-          "name": "Schwarzenberg Palace and Nerudova",
-          "note": "A facade of optical illusions and the guild signs of the steep lane."
-        },
-        {
           "name": "Malá Strana",
-          "note": "The dome of St Nicholas Church and the long facade of Wallenstein Palace."
+          "note": "The quarter where the 2.87 km walk begins, including Nerudova Street."
         },
         {
-          "name": "Kampa and the Čertovka",
-          "note": "The Grand Priory Square, the millrace and the cobbled square on Kampa Island."
+          "name": "Kampa Island",
+          "note": "The island below the bridge, with the Čertovka canal and the mill by Grand Priory Square."
         },
         {
-          "name": "Charles Bridge and the Clementinum",
-          "note": "The statue of St John of Nepomuk, a vaulted passage and the courtyards of the Clementinum."
+          "name": "Charles Bridge",
+          "note": "The crossing over the Vltava, past the statue of St John of Nepomuk."
+        },
+        {
+          "name": "Karlova Street",
+          "note": "The old street leading from the bridge toward Old Town Square."
+        },
+        {
+          "name": "Old Town Square",
+          "note": "The square with historic houses such as the House at the Minute."
+        },
+        {
+          "name": "Ungelt Courtyard",
+          "note": "The historic merchant courtyard where the evening’s finale comes together."
         }
       ],
       "whatToExpect": [
-        "Walk 12 sites over about 3.7 km downhill, from Prague Castle to the Clementinum.",
-        "You examine illustrated 1609 exhibits: burned letters, mint ledgers, ducat comparisons, wax seals and cipher manuscripts.",
-        "At each site you test a document against the real building in front of you.",
-        "Four suspects hold conflicting alibis, and forged gold ducats point to a hidden traitor.",
-        "Allow 2¼–2¾ hours with breaks. Play from the printable A4 dossier or the offline 9:16 phone PDF."
+        "Walk 11 stops over 2.87 km from Malá Strana via Kampa Island, Charles Bridge, Karlova Street and Old Town Square to Ungelt Courtyard.",
+        "You examine archival plates, wax seals and intercepted notes, then test them against real facades, towers and courtyards.",
+        "The game is built for solo or cooperative play, with Partner A and Partner B prompts on one phone plus solo instructions at every stop.",
+        "Allow 2h15 to 2h30 at an unrushed pace; you can pause for coffee anytime.",
+        "All 11 stops are on open public streets and squares, with no museum tickets. Play from the printable A4 booklets or the offline 98-page phone PDF; the files are in English."
       ],
-      "whoIsItFor": "For adults and teens aged 16+ who enjoy historical mysteries, ciphers and the atmosphere of Rudolfine Prague.",
-      "metaDescriptionSuggestion": "Prague detective game for ages 16+: investigate a 1609 alchemist's disappearance from Prague Castle to the Clementinum, with exhibits and alibis."
+      "whoIsItFor": "For adults aged 16+, solo or together, who enjoy a historical city thriller, real architecture and an evening walk through Prague.",
+      "metaDescriptionSuggestion": "Prague city thriller for ages 16+: The Emperor’s Missing Cabinet, 11 stops and 2.87 km from Malá Strana via Charles Bridge to Ungelt Courtyard."
     },
     "fr": {
-      "missionHook": "Prague, novembre 1609, à la cour de l'empereur Rodolphe II. Quelques instants avant minuit, l'alchimiste de la cour, maître Matyáš z Krumlova, disparaît de son cabinet fermé à clé sous le château de Prague. Une chandelle brûle encore près d'une balance en laiton fêlée, de trois ducats d'or et d'une lettre à moitié brûlée. Quatre suspects, l'astronome impérial, l'orfèvre de la cour, l'envoyé des Habsbourg et la propre fille de Matyáš, avaient tous une raison de se trouver près du château cette nuit-là. Suivez la piste en descente jusqu'au Clementinum, et découvrez qui ment.",
+      "missionHook": "En 1612, l’empereur Rodolphe II mourut au château de Prague, laissant derrière lui le plus grand cabinet de curiosités d’Europe. Ce soir, une maison de ventes privée de Zurich prévoit de vendre quatre lots contestés dans la cour de l’Ungelt. Armé de planches d’archives, de sceaux de cire et de notes interceptées, vous inspectez la vraie architecture de Prague pour séparer le faux de l’histoire et décider comment la nuit se termine.",
       "whatYouWillSee": [
         {
-          "name": "Hradčanské náměstí",
-          "note": "La porte monumentale du château de Prague, où commence l'affaire."
-        },
-        {
-          "name": "La cathédrale Saint-Guy",
-          "note": "Le Portail doré, sur le côté sud de la cathédrale."
-        },
-        {
-          "name": "Le palais Schwarzenberg et Nerudova",
-          "note": "Une façade en trompe-l'œil et les enseignes de corporations de la rue pentue."
-        },
-        {
           "name": "Malá Strana",
-          "note": "Le dôme de l'église Saint-Nicolas et la longue façade du palais Wallenstein."
+          "note": "Le quartier où commence la promenade de 2,87 km, notamment dans la rue Nerudova."
         },
         {
-          "name": "Kampa et la Čertovka",
-          "note": "La place du Grand Prieuré, le bief du moulin et la place pavée de l'île de Kampa."
+          "name": "L’île de Kampa",
+          "note": "L’île sous le pont, avec le canal Čertovka et le moulin près de la place du Grand Prieuré."
         },
         {
-          "name": "Le pont Charles et le Clementinum",
-          "note": "La statue de saint Jean Népomucène, un passage voûté et les cours du Clementinum."
+          "name": "Le pont Charles",
+          "note": "La traversée de la Vltava, devant la statue de saint Jean Népomucène."
+        },
+        {
+          "name": "La rue Karlova",
+          "note": "L’ancienne rue qui mène du pont vers la place de la Vieille Ville."
+        },
+        {
+          "name": "La place de la Vieille Ville",
+          "note": "La place aux maisons historiques, comme la maison À la Minute."
+        },
+        {
+          "name": "La cour de l’Ungelt",
+          "note": "La cour marchande historique où le final de la soirée se joue."
         }
       ],
       "whatToExpect": [
-        "Parcourez 12 lieux sur environ 3,7 km en descente, du château de Prague au Clementinum.",
-        "Vous examinez des pièces illustrées de 1609 : lettres brûlées, registres de la monnaie, comparaisons de ducats, sceaux de cire et manuscrits chiffrés.",
-        "À chaque lieu, vous confrontez un document au vrai bâtiment devant vous.",
-        "Quatre suspects ont des alibis contradictoires, et de faux ducats d'or désignent un traître caché.",
-        "Comptez 2 h 15 à 2 h 45 avec les pauses. Jouez avec le dossier A4 à imprimer ou le PDF mobile 9:16 hors ligne."
+        "Parcourez 11 étapes sur 2,87 km de Malá Strana à la cour de l’Ungelt, via l’île de Kampa, le pont Charles, la rue Karlova et la place de la Vieille Ville.",
+        "Vous examinez des planches d’archives, des sceaux de cire et des notes interceptées, puis vous les confrontez aux vraies façades, tours et cours.",
+        "Le jeu se joue en solo ou en coopération, avec des consignes Partenaire A et Partenaire B sur un seul téléphone, plus des instructions solo à chaque étape.",
+        "Comptez 2 h 15 à 2 h 30 à un rythme tranquille ; vous pouvez faire une pause café à tout moment.",
+        "Les 11 étapes se trouvent dans des rues et places publiques, sans billet de musée. Jouez avec les livrets A4 à imprimer ou le PDF mobile hors ligne de 98 pages ; les fichiers sont en anglais."
       ],
-      "whoIsItFor": "Pour les adultes et les ados dès 16 ans qui aiment les mystères historiques, les codes secrets et l'atmosphère de la Prague de Rodolphe II.",
-      "metaDescriptionSuggestion": "Enquête à Prague dès 16 ans : élucidez la disparition d'un alchimiste en 1609, du château de Prague au Clementinum, avec pièces à conviction et alibis."
+      "whoIsItFor": "Pour les adultes dès 16 ans, en solo ou à deux, qui aiment un thriller urbain historique, la vraie architecture et une promenade du soir dans Prague.",
+      "metaDescriptionSuggestion": "Thriller urbain à Prague dès 16 ans : The Emperor’s Missing Cabinet, 11 étapes et 2,87 km de Malá Strana au pont Charles jusqu’à Ungelt."
     },
     "de": {
-      "missionHook": "Prag, November 1609, am Hof Kaiser Rudolfs II. Kurz vor Mitternacht verschwindet der Hofalchemist Meister Matyáš z Krumlova aus seinem verschlossenen Arbeitszimmer unter der Prager Burg. Eine Talgkerze brennt noch neben einer gesprungenen Messingwaage, drei Golddukaten und einem verkohlten Brief. Vier Verdächtige, der kaiserliche Astronom, der Hofgoldschmied, der habsburgische Gesandte und Matyáš' eigene Tochter, hatten alle Grund, in jener Nacht in der Nähe der Burg zu sein. Folgt der Spur bergab zum Clementinum und findet heraus, wer lügt.",
+      "missionHook": "1612 starb Kaiser Rudolf II. auf der Prager Burg und hinterließ Europas größte Wunderkammer. Heute Abend will ein privates Zürcher Auktionshaus vier umstrittene Lose im Ungelt-Hof verkaufen. Mit Archivtafeln, Wachssiegeln und abgefangenen Notizen prüft ihr echte Prager Architektur, trennt Fälschung von Geschichte und entscheidet, wie die Nacht endet.",
       "whatYouWillSee": [
         {
-          "name": "Hradčanské náměstí",
-          "note": "Das monumentale Tor der Prager Burg, wo der Fall beginnt."
+          "name": "Die Kleinseite (Malá Strana)",
+          "note": "Das Viertel, in dem der 2,87 km lange Spaziergang beginnt, unter anderem in der Nerudagasse."
         },
         {
-          "name": "Der Veitsdom",
-          "note": "Das Goldene Portal an der Südseite des Doms."
+          "name": "Die Insel Kampa",
+          "note": "Die Insel unter der Brücke, mit dem Čertovka-Kanal und der Mühle am Großprioratsplatz."
         },
         {
-          "name": "Schwarzenberg-Palast und Nerudova",
-          "note": "Eine Fassade voller optischer Täuschungen und die Zunftzeichen der steilen Gasse."
+          "name": "Die Karlsbrücke",
+          "note": "Die Überquerung der Moldau, vorbei an der Statue des heiligen Johannes von Nepomuk."
         },
         {
-          "name": "Malá Strana",
-          "note": "Die Kuppel der Niklaskirche und die lange Fassade des Wallenstein-Palasts."
+          "name": "Die Karlsgasse (Karlova)",
+          "note": "Die alte Gasse von der Brücke zum Altstädter Ring."
         },
         {
-          "name": "Kampa und die Čertovka",
-          "note": "Der Großprioratsplatz, der Mühlgraben und der gepflasterte Platz auf der Insel Kampa."
+          "name": "Der Altstädter Ring",
+          "note": "Der Platz mit historischen Häusern wie dem Haus zur Minute."
         },
         {
-          "name": "Die Karlsbrücke und das Clementinum",
-          "note": "Die Statue des heiligen Johannes von Nepomuk, ein gewölbter Durchgang und die Höfe des Clementinums."
+          "name": "Der Ungelt-Hof",
+          "note": "Der historische Kaufmannshof, an dem das Finale des Abends zusammenkommt."
         }
       ],
       "whatToExpect": [
-        "Geht 12 Orte über etwa 3,7 km bergab, von der Prager Burg zum Clementinum.",
-        "Ihr untersucht illustrierte Exponate aus dem Jahr 1609: verbrannte Briefe, Münzbücher, Dukatenvergleiche, Wachssiegel und verschlüsselte Handschriften.",
-        "An jedem Ort prüft ihr ein Dokument gegen das echte Gebäude vor euch.",
-        "Vier Verdächtige haben widersprüchliche Alibis, und gefälschte Golddukaten weisen auf einen verborgenen Verräter.",
-        "Plant 2¼ bis 2¾ Stunden mit Pausen ein. Spielt mit dem druckbaren A4-Dossier oder dem Offline-Handy-PDF im Format 9:16."
+        "Geht 11 Stationen über 2,87 km von der Kleinseite über die Insel Kampa, die Karlsbrücke, die Karlsgasse und den Altstädter Ring zum Ungelt-Hof.",
+        "Ihr prüft Archivtafeln, Wachssiegel und abgefangene Notizen und vergleicht sie mit echten Fassaden, Türmen und Höfen.",
+        "Das Spiel ist für Solo- oder Koop-Spiel gedacht, mit Hinweisen für Partner A und Partner B auf einem Handy plus Solo-Anleitungen an jeder Station.",
+        "Plant 2 Std. 15 Min. bis 2 Std. 30 Min. in ruhigem Tempo ein; eine Kaffeepause ist jederzeit möglich.",
+        "Alle 11 Stationen liegen auf öffentlichen Straßen und Plätzen, ohne Museumstickets. Spielt mit den druckbaren A4-Heften oder dem Offline-Handy-PDF mit 98 Seiten; die Dateien sind auf Englisch."
       ],
-      "whoIsItFor": "Für Erwachsene und Jugendliche ab 16, die historische Rätsel, Geheimschriften und die Atmosphäre des rudolfinischen Prag mögen.",
-      "metaDescriptionSuggestion": "Detektivspiel in Prag ab 16: Untersucht das Verschwinden eines Alchemisten von 1609, von der Prager Burg zum Clementinum, mit Exponaten und Alibis."
+      "whoIsItFor": "Für Erwachsene ab 16, allein oder zu zweit, die einen historischen Stadtthriller, echte Architektur und einen Abendspaziergang durch Prag mögen.",
+      "metaDescriptionSuggestion": "Stadtthriller in Prag ab 16: The Emperor’s Missing Cabinet, 11 Stationen und 2,87 km von der Kleinseite über die Karlsbrücke nach Ungelt."
     }
   },
   "prague-bundle": {
     "nl": {
-      "missionHook": "Twee avonturen in Praag, op twee volledig aparte routes. In The Secret of the Sleeping Golem moeten Leo en Mila het magische StadsZegel op slot doen voor Herr Schatten en zijn mechanische raven de Slapende Golem vinden. In The Alchemist's Last Experiment verdwijnt in 1609 een hofalchemist uit zijn afgesloten studeerkamer, met achterlating van een halfverbrande brief en drie gouden dukaten. Kinderen verkennen de vlakke Oude Stad, terwijl detectives het spoor bergaf volgen van de Praagse Burcht naar het Clementinum.",
+      "missionHook": "Twee avonturen in Praag, allebei met 11 haltes. In The Great Creature Escape volgt een gezin het spoor van een magisch wezen dat uit het geheime Bestiarium glipte, van de Astronomische Klok tot Kampa Park. In The Emperor’s Missing Cabinet onderzoekt een volwassene vier betwiste veilingloten, van Malá Strana via de Karelsbrug tot de Ungelt-binnenplaats. Samen zijn dat 22 haltes en zes Engelstalige pdf’s.",
       "whatYouWillSee": [
         {
-          "name": "De Kruittoren",
-          "note": "De donkere stenen poort waar Leo wacht."
+          "name": "De Astronomische Klok",
+          "note": "Het startpunt van het kinderspel op het Oudestadsplein."
         },
         {
-          "name": "Ungelt en het Oude Stadsplein",
-          "note": "Het paleis op het binnenhof, de kerktorens en de astronomische klok."
+          "name": "De Karelsbrug en de Oudestadsbrugtoren",
+          "note": "De brug en de toren die beide routes aandoen."
         },
         {
-          "name": "Josefov en de Karelsbrug",
-          "note": "De oude Joodse wijk en de stenen wachters van de brug."
+          "name": "Kampa Park en het eiland Kampa",
+          "note": "Het eindpunt van het kinderspel, en een halte op de route voor volwassenen."
         },
         {
-          "name": "De Praagse Burcht en de Sint-Vituskathedraal",
-          "note": "De poort van de Burcht en de Gouden Poort."
+          "name": "Malá Strana",
+          "note": "Het begin van de wandeling voor volwassenen, 2,87 km tot Ungelt."
         },
         {
-          "name": "Nerudova en Malá Strana",
-          "note": "Gilde-uithangborden in de steile straat, de Sint-Nicolaaskerk en het Wallensteinpaleis."
+          "name": "Karlova en het Oude Stadsplein",
+          "note": "De straat en het plein op de route van The Emperor’s Missing Cabinet."
         },
         {
-          "name": "Kampa en het Clementinum",
-          "note": "De molenbeek van de Čertovka, het eiland Kampa en de binnenhoven van het Clementinum."
+          "name": "De Ungelt-binnenplaats",
+          "note": "De historische koopmanshof aan het einde van de thriller voor volwassenen."
         }
       ],
       "whatToExpect": [
-        "Twee volledige spellen: 11 haltes voor de kinderen en 12 plekken voor de volwassenen.",
-        "De kinderroute is ongeveer 2,55 km en duurt 1,5 tot 2 uur; de route voor volwassenen is ongeveer 3,7 km bergaf en duurt 2,25 tot 2,75 uur.",
-        "De routes zijn apart, zonder overlappende puzzels, ideaal voor twee dagen in Praag.",
-        "Kinderen tellen, vergelijken vormen en leggen tekeningen naast echte gebouwen.",
-        "Detectives bestuderen bewijsstukken uit 1609, zoals verbrande brieven, muntboeken, waszegels en cijferschrift. Print op A4 of speel offline op je gsm; de spelbestanden zijn in het Engels."
+        "Twee volledige spellen: 11 haltes voor de kinderen en 11 haltes voor de volwassenen, samen 22 haltes.",
+        "De kinderroute is 2,23 km (of 2,74 km trapvrij met de buggy) en duurt 95 tot 115 minuten; de route voor volwassenen is 2,87 km en duurt 2u15 tot 2u30.",
+        "Kinderen van 6 tot 12 zoeken echte gevels, beelden en rivierbakens; wie 9 tot 12 is, kan de Master Explorer-bonus proberen.",
+        "Volwassenen vanaf 16 spelen solo of samen en toetsen archiefstukken aan echte architectuur.",
+        "Je krijgt alle 6 Engelstalige pdf’s: voor elk spel een interactieve gsm-pdf, een A4-kleurboekje en een A4-inktbesparend boekje."
       ],
-      "whoIsItFor": "Voor het hele gezin: kinderen van 6 tot 12 helpen Leo en Mila met een volwassene, terwijl tieners en volwassenen vanaf 16 jaar de verdwijning van de alchemist onderzoeken.",
-      "metaDescriptionSuggestion": "Bundel Praag: een golem-speurtocht voor kinderen van 6 tot 12 in de Oude Stad en een alchemiemysterie uit 1609 voor 16+, van de Burcht tot Clementinum."
+      "whoIsItFor": "Voor het hele gezin: kinderen van 6 tot 12 spelen The Great Creature Escape met een volwassene, terwijl tieners en volwassenen vanaf 16 The Emperor’s Missing Cabinet spelen.",
+      "metaDescriptionSuggestion": "Bundel Praag: The Great Creature Escape voor kinderen van 6 tot 12 en The Emperor’s Missing Cabinet voor 16+, samen 22 haltes in Praag."
     },
     "en": {
-      "missionHook": "Two adventures in Prague, on two completely separate routes. In The Secret of the Sleeping Golem, Leo and Mila must lock the magic City Seal before Herr Schatten and his clockwork ravens find the Sleeping Golem. In The Alchemist's Last Experiment, a court alchemist vanishes from his locked study in 1609, leaving a charred letter and three gold ducats. Children explore the flat Old Town, while detectives follow the trail downhill from Prague Castle to the Clementinum.",
+      "missionHook": "Two adventures in Prague, each with 11 stops. In The Great Creature Escape, a family follows the trail of a magical creature that slipped out of the secret Bestiary, from the Astronomical Clock to Kampa Park. In The Emperor’s Missing Cabinet, an adult investigates four disputed auction lots, from Malá Strana via Charles Bridge to Ungelt Courtyard. Together that is 22 stops and all six English PDFs.",
       "whatYouWillSee": [
         {
-          "name": "The Powder Tower",
-          "note": "The dark stone gate where Leo waits."
+          "name": "The Astronomical Clock",
+          "note": "The starting point of the kids’ game on Old Town Square."
         },
         {
-          "name": "Ungelt and Old Town Square",
-          "note": "The courtyard palace, the church towers and the astronomical clock."
+          "name": "Charles Bridge and the Old Town Bridge Tower",
+          "note": "The bridge and tower that both routes pass."
         },
         {
-          "name": "Josefov and Charles Bridge",
-          "note": "The old Jewish quarter and the stone guardians of the bridge."
+          "name": "Kampa Park and Kampa Island",
+          "note": "The finish of the kids’ game, and a stop on the adult route."
         },
         {
-          "name": "Prague Castle and St Vitus",
-          "note": "The Castle gate and the Golden Portal."
+          "name": "Malá Strana",
+          "note": "The start of the adult walk, 2.87 km through to Ungelt."
         },
         {
-          "name": "Nerudova and Malá Strana",
-          "note": "Guild signs on the steep lane, St Nicholas Church and Wallenstein Palace."
+          "name": "Karlova Street and Old Town Square",
+          "note": "The street and square on the route of The Emperor’s Missing Cabinet."
         },
         {
-          "name": "Kampa and the Clementinum",
-          "note": "The Čertovka millrace, Kampa Island and the courtyards of the Clementinum."
+          "name": "Ungelt Courtyard",
+          "note": "The historic merchant courtyard at the end of the adult thriller."
         }
       ],
       "whatToExpect": [
-        "Two complete games: 11 stops for the kids and 12 sites for the adults.",
-        "The kids' route is about 2.55 km and takes 1½–2 hours; the adult route is about 3.7 km downhill and takes 2¼–2¾ hours.",
-        "The routes are separate, with no overlapping puzzles, ideal for two days in Prague.",
-        "Children count, match shapes and compare drawings with real buildings.",
-        "Detectives examine 1609 exhibits such as burned letters, mint ledgers, wax seals and ciphers. Print on A4 or play offline on your phone; the game files are in English."
+        "Two complete games: 11 stops for the kids and 11 stops for the adults, 22 stops in total.",
+        "The kids’ route is 2.23 km (or 2.74 km step-free with a stroller) and takes 95 to 115 minutes; the adult route is 2.87 km and takes 2h15 to 2h30.",
+        "Children aged 6–12 look for real facades, statues and river landmarks; ages 9–12 can try the Master Explorer Bonus.",
+        "Adults aged 16+ play solo or together and test archival clues against real architecture.",
+        "You receive all 6 English PDFs: for each game an interactive phone PDF, an A4 colour booklet and an A4 ink-saving booklet."
       ],
-      "whoIsItFor": "For the whole family: children aged 6–12 help Leo and Mila with a grown-up, while teens and adults aged 16+ investigate the alchemist's disappearance.",
-      "metaDescriptionSuggestion": "Prague bundle: a golem treasure hunt for kids aged 6–12 in the Old Town and a 1609 alchemy mystery for ages 16+ from Prague Castle to the Clementinum."
+      "whoIsItFor": "For the whole family: children aged 6–12 play The Great Creature Escape with a grown-up, while teens and adults aged 16+ play The Emperor’s Missing Cabinet.",
+      "metaDescriptionSuggestion": "Prague bundle: The Great Creature Escape for kids aged 6–12 and The Emperor’s Missing Cabinet for ages 16+, 22 stops across both games."
     },
     "fr": {
-      "missionHook": "Deux aventures à Prague, sur deux parcours entièrement séparés. Dans The Secret of the Sleeping Golem, Leo et Mila doivent verrouiller le Sceau magique de la ville avant que Herr Schatten et ses corbeaux mécaniques ne trouvent le Golem endormi. Dans The Alchemist's Last Experiment, un alchimiste de la cour disparaît en 1609 de son cabinet fermé à clé, laissant une lettre à moitié brûlée et trois ducats d'or. Les enfants explorent la vieille ville toute plate, tandis que les détectives suivent la piste en descente du château de Prague au Clementinum.",
+      "missionHook": "Deux aventures à Prague, chacune en 11 étapes. Dans The Great Creature Escape, une famille suit la piste d’une créature magique échappée du Bestiaire secret, de l’horloge astronomique au parc Kampa. Dans The Emperor’s Missing Cabinet, un adulte enquête sur quatre lots de vente contestés, de Malá Strana à la cour de l’Ungelt en passant par le pont Charles. Ensemble, cela fait 22 étapes et les six PDF en anglais.",
       "whatYouWillSee": [
         {
-          "name": "La Tour poudrière",
-          "note": "La sombre porte de pierre où Leo vous attend."
+          "name": "L’horloge astronomique",
+          "note": "Le point de départ du jeu enfants, sur la place de la Vieille Ville."
         },
         {
-          "name": "L'Ungelt et la place de la Vieille-Ville",
-          "note": "Le palais de la cour, les tours de l'église et l'horloge astronomique."
+          "name": "Le pont Charles et la tour du pont de la Vieille Ville",
+          "note": "Le pont et la tour que les deux parcours empruntent."
         },
         {
-          "name": "Josefov et le pont Charles",
-          "note": "L'ancien quartier juif et les gardiens de pierre du pont."
+          "name": "Le parc Kampa et l’île de Kampa",
+          "note": "L’arrivée du jeu enfants, et une étape du parcours adultes."
         },
         {
-          "name": "Le château de Prague et Saint-Guy",
-          "note": "La porte du château et le Portail doré."
+          "name": "Malá Strana",
+          "note": "Le départ de la promenade adultes, 2,87 km jusqu’à l’Ungelt."
         },
         {
-          "name": "Nerudova et Malá Strana",
-          "note": "Les enseignes de corporations de la rue pentue, l'église Saint-Nicolas et le palais Wallenstein."
+          "name": "La rue Karlova et la place de la Vieille Ville",
+          "note": "La rue et la place sur le parcours de The Emperor’s Missing Cabinet."
         },
         {
-          "name": "Kampa et le Clementinum",
-          "note": "Le bief de la Čertovka, l'île de Kampa et les cours du Clementinum."
+          "name": "La cour de l’Ungelt",
+          "note": "La cour marchande historique à la fin du thriller pour adultes."
         }
       ],
       "whatToExpect": [
-        "Deux jeux complets : 11 étapes pour les enfants et 12 lieux pour les adultes.",
-        "Le parcours enfants fait environ 2,55 km et dure 1 h 30 à 2 h ; le parcours adultes fait environ 3,7 km en descente et dure 2 h 15 à 2 h 45.",
-        "Les parcours sont séparés, sans énigmes communes, idéal pour deux jours à Prague.",
-        "Les enfants comptent, comparent des formes et confrontent des dessins aux vrais bâtiments.",
-        "Les détectives examinent des pièces de 1609 comme des lettres brûlées, des registres de la monnaie, des sceaux de cire et des codes. Imprimez en A4 ou jouez hors ligne sur votre téléphone ; les fichiers du jeu sont en anglais."
+        "Deux jeux complets : 11 étapes pour les enfants et 11 étapes pour les adultes, soit 22 étapes au total.",
+        "Le parcours enfants fait 2,23 km (ou 2,74 km sans marches avec une poussette) et dure 95 à 115 minutes ; le parcours adultes fait 2,87 km et dure 2 h 15 à 2 h 30.",
+        "Les enfants de 6 à 12 ans observent de vraies façades, statues et points de repère au bord de l’eau ; les 9–12 ans peuvent tenter le bonus Master Explorer.",
+        "Les adultes dès 16 ans jouent en solo ou ensemble et confrontent des indices d’archives à la vraie architecture.",
+        "Vous recevez les 6 PDF en anglais : pour chaque jeu un PDF mobile interactif, un livret A4 couleur et un livret A4 économe en encre."
       ],
-      "whoIsItFor": "Pour toute la famille : les enfants de 6 à 12 ans aident Leo et Mila avec un adulte, tandis que les ados et adultes dès 16 ans enquêtent sur la disparition de l'alchimiste.",
-      "metaDescriptionSuggestion": "Pack Prague : une chasse au trésor du Golem pour enfants de 6 à 12 ans dans la vieille ville et un mystère d'alchimie de 1609 dès 16 ans, à pied."
+      "whoIsItFor": "Pour toute la famille : les enfants de 6 à 12 ans jouent à The Great Creature Escape avec un adulte, tandis que les ados et adultes dès 16 ans jouent à The Emperor’s Missing Cabinet.",
+      "metaDescriptionSuggestion": "Pack Prague : The Great Creature Escape pour enfants de 6 à 12 ans et The Emperor’s Missing Cabinet dès 16 ans, 22 étapes au total, à pied."
     },
     "de": {
-      "missionHook": "Zwei Abenteuer in Prag, auf zwei völlig getrennten Routen. In The Secret of the Sleeping Golem müssen Leo und Mila das magische Stadtsiegel verschließen, bevor Herr Schatten und seine mechanischen Raben den schlafenden Golem finden. In The Alchemist's Last Experiment verschwindet 1609 ein Hofalchemist aus seinem verschlossenen Arbeitszimmer und hinterlässt einen verkohlten Brief und drei Golddukaten. Kinder erkunden die flache Altstadt, während Detektive der Spur bergab von der Prager Burg zum Clementinum folgen.",
+      "missionHook": "Zwei Abenteuer in Prag, jeweils mit 11 Stationen. In The Great Creature Escape folgt eine Familie der Spur eines magischen Wesens, das aus dem geheimen Bestiarium geschlüpft ist, von der Astronomischen Uhr bis zum Kampa-Park. In The Emperor’s Missing Cabinet untersucht ein Erwachsener vier umstrittene Auktionslose, von der Kleinseite über die Karlsbrücke bis zum Ungelt-Hof. Zusammen sind das 22 Stationen und alle sechs englischen PDFs.",
       "whatYouWillSee": [
         {
-          "name": "Der Pulverturm",
-          "note": "Das dunkle steinerne Tor, wo Leo wartet."
+          "name": "Die Astronomische Uhr",
+          "note": "Der Startpunkt des Kinderspiels am Altstädter Ring."
         },
         {
-          "name": "Ungelt und der Altstädter Ring",
-          "note": "Der Hofpalast, die Kirchtürme und die astronomische Uhr."
+          "name": "Die Karlsbrücke und der Altstädter Brückenturm",
+          "note": "Die Brücke und der Turm, die beide Routen berühren."
         },
         {
-          "name": "Josefov und die Karlsbrücke",
-          "note": "Das alte jüdische Viertel und die steinernen Wächter der Brücke."
+          "name": "Der Kampa-Park und die Insel Kampa",
+          "note": "Das Ziel des Kinderspiels und eine Station der Route für Erwachsene."
         },
         {
-          "name": "Die Prager Burg und der Veitsdom",
-          "note": "Das Burgtor und das Goldene Portal."
+          "name": "Die Kleinseite (Malá Strana)",
+          "note": "Der Start des Spaziergangs für Erwachsene, 2,87 km bis nach Ungelt."
         },
         {
-          "name": "Nerudova und Malá Strana",
-          "note": "Zunftzeichen an der steilen Gasse, die Niklaskirche und der Wallenstein-Palast."
+          "name": "Die Karlsgasse und der Altstädter Ring",
+          "note": "Die Gasse und der Platz auf der Route von The Emperor’s Missing Cabinet."
         },
         {
-          "name": "Kampa und das Clementinum",
-          "note": "Der Mühlgraben Čertovka, die Insel Kampa und die Höfe des Clementinums."
+          "name": "Der Ungelt-Hof",
+          "note": "Der historische Kaufmannshof am Ende des Thrillers für Erwachsene."
         }
       ],
       "whatToExpect": [
-        "Zwei vollständige Spiele: 11 Stationen für die Kinder und 12 Orte für die Erwachsenen.",
-        "Die Kinderroute ist etwa 2,55 km lang und dauert 1,5 bis 2 Stunden; die Route für Erwachsene ist etwa 3,7 km bergab und dauert 2¼ bis 2¾ Stunden.",
-        "Die Routen sind getrennt, ohne überschneidende Rätsel, ideal für zwei Tage in Prag.",
-        "Kinder zählen, ordnen Formen zu und vergleichen Zeichnungen mit echten Gebäuden.",
-        "Detektive untersuchen Exponate aus dem Jahr 1609 wie verbrannte Briefe, Münzbücher, Wachssiegel und Geheimschriften. Druckt auf A4 oder spielt offline auf dem Handy; die Spieldateien sind auf Englisch."
+        "Zwei vollständige Spiele: 11 Stationen für die Kinder und 11 Stationen für die Erwachsenen, zusammen 22 Stationen.",
+        "Die Kinderroute ist 2,23 km lang (oder 2,74 km stufenfrei mit dem Kinderwagen) und dauert 95 bis 115 Minuten; die Route für Erwachsene ist 2,87 km lang und dauert 2 Std. 15 Min. bis 2 Std. 30 Min.",
+        "Kinder von 6 bis 12 suchen echte Fassaden, Statuen und Orientierungspunkte am Fluss; wer 9 bis 12 ist, kann den Master-Explorer-Bonus versuchen.",
+        "Erwachsene ab 16 spielen allein oder zusammen und prüfen Archivhinweise an echter Architektur.",
+        "Ihr erhaltet alle 6 englischen PDFs: für jedes Spiel ein interaktives Handy-PDF, ein A4-Farbheft und ein A4-tintensparendes Heft."
       ],
-      "whoIsItFor": "Für die ganze Familie: Kinder von 6 bis 12 helfen Leo und Mila mit einem Erwachsenen, während Teenager und Erwachsene ab 16 das Verschwinden des Alchemisten untersuchen.",
-      "metaDescriptionSuggestion": "Prag-Paket: eine Golem-Schatzsuche für Kinder von 6 bis 12 in der Altstadt und ein Alchemierätsel von 1609 ab 16, von der Prager Burg zum Clementinum."
+      "whoIsItFor": "Für die ganze Familie: Kinder von 6 bis 12 spielen The Great Creature Escape mit einer erwachsenen Begleitung, während Teenager und Erwachsene ab 16 The Emperor’s Missing Cabinet spielen.",
+      "metaDescriptionSuggestion": "Prag-Paket: The Great Creature Escape für Kinder von 6 bis 12 und The Emperor’s Missing Cabinet ab 16, zusammen 22 Stationen in der Altstadt."
     }
   },
   "florence-kids": {
