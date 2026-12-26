@@ -77,6 +77,8 @@ export async function sendTeaserMail(input: {
     return { sent: false, reason: "email_provider_rejected" };
   }
 
+  await response.body?.cancel();
+
   console.log("teaser_mail_sent", { to: input.to.replace(/^(.).+(@.*)$/, "$1***$2") });
   return { sent: true };
 }

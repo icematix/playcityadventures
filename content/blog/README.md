@@ -1,6 +1,6 @@
 # City Adventures blog articles
 
-Published articles live as Markdown with YAML frontmatter. The Worker never reads this folder at runtime: `npm run bundle:blog` (also run by `npm run build` and `npm run cf:build`) compiles every published file into JSON that Next.js imports.
+Published articles live as Markdown with YAML frontmatter. The Worker never reads this folder at runtime: `npm run bundle:blog` (also run by `npm run build` and `npm run cf:build`) compiles every published file into a slim index for nav/sitemap/cards, and one JSON file per article under `public/blog-posts/` that the Worker loads through ASSETS.
 
 ## File path
 

@@ -10,12 +10,12 @@ import { RouteArt } from "@/components/route-art";
 import { SampleDownload } from "@/components/sample-download";
 import { kindsOf, previewPages, productCovers, smallSrc } from "@/content/previews";
 import { sampleFor } from "@/content/samples";
-import { getGameHighlights } from "@/content/game-highlights";
-import { getBlogPost } from "@/lib/blog";
+import { getGameHighlights } from "@/lib/game-highlights";
+import { getBlogIndexEntry } from "@/lib/blog";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, formatHours, getProduct, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
-import { LOCALES, localeTag, type Locale } from "@/lib/locales";
+import { LOCALES, localeTag } from "@/lib/locales";
 import { routeExtras } from "@/lib/route-facts";
 import { formatMoney } from "@/lib/money";
 import { countrySlug, destinationPath } from "@/lib/places";
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: `/adventures/${slug}`,
     title: t("productTitle", { name: product.name, kind: t(`kind${kind}`), city: product.destinationName }),
     description:
-      getGameHighlights(slug, locale as Locale)?.metaDescriptionSuggestion ??
+      (await getGameHighlights(slug, locale))?.metaDescriptionSuggestion ??
       t(`productDescription${kind}`, {
         city: product.destinationName,
         min: product.ageMin,
@@ -111,8 +111,8 @@ export default async function AdventurePage({
   );
   const hasCertificate = parts.some((part) => part.pages.some((page) => page.role === "certificate"));
   const sample = kind !== "adult" ? sampleFor(product.destinationSlug, locale) : null;
-  const blog = getBlogPost(locale, `${product.destinationSlug}-with-kids`);
-  const highlights = getGameHighlights(product.slug, locale as Locale);
+  const blog = getBlogIndexEntry(locale, `${product.destinationSlug}-with-kids`);
+  const highlights = await getGameHighlights(product.slug, locale);
   // Stops, distance and duration come from the product record (a bundle adds up its two games), so the
   // facts, the practical details, the FAQ and its JSON-LD always name the same numbers.
   const twoGames = kind === "bundle" && kidsGame && adultGame ? { kids: kidsGame, adult: adultGame } : null;

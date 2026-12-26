@@ -21,7 +21,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
-  const post = getBlogPost(locale, slug);
+  const post = await getBlogPost(locale, slug);
   if (!post) return {};
   const image = blogCoverUrl(post, ogImage(locale, post.citySlug));
   return pageMetadata({
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BlogArticlePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const post = getBlogPost(locale, slug);
+  const post = await getBlogPost(locale, slug);
   if (!post) notFound();
 
   const t = await getTranslations("blog");

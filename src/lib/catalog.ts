@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { localizeBundleCopy, productName } from "@/content/product-names";
 import { staticDestination, staticDestinations, staticProduct, staticProducts } from "./catalog-static";
 import { catalogDestinationSummary } from "./destination-copy";
@@ -65,7 +66,7 @@ export function routeCaption(
   return parts.join(" · ");
 }
 
-export async function getDestinations(locale: string) {
+export const getDestinations = cache(async (locale: string) => {
   return fromDatabaseOrCatalog(async () => {
     const rows = await prisma.destination.findMany({
       include: { translations: true, products: { where: { published: true } } },
@@ -90,9 +91,9 @@ export async function getDestinations(locale: string) {
       })
       .sort((a, b) => Number(a.status === "planned") - Number(b.status === "planned"));
   }, () => staticDestinations(locale));
-}
+});
 
-export async function getDestination(slug: string, locale: string) {
+export const getDestination = cache(async (slug: string, locale: string) => {
   return fromDatabaseOrCatalog(async () => {
     const row = await prisma.destination.findUnique({
       where: { slug },
@@ -113,7 +114,7 @@ export async function getDestination(slug: string, locale: string) {
       summaryInEnglish: catalog ? catalog.english : stored.english,
     };
   }, () => staticDestination(slug, locale));
-}
+});
 
 function presentProduct(
   row: {
@@ -187,7 +188,7 @@ function presentProduct(
   };
 }
 
-export async function listProducts(locale: string) {
+export const listProducts = cache(async (locale: string) => {
   return fromDatabaseOrCatalog(async () => {
     const rows = await prisma.product.findMany({
       where: { published: true },
@@ -199,9 +200,9 @@ export async function listProducts(locale: string) {
       .map((row) => presentProduct(row, locale))
       .sort((a, b) => a.destinationName.localeCompare(b.destinationName, sortLocale) || (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
   }, () => staticProducts(locale));
-}
+});
 
-export async function getProduct(slug: string, locale: string) {
+export const getProduct = cache(async (slug: string, locale: string) => {
   return fromDatabaseOrCatalog(async () => {
     const row = await prisma.product.findUnique({
       where: { slug },
@@ -210,7 +211,7 @@ export async function getProduct(slug: string, locale: string) {
     if (!row || !row.published) return null;
     return presentProduct(row, locale);
   }, () => staticProduct(slug, locale));
-}
+});
 
 export function formatHours(min: number, max: number, locale: string): string {
   const fmt = new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: 1 });

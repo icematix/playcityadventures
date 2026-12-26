@@ -25,26 +25,18 @@ CREATE TABLE IF NOT EXISTS "teaser_signups" (
     "unsubscribed_at" DATETIME
 )`;
 
-let tableReady: Promise<void> | null = null;
-
 /** Creates teaser_signups when the D1 migration has not been applied yet. */
-export function ensureTeaserTable(): Promise<void> {
-  if (!tableReady) {
-    tableReady = (async () => {
-      await prisma.$executeRawUnsafe(CREATE_TABLE);
-      await prisma.$executeRawUnsafe(
-        `CREATE UNIQUE INDEX IF NOT EXISTS "teaser_signups_unsubscribe_token_key" ON "teaser_signups"("unsubscribe_token")`,
-      );
-      await prisma.$executeRawUnsafe(
-        `CREATE UNIQUE INDEX IF NOT EXISTS "teaser_signups_email_city_key" ON "teaser_signups"("email", "city")`,
-      );
-      await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "teaser_signups_created_at_idx" ON "teaser_signups"("created_at")`);
-    })().catch((error) => {
-      tableReady = null;
-      throw error;
-    });
-  }
-  return tableReady;
+export async function ensureTeaserTable(): Promise<void> {
+  // Run on the current request. A module-scope Promise would belong to whichever
+  // request first created the table, and later requests cannot await that I/O.
+  await prisma.$executeRawUnsafe(CREATE_TABLE);
+  await prisma.$executeRawUnsafe(
+    `CREATE UNIQUE INDEX IF NOT EXISTS "teaser_signups_unsubscribe_token_key" ON "teaser_signups"("unsubscribe_token")`,
+  );
+  await prisma.$executeRawUnsafe(
+    `CREATE UNIQUE INDEX IF NOT EXISTS "teaser_signups_email_city_key" ON "teaser_signups"("email", "city")`,
+  );
+  await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "teaser_signups_created_at_idx" ON "teaser_signups"("created_at")`);
 }
 
 function newId(): string {

@@ -92,7 +92,10 @@ type Rendered = { status: number; body: string; headers: Headers };
 async function tryRender(url: URL, env: Env, ctx: Ctx): Promise<Rendered | null> {
   try {
     const response = await render(url, env, ctx);
-    if (response.status >= 500) return null;
+    if (response.status >= 500) {
+      await response.body?.cancel();
+      return null;
+    }
     const body = await response.text();
     if (response.status === 200 && !isComplete(response.headers.get("content-type"), body)) return null;
     const headers = new Headers(response.headers);
@@ -141,11 +144,19 @@ async function servePublicPage(request: Request, url: URL, env: Env, ctx: Ctx): 
   const keepAtEdge = (body: string, headers: Headers, seconds: number) => {
     const out = new Headers(headers);
     out.set("cache-control", `public, max-age=${seconds}`);
-    ctx.waitUntil(cache.put(key, new Response(body, { status: 200, headers: out })));
+    ctx.waitUntil(
+      cache.put(key, new Response(body, { status: 200, headers: out })).catch((error: unknown) => {
+        console.log("edge_cache_put_failed", String(error));
+      }),
+    );
   };
 
   const hit = await cache.match(key);
-  if (hit) return answer(hit.body, hit.status, hit.headers, "HIT");
+  if (hit) {
+    // An unread body can stall the isolate.
+    if (head) await hit.body?.cancel();
+    return answer(hit.body, hit.status, hit.headers, "HIT");
+  }
 
   const now = Date.now();
   const stored = await env.NEXT_INC_CACHE_R2_BUCKET?.get(pageKey(url)).catch(() => null);

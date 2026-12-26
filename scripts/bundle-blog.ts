@@ -1,11 +1,15 @@
 /**
- * Bundle Markdown blog articles into JSON the Worker can import.
+ * Bundle Markdown blog articles into JSON.
  * Cloudflare Workers have no filesystem at runtime, so pages never read content/blog/.
+ * Full article bodies go to public/blog-posts/ and are loaded one file at a time
+ * through the ASSETS binding. The Worker only imports the slim index and nav maps.
  *
  * Source: content/blog/<locale>/<slug>.md
- * Output: src/content/blog/posts.generated.json, index.generated.json and nav.generated.json
+ * Output: src/content/blog/index.generated.json, nav.generated.json,
+ *         src/content/blog/posts.generated.json (tests / local inspection),
+ *         public/blog-posts/<locale>/<slug>.json
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BLOG_LOCALES, parseBlogMarkdown, toBlogIndexEntry, type BlogPost } from "../src/lib/blog-markdown";
@@ -13,6 +17,7 @@ import { BLOG_LOCALES, parseBlogMarkdown, toBlogIndexEntry, type BlogPost } from
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = join(root, "content/blog");
 const outDir = join(root, "src/content/blog");
+const publicDir = join(root, "public/blog-posts");
 
 function listMarkdown(locale: string): string[] {
   const dir = join(sourceDir, locale);
@@ -57,4 +62,12 @@ writeFileSync(
   join(outDir, "nav.generated.json"),
   `${JSON.stringify(posts.map((post) => ({ slug: post.slug, locale: post.locale, translationKey: post.translationKey })))}\n`,
 );
+
+rmSync(publicDir, { recursive: true, force: true });
+for (const post of posts) {
+  const dir = join(publicDir, post.locale);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, `${post.slug}.json`), `${JSON.stringify(post)}\n`);
+}
+
 console.log(`Bundled ${posts.length} blog article${posts.length === 1 ? "" : "s"}`);

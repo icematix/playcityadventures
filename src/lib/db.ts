@@ -16,22 +16,20 @@ function sqliteClient() {
 }
 
 /**
- * One client per D1 binding for the life of the Worker isolate. Building a
- * PrismaClient costs several milliseconds of CPU, so it must not happen on
- * every query (React's cache() only memoises inside a page render, not in
- * route handlers).
+ * D1 `PrismaClient` instances stay on the request that created them. Cloudflare
+ * Workers reuse an isolate across requests, and `bindings.DB` is the same object
+ * every time, so a module-scope client would keep Prisma's lazy query promises
+ * on an earlier request's I/O context. Later requests then hang until workerd
+ * cancels them with 1101.
+ *
+ * `React.cache()` reuses one client inside a single Server Component render.
+ * Route handlers that miss that cache open a fresh client per `getDb()` call.
+ * SQLite in `next dev` and the unit tests still reuses one process-wide client.
  */
-const d1Clients = new WeakMap<object, PrismaClient>();
-
 export const getDb = cache(() => {
   const bindings = shopBindings();
   if (bindings?.DB) {
-    let client = d1Clients.get(bindings.DB);
-    if (!client) {
-      client = new PrismaClient({ adapter: new PrismaD1(bindings.DB) });
-      d1Clients.set(bindings.DB, client);
-    }
-    return client;
+    return new PrismaClient({ adapter: new PrismaD1(bindings.DB) });
   }
   return sqliteClient();
 });
