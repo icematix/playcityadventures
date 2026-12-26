@@ -7,7 +7,7 @@ metaTitle: "Brugge met kinderen: complete gids voor een topdag (2026)"
 metaDescription: "Op daguitstap naar Brugge met kinderen? Ontdek een haalbare dagplanning, speeltuinen, regen-tips, buggy-advies en leuke stops voor kids van 6 tot 12 jaar."
 excerpt: "Alles wat ouders nodig hebben voor een ontspannen dag in Brugge met kinderen: een logische wandelroute vanaf het station, speeltuinen in het centrum, regen-alternatieven en praktische tips."
 publishedAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-26
 author: City Adventures
 citySlug: bruges
 countrySlug: belgium
@@ -75,6 +75,8 @@ Na de lunch komt vaak het kantelpunt waarop kinderen genoeg hebben van gewoon ro
 
 Precies daar werkt een zelfgeleide speurtocht uitstekend. De [speurtocht voor kinderen in Brugge van City Adventures](https://playcityadventures.com/nl/adventures/bruges-kids) (*Het geheim van de Gouden Draak*, €9,95) is gemaakt voor 6 tot 12 jaar en verbindt 12 haltes in de binnenstad met een verhaal, puzzels in de straat en een certificaat als afsluiter. Je speelt gewoon op je gsm of print de pdf thuis uit, je zit niet vast aan een gids of startuur, en je pauzeert wanneer iemand zin heeft in een ijsje. Hebben tieners of ouders zin in een eigen uitdaging, dan biedt [Het mysterie van de verdwenen koopman](https://playcityadventures.com/nl/adventures/bruges-adult) (€14,95, 16+) een detectivezaak langs 12 locaties met verdachten en aanwijzingen — of je combineert beide in de [gezinsbundel voor Brugge](https://playcityadventures.com/nl/adventures/bruges-bundle) (€19,95). Alle Brugse spellen zijn beschikbaar in het Nederlands, Engels, Frans en Duits.
 
+Wil je eerst het format proberen? Het [gratis mini-proefspel van Brugge](https://playcityadventures.com/nl/gratis-proefspel) is een pdf van 1 pagina met 3 klassieke stops langs de Grote Markt, de Burg en het Minnewater. Speel op papier of op je gsm, offline, zonder app.
+
 Hebben oudere kinderen (vanaf een jaar of 7) daarna nog energie over? Dan is de beklimming van het **Belfort van Brugge** een echte blikvanger. De 366 trappen worden naar boven toe steeds smaller, met onderweg een stop bij de schatkamer en de grote beiaardtrommel. Reserveer op drukke dagen wel op voorhand een tijdslot, want het aantal bezoekers per uur is beperkt.
 
 ### Late namiddag (15.30–17.00): Speeltuin of windmolens op de vesten
@@ -118,5 +120,6 @@ Maak van je gezinswandeling door Brugge een avontuur waarin de kinderen de weg w
 - **Speurtocht voor kinderen (6–12 jaar):** [Het geheim van de Gouden Draak](https://playcityadventures.com/nl/adventures/bruges-kids) — 12 haltes, verhaal, puzzels en certificaat (€9,95)
 - **Detectivezaak voor tieners & volwassenen (16+):** [Het mysterie van de verdwenen koopman](https://playcityadventures.com/nl/adventures/bruges-adult) — 12 locaties, verdachten en bewijs op straat (€14,95)
 - **Gezinsbundel:** [Bundel Brugge](https://playcityadventures.com/nl/adventures/bruges-bundle) — beide spellen samen voor €19,95
+- **Gratis proefspel:** [Probeer Brugge in 3 raadsels](https://playcityadventures.com/nl/gratis-proefspel) — 1 pagina, 3 stops langs de Grote Markt, de Burg en het Minnewater
 
 Direct digitaal beschikbaar op je gsm of als printbare pdf, in het Nederlands, Engels, Frans en Duits. Zonder gids of vast uur: start gewoon wanneer jullie er klaar voor zijn.

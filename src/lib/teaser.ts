@@ -42,6 +42,49 @@ export function teaserLandingPath(lang: TeaserLang): string {
   return TEASER_PATH[lang];
 }
 
+/** Internal promo copy for pages that already exist. Facts match TEASER_LANDING. */
+export type TeaserPromoCopy = {
+  homeLink: string;
+  cardTitle: string;
+  cardText: string;
+  cardCta: string;
+};
+
+export const TEASER_PROMO: Record<TeaserLang, TeaserPromoCopy> = {
+  nl: {
+    homeLink: "Probeer Brugge gratis in 3 raadsels",
+    cardTitle: "Probeer Brugge eerst gratis",
+    cardText:
+      "Gratis mini-proefspel van 1 pagina met 3 klassieke stops langs de Grote Markt, de Burg en het Minnewater. Speel op papier of op je gsm, offline, zonder app.",
+    cardCta: "Naar het gratis proefspel",
+  },
+  en: {
+    homeLink: "Try Bruges for free in 3 clues",
+    cardTitle: "Try Bruges for free first",
+    cardText:
+      "Free 1-page mini-teaser with 3 classic stops around Market Square, Burg Square, and Minnewater. Play on paper or your phone, offline, with no app.",
+    cardCta: "Open the free teaser",
+  },
+  de: {
+    homeLink: "Entdecke Brügge kostenlos in 3 Rätseln",
+    cardTitle: "Brügge zuerst kostenlos ausprobieren",
+    cardText:
+      "Kostenlose 1-seitige Mini-Vorschau mit 3 klassischen Stationen rund um Markt, Burgplatz und Minnewater. Auf Papier oder am Handy, offline, ohne App.",
+    cardCta: "Zur kostenlosen Vorschau",
+  },
+};
+
+/** Homepage and city-page promo. French and unknown locales get nothing. */
+export function teaserPromo(locale: string): (TeaserPromoCopy & { href: string; lang: TeaserLang }) | null {
+  if (!isTeaserLang(locale)) return null;
+  return { ...TEASER_PROMO[locale], href: teaserLandingPath(locale), lang: locale };
+}
+
+/** The free 3-stop teaser is Bruges-only, and only in nl, en and de. */
+export function showBrugesTeaser(locale: string, citySlug: string): boolean {
+  return citySlug === TEASER_CITY && isTeaserLang(locale);
+}
+
 export function teaserUnsubscribeUrl(token: string, origin = TEASER_PUBLIC_ORIGIN): string {
   return `${origin.replace(/\/$/, "")}/api/teaser/unsubscribe?token=${encodeURIComponent(token)}`;
 }

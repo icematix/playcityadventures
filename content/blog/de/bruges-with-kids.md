@@ -7,7 +7,7 @@ metaTitle: "Brügge mit Kindern: Familienausflug & Tipps (2026)"
 metaDescription: "Planst du Brügge mit Kindern? Realistische Tagesroute, Spielplätze, Regenwetter-Ideen, Kinderwagen-Tipps und Bootstouren für Familien mit Kids von 6-12."
 excerpt: "So gelingt der Familienausflug nach Brügge mit Kindern: kurze Wege ab dem Bahnhof, Grachtenfahrt, zentrale Spielplätze, Ideen für Regentage und praktische Tipps zu Kopfsteinpflaster."
 publishedAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-26
 author: City Adventures
 citySlug: bruges
 countrySlug: belgium
@@ -75,6 +75,8 @@ Nach dem Mittagessen kommt oft der Moment, an dem reines Herumspazieren für Kin
 
 Genau hier passt ein Stadtspiel zum Selberspielen hervorragend. Die [Schatzsuche für Kinder in Brügge von City Adventures](https://playcityadventures.com/de/adventures/bruges-kids) (*Das Geheimnis des Goldenen Drachen*, 9,95 €) ist für 6- bis 12-Jährige gemacht und verbindet 12 Stationen in der Altstadt mit einer Geschichte, Rätseln direkt an den Gebäuden und einer Urkunde am Schluss. Ihr spielt einfach am Handy oder druckt das PDF vorab aus, ganz ohne Führung und feste Startzeit — eine Eis- oder Waffelpause passt jederzeit dazwischen. Wer mit älteren Jugendlichen unterwegs ist oder selbst knobeln möchte, kann parallel [Das Rätsel um den verschwundenen Kaufmann](https://playcityadventures.com/de/adventures/bruges-adult) (14,95 €, ab 16 Jahren, 12 Orte) lösen oder beide im [Brügge-Paket](https://playcityadventures.com/de/adventures/bruges-bundle) für 19,95 € kombinieren. Alle Brügge-Spiele gibt es auf Deutsch, Englisch, Niederländisch und Französisch.
 
+Wer das Format zuerst ausprobieren möchte: Die [kostenlose Brügge-Vorschau mit 3 Stationen](https://playcityadventures.com/de/kostenlose-vorschau) ist ein 1-seitiges PDF mit 3 klassischen Stationen rund um Markt, Burgplatz und Minnewater. Spielen auf Papier oder am Handy, offline, ohne App.
+
 Haben Kinder ab etwa 7 Jahren danach noch Lust auf Action, ist der Aufstieg auf den **Belfried von Brügge** ein echtes Highlight. Die 366 Stufen werden nach oben hin immer enger, unterwegs schaut man bei der Schatzkammer und der großen Glockenspiel-Trommel vorbei. An beliebten Tagen sollte man das Zeitfenster vorab online buchen.
 
 ### Später Nachmittag (15:30–17:00 Uhr): Spielplatz oder Windmühlen
@@ -121,5 +123,6 @@ Macht aus eurem Stadtbummel eine Geschichte, bei der die Kinder den Ton angeben.
 - **Schatzsuche für Kinder (6–12 Jahre):** [Das Geheimnis des Goldenen Drachen](https://playcityadventures.com/de/adventures/bruges-kids) — 12 Stationen, Geschichte, Rätsel und Urkunde (9,95 €)
 - **Detektivfall für Jugendliche & Erwachsene (16+):** [Das Rätsel um den verschwundenen Kaufmann](https://playcityadventures.com/de/adventures/bruges-adult) — 12 Orte, Verdächtige und Hinweise auf der Straße (14,95 €)
 - **Familienpaket:** [Brügge-Paket](https://playcityadventures.com/de/adventures/bruges-bundle) — beide Spiele zusammen für 19,95 €
+- **Kostenlose Vorschau:** [Brügge in 3 Rätseln entdecken](https://playcityadventures.com/de/kostenlose-vorschau) — 1 Seite, 3 Stationen rund um Markt, Burgplatz und Minnewater
 
 Sofort digital verfügbar fürs Handy oder als druckbares PDF, auf Deutsch, Englisch, Niederländisch und Französisch. Ohne Führung, ohne festen Zeitplan — startet einfach, wann es für euch passt.

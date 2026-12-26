@@ -7,6 +7,7 @@ import { CoverStack } from "@/components/cover-stack";
 import { DocGallery } from "@/components/doc-gallery";
 import { ProductCard } from "@/components/product-card";
 import { RouteArt } from "@/components/route-art";
+import { BrugesTeaserCallout } from "@/components/bruges-teaser-callout";
 import { SampleDownload } from "@/components/sample-download";
 import { previewPages, productCovers, type PreviewKind } from "@/content/previews";
 import { cityFaq } from "@/content/city-faq";
@@ -212,6 +213,7 @@ export default async function CityPage({
               <ProductCard key={item.slug} product={item} locale={locale} showCity={false} />
             ))}
           </div>
+          <BrugesTeaserCallout locale={locale} citySlug={city} />
         </div>
       </section>
 

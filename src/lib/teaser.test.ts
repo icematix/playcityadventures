@@ -1,15 +1,21 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderTeaserMail1, renderTeaserMail2 } from "./teaser-mail";
+import { readFileSync } from "node:fs";
 import {
   TEASER_LANDING,
   TEASER_PATH,
+  TEASER_PROMO,
   followupIsDue,
+  showBrugesTeaser,
   teaserAlternatePath,
+  teaserLandingPath,
   teaserLanguageAlternates,
   teaserPdfUrl,
+  teaserPromo,
   teaserUnsubscribeUrl,
 } from "./teaser";
+import { getBlogPost, listBlogPosts } from "./blog";
 
 test("teaser PDF URLs are the public playcityadventures.com files", () => {
   assert.equal(teaserPdfUrl("nl"), "https://playcityadventures.com/teasers/City-Adventures-Bruges-3-Stop-Teaser-NL.pdf");
@@ -84,4 +90,67 @@ test("follow-up is due only after 48 hours", () => {
   const created = new Date("2026-12-20T10:00:00.000Z");
   assert.equal(followupIsDue(created, new Date("2026-12-22T09:59:59.000Z")), false);
   assert.equal(followupIsDue(created, new Date("2026-12-22T10:00:00.000Z")), true);
+});
+
+test("promo links exist for nl, en and de, and stay off French", () => {
+  for (const lang of ["nl", "en", "de"] as const) {
+    const promo = teaserPromo(lang);
+    assert.ok(promo);
+    assert.equal(promo.href, teaserLandingPath(lang));
+    assert.equal(promo.href, TEASER_PATH[lang]);
+    assert.equal(promo.homeLink, TEASER_PROMO[lang].homeLink);
+    assert.match(promo.cardText, /1/);
+    assert.match(promo.cardText, /3/);
+    assert.doesNotMatch(promo.cardText, /AI|hand-drawn|review|users|revenue/i);
+    assert.equal(showBrugesTeaser(lang, "bruges"), true);
+    assert.equal(showBrugesTeaser(lang, "amsterdam"), false);
+  }
+  assert.equal(teaserPromo("fr"), null);
+  assert.equal(showBrugesTeaser("fr", "bruges"), false);
+  assert.match(TEASER_PROMO.en.cardText, /Market Square/);
+  assert.match(TEASER_PROMO.en.cardText, /Burg Square/);
+  assert.match(TEASER_PROMO.en.cardText, /Minnewater/);
+  assert.match(TEASER_PROMO.nl.cardText, /Grote Markt/);
+  assert.match(TEASER_PROMO.nl.cardText, /Burg/);
+  assert.match(TEASER_PROMO.nl.cardText, /Minnewater/);
+  assert.match(TEASER_PROMO.de.cardText, /Markt/);
+  assert.match(TEASER_PROMO.de.cardText, /Burgplatz/);
+  assert.match(TEASER_PROMO.de.cardText, /Minnewater/);
+});
+
+test("homepage and Bruges city page source include the teaser promo helpers", () => {
+  const home = readFileSync("src/app/[locale]/page.tsx", "utf8");
+  const city = readFileSync("src/app/[locale]/destinations/[slug]/[city]/page.tsx", "utf8");
+  const callout = readFileSync("src/components/bruges-teaser-callout.tsx", "utf8");
+  assert.match(home, /teaserPromo\(locale\)/);
+  assert.match(home, /teaser\.href/);
+  assert.match(city, /BrugesTeaserCallout/);
+  assert.match(callout, /showBrugesTeaser/);
+  assert.match(callout, /teaserPromo/);
+});
+
+test("Bruges blog articles link the free teaser in nl, en and de, and not in French or other cities", async () => {
+  const expected = {
+    nl: "https://playcityadventures.com/nl/gratis-proefspel",
+    en: "https://playcityadventures.com/en/free-teaser",
+    de: "https://playcityadventures.com/de/kostenlose-vorschau",
+  } as const;
+  for (const lang of ["nl", "en", "de"] as const) {
+    const post = await getBlogPost(lang, "bruges-with-kids");
+    assert.ok(post, `${lang} bruges article`);
+    assert.match(post.html, new RegExp(expected[lang].replaceAll(".", "\\.")));
+    assert.match(post.html, /Minnewater/);
+    assert.doesNotMatch(post.html, /\/fr\/(gratis-proefspel|free-teaser|kostenlose-vorschau)/);
+  }
+  const french = await getBlogPost("fr", "bruges-with-kids");
+  assert.ok(french);
+  assert.doesNotMatch(french.html, /gratis-proefspel|free-teaser|kostenlose-vorschau/);
+  for (const locale of ["nl", "en", "fr", "de"] as const) {
+    for (const entry of listBlogPosts(locale)) {
+      if (entry.slug === "bruges-with-kids") continue;
+      const post = await getBlogPost(locale, entry.slug);
+      assert.ok(post, `${locale}/${entry.slug}`);
+      assert.doesNotMatch(post.html, /gratis-proefspel|\/free-teaser|kostenlose-vorschau/);
+    }
+  }
 });
