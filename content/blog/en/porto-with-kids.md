@@ -4,7 +4,7 @@ translationKey: porto-with-kids
 locale: en
 title: "Porto with Kids: A Practical Family City Guide (2026)"
 metaTitle: "Porto with Kids: Practical Family City Guide (2026)"
-metaDescription: "Visiting Porto with kids? Plan a relaxed family trip with the Ribeira, São Bento's tiles, Clérigos Tower, the Dom Luís I Bridge, Gaia, trams, parks and rainy-day ideas."
+metaDescription: "Visiting Porto with kids? Plan a relaxed family trip with the Ribeira, São Bento's tiles, Clérigos Tower, the Dom Luís I Bridge, Gaia and rainy-day ideas."
 excerpt: "A realistic guide to Porto with kids: the colourful Ribeira, blue-and-white azulejos, views from the Dom Luís I Bridge, historic trams, peacocks in the Crystal Palace Gardens, rainy-day backups, and how to turn sightseeing into a treasure hunt."
 publishedAt: 2026-12-25
 updatedAt: 2026-12-25

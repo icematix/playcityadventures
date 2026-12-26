@@ -4,7 +4,7 @@ translationKey: prague-with-kids
 locale: fr
 title: "Prague avec des enfants : guide pratique pour un séjour en famille (2026)"
 metaTitle: "Prague avec des enfants : guide famille pratique (2026)"
-metaDescription: "Vous préparez Prague avec des enfants ? Planifiez un séjour détendu avec l'horloge astronomique, le pont Charles, la colline de Petřín, les tramways, des idées pluie et un rythme adapté."
+metaDescription: "Vous préparez Prague avec des enfants ? Planifiez un séjour détendu avec l'horloge astronomique, le pont Charles, la colline de Petřín et des idées pluie."
 excerpt: "Un guide réaliste pour visiter Prague en famille : une Vieille Ville facile à parcourir à pied, le spectacle de l'horloge astronomique, les vues depuis Petřín, des tramways pratiques, des idées pluie et une chasse au trésor dans la ville."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

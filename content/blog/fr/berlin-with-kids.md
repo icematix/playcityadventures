@@ -4,7 +4,7 @@ translationKey: berlin-with-kids
 locale: fr
 title: "Berlin avec des enfants : guide pratique pour un séjour en famille (2026)"
 metaTitle: "Berlin avec des enfants : guide famille pratique (2026)"
-metaDescription: "Vous préparez Berlin avec des enfants ? Planifiez un séjour détendu avec l'île aux Musées, Alexanderplatz, la porte de Brandebourg, les parcs, des idées pluie et des conseils transport."
+metaDescription: "Vous préparez Berlin avec des enfants ? Planifiez un séjour détendu avec l'île aux Musées, Alexanderplatz, la porte de Brandebourg, les parcs et des idées pluie."
 excerpt: "Un guide réaliste pour visiter Berlin en famille : l'île aux Musées, la tour de télévision, la porte de Brandebourg, de grands parcs, des transports faciles, des idées pluie et une chasse au trésor en autonomie."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

@@ -27,7 +27,7 @@ export function sitemapLanguageAlternates(base: string, path: string): Record<st
 }
 
 /** Content date written to sitemap lastmod. Bump when public catalog pages change. */
-export const SITEMAP_LAST_MODIFIED = new Date("2026-12-22T00:00:00.000Z");
+export const SITEMAP_LAST_MODIFIED = new Date("2026-12-25T00:00:00.000Z");
 
 export function ogImage(locale: string, city?: string): string {
   return absoluteUrl(city ? `/og/${city}-${locale}.jpg` : `/og/site-${locale}.jpg`);
@@ -37,6 +37,8 @@ export function ogImage(locale: string, city?: string): string {
  * Metadata for one page in one language: title, description, canonical, hreflang,
  * Open Graph and Twitter card. Pages that should not be in search results pass noindex.
  */
+const MAX_TITLE = 65;
+
 export function pageMetadata(input: {
   locale: string;
   /** Path without locale prefix, "" for the home page. */
@@ -62,7 +64,8 @@ export function pageMetadata(input: {
     .filter((code) => code !== "x-default" && code !== input.locale && OG_LOCALE[code])
     .map((code) => OG_LOCALE[code]);
   return {
-    title: input.absoluteTitle ? { absolute: input.title } : input.title,
+    // Search results show about 60 characters: a long title goes out without the shop name.
+    title: input.absoluteTitle || fullTitle.length > MAX_TITLE ? { absolute: input.title } : input.title,
     description: input.description,
     alternates: input.noindex ? undefined : { canonical: url, languages },
     robots: input.noindex ? { index: false, follow: true } : undefined,

@@ -4,7 +4,7 @@ translationKey: barcelona-with-kids
 locale: en
 title: "Barcelona with Kids: Practical Family Itinerary, Gaudí & Beach Tips (2026)"
 metaTitle: "Barcelona with Kids: Family Itinerary, Gaudí & Tips (2026)"
-metaDescription: "Planning Barcelona with kids? Get a realistic family itinerary covering the Gothic Quarter, Gaudí landmarks, Park Güell, Ciutadella Park, beaches, and rainy-day stops."
+metaDescription: "Planning Barcelona with kids? Get a realistic family itinerary with the Gothic Quarter, Gaudí landmarks, Park Güell, Ciutadella Park, and rainy-day stops."
 excerpt: "A parent-friendly guide to Barcelona with kids: pacing the Old Town and Eixample, booking Gaudí sights without burnout, Parc de la Ciutadella, city beaches, and self-guided mosaic hunts."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

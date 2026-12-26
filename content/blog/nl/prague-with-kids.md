@@ -4,7 +4,7 @@ translationKey: prague-with-kids
 locale: nl
 title: "Praag met kinderen: praktische gezinsgids voor een citytrip (2026)"
 metaTitle: "Praag met kinderen: praktische gezinsgids (2026)"
-metaDescription: "Op citytrip naar Praag met kinderen? Plan een ontspannen gezinsreis met de Astronomische Klok, de Karelsbrug, de Petřín-heuvel, tramritten, regentips en een haalbaar tempo."
+metaDescription: "Op citytrip naar Praag met kinderen? Plan een ontspannen gezinsreis met de Astronomische Klok, de Karelsbrug, de Petřín-heuvel en regentips."
 excerpt: "Een realistische gids voor Praag met kinderen: een wandelbare Oude Stad, het uurlijkse spektakel van de Astronomische Klok, uitzichten vanaf de Petřín-heuvel, makkelijke trams, regentips en een speurtocht door de stad."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

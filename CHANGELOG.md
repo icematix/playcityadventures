@@ -7,6 +7,9 @@
 
 ## 2026-12-25
 
+- No more server errors on public pages when the Worker runs out of CPU time. The last good copy of each page is kept in the cache bucket (`page-html/`), and every render runs in its own invocation: if it fails, visitors and search engines get the last good copy (`x-edge-cache: LAST-GOOD`). After a deploy a cron renews all sitemap pages, five a minute. The partner programme page and navigation inside the shop use the edge cache too. See `cloudflare/worker.ts` and `src/lib/page-store.ts`.
+- React error #418 on slow connections is fixed with the React 19.3 fix, applied to the copy inside Next 15 after install (`scripts/patch-react-hydration.mjs`).
+- Search: long page titles go out without the shop name, long guide descriptions are shorter, and the sitemap dates are current.
 - Game story copy stays on the product pages, but the Worker no longer bundles `src/content/game-highlights.ts`. Each request for `/{locale}/adventures/{slug}` reads one JSON file from static assets, so cart, checkout and the other routes stay inside the Free plan CPU and memory limits.
 - Game pages tell the story: "De missie" (with "Voor wie"), "Wat je onderweg ziet" (six places) and "Wat je mag verwachten" for all 39 games in four languages, from `src/content/game-highlights.ts`. The meta description comes from the same file. `scripts/check-game-highlights.mjs` checks the texts and runs with `npm test`. The route answer in the FAQ, its JSON-LD and the practical details use the product record; duration only shows when the catalogue text matches that record.
 - Amsterdam matches the files on sale: The Secret Animal Society (12 stops, 2.7 km, ages 7–10) and The 1662 Commission (13 stops, 4.0 km), in English. Corrected titles, covers, preview pages, share images, the free sample, the city questions, the family guide and the fallback catalogue and seed, which still described the earlier games. A subtitle that names other ages than the product is left out.
