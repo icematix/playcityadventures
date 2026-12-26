@@ -7,7 +7,7 @@ metaTitle: "Prague avec des enfants : guide famille pratique (2026)"
 metaDescription: "Vous préparez Prague avec des enfants ? Planifiez un séjour détendu avec l'horloge astronomique, le pont Charles, la colline de Petřín, les tramways, des idées pluie et un rythme adapté."
 excerpt: "Un guide réaliste pour visiter Prague en famille : une Vieille Ville facile à parcourir à pied, le spectacle de l'horloge astronomique, les vues depuis Petřín, des tramways pratiques, des idées pluie et une chasse au trésor dans la ville."
 publishedAt: 2026-12-24
-updatedAt: 2026-12-24
+updatedAt: 2026-12-26
 author: City Adventures
 citySlug: prague
 countrySlug: czechia
@@ -27,16 +27,16 @@ faqs:
   - question: "Que faire à Prague avec des enfants s'il pleut ?"
     answer: "Parmi les bonnes options en intérieur : le Musée technique national et ses salles de transport, le Musée national sur la place Venceslas et le Musée de Prague, ainsi que les cafés et les passages couverts de la Vieille Ville et de Malá Strana. Vérifiez les jours d'ouverture avant de partir."
   - question: "Dans quelle langue sont disponibles les jeux City Adventures pour Prague ?"
-    answer: "Les fichiers des jeux de Prague sont en anglais. The Secret of the Sleeping Golem (6–12 ans, avec un adulte) et The Alchemist's Last Experiment (dès 16 ans) se téléchargent immédiatement en PDF imprimable et en PDF optimisé pour smartphone, jouable hors ligne."
+    answer: "Les fichiers des jeux de Prague sont en anglais. The Great Creature Escape (6–12 ans, avec un adulte) et The Emperor's Missing Cabinet (dès 16 ans) se téléchargent immédiatement en PDF A4 imprimable et en PDF optimisé pour smartphone, jouable hors ligne."
 ---
 
 ## City Adventures Prague en un coup d'œil
 
 - **Âge :** Enfants 6–12 ans (avec un adulte), Adultes 16+ et Pack Famille (les deux jeux)
-- **Durée :** Chasse au trésor enfants 1 h 30 à 2 heures avec épreuves et pauses (11 étapes, env. 2,55 km) ; Enquête adultes 2 h 15 à 2 h 45 avec pauses (12 étapes, env. 3,7 km en descente)
+- **Durée :** Chasse au trésor enfants 95 à 115 minutes avec épreuves et pauses (11 étapes, 2,23 km en itinéraire standard, ou 2,74 km en itinéraire poussette sans marches) ; Thriller urbain adultes 2 h 15 à 2 h 30 (11 étapes, 2,87 km)
 - **Prix :** Enfants 9,95 € · Adultes 14,95 € · Pack Famille 19,95 €
-- **Point de départ :** Le jeu enfants démarre à la **Tour Poudrière (Prašná brána)** (arrivée : **Tour du pont de la Vieille Ville**) ; le jeu adultes démarre sur **Hradčanské náměstí (porte du château de Prague)** (arrivée : **cour du Clementinum**)
-- **Jouable hors ligne :** Oui — téléchargement immédiat en PDF imprimable (A4 et US Letter, couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
+- **Point de départ :** Le jeu enfants démarre à l'**horloge astronomique de la Vieille Ville (Staroměstské náměstí)** (arrivée : **parc Kampa**) ; le jeu adultes démarre à **Malá Strana** (arrivée : **cour de l'Ungelt**)
+- **Jouable hors ligne :** Oui — téléchargement immédiat en PDF A4 imprimable (couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
 - **Langues du jeu :** Anglais uniquement (EN)
 
 Visiter **Prague avec des enfants**, c'est un peu comme entrer dans un conte de fées : des tours gothiques pointues, des façades baroques pastel, un pont médiéval bordé de statues et un château qui veille sur tout depuis la colline. Pour les enfants de 6 à 12 ans, la ville regorge de petits mystères : cadrans astronomiques, saints de pierre, cours cachées et légendes autour d'un géant d'argile appelé le Golem.
@@ -91,11 +91,11 @@ Au sud du château, la **colline de Petřín** est l'un des meilleurs endroits d
 
 Les ruelles, les tours et les légendes de Prague semblent faites pour un jeu de piste. Un jeu de ville en autonomie donne aux enfants une mission claire : au lieu de demander « on arrive bientôt ? », ils cherchent des détails sur les bâtiments, les ponts et les places.
 
-Sur la [page Prague de City Adventures](https://playcityadventures.com/fr/destinations/czechia/prague), les deux jeux se jouent depuis les rues, les cours et les ponts publics, sans billet, et les fichiers du jeu sont **en anglais**. Ils fonctionnent hors ligne, en PDF imprimable (A4 ou US Letter) ou sur smartphone :
+Sur la [page Prague de City Adventures](https://playcityadventures.com/fr/destinations/czechia/prague), les deux jeux se jouent depuis les rues, les cours et les ponts publics, sans billet, et les fichiers du jeu sont **en anglais**. Ils fonctionnent hors ligne, en PDF A4 imprimable ou sur smartphone :
 
-- **Pour les enfants de 6 à 12 ans, avec un adulte (9,95 €) :** [The Secret of the Sleeping Golem](https://playcityadventures.com/fr/adventures/prague-kids) (en anglais) est une chasse au trésor illustrée et à plat dans la Vieille Ville, en 11 étapes (environ 2,55 km, 1 h 30 à 2 heures avec les épreuves et les pauses), de la **Tour Poudrière** à la **Tour du pont de la Vieille Ville**, en passant par Ungelt, la place de la Vieille Ville et Josefov. Les enfants suivent Max, Luna et la chouette Barnaby pour percer le secret du Golem endormi, et le jeu comprend un diplôme.
-- **Pour les adultes et les ados dès 16 ans (14,95 €) :** [The Alchemist's Last Experiment](https://playcityadventures.com/fr/adventures/prague-adult) (en anglais) est une enquête criminelle d'alchimie de 1609 en 12 étapes (environ 3,7 km en descente, 2 h 15 à 2 h 45 avec les pauses), de la **porte du château de Prague** au **Clementinum**, en passant par Nerudova, Malá Strana, Kampa et le pont Charles.
-- **Pour les familles aux âges mélangés (19,95 €) :** Le [pack Prague](https://playcityadventures.com/fr/adventures/prague-bundle) réunit les deux jeux en anglais sur deux parcours distincts, soit 23 étapes au total.
+- **Pour les enfants de 6 à 12 ans, avec un adulte (9,95 €) :** [The Great Creature Escape](https://playcityadventures.com/fr/adventures/prague-kids) (en anglais) est une chasse au trésor familiale illustrée, en 11 étapes (2,23 km sur l'itinéraire standard, ou 2,74 km sur l'itinéraire poussette sans marches, 95 à 115 minutes), de l'**horloge astronomique** sur la place de la Vieille Ville au **parc Kampa**. Les enfants suivent de vraies sculptures, statues, enseignes dorées et points de repère au bord de l'eau, avec un bonus Master Explorer pour les 9–12 ans, et le jeu comprend des diplômes d'explorateur à imprimer.
+- **Pour les adultes dès 16 ans (14,95 €) :** [The Emperor's Missing Cabinet](https://playcityadventures.com/fr/adventures/prague-adult) (en anglais) est un thriller urbain en autonomie, en 11 étapes (2,87 km, 2 h 15 à 2 h 30), de **Malá Strana** à la **cour de l'Ungelt**, en passant par l'île de Kampa, le pont Charles, la rue Karlova et la place de la Vieille Ville. Il se joue en solo ou en coopération.
+- **Pour les familles aux âges mélangés (19,95 €) :** Le [pack Prague complet](https://playcityadventures.com/fr/adventures/prague-bundle) réunit les deux jeux en anglais, soit 22 étapes au total et les 6 PDF.
 
 ## Conseils pratiques pour les parents à Prague
 
@@ -118,4 +118,4 @@ Vérifiez les jours et horaires d'ouverture des musées avant votre visite.
 
 ## Prêts à explorer Prague en famille ?
 
-Prague se révèle quand les familles ralentissent, lèvent les yeux vers les tours et suivent les histoires cachées dans ses rues. Consultez la [page destination Prague](https://playcityadventures.com/fr/destinations/czechia/prague), téléchargez la [chasse au trésor enfants The Secret of the Sleeping Golem](https://playcityadventures.com/fr/adventures/prague-kids), testez l'[enquête The Alchemist's Last Experiment](https://playcityadventures.com/fr/adventures/prague-adult) pour ados et adultes, ou réunissez les deux dans le [pack Prague](https://playcityadventures.com/fr/adventures/prague-bundle) (jeux en anglais uniquement).
+Prague se révèle quand les familles ralentissent, lèvent les yeux vers les tours et suivent les histoires cachées dans ses rues. Consultez la [page destination Prague](https://playcityadventures.com/fr/destinations/czechia/prague), téléchargez la [chasse au trésor enfants The Great Creature Escape](https://playcityadventures.com/fr/adventures/prague-kids), testez le [thriller urbain The Emperor's Missing Cabinet](https://playcityadventures.com/fr/adventures/prague-adult) pour adultes, ou réunissez les deux dans le [pack Prague complet](https://playcityadventures.com/fr/adventures/prague-bundle) (jeux en anglais uniquement).

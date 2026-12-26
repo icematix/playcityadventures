@@ -5,7 +5,7 @@ import { unlinkOffline } from "./live-links";
 const live = { products: new Set(["bruges-kids"]), cities: new Set(["bruges"]), countries: new Set(["BE"]) };
 
 test("links to offline games, cities and countries become plain text", () => {
-  assert.equal(unlinkOffline('<p><a href="/nl/adventures/prague-kids">Golem</a> en <strong>x</strong></p>', live), "<p>Golem en <strong>x</strong></p>");
+  assert.equal(unlinkOffline('<p><a href="/nl/adventures/prague-kids">Creature</a> en <strong>x</strong></p>', live), "<p>Creature en <strong>x</strong></p>");
   assert.equal(unlinkOffline('<a href="/nl/destinations/czechia/prague">Praag</a>', live), "Praag");
   assert.equal(unlinkOffline('<a href="https://playcityadventures.com/en/adventures/prague-adult?x=1" rel="x">A</a>', live), "A");
 });

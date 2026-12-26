@@ -21,7 +21,7 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "edinburgh-kids": { en: 6 },
   // Newer booklets: three pages each (cover, route map or briefing, one stop). Pages with hints,
   // solutions, answer keys or a certificate that names an answer are never used.
-  // Prague page 1 puts the art next to a route map, so its cover is the title band plus the art at full width.
+  // Prague previews are A4 Premium Colour pages 1, 3 and 6 of the rebuilt English games.
   "prague-kids": { en: 3 },
   "prague-adult": { en: 3 },
   "florence-kids": { en: 3 },
@@ -51,8 +51,8 @@ export const GAME_ROLES: Record<string, readonly string[]> = {
   "barcelona-adult": ["cover", "dossier", "map", "stop", "stop", "certificate"],
   "venice-adult": ["cover", "brief", "map", "stop", "stop", "certificate"],
   "edinburgh-adult": ["cover", "brief", "map", "stop", "evidence", "certificate"],
-  "prague-kids": ["cover", "stop", "stop"],
-  "prague-adult": ["cover", "stop", "stop"],
+  "prague-kids": ["cover", "story", "stop"],
+  "prague-adult": ["cover", "brief", "stop"],
   "florence-kids": ["cover", "map", "stop"],
   "florence-adult": ["cover", "brief", "suspects"],
   "berlin-kids": ["cover", "map", "stop"],

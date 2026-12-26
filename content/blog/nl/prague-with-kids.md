@@ -7,7 +7,7 @@ metaTitle: "Praag met kinderen: praktische gezinsgids (2026)"
 metaDescription: "Op citytrip naar Praag met kinderen? Plan een ontspannen gezinsreis met de Astronomische Klok, de Karelsbrug, de Petřín-heuvel, tramritten, regentips en een haalbaar tempo."
 excerpt: "Een realistische gids voor Praag met kinderen: een wandelbare Oude Stad, het uurlijkse spektakel van de Astronomische Klok, uitzichten vanaf de Petřín-heuvel, makkelijke trams, regentips en een speurtocht door de stad."
 publishedAt: 2026-12-24
-updatedAt: 2026-12-24
+updatedAt: 2026-12-26
 author: City Adventures
 citySlug: prague
 countrySlug: czechia
@@ -27,16 +27,16 @@ faqs:
   - question: "Wat kan je doen in Praag met kinderen als het regent?"
     answer: "Goede binnenopties zijn het Nationaal Technisch Museum met zijn transportzalen, het Nationaal Museum aan het Wenceslasplein en het Museum van Praag, plus cafés en overdekte passages in de Oude Stad en Malá Strana. Controleer vooraf de openingsdagen."
   - question: "In welke taal zijn de City Adventures-spellen voor Praag beschikbaar?"
-    answer: "De spelbestanden voor Praag zijn in het Engels. The Secret of the Sleeping Golem (6–12 jaar, met een volwassene) en The Alchemist's Last Experiment (vanaf 16 jaar) download je meteen als printbare pdf en als mobielvriendelijke pdf die offline werkt."
+    answer: "De spelbestanden voor Praag zijn in het Engels. The Great Creature Escape (6–12 jaar, met een volwassene) en The Emperor's Missing Cabinet (vanaf 16 jaar) download je meteen als printbare A4-pdf en als mobielvriendelijke pdf die offline werkt."
 ---
 
 ## City Adventures Praag in het kort
 
 - **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
-- **Duur:** Kinderspeurtocht 1½–2 uur met opdrachten en pauzes (11 haltes, ca. 2,55 km); Detectivemysterie volwassenen 2¼–2¾ uur met pauzes (12 haltes, ca. 3,7 km bergaf)
+- **Duur:** Kinderspeurtocht 95–115 minuten met opdrachten en pauzes (11 haltes, 2,23 km standaard, of 2,74 km op de trapvrije buggyroute); Stadsthriller volwassenen 2u15–2u30 (11 haltes, 2,87 km)
 - **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
-- **Vertrekpunt:** Het kinderspel start aan de **Kruittoren (Prašná brána)** (eindpunt: **Oudestadsbrugtoren**); het volwassenenspel start op **Hradčanské náměstí (poort van de Praagse Burcht)** (eindpunt: **binnenplein van het Clementinum**)
-- **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
+- **Vertrekpunt:** Het kinderspel start aan de **Astronomische Klok van de Oude Stad (Staroměstské náměstí)** (eindpunt: **Kampa Park**); het volwassenenspel start in **Malá Strana** (eindpunt: **Ungelt-binnenplaats**)
+- **Offline speelbaar:** Ja — directe download als printbare A4-pdf (kleur en inktbesparend) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
 - **Speltalen:** Enkel Engels (EN)
 
 Een citytrip naar **Praag met kinderen** voelt een beetje als binnenwandelen in een sprookje: spitse gotische torens, pastelkleurige barokgevels, een middeleeuwse brug vol beelden en een burcht die vanop de heuvel over alles waakt. Voor kinderen van 6 tot 12 jaar zit de stad vol kleine mysteries — astronomische wijzerplaten, stenen heiligen, verborgen binnenpleinen en legendes over een kleireus die de Golem heet.
@@ -91,11 +91,11 @@ Ten zuiden van de burcht is de **Petřín-heuvel** een van de beste plekken in P
 
 De straatjes, torens en legendes van Praag zijn gemaakt voor een wandelspel. Een stadsspel om zelf te spelen geeft kinderen een duidelijke opdracht, zodat ze details zoeken op gebouwen, bruggen en pleinen in plaats van te vragen "zijn we er bijna?".
 
-Op de [Praag-pagina van City Adventures](https://playcityadventures.com/nl/destinations/czechia/prague) speel je beide spellen vanaf openbare straten, binnenpleinen en bruggen, zonder tickets, en de spelbestanden zijn **in het Engels**. Ze werken offline als printbare pdf (A4 of US Letter) of op je gsm:
+Op de [Praag-pagina van City Adventures](https://playcityadventures.com/nl/destinations/czechia/prague) speel je beide spellen vanaf openbare straten, binnenpleinen en bruggen, zonder tickets, en de spelbestanden zijn **in het Engels**. Ze werken offline als printbare A4-pdf of op je gsm:
 
-- **Voor kinderen van 6–12 jaar, met een volwassene (€9,95):** [The Secret of the Sleeping Golem](https://playcityadventures.com/nl/adventures/prague-kids) (Engelstalig) is een geïllustreerde, vlakke speurtocht door de Oude Stad met 11 haltes (ongeveer 2,55 km, 1½–2 uur met opdrachten en pauzes), van de **Kruittoren** via Ungelt, het Oudestadsplein en Josefov tot de **Oudestadsbrugtoren**. Kinderen volgen Max, Luna en uil Barnaby om het geheim van de Slapende Golem op te lossen, en het spel bevat een diploma.
-- **Voor volwassenen en tieners vanaf 16 jaar (€14,95):** [The Alchemist's Last Experiment](https://playcityadventures.com/nl/adventures/prague-adult) (Engelstalig) is een alchemie-moordmysterie uit 1609 met 12 haltes (ongeveer 3,7 km bergaf, 2¼–2¾ uur met pauzes), van de **poort van de Praagse Burcht** via Nerudova, Malá Strana, Kampa en de Karelsbrug tot het **Clementinum**.
-- **Voor gezinnen met gemengde leeftijden (€19,95):** De [Praag-bundel](https://playcityadventures.com/nl/adventures/prague-bundle) bundelt beide Engelstalige spellen op twee aparte routes, samen 23 haltes.
+- **Voor kinderen van 6–12 jaar, met een volwassene (€9,95):** [The Great Creature Escape](https://playcityadventures.com/nl/adventures/prague-kids) (Engelstalig) is een geïllustreerde gezinsspeurtocht met 11 haltes (2,23 km op de standaardroute, of 2,74 km op de trapvrije buggyroute zonder trappen, 95–115 minuten), van de **Astronomische Klok** op het Oudestadsplein tot **Kampa Park**. Kinderen volgen echte beeldhouwwerken, standbeelden, vergulde uithangborden en bakens langs de rivier, met een Master Explorer-bonus voor 9–12 jaar, en het spel bevat printbare ontdekkersdiploma's.
+- **Voor volwassenen vanaf 16 jaar (€14,95):** [The Emperor's Missing Cabinet](https://playcityadventures.com/nl/adventures/prague-adult) (Engelstalig) is een stadsthriller om zelf te spelen met 11 haltes (2,87 km, 2u15–2u30), van **Malá Strana** via het eiland Kampa, de Karelsbrug, Karlova en het Oude Stadsplein tot de **Ungelt-binnenplaats**. Je speelt solo of samen.
+- **Voor gezinnen met gemengde leeftijden (€19,95):** De [Praag Complete Bundel](https://playcityadventures.com/nl/adventures/prague-bundle) bundelt beide Engelstalige spellen, samen 22 haltes en alle 6 pdf's.
 
 ## Praktische tips voor ouders in Praag
 
@@ -118,4 +118,4 @@ Controleer vooraf de openingsdagen en -uren van musea.
 
 ## Klaar om Praag als gezin te ontdekken?
 
-Praag is op zijn mooist wanneer gezinnen vertragen, omhoogkijken naar de torens en de verhalen volgen die in de straten verborgen zitten. Bekijk de [Praag-bestemmingspagina](https://playcityadventures.com/nl/destinations/czechia/prague), download de [Engelstalige kinderspeurtocht The Secret of the Sleeping Golem](https://playcityadventures.com/nl/adventures/prague-kids), probeer het [Engelstalige detectivemysterie The Alchemist's Last Experiment](https://playcityadventures.com/nl/adventures/prague-adult) voor tieners en volwassenen, of combineer beide in de [Praag-bundel](https://playcityadventures.com/nl/adventures/prague-bundle).
+Praag is op zijn mooist wanneer gezinnen vertragen, omhoogkijken naar de torens en de verhalen volgen die in de straten verborgen zitten. Bekijk de [Praag-bestemmingspagina](https://playcityadventures.com/nl/destinations/czechia/prague), download de [Engelstalige kinderspeurtocht The Great Creature Escape](https://playcityadventures.com/nl/adventures/prague-kids), probeer de [Engelstalige stadsthriller The Emperor's Missing Cabinet](https://playcityadventures.com/nl/adventures/prague-adult) voor volwassenen, of combineer beide in de [Praag Complete Bundel](https://playcityadventures.com/nl/adventures/prague-bundle).

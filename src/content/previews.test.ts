@@ -27,5 +27,6 @@ test("captions follow the pages, not a fixed order", () => {
   assert.equal(pageRole("venice", "kids", 4), "stop");
   assert.equal(pageRole("bruges", "kids", 4), "tools");
   assert.equal(pageRole("berlin", "adult", 2), "suspects");
-  assert.deepEqual(previewPages("prague", "kids", "nl").map((page) => page.role), ["cover", "stop", "stop"]);
+  assert.deepEqual(previewPages("prague", "kids", "nl").map((page) => page.role), ["cover", "story", "stop"]);
+  assert.deepEqual(previewPages("prague", "adult", "en").map((page) => page.role), ["cover", "brief", "stop"]);
 });
