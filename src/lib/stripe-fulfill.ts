@@ -1,6 +1,8 @@
 import Stripe from "stripe";
 import { prisma } from "./db";
 import { fulfillOrder, OrderError } from "./orders";
+import { checkoutAttributionMetadata, type UtmParams } from "./utm";
+import { marketingConsentFromMetadata, reportMetaPurchase } from "./meta-purchase";
 
 export function stripeClient() {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -11,7 +13,11 @@ export function stripeClient() {
 
 const CHECKOUT_LOCALES = { nl: "nl", en: "en", fr: "fr", de: "de" } as const;
 
-export async function createStripeCheckout(orderNumber: string, locale: string) {
+export async function createStripeCheckout(
+  orderNumber: string,
+  locale: string,
+  attribution?: { marketingConsent?: boolean; utm?: UtmParams },
+) {
   const order = await prisma.order.findUnique({
     where: { number: orderNumber },
     include: { items: true },
@@ -28,7 +34,11 @@ export async function createStripeCheckout(orderNumber: string, locale: string) 
     customer_email: order.email,
     client_reference_id: order.number,
     locale: CHECKOUT_LOCALES[locale as keyof typeof CHECKOUT_LOCALES] ?? "auto",
-    metadata: { orderNumber: order.number },
+    metadata: checkoutAttributionMetadata({
+      orderNumber: order.number,
+      marketingConsent: attribution?.marketingConsent === true,
+      utm: attribution?.utm,
+    }),
     line_items: [
       {
         quantity: 1,
@@ -69,5 +79,11 @@ export async function fulfillStripeSession(sessionId: string, expectedNumber?: s
     where: { id: order.id },
     data: { stripeSessionId: session.id },
   });
-  return fulfillOrder(order.id);
+  const fulfilled = await fulfillOrder(order.id);
+  await reportMetaPurchase({
+    orderNumber,
+    marketingConsent: marketingConsentFromMetadata(session.metadata),
+    locale: order.locale,
+  });
+  return fulfilled;
 }

@@ -17,6 +17,7 @@ import { prisma } from "@/lib/db";
 import { LOCALES, localeTag } from "@/lib/locales";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, touristTripJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
+import { MetaViewContent } from "@/components/meta-view-content";
 import { countryName, formatMoney } from "@/lib/money";
 import { countryCodeFromSlug, countrySlug, destinationPath } from "@/lib/places";
 
@@ -146,6 +147,7 @@ export default async function CityPage({
 
   return (
     <div>
+      <MetaViewContent contentName={destination.name} contentIds={[destination.slug]} contentType="product_group" />
       <JsonLd data={structured} />
       {/* Hero */}
       <section className="grain relative overflow-hidden border-b border-sea-night bg-sea-night text-paper">

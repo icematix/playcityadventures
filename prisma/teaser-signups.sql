@@ -10,7 +10,11 @@ CREATE TABLE IF NOT EXISTS "teaser_signups" (
     "created_at" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "mail1_sent_at" DATETIME,
     "followup_sent_at" DATETIME,
-    "unsubscribed_at" DATETIME
+    "unsubscribed_at" DATETIME,
+    "utm_source" TEXT,
+    "utm_medium" TEXT,
+    "utm_campaign" TEXT,
+    "utm_content" TEXT
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS "teaser_signups_unsubscribe_token_key" ON "teaser_signups"("unsubscribe_token");

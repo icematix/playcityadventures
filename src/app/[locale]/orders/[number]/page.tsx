@@ -12,6 +12,7 @@ import { sha256 } from "@/lib/secrets";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { ScopedMessages } from "@/components/scoped-messages";
+import { MetaPurchase } from "@/components/meta-purchase";
 
 const ROLE_ORDER: readonly string[] = FILE_ROLES;
 
@@ -58,6 +59,14 @@ export default async function OrderPage({
 
   return (
     <>
+      {order && paid && !gift ? (
+        <MetaPurchase
+          orderNumber={order.number}
+          value={order.grossCents / 100}
+          contentIds={order.items.map((item) => item.product.slug)}
+          numItems={order.items.reduce((sum, item) => sum + item.quantity, 0)}
+        />
+      ) : null}
       <PageHero
         eyebrow={order ? order.number : number}
         title={gift ? t("giftFrom", { name: gift.buyerName }) : t("title")}

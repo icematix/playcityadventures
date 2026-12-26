@@ -5,6 +5,7 @@ import { getDestinations } from "@/lib/catalog";
 import { company } from "@/lib/company";
 import { destinationPath } from "@/lib/places";
 import { SOCIAL_PROFILES } from "@/lib/social";
+import { CookieSettingsButton } from "./cookie-settings-button";
 import { Mark } from "./site-header";
 
 export async function SiteFooter({ locale }: { locale: string }) {
@@ -108,6 +109,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
             <Link href="/legal/privacy">{nav("privacy")}</Link>
             <Link href="/legal/cookies">{nav("cookies")}</Link>
             <Link href="/legal/partners">{nav("partnerTerms")}</Link>
+            <CookieSettingsButton />
           </FooterColumn>
         </div>
 
