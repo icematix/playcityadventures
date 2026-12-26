@@ -15,6 +15,7 @@ import { notFound } from "next/navigation";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
+import { teaserPromo } from "@/lib/teaser";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +45,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     .filter((product): product is (typeof products)[number] => Boolean(product));
   const email = company().email;
   const faq = (["1", "2", "3", "4"] as const).map((item) => ({ q: t(`faq.${item}.q`), a: t(`faq.${item}.a`) }));
+  const teaser = teaserPromo(locale);
 
   return (
     <div>
@@ -72,7 +74,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <a href="#cities">{t("ctaExplore")}</a>
               </Button>
             </div>
-            <ul className="mt-9 grid max-w-xl grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink/75">
+            {teaser ? (
+              <p className="mt-4">
+                <Link href={teaser.href} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sea underline decoration-brass decoration-2 underline-offset-4">
+                  {teaser.homeLink}
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </p>
+            ) : null}
+            <ul className={`${teaser ? "mt-5" : "mt-9"} grid max-w-xl grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink/75`}>
               {(["1", "2", "3", "4"] as const).map((key) => (
                 <li key={key} className="flex items-center gap-2.5">
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sea text-paper">

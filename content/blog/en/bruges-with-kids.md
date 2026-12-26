@@ -7,7 +7,7 @@ metaTitle: "Bruges with Kids: Practical Family Day Trip Guide (2026)"
 metaDescription: "Planning Bruges with kids? Get a realistic 1-day family itinerary, central playgrounds, rainy-day backups, stroller tips, and canal stops for ages 6-12."
 excerpt: "Everything parents need for a relaxed day in Bruges with kids: a walkable route from the station to the Markt, real playgrounds, rainy-day backups, and pacing tips for ages 6 to 12."
 publishedAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-26
 author: City Adventures
 citySlug: bruges
 countrySlug: belgium
@@ -75,6 +75,8 @@ After lunch is usually when children start losing patience with standard sightse
 
 This is a great moment to bring out a self-guided walking game. The [City Adventures kids' treasure hunt in Bruges](https://playcityadventures.com/en/adventures/bruges-kids) (*The Secret of the Golden Dragon*, €9.95) is built specifically for ages 6 to 12, linking 12 stops across the historic centre with a story, puzzles, and a printable certificate at the end. You can play directly on a phone or print the PDF before you leave, pause whenever someone wants an ice cream or a rest, and move at your own speed without following a tour guide. If older teens or parents want their own parallel challenge, [The Mystery of the Missing Merchant](https://playcityadventures.com/en/adventures/bruges-adult) (€14.95, ages 16+) turns 12 central locations into a street-level detective case—or families can combine both in the [Bruges family bundle](https://playcityadventures.com/en/adventures/bruges-bundle) (€19.95). All Bruges games are available in English, Dutch, French, and German.
 
+Want to try the format first? The [free Bruges 3-stop mini-teaser](https://playcityadventures.com/en/free-teaser) is a 1-page PDF with 3 classic stops around Market Square, Burg Square, and Minnewater. Play on paper or your phone, offline, with no app.
+
 If your kids still have energy to burn after the Markt, older children (roughly 7 and up) often love climbing the **Belfry of Bruges**. There are 366 steep, narrowing steps to the top, with a stop along the way to see the treasury and the huge carillon drum. Book a timed slot in advance during busy months, as entry is capped.
 
 ### Late Afternoon (15:30–17:00): Playground Break or Windmills
@@ -118,5 +120,6 @@ Turn your walk through medieval Bruges into a story your kids will actually want
 - **Kids' Treasure Hunt (ages 6–12):** [The Secret of the Golden Dragon](https://playcityadventures.com/en/adventures/bruges-kids) — 12 stops, puzzles, and a finisher's certificate (€9.95)
 - **Adults & Teens Detective Case (ages 16+):** [The Mystery of the Missing Merchant](https://playcityadventures.com/en/adventures/bruges-adult) — 12 central locations, suspects, and street-level clues (€14.95)
 - **Family Bundle:** [Bruges Bundle](https://playcityadventures.com/en/adventures/bruges-bundle) — both games together for €19.95
+- **Free mini-teaser:** [Try Bruges in 3 clues](https://playcityadventures.com/en/free-teaser) — 1 page, 3 stops around Market Square, Burg Square, and Minnewater
 
 Instant digital access on your phone or as a printable PDF, available in English, Dutch, French, and German. No guide, no fixed schedule—just start whenever your family is ready.

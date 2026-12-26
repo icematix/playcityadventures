@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Homepage, the Bruges city page and the Bruges family guides in Dutch, English and German now link to the free 3-stop mini-teaser (`/nl/gratis-proefspel`, `/en/free-teaser`, `/de/kostenlose-vorschau`). French pages stay without a teaser link.
 - Cart, checkout, quote and uncached pages no longer reuse one D1 `PrismaClient` for the life of a Worker isolate. Each request opens its own client, so Prisma I/O cannot hang a later request with Cloudflare 1101. Teaser table setup no longer stores a Promise across requests, unused mail and cache-miss `HEAD` bodies are consumed, and a failed edge-cache write is logged instead of left hanging.
 
 ## 2026-12-25

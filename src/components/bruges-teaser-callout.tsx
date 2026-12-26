@@ -1,0 +1,28 @@
+import { ArrowRight, Map } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { showBrugesTeaser, teaserPromo } from "@/lib/teaser";
+
+/** City-page callout for the free Bruges 3-stop mini-teaser. Hidden on French and on other cities. */
+export function BrugesTeaserCallout({ locale, citySlug }: { locale: string; citySlug: string }) {
+  if (!showBrugesTeaser(locale, citySlug)) return null;
+  const promo = teaserPromo(locale);
+  if (!promo) return null;
+  return (
+    <aside className="mt-10 flex flex-col gap-4 rounded-[24px] border border-brass/40 bg-[#f6eedd] p-5 sm:flex-row sm:items-center sm:p-6">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brass text-sea-night">
+        <Map className="h-5 w-5" aria-hidden />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-serif text-xl font-semibold tracking-tight text-sea-night">{promo.cardTitle}</p>
+        <p className="mt-1 text-sm leading-6 text-ink/75">{promo.cardText}</p>
+      </div>
+      <Link
+        href={promo.href}
+        className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-sea px-5 text-sm font-semibold text-paper transition hover:bg-sea-deep"
+      >
+        {promo.cardCta}
+        <ArrowRight className="h-4 w-4" aria-hidden />
+      </Link>
+    </aside>
+  );
+}
