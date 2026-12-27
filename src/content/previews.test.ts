@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { GAME_ROLES, PREVIEW_SETS, pageRole, previewPages, smallSrc } from "./previews";
+import { ASSET_VERSION, GAME_ROLES, PREVIEW_SETS, pageRole, previewPages, previewSrcSet, smallSrc, withAssetVersion } from "./previews";
 
 test("every preview page and its small version exists", () => {
   for (const [game, langs] of Object.entries(PREVIEW_SETS)) {
@@ -29,4 +29,13 @@ test("captions follow the pages, not a fixed order", () => {
   assert.equal(pageRole("berlin", "adult", 2), "suspects");
   assert.deepEqual(previewPages("prague", "kids", "nl").map((page) => page.role), ["cover", "story", "stop"]);
   assert.deepEqual(previewPages("prague", "adult", "en").map((page) => page.role), ["cover", "brief", "stop"]);
+});
+
+test("preview and small-copy URLs carry the shared asset version", () => {
+  const page = previewPages("prague", "kids", "en")[0];
+  assert.equal(page.src, `/previews/prague-kids/en/1.webp?v=${ASSET_VERSION}`);
+  assert.equal(smallSrc(page.src), `/previews/prague-kids/en/1-360.webp?v=${ASSET_VERSION}`);
+  assert.equal(previewSrcSet(page.src), `/previews/prague-kids/en/1-360.webp?v=${ASSET_VERSION} 360w, /previews/prague-kids/en/1.webp?v=${ASSET_VERSION} 720w`);
+  assert.equal(withAssetVersion("/og/prague-en.jpg"), `/og/prague-en.jpg?v=${ASSET_VERSION}`);
+  assert.equal(withAssetVersion("/samples/x.pdf"), "/samples/x.pdf");
 });
