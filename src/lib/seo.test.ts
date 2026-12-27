@@ -6,7 +6,8 @@ import { cityFaq } from "../content/city-faq";
 import { catalogDestinationSummary } from "./destination-copy";
 import { INDEXNOW_KEY } from "./indexnow";
 import { llmsTxt } from "./llms-txt";
-import { organizationJsonLd, SITEMAP_LAST_MODIFIED, sitemapLanguageAlternates, touristTripJsonLd } from "./seo";
+import { ASSET_VERSION } from "../content/previews";
+import { ogImage, organizationJsonLd, SITEMAP_LAST_MODIFIED, sitemapLanguageAlternates, touristTripJsonLd } from "./seo";
 import { destinations } from "../../prisma/games";
 
 test("llms.txt lists the catalog cities, prices and key pages", async () => {
@@ -43,6 +44,11 @@ test("sitemap language map includes x-default English URLs and a lastmod date", 
   assert.equal(languages.en, languages["x-default"]);
   assert.equal(Number.isNaN(SITEMAP_LAST_MODIFIED.getTime()), false);
   assert.match(SITEMAP_LAST_MODIFIED.toISOString(), /^\d{4}-\d{2}-\d{2}T/);
+});
+
+test("share images carry the shared asset version", () => {
+  assert.match(ogImage("en"), new RegExp(`/og/site-en\\.jpg\\?v=${ASSET_VERSION}$`));
+  assert.match(ogImage("nl", "prague"), new RegExp(`/og/prague-nl\\.jpg\\?v=${ASSET_VERSION}$`));
 });
 
 test("Organization JSON-LD lists the exact sameAs profiles", () => {

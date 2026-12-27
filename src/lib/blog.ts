@@ -1,5 +1,6 @@
 import { cache } from "react";
 import indexJson from "@/content/blog/index.generated.json";
+import { withAssetVersion } from "@/content/previews";
 import { LOCALES } from "@/lib/locales";
 import { absoluteUrl } from "@/lib/seo";
 import { readStaticJson } from "@/lib/static-asset";
@@ -48,7 +49,8 @@ export function blogIndexLanguages(): Record<string, string> {
 export function blogCoverUrl(post: Pick<BlogIndexEntry, "coverImage" | "citySlug" | "locale">, fallback: string): string {
   if (!post.coverImage) return fallback;
   if (/^https?:\/\//.test(post.coverImage)) return post.coverImage;
-  return absoluteUrl(post.coverImage.startsWith("/") ? post.coverImage : `/${post.coverImage}`);
+  const path = post.coverImage.startsWith("/") ? post.coverImage : `/${post.coverImage}`;
+  return absoluteUrl(withAssetVersion(path));
 }
 
 export function latestBlogDate(locale?: string): Date | undefined {

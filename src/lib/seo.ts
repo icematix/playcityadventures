@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withAssetVersion } from "@/content/previews";
 import { company, siteUrl } from "@/lib/company";
 import { LOCALES } from "@/lib/locales";
 import { ORGANIZATION_SAME_AS } from "@/lib/social";
@@ -30,7 +31,7 @@ export function sitemapLanguageAlternates(base: string, path: string): Record<st
 export const SITEMAP_LAST_MODIFIED = new Date("2026-12-22T00:00:00.000Z");
 
 export function ogImage(locale: string, city?: string): string {
-  return absoluteUrl(city ? `/og/${city}-${locale}.jpg` : `/og/site-${locale}.jpg`);
+  return absoluteUrl(withAssetVersion(city ? `/og/${city}-${locale}.jpg` : `/og/site-${locale}.jpg`));
 }
 
 /**

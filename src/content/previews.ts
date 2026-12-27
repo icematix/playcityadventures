@@ -1,5 +1,26 @@
 // Real pages from the game files, rendered once from the A4 colour PDFs in R2 into public/previews/<game>/<lang>/<n>.webp.
 // Page n plays the role in GAME_ROLES for that game, else in PAGE_ROLES.
+
+/**
+ * Bump when files under public/previews or public/og are replaced in place.
+ * Those folders are cached for a week, so the query string forces browsers and
+ * Cloudflare to fetch the new cover instead of a stale copy.
+ */
+export const ASSET_VERSION = "20261227";
+
+/** Append `?v=` to a preview or share-image path. Leaves other URLs unchanged. */
+export function withAssetVersion(path: string): string {
+  if (!path.startsWith("/previews/") && !path.startsWith("/og/")) return path;
+  const hashIndex = path.indexOf("#");
+  const hash = hashIndex >= 0 ? path.slice(hashIndex) : "";
+  const withoutHash = hashIndex >= 0 ? path.slice(0, hashIndex) : path;
+  const queryIndex = withoutHash.indexOf("?");
+  const pathname = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
+  const params = new URLSearchParams(queryIndex >= 0 ? withoutHash.slice(queryIndex + 1) : "");
+  params.set("v", ASSET_VERSION);
+  return `${pathname}?${params.toString()}${hash}`;
+}
+
 export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "amsterdam-adult": { en: 3 },
   "amsterdam-kids": { en: 3 },
@@ -74,7 +95,7 @@ export function previewPages(citySlug: string, kind: PreviewKind, locale: string
   if (!set) return [];
   const lang = set[locale] ? locale : set.en ? "en" : Object.keys(set)[0];
   return Array.from({ length: set[lang] }, (_, index) => ({
-    src: `/previews/${citySlug}-${kind}/${lang}/${index + 1}.webp`,
+    src: withAssetVersion(`/previews/${citySlug}-${kind}/${lang}/${index + 1}.webp`),
     role: pageRole(citySlug, kind, index),
     kind,
     lang,
@@ -96,7 +117,7 @@ export function productCovers(citySlug: string, productKind: string, locale: str
 
 /** The 360 px copy that sits next to every preview page, for small slots. */
 export function smallSrc(src: string): string {
-  return src.replace(/\.webp$/, "-360.webp");
+  return src.replace(/\.webp(?=$|\?)/, "-360.webp");
 }
 
 /** srcSet with the 360 px and 720 px copies of a preview page. */
