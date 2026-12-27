@@ -7,9 +7,11 @@ import { useRouter } from "@/i18n/navigation";
 import { countryName, formatMoney } from "@/lib/money";
 import { CHECKOUT_COUNTRIES } from "@/lib/vat";
 import { hasMarketingConsent, readBrowserConsent } from "@/lib/cookie-consent";
+import { ga4ValueFromCents, trackGa4BeginCheckout } from "@/lib/ga4";
 import { centsToEur, trackMetaEvent } from "@/lib/meta-pixel";
 import { readStoredUtm } from "@/lib/utm";
 import { useCart } from "./cart-provider";
+import { useGa4MeasurementId } from "./google-analytics";
 import { useMetaPixelId } from "./meta-pixel";
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
@@ -32,6 +34,7 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
   const router = useRouter();
   const cart = useCart();
   const pixelId = useMetaPixelId();
+  const ga4Id = useGa4MeasurementId();
   const [email, setEmail] = useState("");
   const [buyerName, setBuyerName] = useState("");
   const [countryCode, setCountryCode] = useState(locale === "de" ? "DE" : locale === "fr" ? "FR" : locale === "en" ? "BE" : "BE");
@@ -123,6 +126,16 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
           content_type: "product",
         },
       );
+      trackGa4BeginCheckout(ga4Id, {
+        currency: "EUR",
+        value,
+        items: cart.lines.map((line) => ({
+          item_id: line.slug,
+          item_name: line.name,
+          price: ga4ValueFromCents(line.priceGrossBeCents),
+          quantity: line.qty,
+        })),
+      });
       cart.clear();
       if (body.mode === "stripe" && body.url) {
         window.location.href = body.url;

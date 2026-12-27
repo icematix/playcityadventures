@@ -7,8 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { TeaserLandingCopy, TeaserLang } from "@/lib/teaser";
 import { hasMarketingConsent, readBrowserConsent } from "@/lib/cookie-consent";
+import { trackGa4GenerateLead } from "@/lib/ga4";
 import { leadEventId, trackMetaEvent } from "@/lib/meta-pixel";
 import { readStoredUtm } from "@/lib/utm";
+import { useGa4MeasurementId } from "./google-analytics";
 import { useMetaPixelId } from "./meta-pixel";
 
 export function TeaserForm({ lang, copy, downloadPath }: { lang: TeaserLang; copy: TeaserLandingCopy; downloadPath: string }) {
@@ -17,6 +19,7 @@ export function TeaserForm({ lang, copy, downloadPath }: { lang: TeaserLang; cop
   const [error, setError] = useState("");
   const [pdfHref, setPdfHref] = useState(downloadPath);
   const pixelId = useMetaPixelId();
+  const ga4Id = useGa4MeasurementId();
 
   if (done) {
     return (
@@ -79,6 +82,7 @@ export function TeaserForm({ lang, copy, downloadPath }: { lang: TeaserLang; cop
             data.eventId,
           );
         }
+        trackGa4GenerateLead(ga4Id, { leadSource: "bruges-free-teaser" });
         setDone(true);
       }}
     >
