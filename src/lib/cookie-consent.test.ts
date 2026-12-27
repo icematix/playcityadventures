@@ -9,6 +9,7 @@ import {
   serializeConsentCookie,
 } from "./cookie-consent";
 import { COOKIE_BANNER_COPY } from "./cookie-banner-copy";
+import { GA4_DEFAULT_MEASUREMENT_ID, shouldLoadGa4 } from "./ga4";
 import { shouldLoadMetaPixel } from "./meta-pixel";
 
 test("consent parser accepts only all or necessary", () => {
@@ -52,6 +53,12 @@ test("Meta Pixel loads only with a pixel ID and marketing consent", () => {
   assert.equal(shouldLoadMetaPixel("not-a-pixel", "all"), false);
 });
 
+test("GA4 loads only with a measurement ID and optional-cookie consent", () => {
+  assert.equal(shouldLoadGa4(GA4_DEFAULT_MEASUREMENT_ID, "all"), true);
+  assert.equal(shouldLoadGa4(GA4_DEFAULT_MEASUREMENT_ID, "necessary"), false);
+  assert.equal(shouldLoadGa4(GA4_DEFAULT_MEASUREMENT_ID, null), false);
+});
+
 test("cookie banner copy exists in all four site languages with equal actions", () => {
   for (const locale of ["nl", "en", "fr", "de"] as const) {
     const copy = COOKIE_BANNER_COPY[locale];
@@ -60,6 +67,8 @@ test("cookie banner copy exists in all four site languages with equal actions", 
     assert.ok(copy.accept);
     assert.ok(copy.necessary);
     assert.ok(copy.settings);
+    assert.match(copy.body, /Google Analytics 4/);
+    assert.match(copy.body, /Meta/);
   }
   assert.equal(COOKIE_BANNER_COPY.nl.accept, "Aanvaarden");
   assert.equal(COOKIE_BANNER_COPY.nl.necessary, "Enkel noodzakelijke");

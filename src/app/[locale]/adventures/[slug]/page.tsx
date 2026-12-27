@@ -19,6 +19,7 @@ import { LOCALES, localeTag } from "@/lib/locales";
 import { routeExtras } from "@/lib/route-facts";
 import { formatMoney } from "@/lib/money";
 import { countrySlug, destinationPath } from "@/lib/places";
+import { GaViewItem } from "@/components/ga-view-item";
 import { JsonLd } from "@/components/json-ld";
 import { MetaViewContent } from "@/components/meta-view-content";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, touristTripJsonLd } from "@/lib/seo";
@@ -262,6 +263,12 @@ export default async function AdventurePage({
         contentIds={[product.slug]}
         contentType="product"
         value={product.priceGrossBeCents / 100}
+      />
+      <GaViewItem
+        itemId={product.slug}
+        itemName={product.name}
+        itemCategory={product.kind}
+        price={product.priceGrossBeCents / 100}
       />
       <JsonLd data={structured} />
       <div className="border-b border-line bg-sand/60">

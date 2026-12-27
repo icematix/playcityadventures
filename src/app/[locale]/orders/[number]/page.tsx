@@ -12,6 +12,7 @@ import { sha256 } from "@/lib/secrets";
 import { getTranslations as getMetaTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { ScopedMessages } from "@/components/scoped-messages";
+import { GaPurchase } from "@/components/ga-purchase";
 import { MetaPurchase } from "@/components/meta-purchase";
 
 const ROLE_ORDER: readonly string[] = FILE_ROLES;
@@ -60,12 +61,25 @@ export default async function OrderPage({
   return (
     <>
       {order && paid && !gift ? (
-        <MetaPurchase
-          orderNumber={order.number}
-          value={order.grossCents / 100}
-          contentIds={order.items.map((item) => item.product.slug)}
-          numItems={order.items.reduce((sum, item) => sum + item.quantity, 0)}
-        />
+        <>
+          <MetaPurchase
+            orderNumber={order.number}
+            value={order.grossCents / 100}
+            contentIds={order.items.map((item) => item.product.slug)}
+            numItems={order.items.reduce((sum, item) => sum + item.quantity, 0)}
+          />
+          <GaPurchase
+            transactionId={order.number}
+            value={order.grossCents / 100}
+            items={order.items.map((item) => ({
+              item_id: item.product.slug,
+              item_name: item.name,
+              item_category: item.product.kind,
+              price: item.quantity > 0 ? item.grossCents / item.quantity / 100 : item.grossCents / 100,
+              quantity: item.quantity,
+            }))}
+          />
+        </>
       ) : null}
       <PageHero
         eyebrow={order ? order.number : number}

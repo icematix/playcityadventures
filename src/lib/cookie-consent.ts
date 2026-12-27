@@ -50,19 +50,32 @@ export function serializeConsentCookie(consent: CookieConsent, secure = false): 
   return parts.join("; ");
 }
 
+function browserDocument(): Document | null {
+  return (globalThis as { document?: Document }).document ?? null;
+}
+
+function browserWindow(): Window | null {
+  return (globalThis as { window?: Window }).window ?? null;
+}
+
 export function readBrowserConsent(): CookieConsent | null {
-  if (typeof document === "undefined") return null;
-  return consentFromCookieHeader(document.cookie);
+  const doc = browserDocument();
+  if (!doc) return null;
+  return consentFromCookieHeader(doc.cookie);
 }
 
 export function writeBrowserConsent(consent: CookieConsent): void {
-  if (typeof document === "undefined") return;
-  const secure = typeof location !== "undefined" && location.protocol === "https:";
-  document.cookie = serializeConsentCookie(consent, secure);
-  window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: consent }));
+  const doc = browserDocument();
+  const win = browserWindow();
+  if (!doc || !win) return;
+  const loc = (globalThis as { location?: Location }).location;
+  const secure = Boolean(loc && loc.protocol === "https:");
+  doc.cookie = serializeConsentCookie(consent, secure);
+  win.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: consent }));
 }
 
 export function openCookieSettings(): void {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new Event(CONSENT_OPEN_EVENT));
+  const win = browserWindow();
+  if (!win) return;
+  win.dispatchEvent(new Event(CONSENT_OPEN_EVENT));
 }

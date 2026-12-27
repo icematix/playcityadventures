@@ -5,6 +5,7 @@ import { clientMessages } from "@/lib/client-messages";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { CartProvider } from "@/components/cart-provider";
 import { CookieBanner } from "@/components/cookie-banner";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { JsonLd } from "@/components/json-ld";
 import { MetaPixel } from "@/components/meta-pixel";
 import { SiteFooter } from "@/components/site-footer";
@@ -12,6 +13,7 @@ import { SiteHeader } from "@/components/site-header";
 import { UtmCapture } from "@/components/utm-capture";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/company";
+import { resolveGa4MeasurementId } from "@/lib/ga4";
 import { normalizePixelId } from "@/lib/meta-pixel";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -54,9 +56,10 @@ export default async function LocaleLayout({
   const t = await getTranslations("common");
   const meta = await getTranslations("meta");
   const pixelId = normalizePixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID || process.env.META_PIXEL_ID);
+  const ga4Id = resolveGa4MeasurementId(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID);
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" data-meta-pixel-id={pixelId || undefined}>
+    <html lang={locale} data-scroll-behavior="smooth" data-meta-pixel-id={pixelId || undefined} data-ga4-measurement-id={ga4Id}>
       <head>
         {/* Fonts are known before the stylesheet is read, so they are there for the first paint. */}
         <link rel="preload" href="/fonts/manrope-latin-v1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -68,6 +71,7 @@ export default async function LocaleLayout({
           <CartProvider>
             <UtmCapture />
             <MetaPixel pixelId={pixelId} />
+            <GoogleAnalytics measurementId={ga4Id} />
             <CookieBanner />
             <div className="flex min-h-screen flex-col">
               <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-3 focus:py-2 focus:text-foam">

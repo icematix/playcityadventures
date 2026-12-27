@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Google Analytics 4 (`G-XR3SZW1MYL`, overridable with `NEXT_PUBLIC_GA4_MEASUREMENT_ID`) loads only after the visitor accepts optional cookies. The tag stays off when consent is missing or Necessary only, uses Consent Mode v2, tracks App Router page views without a duplicate first hit, and sends `view_item`, `begin_checkout`, `purchase` (deduped per order in session storage) and `generate_lead` for the free teaser. The cookie banner and `/legal/cookies` name both GA4 and Meta in Dutch, English, French and German. Public HTML stays cookie-free and edge-cacheable.
 - Product cards on the homepage, catalog, destination, blog and related-game grids now show the game cover full-bleed, edge to edge, with the title, stops, distance, age, price and View button overlaid on a dark scrim. Bundle cards show the Kids and Adult covers side by side behind the same overlay. City titles at the top of each cover stay in frame (`object-top`).
 - Preview and share images (`/previews/…`, `/og/…`) now include `?v=20261227` from `ASSET_VERSION`, so browsers and Cloudflare fetch replaced covers immediately instead of keeping the previous file for a week.
 
