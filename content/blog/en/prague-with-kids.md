@@ -4,7 +4,7 @@ translationKey: prague-with-kids
 locale: en
 title: "Prague with Kids: A Practical Family City Guide (2026)"
 metaTitle: "Prague with Kids: Practical Family City Guide (2026)"
-metaDescription: "Visiting Prague with kids? Plan a relaxed family trip with the Astronomical Clock, Charles Bridge, Petřín Hill, tram rides, rainy-day ideas, and pacing tips."
+metaDescription: "Visiting Prague with kids? Plan a relaxed trip with the Astronomical Clock, Charles Bridge, Petřín Hill, trams, rain ideas and pacing tips."
 excerpt: "A realistic guide to Prague with kids: a walkable Old Town, the Astronomical Clock show, views from Petřín Hill, easy trams, rainy-day backups, and how to turn sightseeing into a treasure hunt."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-26

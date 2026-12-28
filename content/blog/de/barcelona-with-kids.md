@@ -4,7 +4,7 @@ translationKey: barcelona-with-kids
 locale: de
 title: "Barcelona mit Kindern: entspannte Familienroute, Gaudí & Strandtipps (2026)"
 metaTitle: "Barcelona mit Kindern: Familienroute, Gaudí & Tipps (2026)"
-metaDescription: "Barcelona mit Kindern planen? Realistische Familienroute durch das Gotische Viertel, zu Gaudí, in den Parc de la Ciutadella, an den Strand und mit Regentipps."
+metaDescription: "Barcelona mit Kindern: Gotisches Viertel, Gaudí, Parc de la Ciutadella, Strand und Regentipps für eine realistische Familienroute."
 excerpt: "Praxisnaher Familienguide für Barcelona mit Kindern: Altstadt und Eixample klug kombinieren, Gaudí ohne Stress buchen, Parc de la Ciutadella, Stadtstrände und Mosaik-Schatzsuche."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -3,7 +3,7 @@ slug: new-york-with-kids
 translationKey: new-york-with-kids
 locale: de
 title: "New York mit Kindern: entspannte Familienroute, Parks & Tipps (2026)"
-metaTitle: "New York mit Kindern: Familienroute & praktische Tipps (2026)"
+metaTitle: "New York mit Kindern: Familienroute und Tipps (2026)"
 metaDescription: "New York mit Kindern planen? Realistische Familienroute durch Lower Manhattan, Central Park, über die Brooklyn Bridge, mit kostenloser Fähre und Museen."
 excerpt: "Praxisnahe Familienguide für New York mit Kindern: Stadtteile klug bündeln, Spielplätze im Central Park, kostenlose Staten Island Ferry, Lower Manhattan zu Fuß und Regentipps."
 publishedAt: 2026-12-20

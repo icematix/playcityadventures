@@ -4,7 +4,7 @@ translationKey: venice-with-kids
 locale: de
 title: "Venedig mit Kindern: entspannte Familienroute, Brücken & Vaporetto-Tipps (2026)"
 metaTitle: "Venedig mit Kindern: Familienroute & praktische Tipps (2026)"
-metaDescription: "Venedig mit Kindern planen? Realistische Familienroute durch Cannaregio, Castello, Rialto, Markusplatz, Vaporetto-Tipps, Murano und ruhige Plätze ohne Autos."
+metaDescription: "Venedig mit Kindern: Cannaregio, Castello, Rialto, Markusplatz, Vaporetto, Murano und ruhige Plätze ohne Autos für die Familie."
 excerpt: "Praxisnaher Familienguide für Venedig mit Kindern: Brücken ohne Buggy-Stress, ruhige Viertel wie Cannaregio und Dorsoduro, Vaporetto-Tipps, Murano und Masken-Schatzsuche."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

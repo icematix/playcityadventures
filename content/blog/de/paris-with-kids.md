@@ -4,7 +4,7 @@ translationKey: paris-with-kids
 locale: de
 title: "Paris mit Kindern: Praktischer Familien-Guide (2026)"
 metaTitle: "Paris mit Kindern: Praktischer Familien-Guide (2026)"
-metaDescription: "Paris mit Kindern planen? Realistischer Tagesplan, Jardin du Luxembourg, Regentipps, Metro-Tricks und spielerische Stadttouren für Kinder von 6 bis 12 Jahren."
+metaDescription: "Paris mit Kindern: realistischer Tagesplan, Jardin du Luxembourg, Regentipps, Metro und spielerische Stadttouren für Kinder von 6 bis 12."
 excerpt: "So klappt Paris mit Kindern ganz entspannt: die besten Viertel, Parks mit Holzsegelbooten, leckere Pausen, Regentipps und selbstgeführte Stadtspiele für 6 bis 12 Jahre."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -4,7 +4,7 @@ translationKey: amsterdam-with-kids
 locale: de
 title: "Amsterdam mit Kindern: Praktischer Familien-Guide (2026)"
 metaTitle: "Amsterdam mit Kindern: Praktischer Familien-Guide (2026)"
-metaDescription: "Amsterdam mit Kindern planen? Entdecke einen realistischen Tagesplan, entspannte Viertel, NEMO, Vondelpark, Regentipps und spielerische Grachtentouren (6-12 J.)."
+metaDescription: "Amsterdam mit Kindern: realistischer Tagesplan, ruhige Viertel, NEMO, Vondelpark, Regentipps und spielerische Grachten für Kinder von 6 bis 12."
 excerpt: "Alles, was Eltern für einen entspannten Städtetrip nach Amsterdam mit Kindern brauchen: familienfreundliche Viertel, Spielplätze, Regentipps und spielerisches Sightseeing."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-25

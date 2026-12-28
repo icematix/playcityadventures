@@ -4,7 +4,7 @@ translationKey: berlin-with-kids
 locale: de
 title: "Berlin mit Kindern: praktischer Familien-Städteguide (2026)"
 metaTitle: "Berlin mit Kindern: praktischer Familien-Guide (2026)"
-metaDescription: "Berlin mit Kindern planen? Entspannte Städtereise mit Museumsinsel, Alexanderplatz, Brandenburger Tor, Parks, Regentipps und praktischen Tipps zum Nahverkehr."
+metaDescription: "Berlin mit Kindern: Museumsinsel, Alexanderplatz, Brandenburger Tor, Parks, Regentipps und Nahverkehr für eine entspannte Städtereise."
 excerpt: "Ein realistischer Guide für Berlin mit Kindern: Museumsinsel, Fernsehturm, Brandenburger Tor, große Parks, guter Nahverkehr, Regentipps und eine Familien-Schnitzeljagd durch die Stadt."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

@@ -4,7 +4,7 @@ translationKey: new-york-with-kids
 locale: nl
 title: "New York met kinderen: praktische gezinsgids, parken & wijk-tips (2026)"
 metaTitle: "New York met kinderen: gezinsroute & praktische tips (2026)"
-metaDescription: "Naar New York met kinderen? Ontdek een haalbare gezinsplanning langs Lower Manhattan, Central Park, de Brooklyn Bridge, gratis ferry's en kindvriendelijke musea."
+metaDescription: "New York met kinderen: Lower Manhattan, Central Park, Brooklyn Bridge, gratis ferry's en kindvriendelijke musea voor een haalbare planning."
 excerpt: "Een realistische gids voor New York met kinderen: slimme wijkindeling in Manhattan, speeltuinen in Central Park, de gratis Staten Island Ferry, wandelen in Lower Manhattan en tips bij regen."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

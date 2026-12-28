@@ -4,7 +4,7 @@ translationKey: paris-with-kids
 locale: nl
 title: "Parijs met kinderen: praktische gezinsgids voor een topdag (2026)"
 metaTitle: "Parijs met kinderen: praktische gezinsgids (2026)"
-metaDescription: "Naar Parijs met kinderen? Ontdek een haalbare dagindeling, de mooiste parken zoals Jardin du Luxembourg, regentips, metro-advies en stadsspellen (6-12 jaar)."
+metaDescription: "Parijs met kinderen: haalbare dagindeling, Jardin du Luxembourg, regentips, metro-advies en stadsspellen voor kinderen van 6 tot 12 jaar."
 excerpt: "Zo beleef je Parijs met kinderen zonder museumstress: de fijnste wijken, parken met zeilbootjes, lekkere tussenstops, regentips en speelse wandelingen voor 6 tot 12 jaar."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

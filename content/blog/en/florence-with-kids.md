@@ -4,7 +4,7 @@ translationKey: florence-with-kids
 locale: en
 title: "Florence with Kids: A Relaxed Family City Guide (2026)"
 metaTitle: "Florence with Kids: Relaxed Family City Guide (2026)"
-metaDescription: "Visiting Florence with kids? Plan a relaxed family trip with the Duomo, Ponte Vecchio, Boboli Gardens, gelato stops, rainy-day ideas, and practical pacing tips."
+metaDescription: "Visiting Florence with kids? Plan a relaxed trip with the Duomo, Ponte Vecchio, Boboli Gardens, gelato stops, rain ideas and pacing tips."
 excerpt: "A realistic guide to Florence with kids: a compact Renaissance centre, the Duomo and Baptistery, Ponte Vecchio, Boboli Gardens, gelato breaks, rainy-day backups, and a self-guided treasure hunt."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

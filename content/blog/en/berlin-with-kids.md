@@ -4,7 +4,7 @@ translationKey: berlin-with-kids
 locale: en
 title: "Berlin with Kids: A Practical Family City Guide (2026)"
 metaTitle: "Berlin with Kids: Practical Family City Guide (2026)"
-metaDescription: "Visiting Berlin with kids? Plan a relaxed family trip with Museum Island, Alexanderplatz, Brandenburg Gate, parks, rainy-day ideas, and practical transport tips."
+metaDescription: "Visiting Berlin with kids? Plan a relaxed trip with Museum Island, Alexanderplatz, Brandenburg Gate, parks, rain ideas and transport tips."
 excerpt: "A realistic guide to Berlin with kids: Museum Island, the TV Tower, Brandenburg Gate, big parks, easy public transport, rainy-day backups, and a self-guided family scavenger hunt."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

@@ -6,6 +6,53 @@ import { ORGANIZATION_SAME_AS } from "@/lib/social";
 
 export const OG_LOCALE: Record<string, string> = { nl: "nl_BE", en: "en_GB", fr: "fr_BE", de: "de_DE" };
 
+/** Brand suffix applied by the locale layout title template. */
+export const TITLE_SUFFIX = " · City Adventures";
+export const TITLE_TEMPLATE = `%s${TITLE_SUFFIX}`;
+/** Google truncates titles around 60 characters. */
+export const TITLE_MAX_CHARS = 60;
+/** Google truncates meta descriptions around 155 characters. */
+export const DESCRIPTION_MAX_CHARS = 155;
+
+/** Count Unicode characters, not UTF-16 code units. */
+export function seoCharCount(value: string): number {
+  return [...value].length;
+}
+
+export function brandedTitle(title: string): string {
+  return `${title}${TITLE_SUFFIX}`;
+}
+
+/** The `<title>` Google would see, including the brand suffix when the template applies. */
+export function renderedSeoTitle(title: string, absoluteTitle = false): string {
+  if (absoluteTitle) return title;
+  const branded = brandedTitle(title);
+  return seoCharCount(branded) <= TITLE_MAX_CHARS ? branded : title;
+}
+
+/**
+ * Prefer the first candidate whose branded title still fits in 60 characters.
+ * If none fit with the suffix, use the first candidate that fits on its own.
+ */
+export function chooseSeoTitle(candidates: string[]): { title: string; absoluteTitle: boolean } {
+  const usable = candidates.map((item) => item.trim()).filter(Boolean);
+  for (const title of usable) {
+    if (seoCharCount(brandedTitle(title)) <= TITLE_MAX_CHARS) return { title, absoluteTitle: false };
+  }
+  for (const title of usable) {
+    if (seoCharCount(title) <= TITLE_MAX_CHARS) return { title, absoluteTitle: true };
+  }
+  return { title: usable.at(-1) ?? "", absoluteTitle: true };
+}
+
+/** Keep a meta description within 155 characters, cutting on a word boundary when needed. */
+export function clipMetaDescription(text: string, max = DESCRIPTION_MAX_CHARS): string {
+  if (seoCharCount(text) <= max) return text;
+  const sliced = [...text].slice(0, max).join("");
+  const trimmed = sliced.replace(/\s+\S*$/u, "").trim();
+  return seoCharCount(trimmed) >= 80 ? trimmed : sliced.trim();
+}
+
 /** Absolute URL for a path that starts with "/". */
 export function absoluteUrl(path: string): string {
   return `${siteUrl()}${path}`;
@@ -60,13 +107,14 @@ export function pageMetadata(input: {
 }): Metadata {
   const url = absoluteUrl(`/${input.locale}${input.path}`);
   const image = input.image ?? ogImage(input.locale);
-  const fullTitle = input.absoluteTitle ? input.title : `${input.title} · City Adventures`;
+  const absoluteTitle = Boolean(input.absoluteTitle) || seoCharCount(brandedTitle(input.title)) > TITLE_MAX_CHARS;
+  const fullTitle = renderedSeoTitle(input.title, absoluteTitle);
   const languages = input.languages ?? languageAlternates(input.path);
   const alternateLocales = Object.keys(languages)
     .filter((code) => code !== "x-default" && code !== input.locale && OG_LOCALE[code])
     .map((code) => OG_LOCALE[code]);
   return {
-    title: input.absoluteTitle ? { absolute: input.title } : input.title,
+    title: absoluteTitle ? { absolute: input.title } : input.title,
     description: input.description,
     alternates: input.noindex ? undefined : { canonical: url, languages },
     robots: input.noindex ? { index: false, follow: true } : undefined,

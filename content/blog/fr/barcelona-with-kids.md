@@ -3,8 +3,8 @@ slug: barcelona-with-kids
 translationKey: barcelona-with-kids
 locale: fr
 title: "Barcelone avec des enfants : itinéraire famille, Gaudí et plages (2026)"
-metaTitle: "Barcelone avec des enfants : itinéraire famille & conseils (2026)"
-metaDescription: "Vous préparez Barcelone avec des enfants ? Itinéraire réaliste entre quartier gothique, chefs-d'œuvre de Gaudí, parc de la Ciutadella, plages et plans pluie."
+metaTitle: "Barcelone avec des enfants : itinéraire et conseils (2026)"
+metaDescription: "Barcelone avec des enfants : quartier gothique, Gaudí, parc de la Ciutadella, plages et plans pluie pour un itinéraire famille réaliste."
 excerpt: "Guide pratique pour visiter Barcelone en famille : organiser la vieille ville et l'Eixample, réserver Gaudí sans fatigue, parc de la Ciutadella, plages urbaines et jeu de piste."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

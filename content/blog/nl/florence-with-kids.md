@@ -4,7 +4,7 @@ translationKey: florence-with-kids
 locale: nl
 title: "Florence met kinderen: ontspannen gezinsgids voor een citytrip (2026)"
 metaTitle: "Florence met kinderen: ontspannen gezinsgids (2026)"
-metaDescription: "Op citytrip naar Florence met kinderen? Plan een ontspannen gezinsreis met de Duomo, Ponte Vecchio, de Boboli-tuinen, gelatopauzes, regentips en een haalbaar tempo."
+metaDescription: "Florence met kinderen: Duomo, Ponte Vecchio, Boboli-tuinen, gelatopauzes, regentips en een haalbaar tempo voor een ontspannen gezinsreis."
 excerpt: "Een realistische gids voor Florence met kinderen: een compact renaissancecentrum, de Duomo en het Baptisterium, Ponte Vecchio, de Boboli-tuinen, gelatopauzes, regentips en een speurtocht door de stad."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

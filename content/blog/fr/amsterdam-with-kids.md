@@ -4,7 +4,7 @@ translationKey: amsterdam-with-kids
 locale: fr
 title: "Amsterdam en famille : guide pratique avec des enfants (2026)"
 metaTitle: "Amsterdam en famille : guide pratique avec enfants (2026)"
-metaDescription: "Visiter Amsterdam avec des enfants de 6 à 12 ans : itinéraire réaliste, quartiers calmes, NEMO, Vondelpark, idées pluie et balade ludique le long des canaux."
+metaDescription: "Amsterdam avec des enfants de 6 à 12 ans : itinéraire réaliste, quartiers calmes, NEMO, Vondelpark, idées pluie et balade le long des canaux."
 excerpt: "Tout ce qu'il faut pour réussir un séjour à Amsterdam avec des enfants : quartiers agréables, rythme adapté, aires de jeux, plans pluie et conseils pratiques."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-25

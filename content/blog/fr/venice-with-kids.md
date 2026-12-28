@@ -3,8 +3,8 @@ slug: venice-with-kids
 translationKey: venice-with-kids
 locale: fr
 title: "Venise avec des enfants : itinéraire famille, ponts et vaporetto (2026)"
-metaTitle: "Venise avec des enfants : itinéraire famille & conseils (2026)"
-metaDescription: "Vous préparez Venise avec des enfants ? Itinéraire réaliste entre Cannaregio, Castello, Rialto, place Saint-Marc, vaporetto, Murano et places calmes sans voitures."
+metaTitle: "Venise avec des enfants : itinéraire famille (2026)"
+metaDescription: "Venise avec des enfants : Cannaregio, Castello, Rialto, place Saint-Marc, vaporetto, Murano et places calmes pour un itinéraire famille."
 excerpt: "Guide pratique pour visiter Venise en famille : gérer les ponts sans stress, quartiers paisibles de Cannaregio et Dorsoduro, conseils vaporetto, Murano et jeu de piste."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -4,7 +4,7 @@ translationKey: new-york-with-kids
 locale: en
 title: "New York with Kids: Practical Family Itinerary, Parks & Neighbourhood Tips (2026)"
 metaTitle: "New York with Kids: Practical Family Itinerary & Tips (2026)"
-metaDescription: "Planning New York with kids? Get a realistic family itinerary covering Lower Manhattan, Central Park, Brooklyn Bridge, free ferry rides, and hands-on museums."
+metaDescription: "Planning New York with kids? A family itinerary covering Lower Manhattan, Central Park, Brooklyn Bridge, free ferries and hands-on museums."
 excerpt: "A parent-friendly guide to New York with kids: pacing Manhattan neighbourhoods, Central Park playgrounds, the free Staten Island Ferry, Lower Manhattan walks, and rainy-day museum stops."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

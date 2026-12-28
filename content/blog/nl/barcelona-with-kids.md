@@ -4,7 +4,7 @@ translationKey: barcelona-with-kids
 locale: nl
 title: "Barcelona met kinderen: praktische gezinsgids, Gaudí & strandtips (2026)"
 metaTitle: "Barcelona met kinderen: gezinsroute, Gaudí & tips (2026)"
-metaDescription: "Naar Barcelona met kinderen? Ontdek een haalbare gezinsplanning langs de Gotische Wijk, Gaudí, Park Güell, Parc de la Ciutadella, stranden en tips bij regen."
+metaDescription: "Barcelona met kinderen: Gotische Wijk, Gaudí, Park Güell, Parc de la Ciutadella, stranden en tips bij regen voor een haalbare gezinsplanning."
 excerpt: "Een realistische gids voor Barcelona met kinderen: slim plannen tussen Oude Stad en Eixample, Gaudí zonder wachtrijen, Parc de la Ciutadella, stadsstranden en een mozaïekspeurtocht."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -22,7 +22,7 @@ import { countrySlug, destinationPath } from "@/lib/places";
 import { GaViewItem } from "@/components/ga-view-item";
 import { JsonLd } from "@/components/json-ld";
 import { MetaViewContent } from "@/components/meta-view-content";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, productJsonLd, touristTripJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, chooseSeoTitle, faqJsonLd, ogImage, pageMetadata, productJsonLd, touristTripJsonLd } from "@/lib/seo";
 import { countryName } from "@/lib/money";
 
 export const revalidate = 3600;
@@ -46,10 +46,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "meta" });
   const kind = metaKind(product.kind);
   const price = formatMoney(product.priceGrossBeCents, locale);
+  const kindLabel = t(`kind${kind}`);
+  const picked = chooseSeoTitle([
+    t("productTitleNamed", { city: product.destinationName, kind: kindLabel, name: product.name }),
+    t("productTitle", { city: product.destinationName, kind: kindLabel }),
+  ]);
   return pageMetadata({
     locale,
     path: `/adventures/${slug}`,
-    title: t("productTitle", { name: product.name, kind: t(`kind${kind}`), city: product.destinationName }),
+    title: picked.title,
+    absoluteTitle: picked.absoluteTitle,
     description:
       (await getGameHighlights(slug, locale))?.metaDescriptionSuggestion ??
       t(`productDescription${kind}`, {
