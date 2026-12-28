@@ -979,6 +979,55 @@
         "desktop": "Computer"
       },
       "partnersNote": "Besuche über einen Partnerlink oder QR-Code (?ref=)."
+    },
+    "tracking": {
+      "createTitle": "Tracking-Link anlegen (0 % Provision)",
+      "create": "Tracking-Link anlegen",
+      "createLead": "Für Blogs, Facebook-Gruppen und andere Kanäle ohne Provision. Verkäufe bleiben sichtbar, es wird nichts ausgezahlt.",
+      "name": "Name",
+      "namePlaceholder": "Facebook-Gruppe Reisen mit Kindern",
+      "code": "Code (?ref=…)",
+      "codePlaceholder": "Optional, z. B. FB-REIZEN",
+      "channel": "Kanal",
+      "channels": {
+        "facebook": "Facebook",
+        "blog": "Blog",
+        "instagram": "Instagram",
+        "pinterest": "Pinterest",
+        "newsletter": "Newsletter",
+        "other": "Sonstige"
+      },
+      "codeTaken": "Dieser Code ist schon vergeben. Wähle einen anderen.",
+      "badCode": "Der Code braucht 3 bis 24 Zeichen: Buchstaben, Ziffern und Bindestriche.",
+      "failed": "Anlegen hat nicht geklappt. Bitte erneut versuchen.",
+      "created": "Angelegt mit Code {code}.",
+      "open": "Öffnen",
+      "filter": {
+        "all": "Alle",
+        "commission": "Provisionspartner",
+        "tracking": "Tracking-Links (0 %)"
+      },
+      "badge": "0 % · Tracking",
+      "commissionBadge": "Provision",
+      "copy": "Link kopieren",
+      "copied": "Kopiert",
+      "copyShort": "Kopieren",
+      "builderTitle": "Teilbarer Link",
+      "builderLead": "Sprache und Seite wählen. Der Link enthält ?ref= für den Shop und UTM-Parameter für Google Analytics.",
+      "language": "Sprache",
+      "target": "Seite",
+      "homepage": "Startseite",
+      "adventures": "Alle Abenteuer",
+      "customPath": "Eigener Pfad",
+      "rateTitle": "Provisionssatz",
+      "rateLead": "0 % behält das Tracking ohne Provision oder Auszahlung. Ein Satz über 0 % macht daraus wieder einen Provisionspartner. Neue Verkäufe von Provisionspartnern folgen der monatlichen Staffel.",
+      "rate": "Satz in Prozent",
+      "rateInvalid": "Gib einen Satz zwischen 0 und 100 an.",
+      "saveRate": "Satz speichern",
+      "saved": "Gespeichert.",
+      "rateZero": "0 % Provision, nur Tracking",
+      "noPayout": "Tracking-Link: Verkäufe werden zugeordnet, es wird keine Provision gebucht.",
+      "internalEmail": "Intern, kein Login"
     }
   },
   "mail": {

@@ -45,6 +45,13 @@ test("partner links are tagged with the partner code", () => {
   assert.equal(view("/nl/faq?ref=hotel-x", {}, 307), null);
 });
 
+test("a tracking link keeps the partner code when GA4 UTM parameters are present", () => {
+  const visit = view("/nl?ref=FB-REIZEN&utm_source=fb-reizen&utm_medium=facebook");
+  assert.equal(visit?.source, "partner:FB-REIZEN");
+  assert.equal(visit?.medium, "facebook");
+  assert.equal(visit?.isEntry, true);
+});
+
 test("not counted: prefetches, bots, assets, API, admin, partner portal, errors and HEAD", () => {
   assert.equal(view("/nl/adventures", { rsc: "1", "next-router-prefetch": "1" }), null);
   assert.equal(view("/nl", { "sec-purpose": "prefetch;prerender" }), null);

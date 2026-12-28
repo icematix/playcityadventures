@@ -12,6 +12,10 @@ const schema = z.discriminatedUnion("action", [
   z.object({ action: z.enum(["suspend", "activate", "reject"]) }),
   z.object({ action: z.literal("note"), note: z.string().max(1000) }),
   z.object({
+    action: z.literal("commission"),
+    commissionBps: z.number().int().min(0).max(10000),
+  }),
+  z.object({
     action: z.literal("payout"),
     payoutName: z.string().max(120),
     iban: z.string().max(50),
@@ -33,6 +37,12 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (body.action === "note") {
       await prisma.partner.update({ where: { id }, data: { note: body.note.trim() } });
       return NextResponse.json({ ok: true });
+    }
+    if (body.action === "commission") {
+      const partner = await prisma.partner.findUnique({ where: { id }, select: { id: true } });
+      if (!partner) return NextResponse.json({ error: "not_found" }, { status: 404 });
+      await prisma.partner.update({ where: { id }, data: { commissionBps: body.commissionBps } });
+      return NextResponse.json({ ok: true, commissionBps: body.commissionBps });
     }
     if (body.action === "payout") {
       const iban = normalizeIban(body.iban);

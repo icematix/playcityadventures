@@ -2,7 +2,8 @@ import { productName } from "@/content/product-names";
 import { prisma } from "./db";
 import { isLocale, type Locale } from "./locales";
 import { partnerSalesThisMonth } from "./commission";
-import { commissionOnNet, reversalAmount, tierBpsForSale } from "./finance";
+import { commissionCentsForSale, reversalAmount } from "./finance";
+import { attributedPartnerId, shouldCreateCommission } from "./tracking";
 import { DAY_MS, giftIsDue, type GiftInput } from "./gift";
 import { sendGiftMail, sendOrderMail } from "./mail";
 import { paymentsMode, stripeIsTestKey } from "./company";
@@ -177,14 +178,14 @@ export async function createPendingOrder(input: {
     });
     if (session?.partnerId) {
       const partner = await prisma.partner.findUnique({ where: { id: session.partnerId } });
-      if (partner && partner.status === "active") partnerId = partner.id;
+      partnerId = attributedPartnerId(partner);
     }
   }
   if (!partnerId && input.partnerCode) {
     const partner = await prisma.partner.findUnique({
       where: { code: input.partnerCode.toUpperCase() },
     });
-    if (partner && partner.status === "active") partnerId = partner.id;
+    partnerId = attributedPartnerId(partner);
   }
 
   const nonce = randomToken(24);
@@ -278,22 +279,30 @@ export async function fulfillOrder(orderId: string): Promise<{ token: string; al
     },
   });
   // A partner buying through its own code earns nothing (partner terms).
-  if (order.partner && order.partner.status === "active" && order.partner.email !== order.email.toLowerCase()) {
+  // Tracking partners (commissionBps <= 0) keep Order.partnerId and never get a Commission row.
+  if (shouldCreateCommission(order.partner, order.email)) {
     const accrued = await prisma.commission.findFirst({
       where: { orderId: order.id, entryType: "accrual" },
     });
-    if (!accrued) {
+    if (!accrued && order.partner) {
       const salesBefore = await partnerSalesThisMonth(order.partner.id);
-      await prisma.commission.create({
-        data: {
-          partnerId: order.partner.id,
-          orderId: order.id,
-          basisCents: order.netCents,
-          amountCents: commissionOnNet(order.netCents, tierBpsForSale(salesBefore + 1)),
-          status: "accrued",
-          entryType: "accrual",
-        },
+      const amountCents = commissionCentsForSale({
+        partnerCommissionBps: order.partner.commissionBps,
+        netCents: order.netCents,
+        salesBefore,
       });
+      if (amountCents > 0) {
+        await prisma.commission.create({
+          data: {
+            partnerId: order.partner.id,
+            orderId: order.id,
+            basisCents: order.netCents,
+            amountCents,
+            status: "accrued",
+            entryType: "accrual",
+          },
+        });
+      }
     }
   }
 

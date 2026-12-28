@@ -979,6 +979,55 @@
         "desktop": "Computer"
       },
       "partnersNote": "Bezoeken via een partnerlink of QR-code (?ref=)."
+    },
+    "tracking": {
+      "createTitle": "Tracking-link aanmaken (0% commissie)",
+      "create": "Tracking-link aanmaken",
+      "createLead": "Voor blogs, Facebook-groepen en andere kanalen zonder commissie. Verkopen blijven zichtbaar, er wordt niets uitbetaald.",
+      "name": "Naam",
+      "namePlaceholder": "Facebook-groep Reizen met Kinderen",
+      "code": "Code (?ref=…)",
+      "codePlaceholder": "Optioneel, bv. FB-REIZEN",
+      "channel": "Kanaal",
+      "channels": {
+        "facebook": "Facebook",
+        "blog": "Blog",
+        "instagram": "Instagram",
+        "pinterest": "Pinterest",
+        "newsletter": "Nieuwsbrief",
+        "other": "Overig"
+      },
+      "codeTaken": "Die code is al in gebruik. Kies een andere.",
+      "badCode": "De code mag 3 tot 24 tekens hebben: letters, cijfers en streepjes.",
+      "failed": "Aanmaken lukte niet. Probeer opnieuw.",
+      "created": "Aangemaakt met code {code}.",
+      "open": "Openen",
+      "filter": {
+        "all": "Alle",
+        "commission": "Commissiepartners",
+        "tracking": "Tracking-links (0%)"
+      },
+      "badge": "0% · Tracking",
+      "commissionBadge": "Commissie",
+      "copy": "Link kopiëren",
+      "copied": "Gekopieerd",
+      "copyShort": "Kopiëren",
+      "builderTitle": "Deelbare link",
+      "builderLead": "Kies taal en pagina. De link bevat ?ref= voor de winkel en UTM-parameters voor Google Analytics.",
+      "language": "Taal",
+      "target": "Pagina",
+      "homepage": "Homepage",
+      "adventures": "Alle avonturen",
+      "customPath": "Eigen pad",
+      "rateTitle": "Commissietarief",
+      "rateLead": "0% houdt de tracking bij zonder commissie of uitbetaling. Een tarief boven 0% maakt er opnieuw een commissiepartner van. Nieuwe verkopen van commissiepartners volgen de maandelijkse staffel.",
+      "rate": "Tarief in procent",
+      "rateInvalid": "Geef een tarief tussen 0 en 100.",
+      "saveRate": "Tarief opslaan",
+      "saved": "Opgeslagen.",
+      "rateZero": "0% commissie, alleen tracking",
+      "noPayout": "Tracking-link: verkopen worden toegerekend, er wordt geen commissie geboekt.",
+      "internalEmail": "Intern, geen login"
     }
   },
   "mail": {

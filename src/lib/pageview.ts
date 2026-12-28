@@ -90,7 +90,12 @@ export function pageViewFor(
 
   const referrerHost = isNavigation ? "self" : referrerHostOf(headers.get("referer"));
   const ref = url.searchParams.get("ref");
-  const source = clip(url.searchParams.get("utm_source")) || (ref && /^[A-Za-z0-9-]{3,24}$/.test(ref) ? `partner:${ref.toUpperCase()}` : "");
+  // A partner ?ref= wins over utm_source so /admin/visitors still lists the code
+  // when the same link also carries GA4 campaign parameters.
+  const source =
+    ref && /^[A-Za-z0-9-]{3,24}$/.test(ref)
+      ? `partner:${ref.toUpperCase()}`
+      : clip(url.searchParams.get("utm_source"));
 
   return {
     id,

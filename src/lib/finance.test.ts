@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { acceptanceExample, nextTier, reversalAmount, tierBpsForSale } from "./finance";
+import { acceptanceExample, commissionCentsForSale, commissionOnNet, nextTier, reversalAmount, tierBpsForSale } from "./finance";
 
 test("€19.95 at 21% VAT yields a 30% commission on the tax-exclusive amount", () => {
   const example = acceptanceExample();
@@ -28,4 +28,10 @@ test("commission steps per month: 20% to sale 9, 25% from sale 10, 30% from sale
   assert.deepEqual(nextTier(0), { bps: 2500, salesLeft: 9 });
   assert.deepEqual(nextTier(9), { bps: 3000, salesLeft: 15 });
   assert.equal(nextTier(24), null);
+});
+
+test("a 0% tracking partner earns no commission on a sale", () => {
+  assert.equal(commissionOnNet(1649, 0), 0);
+  assert.equal(commissionCentsForSale({ partnerCommissionBps: 0, netCents: 1649, salesBefore: 0 }), 0);
+  assert.equal(commissionCentsForSale({ partnerCommissionBps: 3000, netCents: 1649, salesBefore: 0 }), 330);
 });

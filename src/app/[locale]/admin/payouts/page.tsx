@@ -24,7 +24,7 @@ export default async function AdminPayouts({ params }: { params: Promise<{ local
       orderBy: [{ year: "desc" }, { month: "desc" }],
     }),
     prisma.commission.findMany({
-      where: { order: { isTest: false } },
+      where: { order: { isTest: false }, partner: { commissionBps: { gt: 0 } } },
       select: { partnerId: true, amountCents: true, entryType: true, settlementItem: { select: { id: true } } },
     }),
   ]);
@@ -36,7 +36,10 @@ export default async function AdminPayouts({ params }: { params: Promise<{ local
   const paidCents = paid.reduce((sum, row) => sum + (row.paidCents ?? 0), 0);
 
   const balances = new Map<string, { name: string; code: string; earned: number; open: number; confirmed: number; paid: number; due: number }>();
-  const partners = await prisma.partner.findMany({ select: { id: true, name: true, code: true } });
+  const partners = await prisma.partner.findMany({
+    where: { commissionBps: { gt: 0 } },
+    select: { id: true, name: true, code: true },
+  });
   const nameOf = new Map(partners.map((p) => [p.id, p]));
   const balance = (id: string) => {
     let entry = balances.get(id);
@@ -193,7 +196,10 @@ export default async function AdminPayouts({ params }: { params: Promise<{ local
 
 async function SettlementTable({ locale }: { locale: string }) {
   const t = await getTranslations("admin");
-  const partners = await prisma.partner.findMany({ where: { status: "active" }, orderBy: { name: "asc" } });
+  const partners = await prisma.partner.findMany({
+    where: { status: "active", commissionBps: { gt: 0 } },
+    orderBy: { name: "asc" },
+  });
   const now = new Date();
   const months = [0, 1, 2].map((offset) => {
     const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - offset, 1));

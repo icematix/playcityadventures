@@ -28,7 +28,14 @@ export function nextTier(salesSoFar: number): { bps: number; salesLeft: number }
 }
 
 export function commissionOnNet(netCents: number, commissionBps: number): number {
+  if (commissionBps <= 0) return 0;
   return Math.round((netCents * commissionBps) / 10000);
+}
+
+/** Accrual for one paid sale. Tracking partners (commissionBps <= 0) always earn 0. */
+export function commissionCentsForSale(input: { partnerCommissionBps: number; netCents: number; salesBefore: number }): number {
+  if (input.partnerCommissionBps <= 0) return 0;
+  return commissionOnNet(input.netCents, tierBpsForSale(input.salesBefore + 1));
 }
 
 /**
