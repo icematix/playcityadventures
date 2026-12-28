@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
+import { legacyCountryRedirectPath } from "./lib/legacy-country-redirect";
 import { strayFileRewrite } from "./lib/stray-paths";
 
 const handleI18n = createMiddleware(routing);
@@ -15,6 +16,12 @@ export default function middleware(request: NextRequest) {
     // File-like paths skip the language handling. Unknown ones outside a language get the localized 404.
     const target = strayFileRewrite(pathname, request.headers.get("accept-language"));
     return target ? NextResponse.rewrite(new URL(target, request.url)) : NextResponse.next();
+  }
+  const canonicalCountry = legacyCountryRedirectPath(pathname);
+  if (canonicalCountry) {
+    const url = request.nextUrl.clone();
+    url.pathname = canonicalCountry;
+    return NextResponse.redirect(url, 301);
   }
   const response = handleI18n(request);
   const ref = request.nextUrl.searchParams.get("ref");

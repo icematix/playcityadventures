@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const country = countryName(code, locale);
   return pageMetadata({
     locale,
-    path: `/destinations/${slug}`,
+    path: `/destinations/${countrySlug(code)}`,
     title: t("countryTitle", { country }),
     description: t("countryDescription", { country }),
   });

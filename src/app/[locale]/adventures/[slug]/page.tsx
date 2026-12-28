@@ -22,7 +22,7 @@ import { countrySlug, destinationPath } from "@/lib/places";
 import { GaViewItem } from "@/components/ga-view-item";
 import { JsonLd } from "@/components/json-ld";
 import { MetaViewContent } from "@/components/meta-view-content";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, touristTripJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, productJsonLd, touristTripJsonLd } from "@/lib/seo";
 import { countryName } from "@/lib/money";
 
 export const revalidate = 3600;
@@ -200,27 +200,21 @@ export default async function AdventurePage({
   ];
 
   const productUrl = absoluteUrl(`/${locale}/adventures/${product.slug}`);
+  const productImages =
+    slides.length > 0
+      ? slides.map((slide) => absoluteUrl(slide.src))
+      : covers.length > 0
+        ? covers.map((cover) => absoluteUrl(cover.src))
+        : [ogImage(locale, product.destinationSlug)];
   const structured = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
+    productJsonLd({
       name: product.name,
-      description: product.summary,
-      sku: product.sku,
+      description: product.summary || product.name,
+      image: productImages,
       url: productUrl,
-      image: slides.map((slide) => ({ "@type": "ImageObject", contentUrl: absoluteUrl(slide.src), caption: slide.alt })),
-      brand: { "@type": "Brand", name: "City Adventures" },
-      category: catalog(kind),
-      offers: {
-        "@type": "Offer",
-        url: productUrl,
-        price: (product.priceGrossBeCents / 100).toFixed(2),
-        priceCurrency: "EUR",
-        availability: "https://schema.org/InStock",
-        itemCondition: "https://schema.org/NewCondition",
-        seller: { "@id": absoluteUrl("/#organization") },
-      },
-    },
+      priceCents: product.priceGrossBeCents,
+      sku: product.sku,
+    }),
     breadcrumbJsonLd([
       { name: catalog("destinations"), path: `/${locale}/destinations` },
       { name: countryName(product.countryCode, locale), path: `/${locale}/destinations/${countrySlug(product.countryCode)}` },

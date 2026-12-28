@@ -11,11 +11,14 @@ export function absoluteUrl(path: string): string {
   return `${siteUrl()}${path}`;
 }
 
+/** Locale used for hreflang x-default. Always a prefixed URL that returns HTTP 200. */
+export const X_DEFAULT_LOCALE = "en";
+
 /** hreflang alternates for a path without locale prefix ("" for the home page). */
 export function languageAlternates(path: string): Record<string, string> {
   return {
     ...Object.fromEntries(LOCALES.map((code) => [code, absoluteUrl(`/${code}${path}`)])),
-    "x-default": absoluteUrl(`/nl${path}`),
+    "x-default": absoluteUrl(`/${X_DEFAULT_LOCALE}${path}`),
   };
 }
 
@@ -23,7 +26,7 @@ export function languageAlternates(path: string): Record<string, string> {
 export function sitemapLanguageAlternates(base: string, path: string): Record<string, string> {
   return {
     ...Object.fromEntries(LOCALES.map((code) => [code, `${base}/${code}${path}`])),
-    "x-default": `${base}/en${path}`,
+    "x-default": `${base}/${X_DEFAULT_LOCALE}${path}`,
   };
 }
 
@@ -167,5 +170,41 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
+  };
+}
+
+function absoluteImageUrl(image: string): string {
+  return /^https?:\/\//.test(image) ? image : absoluteUrl(image);
+}
+
+/**
+ * Product JSON-LD for one adventure or bundle in one language.
+ * Ratings and reviews are omitted unless they come from real customer data.
+ */
+export function productJsonLd(input: {
+  name: string;
+  description: string;
+  image: string | string[];
+  url: string;
+  priceCents: number;
+  sku?: string;
+}) {
+  const images = (Array.isArray(input.image) ? input.image : [input.image]).map(absoluteImageUrl).filter(Boolean);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: input.name,
+    description: input.description,
+    image: images.length <= 1 ? (images[0] ?? "") : images,
+    url: input.url,
+    brand: { "@type": "Brand", name: "City Adventures" },
+    offers: {
+      "@type": "Offer",
+      price: (input.priceCents / 100).toFixed(2),
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+      url: input.url,
+    },
+    ...(input.sku ? { sku: input.sku } : {}),
   };
 }
