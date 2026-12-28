@@ -97,7 +97,7 @@ export async function GET(request: Request) {
     );
     return csvResponse("commission-ledger.csv", csv);
   }
-  const partners = await prisma.partner.findMany({ where: { status: "active" } });
+  const partners = await prisma.partner.findMany({ where: { status: "active", commissionBps: { gt: 0 } } });
   const now = new Date();
   const lines: (string | number)[][] = [];
   for (const partner of partners) {

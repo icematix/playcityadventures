@@ -979,6 +979,55 @@
         "desktop": "Computer"
       },
       "partnersNote": "Visits through a partner link or QR code (?ref=)."
+    },
+    "tracking": {
+      "createTitle": "Create tracking link (0% commission)",
+      "create": "Create tracking link",
+      "createLead": "For blogs, Facebook groups and other channels without commission. Sales stay visible and nothing is paid out.",
+      "name": "Name",
+      "namePlaceholder": "Facebook group Travel with Kids",
+      "code": "Code (?ref=…)",
+      "codePlaceholder": "Optional, e.g. FB-REIZEN",
+      "channel": "Channel",
+      "channels": {
+        "facebook": "Facebook",
+        "blog": "Blog",
+        "instagram": "Instagram",
+        "pinterest": "Pinterest",
+        "newsletter": "Newsletter",
+        "other": "Other"
+      },
+      "codeTaken": "That code is already in use. Choose another one.",
+      "badCode": "The code must be 3 to 24 characters: letters, digits and hyphens.",
+      "failed": "Could not create the tracking link. Try again.",
+      "created": "Created with code {code}.",
+      "open": "Open",
+      "filter": {
+        "all": "All",
+        "commission": "Commission partners",
+        "tracking": "Tracking links (0%)"
+      },
+      "badge": "0% · Tracking",
+      "commissionBadge": "Commission",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "copyShort": "Copy",
+      "builderTitle": "Shareable link",
+      "builderLead": "Pick a language and a page. The link includes ?ref= for the shop and UTM parameters for Google Analytics.",
+      "language": "Language",
+      "target": "Page",
+      "homepage": "Homepage",
+      "adventures": "All adventures",
+      "customPath": "Custom path",
+      "rateTitle": "Commission rate",
+      "rateLead": "0% keeps tracking without commission or payouts. A rate above 0% turns this back into a commission partner. New sales for commission partners follow the monthly tiers.",
+      "rate": "Rate in percent",
+      "rateInvalid": "Enter a rate between 0 and 100.",
+      "saveRate": "Save rate",
+      "saved": "Saved.",
+      "rateZero": "0% commission, tracking only",
+      "noPayout": "Tracking link: sales are attributed and no commission is booked.",
+      "internalEmail": "Internal, no login"
     }
   },
   "mail": {

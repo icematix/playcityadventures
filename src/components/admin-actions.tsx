@@ -93,7 +93,7 @@ export function RefundForm({ number, maxCents }: { number: string; maxCents: num
   );
 }
 
-export function PartnerActions({ id, status }: { id: string; status: string }) {
+export function PartnerActions({ id, status, tracking = false }: { id: string; status: string; tracking?: boolean }) {
   const t = useTranslations("admin.actions");
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -124,9 +124,11 @@ export function PartnerActions({ id, status }: { id: string; status: string }) {
         ) : null}
         {status === "active" ? (
           <>
-            <button disabled={busy} className={`${button} border border-line hover:bg-sand`} onClick={() => run("reset", "resetConfirm")}>
-              {t("resetLogin")}
-            </button>
+            {tracking ? null : (
+              <button disabled={busy} className={`${button} border border-line hover:bg-sand`} onClick={() => run("reset", "resetConfirm")}>
+                {t("resetLogin")}
+              </button>
+            )}
             <button disabled={busy} className={`${button} border border-stamp text-stamp hover:bg-stamp hover:text-white`} onClick={() => run("suspend", "suspendConfirm")}>
               {t("suspend")}
             </button>

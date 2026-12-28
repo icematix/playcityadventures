@@ -5,6 +5,7 @@ import {
   draftStatement,
   type StatementOrder,
 } from "./settlement";
+import { partnerEarnsCommission } from "./tracking";
 
 export function holdingDays(): number {
   const value = Number(process.env.SETTLEMENT_HOLDING_DAYS);
@@ -56,6 +57,10 @@ export async function confirmMonth(input: {
   belowThreshold: boolean;
   note: string;
 }) {
+  const partner = await prisma.partner.findUnique({ where: { id: input.partnerId }, select: { commissionBps: true } });
+  if (!partnerEarnsCommission(partner)) {
+    return { error: "nothing_to_settle" as const };
+  }
   const existing = await prisma.settlement.findUnique({
     where: { partnerId_year_month: { partnerId: input.partnerId, year: input.year, month: input.month } },
   });

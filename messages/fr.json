@@ -979,6 +979,55 @@
         "desktop": "Ordinateur"
       },
       "partnersNote": "Visites via un lien ou QR code partenaire (?ref=)."
+    },
+    "tracking": {
+      "createTitle": "Créer un lien de suivi (0 % de commission)",
+      "create": "Créer le lien de suivi",
+      "createLead": "Pour les blogs, groupes Facebook et autres canaux sans commission. Les ventes restent visibles et rien n’est versé.",
+      "name": "Nom",
+      "namePlaceholder": "Groupe Facebook Voyager avec des enfants",
+      "code": "Code (?ref=…)",
+      "codePlaceholder": "Facultatif, p. ex. FB-REIZEN",
+      "channel": "Canal",
+      "channels": {
+        "facebook": "Facebook",
+        "blog": "Blog",
+        "instagram": "Instagram",
+        "pinterest": "Pinterest",
+        "newsletter": "Newsletter",
+        "other": "Autre"
+      },
+      "codeTaken": "Ce code est déjà utilisé. Choisissez-en un autre.",
+      "badCode": "Le code doit compter 3 à 24 caractères : lettres, chiffres et tirets.",
+      "failed": "La création a échoué. Réessayez.",
+      "created": "Créé avec le code {code}.",
+      "open": "Ouvrir",
+      "filter": {
+        "all": "Tous",
+        "commission": "Partenaires avec commission",
+        "tracking": "Liens de suivi (0 %)"
+      },
+      "badge": "0 % · Suivi",
+      "commissionBadge": "Commission",
+      "copy": "Copier le lien",
+      "copied": "Copié",
+      "copyShort": "Copier",
+      "builderTitle": "Lien à partager",
+      "builderLead": "Choisissez la langue et la page. Le lien contient ?ref= pour la boutique et des paramètres UTM pour Google Analytics.",
+      "language": "Langue",
+      "target": "Page",
+      "homepage": "Page d’accueil",
+      "adventures": "Toutes les aventures",
+      "customPath": "Chemin personnalisé",
+      "rateTitle": "Taux de commission",
+      "rateLead": "0 % conserve le suivi sans commission ni versement. Un taux supérieur à 0 % en fait à nouveau un partenaire avec commission. Les nouvelles ventes des partenaires suivent les paliers mensuels.",
+      "rate": "Taux en pourcentage",
+      "rateInvalid": "Indiquez un taux entre 0 et 100.",
+      "saveRate": "Enregistrer le taux",
+      "saved": "Enregistré.",
+      "rateZero": "0 % de commission, suivi uniquement",
+      "noPayout": "Lien de suivi : les ventes sont attribuées et aucune commission n’est enregistrée.",
+      "internalEmail": "Interne, pas de connexion"
     }
   },
   "mail": {
