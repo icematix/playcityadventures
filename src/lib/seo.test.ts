@@ -6,8 +6,10 @@ import { cityFaq } from "../content/city-faq";
 import { catalogDestinationSummary } from "./destination-copy";
 import { INDEXNOW_KEY } from "./indexnow";
 import { llmsTxt } from "./llms-txt";
-import { ASSET_VERSION } from "../content/previews";
-import { ogImage, organizationJsonLd, SITEMAP_LAST_MODIFIED, sitemapLanguageAlternates, touristTripJsonLd } from "./seo";
+import { ASSET_VERSION, previewPages } from "../content/previews";
+import { routing } from "../i18n/routing";
+import { staticProduct } from "./catalog-static";
+import { languageAlternates, ogImage, organizationJsonLd, pageMetadata, productJsonLd, SITEMAP_LAST_MODIFIED, sitemapLanguageAlternates, touristTripJsonLd } from "./seo";
 import { destinations } from "../../prisma/games";
 
 test("llms.txt lists the catalog cities, prices and key pages", async () => {
@@ -44,6 +46,69 @@ test("sitemap language map includes x-default English URLs and a lastmod date", 
   assert.equal(languages.en, languages["x-default"]);
   assert.equal(Number.isNaN(SITEMAP_LAST_MODIFIED.getTime()), false);
   assert.match(SITEMAP_LAST_MODIFIED.toISOString(), /^\d{4}-\d{2}-\d{2}T/);
+});
+
+test("HTML and sitemap x-default both point at the English URL, and middleware Link headers stay off", () => {
+  process.env.NEXT_PUBLIC_SITE_URL = "https://playcityadventures.com";
+  assert.equal(routing.alternateLinks, false);
+  for (const path of ["", "/adventures/bruges-kids", "/adventures/prague-bundle", "/destinations/cz/prague", "/destinations/de"]) {
+    const html = languageAlternates(path);
+    const sitemap = sitemapLanguageAlternates("https://playcityadventures.com", path);
+    assert.equal(html["x-default"], `https://playcityadventures.com/en${path}`);
+    assert.equal(sitemap["x-default"], html["x-default"]);
+    assert.equal(html.en, html["x-default"]);
+    assert.equal(sitemap.en, sitemap["x-default"]);
+  }
+  const metadata = pageMetadata({
+    locale: "nl",
+    path: "/adventures/bruges-bundle",
+    title: "Bundle",
+    description: "Two games",
+  });
+  assert.equal(metadata.alternates?.languages?.["x-default"], "https://playcityadventures.com/en/adventures/bruges-bundle");
+  assert.equal(metadata.alternates?.canonical, "https://playcityadventures.com/nl/adventures/bruges-bundle");
+});
+
+test("Product JSON-LD is complete for single games and bundles in every shop language", () => {
+  process.env.NEXT_PUBLIC_SITE_URL = "https://playcityadventures.com";
+  const cases = [
+    { slug: "bruges-kids", city: "bruges", kind: "kids" as const, price: 995 },
+    { slug: "bruges-bundle", city: "bruges", kind: "bundle" as const, price: 1995 },
+    { slug: "prague-kids", city: "prague", kind: "kids" as const, price: 995 },
+    { slug: "prague-bundle", city: "prague", kind: "bundle" as const, price: 1995 },
+  ];
+  for (const locale of ["nl", "en", "fr", "de"] as const) {
+    for (const item of cases) {
+      const product = staticProduct(item.slug, locale);
+      const name = product?.name ?? `${item.city} ${item.kind}`;
+      const description = product?.summary ?? `${name} in ${item.city}`;
+      const preview = previewPages(item.city, item.kind === "bundle" ? "kids" : item.kind, locale)[0];
+      const url = `https://playcityadventures.com/${locale}/adventures/${item.slug}`;
+      const data = productJsonLd({
+        name,
+        description,
+        image: preview ? preview.src : ogImage(locale, item.city),
+        url,
+        priceCents: product?.priceGrossBeCents ?? item.price,
+        sku: product?.sku,
+      });
+      assert.equal(data["@context"], "https://schema.org");
+      assert.equal(data["@type"], "Product");
+      assert.equal(data.name, name);
+      assert.equal(data.description, description);
+      assert.equal(typeof data.image, "string");
+      assert.match(String(data.image), /^https:\/\/playcityadventures\.com\//);
+      assert.equal(data.url, url);
+      assert.deepEqual(data.brand, { "@type": "Brand", name: "City Adventures" });
+      assert.equal(data.offers["@type"], "Offer");
+      assert.equal(data.offers.price, ((product?.priceGrossBeCents ?? item.price) / 100).toFixed(2));
+      assert.equal(data.offers.priceCurrency, "EUR");
+      assert.equal(data.offers.availability, "https://schema.org/InStock");
+      assert.equal(data.offers.url, url);
+      assert.equal("aggregateRating" in data, false);
+      assert.equal("review" in data, false);
+    }
+  }
 });
 
 test("share images carry the shared asset version", () => {

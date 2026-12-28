@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+
+- Search hreflang is consistent: HTML `x-default` and the sitemap both point at the English `/en/...` URL, and next-intl no longer adds a conflicting `Link` header to unprefixed redirects. Legacy country paths such as `/germany/berlin` and `/czechia/prague` now 301 to `/de/berlin` and `/cz/prague`. Adventure and bundle pages emit Product JSON-LD with an absolute image URL, canonical offer URL, and no invented ratings.
+
 ## 2026-12-27
 
 - Google Analytics 4 (`G-XR3SZW1MYL`, overridable with `NEXT_PUBLIC_GA4_MEASUREMENT_ID`) loads only after the visitor accepts optional cookies. The tag stays off when consent is missing or Necessary only, uses Consent Mode v2, tracks App Router page views without a duplicate first hit, and sends `view_item`, `begin_checkout`, `purchase` (deduped per order in session storage) and `generate_lead` for the free teaser. The cookie banner and `/legal/cookies` name both GA4 and Meta in Dutch, English, French and German. Public HTML stays cookie-free and edge-cacheable.
