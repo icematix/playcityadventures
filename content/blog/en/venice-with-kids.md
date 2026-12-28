@@ -4,7 +4,7 @@ translationKey: venice-with-kids
 locale: en
 title: "Venice with Kids: Practical Family Itinerary, Bridges & Vaporetto Tips (2026)"
 metaTitle: "Venice with Kids: Practical Family Itinerary & Tips (2026)"
-metaDescription: "Planning Venice with kids? Get a realistic family itinerary covering Cannaregio, Rialto, St. Mark's Square, vaporetto rides, Murano glassblowing, and quiet squares."
+metaDescription: "Planning Venice with kids? A family itinerary through Cannaregio, Rialto, St Mark's Square, vaporetti, Murano glass and quiet squares."
 excerpt: "A parent-friendly guide to Venice with kids: navigating bridges without stroller stress, quiet Cannaregio and Castello walks, vaporetto tips, Murano and Burano, and a Carnival mask hunt."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

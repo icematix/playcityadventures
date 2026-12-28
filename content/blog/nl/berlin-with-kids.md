@@ -4,7 +4,7 @@ translationKey: berlin-with-kids
 locale: nl
 title: "Berlijn met kinderen: praktische gezinsgids voor een citytrip (2026)"
 metaTitle: "Berlijn met kinderen: praktische gezinsgids (2026)"
-metaDescription: "Op citytrip naar Berlijn met kinderen? Plan een ontspannen gezinsreis met het Museumeland, Alexanderplatz, de Brandenburger Tor, parken, regentips en vervoerstips."
+metaDescription: "Berlijn met kinderen: Museumeland, Alexanderplatz, Brandenburger Tor, parken, regentips en vervoer voor een ontspannen gezinsreis."
 excerpt: "Een realistische gids voor Berlijn met kinderen: het Museumeland, de tv-toren, de Brandenburger Tor, grote parken, makkelijk openbaar vervoer, regentips en een speurtocht door de stad."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-24

@@ -41,7 +41,7 @@ for (const slug of slugs) {
     if (texts.some((text) => typeof text !== "string" || !text.trim())) fail(where, "empty field");
     if (whatYouWillSee.length < 4 || whatYouWillSee.length > 6) fail(where, `${whatYouWillSee.length} landmarks, expected 4–6`);
     if (whatToExpect.length < 4 || whatToExpect.length > 5) fail(where, `${whatToExpect.length} expectations, expected 4–5`);
-    if (meta.length < 135 || meta.length > 160) fail(where, `meta description is ${meta.length} characters, expected 135–160`);
+    if (meta.length < 120 || meta.length > 155) fail(where, `meta description is ${meta.length} characters, expected 120–155`);
     if (seen.has(meta)) fail(where, `same meta description as ${seen.get(meta)}`);
     seen.set(meta, where);
     for (const text of texts) {

@@ -4,7 +4,7 @@ translationKey: prague-with-kids
 locale: de
 title: "Prag mit Kindern: praktischer Familien-Städteguide (2026)"
 metaTitle: "Prag mit Kindern: praktischer Familien-Guide (2026)"
-metaDescription: "Prag mit Kindern planen? Entspannte Städtereise mit der Astronomischen Uhr, der Karlsbrücke, dem Petřín-Hügel, Straßenbahnfahrten, Regentipps und gutem Tempo."
+metaDescription: "Prag mit Kindern: Astronomische Uhr, Karlsbrücke, Petřín-Hügel, Straßenbahn, Regentipps und gutes Tempo für eine entspannte Städtereise."
 excerpt: "Ein realistischer Guide für Prag mit Kindern: eine gut begehbare Altstadt, das Stundenspiel der Astronomischen Uhr, Ausblicke vom Petřín-Hügel, einfache Straßenbahnen, Regentipps und eine Schatzsuche durch die Stadt."
 publishedAt: 2026-12-24
 updatedAt: 2026-12-26

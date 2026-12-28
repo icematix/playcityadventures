@@ -15,7 +15,7 @@ import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/company";
 import { resolveGa4MeasurementId } from "@/lib/ga4";
 import { normalizePixelId } from "@/lib/meta-pixel";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { organizationJsonLd, TITLE_TEMPLATE, websiteJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(siteUrl()),
-    title: { default: t("defaultTitle"), template: "%s · City Adventures" },
+    title: { default: t("defaultTitle"), template: TITLE_TEMPLATE },
     description: t("defaultDescription"),
     applicationName: "City Adventures",
     robots: process.env.SITE_INDEXABLE === "true" ? undefined : { index: false, follow: false },

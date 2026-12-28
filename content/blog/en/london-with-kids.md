@@ -4,7 +4,7 @@ translationKey: london-with-kids
 locale: en
 title: "London with Kids: A Practical Family City Guide (2026)"
 metaTitle: "London with Kids: Practical Family City Guide (2026)"
-metaDescription: "Planning London with kids? Get a realistic family itinerary, top free museums, South Bank walks, Hyde Park playgrounds, Tube tips, and city games for ages 6-12."
+metaDescription: "Planning London with kids? A family itinerary with free museums, South Bank walks, Hyde Park playgrounds, Tube tips and games for ages 6-12."
 excerpt: "Everything parents need for an unforgettable London trip with kids: walkable riverside routes, free world-class museums, playgrounds, rainy-day backups, and pacing advice for ages 6 to 12."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-20

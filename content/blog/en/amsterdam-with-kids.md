@@ -4,7 +4,7 @@ translationKey: amsterdam-with-kids
 locale: en
 title: "Amsterdam with Kids: A Practical Family City Guide (2026)"
 metaTitle: "Amsterdam with Kids: Practical Family City Guide (2026)"
-metaDescription: "Planning Amsterdam with kids? Get a realistic family itinerary, top canal walks, NEMO and Vondelpark tips, rainy-day backups, and pacing advice for ages 6-12."
+metaDescription: "Planning Amsterdam with kids? A realistic family day with canal walks, NEMO, Vondelpark, rainy-day backups and pacing tips for ages 6-12."
 excerpt: "Everything parents need for a smooth, fun trip to Amsterdam with kids: walkable neighbourhoods, realistic pacing, playgrounds, rainy-day backups, and how to turn sightseeing into a game."
 publishedAt: 2026-12-20
 updatedAt: 2026-12-25

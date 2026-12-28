@@ -267,7 +267,7 @@ async function main() {
         de: "Kleine Entdecker",
       },
       summary: {
-        nl: "Printbare stadsspellen voor kinderen van 6 tot 12 jaar, samen met een volwassene: raadsels, zoekopdrachten en een wandelroute langs de mooiste plekken van de stad.",
+        nl: "Printbare stadsspellen voor kinderen van 6 tot 12, met een volwassene: raadsels, zoektochten en een wandeling langs de mooiste plekken.",
         en: "Printable city games for children aged 6 to 12, played with a grown-up: riddles, look-and-find tasks and a walking route past the city’s best spots.",
         fr: "Jeux de ville à imprimer pour les enfants de 6 à 12 ans, avec un adulte : énigmes, missions d’observation et un parcours à pied par les plus beaux lieux.",
         de: "Druckbare Stadtspiele für Kinder von 6 bis 12 Jahren mit einem Erwachsenen: Rätsel, Suchaufgaben und ein Spaziergang zu den schönsten Orten der Stadt.",
