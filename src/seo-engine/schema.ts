@@ -208,7 +208,7 @@ const packagePlaceSchema = z
   })
   .strict();
 
-const packageTranslationSchema = z.object(translationFields).strict();
+export const packageTranslationSchema = z.object(translationFields).strict();
 export type PackageTranslation = z.infer<typeof packageTranslationSchema>;
 
 export const packagePageSchema = z

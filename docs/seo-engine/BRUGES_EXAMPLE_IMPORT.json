@@ -1,0 +1,2650 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "bruges-pilot-2026-12",
+  "citySlug": "bruges",
+  "note": "Bruges pilot: three guides in Dutch and English. All facts read at the source on 2026-12-29.",
+  "sources": [
+    {
+      "id": "mb-belfort",
+      "title": "Belfort",
+      "publisher": "Musea Brugge",
+      "url": "https://www.museabrugge.be/bezoek/locaties/belfort",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "mb-volkskunde",
+      "title": "Volkskundemuseum",
+      "publisher": "Musea Brugge",
+      "url": "https://www.museabrugge.be/bezoek/locaties/volkskundemuseum",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "mb-molen",
+      "title": "Sint-Janshuismolen",
+      "publisher": "Musea Brugge",
+      "url": "https://www.museabrugge.be/bezoek/locaties/sint-janshuismolen",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "mb-hospitaal",
+      "title": "Museum Sint-Janshospitaal",
+      "publisher": "Musea Brugge",
+      "url": "https://www.museabrugge.be/bezoek/locaties/sint-janshospitaal",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "mb-olv",
+      "title": "O.L.V.-kerk Museum",
+      "publisher": "Musea Brugge",
+      "url": "https://www.museabrugge.be/bezoek/locaties/olv-kerk-museum",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "mb-stadhuis",
+      "title": "Stadhuis",
+      "publisher": "Musea Brugge",
+      "url": "https://www.museabrugge.be/bezoek/locaties/stadhuis",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "mb-brusk",
+      "title": "BRUSK",
+      "publisher": "Musea Brugge",
+      "url": "https://www.museabrugge.be/bezoek/locaties/brusk",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "mb-faq",
+      "title": "Veelgestelde vragen",
+      "publisher": "Musea Brugge",
+      "url": "https://www.museabrugge.be/bezoek/veelgestelde_vragen",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-boot",
+      "title": "Brugge vanaf het water: boottocht",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/sightseeing/brugge-boot",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-bereikbaar",
+      "title": "Reizen naar en in Brugge",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/plan-je-bezoek/mobiliteit-en-bereikbaarheid",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-parkeren",
+      "title": "Parkeren in Brugge",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/plan-je-bezoek/parkeren",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-markt",
+      "title": "Markt",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/markt",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-burg",
+      "title": "Burg",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/burg",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-astridpark",
+      "title": "Koningin Astridpark",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/koningin-astridpark",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-begijnhof",
+      "title": "Begijnhof",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/begijnhof",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-minnewater",
+      "title": "Minnewater",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/minnewater",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-rozenhoedkaai",
+      "title": "Rozenhoedkaai",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/rozenhoedkaai",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-bonifaciusbrug",
+      "title": "Bonifaciusbrug",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/bonifaciusbrug",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-groenerei",
+      "title": "Groenerei",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/groenerei",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-vismarkt",
+      "title": "Vismarkt",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/vismarkt",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-huidenvetters",
+      "title": "Huidenvettersplein",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/huidenvettersplein",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-vaneyck",
+      "title": "Jan van Eyckplein",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/jan-van-eyckplein",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-walplein",
+      "title": "Walplein",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/walplein",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-putje",
+      "title": "'t Putje",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/t-putje",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-circuit",
+      "title": "Concertgebouw Circuit",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/concertgebouw-circuit",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-historium",
+      "title": "Historium Brugge",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/historium-brugge",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-beer",
+      "title": "Bruges Beer Experience",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/bruges-beer-experience",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-coupure",
+      "title": "Coupure",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/coupure-0",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "vb-vrije",
+      "title": "Brugse Vrije",
+      "publisher": "Visit Bruges",
+      "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/brugse-vrije",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "halvemaan",
+      "title": "Bezoek onze brouwerij",
+      "publisher": "Brouwerij De Halve Maan",
+      "url": "https://www.halvemaan.be/nl/bezoek/brouwerij",
+      "lastVerified": "2026-12-29"
+    }
+  ],
+  "images": [
+    {
+      "id": "markt-luchtfoto",
+      "file": "images/markt-luchtfoto.jpg",
+      "alt": {
+        "nl": "Luchtfoto van het Belfort van Brugge met de Markt en daarachter twee kerktorens",
+        "en": "Aerial view of the Belfry of Bruges with the Markt and two church towers behind it"
+      },
+      "credit": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1013_Grand-Place_of_Bruges%2C_Belfry_of_Bruges%2C_Church_of_Our_Lady_and_St._Salvator%27s_Cathedral_Photo_by_Giles_Laurent.jpg"
+    },
+    {
+      "id": "rozenhoedkaai-nacht",
+      "file": "images/rozenhoedkaai-nacht.jpg",
+      "alt": {
+        "nl": "De Rozenhoedkaai bij nacht met verlichte gevels en het Belfort in het water weerspiegeld",
+        "en": "Rozenhoedkaai at night with lit façades and the Belfry reflected in the canal"
+      },
+      "credit": "Thomas Fuhrmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rozenhoedkaai%2C_Bruges_in_2024.jpg"
+    },
+    {
+      "id": "reien",
+      "file": "images/reien.jpg",
+      "alt": {
+        "nl": "Een rondvaartboot en een zwaan op de reien van Brugge, met het Belfort boven de daken",
+        "en": "A sightseeing boat and a swan on a Bruges canal, with the Belfry above the rooftops"
+      },
+      "credit": "Ank Kumar",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rozenhoedkaai_(canal)_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_(Ank_Kumar%2C_Infosys_Limited)_02.jpg"
+    },
+    {
+      "id": "rozenhoedkaai",
+      "file": "images/rozenhoedkaai.jpg",
+      "alt": {
+        "nl": "Aangemeerde rondvaartboten aan de Rozenhoedkaai, met bakstenen huizen rond het water",
+        "en": "Moored sightseeing boats at Rozenhoedkaai, with brick houses around the water"
+      },
+      "credit": "Falk2",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:J33_583_Rozenhoedkaai.jpg"
+    },
+    {
+      "id": "belfort",
+      "file": "images/belfort.jpg",
+      "alt": {
+        "nl": "Het Belfort van Brugge gezien vanaf de Markt",
+        "en": "The Belfry of Bruges seen from the Markt"
+      },
+      "credit": "Fred Romero",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brugge_-_Belfort_van_Brugge_(48196317111).jpg"
+    },
+    {
+      "id": "molen",
+      "file": "images/molen.jpg",
+      "alt": {
+        "nl": "De houten Sint-Janshuismolen op de groene Kruisvest in Brugge",
+        "en": "The wooden Sint-Janshuis windmill on the green Kruisvest rampart in Bruges"
+      },
+      "credit": "VWAmFot",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windmolen%2C_Sint-Janshuismolen_of_Schellemolen%2C_Kruisvest%2C_Brugge.JPG"
+    },
+    {
+      "id": "groenerei",
+      "file": "images/groenerei.jpg",
+      "alt": {
+        "nl": "De Groenerei in Brugge met bomen, oude gevels en een stenen brug",
+        "en": "Groenerei in Bruges with trees, old façades and a stone bridge"
+      },
+      "credit": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Br%C3%BCgge_(B)%2C_Groenerei_--_2018_--_8493-7.jpg"
+    },
+    {
+      "id": "bonifaciusbrug",
+      "file": "images/bonifaciusbrug.jpg",
+      "alt": {
+        "nl": "De smalle Bonifaciusbrug tussen houten gevels boven het water",
+        "en": "The narrow Bonifacius Bridge between timber-fronted houses over the water"
+      },
+      "credit": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Br%C3%BCgge_(B)%2C_Bonifatius-Br%C3%BCcke_--_2018_--_8605.jpg"
+    },
+    {
+      "id": "minnewater",
+      "file": "images/minnewater.jpg",
+      "alt": {
+        "nl": "Het Minnewater in Brugge met bomen en oude gebouwen langs het water",
+        "en": "Minnewater in Bruges, with trees and old buildings along the water"
+      },
+      "credit": "Sally V",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brugge_zicht_op_Minnewater_en_Begijnhofgebouwen.jpg"
+    }
+  ],
+  "places": [
+    {
+      "id": "belfort",
+      "name": {
+        "nl": "Belfort",
+        "en": "Belfry"
+      },
+      "lat": 51.20815,
+      "lng": 3.2246553,
+      "note": {
+        "nl": "366 treden, uitzicht over de stad",
+        "en": "366 steps, view over the city"
+      },
+      "sourceIds": [
+        "mb-belfort"
+      ]
+    },
+    {
+      "id": "markt",
+      "name": {
+        "nl": "Markt",
+        "en": "Markt"
+      },
+      "lat": 51.2089626,
+      "lng": 3.2241497,
+      "note": {
+        "nl": "Het hart van Brugge",
+        "en": "The heart of Bruges"
+      },
+      "sourceIds": [
+        "vb-markt"
+      ]
+    },
+    {
+      "id": "burg",
+      "name": {
+        "nl": "Burg en Stadhuis",
+        "en": "Burg and City Hall"
+      },
+      "lat": 51.2082882,
+      "lng": 3.2269442,
+      "note": {
+        "nl": "Stadhuis uit 1376–1421",
+        "en": "City Hall built 1376–1421"
+      },
+      "sourceIds": [
+        "vb-burg"
+      ]
+    },
+    {
+      "id": "volkskundemuseum",
+      "name": {
+        "nl": "Volkskundemuseum",
+        "en": "Folklore Museum"
+      },
+      "lat": 51.2134164,
+      "lng": 3.233285,
+      "note": {
+        "nl": "Zeven spelstations voor kinderen",
+        "en": "Seven play stations for children"
+      },
+      "sourceIds": [
+        "mb-volkskunde"
+      ]
+    },
+    {
+      "id": "sint-janshuismolen",
+      "name": {
+        "nl": "Sint-Janshuismolen",
+        "en": "Sint-Janshuis Mill"
+      },
+      "lat": 51.2153789,
+      "lng": 3.2380486,
+      "note": {
+        "nl": "De enige molen die nog maalt",
+        "en": "The only mill still grinding"
+      },
+      "sourceIds": [
+        "mb-molen"
+      ]
+    },
+    {
+      "id": "astridpark",
+      "name": {
+        "nl": "Koningin Astridpark",
+        "en": "Koningin Astrid Park"
+      },
+      "lat": 51.2066522,
+      "lng": 3.2308046,
+      "note": {
+        "nl": "Grote speeltuin en vijver",
+        "en": "Large playground and pond"
+      },
+      "sourceIds": [
+        "vb-astridpark"
+      ]
+    },
+    {
+      "id": "boot",
+      "name": {
+        "nl": "Opstapplaats Huidenvettersplein",
+        "en": "Boat jetty at Huidenvettersplein"
+      },
+      "lat": 51.207821,
+      "lng": 3.2275042,
+      "note": {
+        "nl": "Een van de vijf aanlegsteigers",
+        "en": "One of the five landing stages"
+      },
+      "sourceIds": [
+        "vb-boot"
+      ]
+    },
+    {
+      "id": "historium",
+      "name": {
+        "nl": "Historium",
+        "en": "Historium"
+      },
+      "lat": 51.2092452,
+      "lng": 3.2250669,
+      "note": {
+        "nl": "Het Brugge van 1435",
+        "en": "Bruges in 1435"
+      },
+      "sourceIds": [
+        "vb-historium"
+      ]
+    },
+    {
+      "id": "concertgebouw",
+      "name": {
+        "nl": "Concertgebouw",
+        "en": "Concertgebouw"
+      },
+      "lat": 51.2041301,
+      "lng": 3.2182861,
+      "note": {
+        "nl": "Klankkunst en dakterras",
+        "en": "Sound art and roof terrace"
+      },
+      "sourceIds": [
+        "vb-circuit"
+      ]
+    },
+    {
+      "id": "minnewater",
+      "name": {
+        "nl": "Minnewater",
+        "en": "Minnewater"
+      },
+      "lat": 51.199704,
+      "lng": 3.2239938,
+      "note": {
+        "nl": "Water, zwanen en de Poertoren",
+        "en": "Water, swans and the Poertoren"
+      },
+      "sourceIds": [
+        "vb-minnewater"
+      ]
+    },
+    {
+      "id": "begijnhof",
+      "name": {
+        "nl": "Begijnhof",
+        "en": "Beguinage"
+      },
+      "lat": 51.201581,
+      "lng": 3.2231592,
+      "note": {
+        "nl": "Gesticht in 1245, bezoek in stilte",
+        "en": "Founded in 1245, visit in silence"
+      },
+      "sourceIds": [
+        "vb-begijnhof"
+      ]
+    },
+    {
+      "id": "walplein",
+      "name": {
+        "nl": "Walplein",
+        "en": "Walplein"
+      },
+      "lat": 51.2025571,
+      "lng": 3.2243693,
+      "note": {
+        "nl": "Terrassen onder de bomen",
+        "en": "Terraces under the trees"
+      },
+      "sourceIds": [
+        "vb-walplein"
+      ]
+    },
+    {
+      "id": "halve-maan",
+      "name": {
+        "nl": "Brouwerij De Halve Maan",
+        "en": "De Halve Maan Brewery"
+      },
+      "lat": 51.2024049,
+      "lng": 3.2241311,
+      "note": {
+        "nl": "Rondleiding van ongeveer 45 minuten",
+        "en": "Guided tour of about 45 minutes"
+      },
+      "sourceIds": [
+        "halvemaan"
+      ]
+    },
+    {
+      "id": "sint-janshospitaal",
+      "name": {
+        "nl": "Museum Sint-Janshospitaal",
+        "en": "St John's Hospital Museum"
+      },
+      "lat": 51.2037711,
+      "lng": 3.2238222,
+      "note": {
+        "nl": "Hospitaal uit de 12de eeuw",
+        "en": "A 12th-century hospital"
+      },
+      "sourceIds": [
+        "mb-hospitaal"
+      ]
+    },
+    {
+      "id": "olv-kerk",
+      "name": {
+        "nl": "Onze-Lieve-Vrouwekerk",
+        "en": "Church of Our Lady"
+      },
+      "lat": 51.204803,
+      "lng": 3.2239616,
+      "note": {
+        "nl": "Madonna van Michelangelo",
+        "en": "Michelangelo's Madonna"
+      },
+      "sourceIds": [
+        "mb-olv"
+      ]
+    },
+    {
+      "id": "bonifaciusbrug",
+      "name": {
+        "nl": "Bonifaciusbrug",
+        "en": "Bonifacius Bridge"
+      },
+      "lat": 51.2048971,
+      "lng": 3.225351,
+      "note": {
+        "nl": "Smalle brug achter de kerk",
+        "en": "Narrow bridge behind the church"
+      },
+      "sourceIds": [
+        "vb-bonifaciusbrug"
+      ]
+    },
+    {
+      "id": "rozenhoedkaai",
+      "name": {
+        "nl": "Rozenhoedkaai",
+        "en": "Rozenhoedkaai"
+      },
+      "lat": 51.2073405,
+      "lng": 3.227706,
+      "note": {
+        "nl": "Het bekendste zicht van Brugge",
+        "en": "The best-known view of Bruges"
+      },
+      "sourceIds": [
+        "vb-rozenhoedkaai"
+      ]
+    },
+    {
+      "id": "huidenvettersplein",
+      "name": {
+        "nl": "Huidenvettersplein",
+        "en": "Huidenvettersplein"
+      },
+      "lat": 51.2076801,
+      "lng": 3.2276406,
+      "note": {
+        "nl": "Vroeger het plein van de leerlooiers",
+        "en": "Once the tanners' square"
+      },
+      "sourceIds": [
+        "vb-huidenvetters"
+      ]
+    },
+    {
+      "id": "vismarkt",
+      "name": {
+        "nl": "Vismarkt",
+        "en": "Fish Market"
+      },
+      "lat": 51.2078083,
+      "lng": 3.2284419,
+      "note": {
+        "nl": "Zuilengalerij uit 1820",
+        "en": "Colonnade from 1820"
+      },
+      "sourceIds": [
+        "vb-vismarkt"
+      ]
+    },
+    {
+      "id": "groenerei",
+      "name": {
+        "nl": "Groenerei",
+        "en": "Groenerei"
+      },
+      "lat": 51.209033,
+      "lng": 3.2301829,
+      "note": {
+        "nl": "Bankjes aan het water",
+        "en": "Benches by the water"
+      },
+      "sourceIds": [
+        "vb-groenerei"
+      ]
+    },
+    {
+      "id": "jan-van-eyckplein",
+      "name": {
+        "nl": "Jan van Eyckplein",
+        "en": "Jan van Eyckplein"
+      },
+      "lat": 51.2116025,
+      "lng": 3.2260249,
+      "note": {
+        "nl": "De middeleeuwse haven",
+        "en": "The medieval harbour"
+      },
+      "sourceIds": [
+        "vb-vaneyck"
+      ]
+    },
+    {
+      "id": "beer-experience",
+      "name": {
+        "nl": "Bruges Beer Experience",
+        "en": "Bruges Beer Experience"
+      },
+      "lat": 51.2085302,
+      "lng": 3.2252233,
+      "note": {
+        "nl": "Biermuseum met proeverij",
+        "en": "Beer museum with tasting"
+      },
+      "sourceIds": [
+        "vb-beer"
+      ]
+    },
+    {
+      "id": "t-putje",
+      "name": {
+        "nl": "'t Putje",
+        "en": "'t Putje"
+      },
+      "lat": 51.2040691,
+      "lng": 3.2195671,
+      "note": {
+        "nl": "Bankjes en street art",
+        "en": "Benches and street art"
+      },
+      "sourceIds": [
+        "vb-putje"
+      ]
+    },
+    {
+      "id": "coupure",
+      "name": {
+        "nl": "Coupure",
+        "en": "Coupure"
+      },
+      "lat": 51.2074768,
+      "lng": 3.2339887,
+      "note": {
+        "nl": "Woonboten en bomen",
+        "en": "Moored boats and trees"
+      },
+      "sourceIds": [
+        "vb-coupure"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "type": "family-guide",
+      "heroImageId": "reien",
+      "products": [
+        "bruges-kids",
+        "bruges-bundle",
+        "bruges-adult"
+      ],
+      "reviewBy": "2027-01-15",
+      "translations": {
+        "nl": {
+          "slug": "brugge-met-kinderen",
+          "metaTitle": "Wat te doen in Brugge met kinderen? 9 tips per leeftijd",
+          "metaDescription": "Een molen die nog maalt, een klas uit opa's tijd, een grote speeltuin en varen op de reien: wat je in Brugge met kinderen doet, met prijzen en kaart.",
+          "kicker": "Brugge met het gezin",
+          "h1": "Wat te doen in Brugge met kinderen?",
+          "intro": "In Brugge hoef je kinderen niet van bezienswaardigheid naar bezienswaardigheid te slepen. Ze mogen er een toren beklimmen, koffie wegen in een oude kruidenierszaak, varen en ravotten in het park. Hieronder staat wat voor welke leeftijd werkt, wat het kost en hoe je het combineert.",
+          "summary": [
+            {
+              "label": "Leukste leeftijd",
+              "value": "6 tot 12 jaar; met kleuters kies je beter park, boot en molen"
+            },
+            {
+              "label": "Reken op",
+              "value": "Twee tot drie activiteiten op een dag, met pauzes ertussen"
+            },
+            {
+              "label": "Gratis",
+              "value": "Koningin Astridpark, Minnewater, de vesten en de musea van de stad voor kinderen tot en met 12 jaar"
+            },
+            {
+              "label": "Bij regen",
+              "value": "Volkskundemuseum, Historium of Concertgebouw Circuit"
+            },
+            {
+              "label": "Vooraf boeken",
+              "value": "Het Belfort: je krijgt een vast uur"
+            }
+          ],
+          "sections": [
+            {
+              "id": "kiezen",
+              "heading": "Eerst kiezen: wat past bij jullie leeftijd?",
+              "tocLabel": "Kiezen per leeftijd",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "De fout die je in Brugge snel maakt, is te veel willen zien. De straten zijn mooi, maar voor een kind van zeven is de derde gevel met trapjes gewoon weer een gevel. Kies daarom één ding waarvoor je betaalt, één ding dat gratis is en één ding waarbij ze zelf iets moeten doen."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "**Tot 5 jaar:** speeltuin in het Astridpark, een halfuur varen, zwanen kijken aan het Minnewater.",
+                    "**6 tot 9 jaar:** het Volkskundemuseum, de molen op de Kruisvest en een speurtocht door het centrum.",
+                    "**10 tot 12 jaar:** het Belfort beklimmen, het verhaal van Jacob en Anna in het Historium, het dakterras van het Concertgebouw.",
+                    "**Tieners:** het Belfort, en vanaf 16 jaar een detectivespel in de oude koopmanswijk."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "binnen",
+              "heading": "Drie musea waar kinderen iets mogen doen",
+              "tocLabel": "Musea om in te spelen",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "volkskundemuseum",
+                  "heading": "Volkskundemuseum: een klas uit de tijd van overgrootopa",
+                  "text": "Als je één museum kiest met kinderen, neem dan dit. In een rij gerestaureerde arbeidershuisjes zit een oude klas, een apotheek, een kleermaker, een kruidenier en een snoepbakkerij. Verspreid staan zeven spelstations: schoonschrift oefenen, koffie wegen op een oude balans, hoeden passen. Boven gaat *Kinderen van toen* over opgroeien in de jaren 1950 en 1960. Neem dus zeker de grootouders mee.\n\nBij mooi weer staan buiten volksspelen klaar en een koffer met knikkers, tollen en springtouwen, met uitleg per spel. Ook in de winter.",
+                  "tip": "Op donderdagnamiddag werkt er een spekkenbakker in de snoepbakkerij. Kijk vooraf op de site of dat ook op jullie donderdag zo is.",
+                  "facts": [
+                    {
+                      "label": "Adres",
+                      "value": "Balstraat 43",
+                      "sourceId": "mb-volkskunde"
+                    },
+                    {
+                      "label": "Ticket",
+                      "value": "€ 8, tot en met 12 jaar gratis",
+                      "sourceId": "mb-volkskunde"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "9.30–17 uur; dicht op maandag, van 3 november tot 31 maart ook op dinsdag",
+                      "sourceId": "mb-volkskunde"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "historium",
+                  "heading": "Historium: het Brugge van 1435",
+                  "text": "In zeven kamers volg je Jacob, leerjongen bij schilder Jan van Eyck, en Anna, die model moet staan voor een schilderij. Film, decors en een audiogids doen het werk, dus er hoeft niemand bordjes te lezen. Dat maakt het een goede keuze voor kinderen die van verhalen houden en voor een natte middag. Het ligt op de Markt, vlak bij het Belfort.",
+                  "facts": [
+                    {
+                      "label": "Waar",
+                      "value": "Markt",
+                      "sourceId": "vb-historium"
+                    },
+                    {
+                      "label": "Ticket",
+                      "value": "Aan de kassa € 22, 5 tot 12 jaar € 14, jonger gratis",
+                      "sourceId": "vb-historium"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "concertgebouw",
+                  "heading": "Concertgebouw Circuit: zelf geluid maken",
+                  "text": "Een concertzaal lijkt geen kinderuitstap, tot je weet dat er overdag een parcours door het gebouw loopt. Kinderen krijgen een eigen route met opdrachten, verzamelen stempels en gaan zelf aan de slag met klankkunst. Het eindigt op een dakterras op de zevende verdieping. Minder treden dan het Belfort en toch een groot uitzicht.",
+                  "tip": "Het dakterras is niet altijd open. Vraag het aan de balie voor je een ticket koopt.",
+                  "facts": [
+                    {
+                      "label": "Adres",
+                      "value": "'t Zand 34",
+                      "sourceId": "vb-circuit"
+                    },
+                    {
+                      "label": "Ticket",
+                      "value": "€ 12, 6 tot 26 jaar € 6, jonger gratis",
+                      "sourceId": "vb-circuit"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "klimmen-varen",
+              "heading": "Klimmen en varen",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "belfort",
+                  "imageId": "belfort",
+                  "heading": "Het Belfort: 366 treden omhoog",
+                  "text": "De toren is 83 meter hoog en je gaat te voet naar boven. Onderweg passeer je de oude schatkamer en het mechanisme van de beiaard met 47 klokken. Voor kinderen die van tellen houden is de trap zelf al een spel. Voor kleuters is hij lang, en met een buggy begin je er niet aan.",
+                  "tip": "Speelt de beiaard terwijl jullie op de Markt staan? Volgens Musea Brugge zijn er concerten op woensdag, zaterdag en zondag van 11 tot 12 uur.",
+                  "facts": [
+                    {
+                      "label": "Treden",
+                      "value": "366",
+                      "sourceId": "mb-belfort"
+                    },
+                    {
+                      "label": "Ticket",
+                      "value": "€ 15 of € 16, volgens dag en seizoen; jonger dan 18 € 13 of € 14; jonger dan 7 gratis",
+                      "sourceId": "mb-belfort"
+                    },
+                    {
+                      "label": "Boeken",
+                      "value": "Online met een vast uur. Te laat betekent dat je misschien niet meer binnen mag",
+                      "sourceId": "mb-faq"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "boot",
+                  "imageId": "rozenhoedkaai",
+                  "heading": "Een halfuur op de reien",
+                  "text": "Varen is de makkelijkste winst van de dag: iedereen zit, niemand moet stappen en de zwanen zwemmen mee. Er zijn vijf aanlegsteigers, allemaal in het centrum en allemaal met dezelfde route en dezelfde prijs. Is de rij aan de Rozenhoedkaai lang, loop dan door naar een andere steiger.",
+                  "facts": [
+                    {
+                      "label": "Duur",
+                      "value": "Ongeveer 30 minuten",
+                      "sourceId": "vb-boot"
+                    },
+                    {
+                      "label": "Prijs in 2026",
+                      "value": "€ 15, 4 tot 11 jaar € 9, jonger gratis",
+                      "sourceId": "vb-boot"
+                    },
+                    {
+                      "label": "Reserveren",
+                      "value": "Kan niet voor gezinnen, je schuift gewoon aan",
+                      "sourceId": "vb-boot"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "buiten",
+              "heading": "Buiten spelen, ook zonder ticket",
+              "tocLabel": "Gratis buiten",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "astridpark",
+                  "heading": "Koningin Astridpark: de speeltuin in het midden",
+                  "text": "Vlak bij de Vismarkt en de Burg ligt een park met een grote speeltuin, een vijver met fontein en een kleurrijke kiosk. Leg het in het midden van je dag, niet op het einde. Na een halfuur klauteren is een museum of een speurtocht opnieuw haalbaar.",
+                  "facts": [
+                    {
+                      "label": "Toegang",
+                      "value": "Gratis",
+                      "sourceId": "vb-astridpark"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "sint-janshuismolen",
+                  "imageId": "molen",
+                  "heading": "De molen die nog altijd maalt",
+                  "text": "Op de Kruisvest, een groene wal aan de rand van het centrum, staan vier molens. Alleen de Sint-Janshuismolen uit 1770 maalt nog graan. Als hij open is, vertellen de molenaars hoe dat gaat en mag je langs een steile trap naar boven. Is hij dicht, dan blijft de heuvel leuk: je kijkt er over de stad en er is plaats om te rennen.",
+                  "tip": "Combineer de molen met het Volkskundemuseum. Ze liggen op wandelafstand van elkaar, in een rustige buurt.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€ 5, jonger dan 13 gratis",
+                      "sourceId": "mb-molen"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "1 april–2 november, 9.30–12.30 en 13.30–17 uur, dicht op maandag. In de winter maar een enkele zondag",
+                      "sourceId": "mb-molen"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "minnewater",
+                  "imageId": "minnewater",
+                  "heading": "Minnewater: zwanen en gras",
+                  "text": "Kom je met de trein, dan is dit een mooi begin van de dag. Er is water, er zijn bomen en er zijn zwanen. Daarnaast ligt het Begijnhof. Dat is gratis en prachtig, maar er wonen mensen en stilte is er de regel. Bij jongere kinderen is een korte blik door de poort dus genoeg.",
+                  "facts": [
+                    {
+                      "label": "Toegang",
+                      "value": "Gratis",
+                      "sourceId": "vb-minnewater"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "speurtocht",
+              "heading": "Laat hen de weg zoeken",
+              "tocLabel": "Speurtocht door het centrum",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "Bij het vele stappen tussen al dat moois helpt één truc bijna altijd: geef kinderen een opdracht. Dan wordt een standbeeld een aanwijzing en een poort een raadsel, en vraagt niemand nog hoe ver het is."
+                },
+                {
+                  "type": "game",
+                  "variant": "kids",
+                  "text": "In onze eigen speurtocht zoeken kinderen het laatste ei van een gouden draak. Ze lossen buiten 12 puzzels op, van de Markt tot het Minnewater. De route eindigt dus vlak bij het station."
+                },
+                {
+                  "type": "game",
+                  "variant": "preview"
+                },
+                {
+                  "type": "game",
+                  "variant": "teaser"
+                }
+              ]
+            },
+            {
+              "id": "dagindeling",
+              "heading": "Drie dagen die werken",
+              "tocLabel": "Voorbeelden van een dag",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "**Droog, met kinderen van 6 tot 9:** Volkskundemuseum in de voormiddag, picknick bij de molens, boottocht, en om te eindigen een speurtocht van de Markt naar het Minnewater.",
+                    "**Regen:** Historium op de Markt, lunch, daarna het Concertgebouw Circuit of het Volkskundemuseum.",
+                    "**Met een kleuter erbij:** Minnewater, varen, lange pauze in het Astridpark. Laat het Belfort voor een volgende keer."
+                  ]
+                },
+                {
+                  "type": "tip",
+                  "title": "Spreek een keerpunt af",
+                  "text": "Kies vooraf waar je stopt als het niet meer gaat. Het Astridpark is daar geschikt voor: het ligt centraal en er is een speeltuin."
+                },
+                {
+                  "type": "map"
+                }
+              ]
+            }
+          ],
+          "practical": [
+            {
+              "label": "Met de trein",
+              "text": "Stap uit in station **Brugge**, niet in Brugge Sint-Pieters. Het centrum ligt op wandelafstand en vanuit Brussel-Zuid ben je er in ongeveer een uur.",
+              "sourceIds": [
+                "vb-bereikbaar"
+              ]
+            },
+            {
+              "label": "Met de auto",
+              "text": "In het hele centrum betaal je om te parkeren. De stad raadt de gratis parkings aan de rand aan. Sommige straten in het centrum zijn op bepaalde uren autovrij.",
+              "sourceIds": [
+                "vb-parkeren",
+                "vb-bereikbaar"
+              ]
+            },
+            {
+              "label": "Buggy",
+              "text": "In het centrum liggen veel kasseien. Daar rijden grote wielen vlotter. De trap van het Belfort en die van de molen zijn niets voor een buggy."
+            },
+            {
+              "label": "Musea",
+              "text": "Voor de musea van de stad betalen kinderen tot en met 12 jaar meestal niets. Voor het Belfort geldt dat alleen tot en met 6 jaar. Op 25 december en 1 januari zijn de musea dicht.",
+              "sourceIds": [
+                "mb-volkskunde",
+                "mb-belfort"
+              ]
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Wat is het leukste museum in Brugge met kinderen?",
+              "a": "Voor 6 tot 10 jaar kiezen wij het Volkskundemuseum: er zijn zeven spelstations, een oude klas en spelen op de binnenplaats, en kinderen tot en met 12 jaar mogen gratis binnen. Houden jullie meer van een verhaal met film en decors, neem dan het Historium."
+            },
+            {
+              "q": "Kan je het Belfort beklimmen met kinderen?",
+              "a": "Ja, als ze zelf 366 treden kunnen stappen. Er is geen reden om te haasten, want onderweg zijn er ruimtes om even te stoppen. Boek vooraf online, want je krijgt een vast uur."
+            },
+            {
+              "q": "Wat is er gratis in Brugge voor kinderen?",
+              "a": "Het Koningin Astridpark met zijn speeltuin, het Minnewater, de molens op de Kruisvest van buitenaf en veel stedelijke musea voor kinderen tot en met 12 jaar."
+            },
+            {
+              "q": "Moet je een boottocht op de reien reserveren?",
+              "a": "Nee, voor gezinnen kan dat zelfs niet. Je schuift aan bij een van de vijf steigers. De route en de prijs zijn overal gelijk."
+            },
+            {
+              "q": "Is één dag Brugge genoeg met kinderen?",
+              "a": "Ja, als je kiest. Met twee of drie activiteiten en een lange pauze is de dag goed gevuld. Wie alles wil zien, plant beter een nacht."
+            }
+          ],
+          "related": [
+            {
+              "label": "Brugge in één dag: de wandelroute",
+              "to": "guide:bruges:one-day-itinerary"
+            },
+            {
+              "label": "Brugge met z'n tweeën of met vrienden",
+              "to": "guide:bruges:adult-experiences"
+            },
+            {
+              "label": "Alle spellen in Brugge",
+              "to": "/destinations/belgium/bruges"
+            }
+          ]
+        },
+        "en": {
+          "slug": "bruges-with-kids",
+          "metaTitle": "What to Do in Bruges with Kids: 9 Ideas by Age",
+          "metaDescription": "A windmill that still grinds, an old classroom, a big playground and half an hour on the canals: what to do in Bruges with kids, with prices and a map.",
+          "kicker": "Bruges with the family",
+          "h1": "What to do in Bruges with kids",
+          "intro": "Bruges looks like a city for grown-ups with cameras. It isn't only that. Children can climb a tower, weigh coffee in an old grocer's shop, take a boat and burn off the rest in a proper playground. Here is what suits which age, what it costs and how to fit it together.",
+          "summary": [
+            {
+              "label": "Best age",
+              "value": "6 to 12; with toddlers, stick to the park, the boat and the mill"
+            },
+            {
+              "label": "Plan for",
+              "value": "Two or three activities in a day, with breaks in between"
+            },
+            {
+              "label": "Free",
+              "value": "Koningin Astrid Park, Minnewater, the ramparts, and most city museums up to age 12"
+            },
+            {
+              "label": "If it rains",
+              "value": "Folklore Museum, Historium or the Concertgebouw Circuit"
+            },
+            {
+              "label": "Book ahead",
+              "value": "The Belfry, which works with time slots"
+            }
+          ],
+          "sections": [
+            {
+              "id": "choose",
+              "heading": "Start with your children's age",
+              "tocLabel": "Choose by age",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "The classic mistake is trying to see too much. To a seven-year-old, the third stepped gable is just another house. Pick one thing you pay for, one thing that is free and one thing where they are in charge. That is a full day."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "**Up to 5:** the playground in Astrid Park, half an hour on a boat, the swans at Minnewater.",
+                    "**6 to 9:** the Folklore Museum, the windmill on Kruisvest and a treasure hunt through the centre.",
+                    "**10 to 12:** climbing the Belfry, the story of Jacob and Anna at Historium, the roof terrace of the Concertgebouw.",
+                    "**Teenagers:** the Belfry, and from 16 a detective game in the old merchants' quarter."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "museums",
+              "heading": "Three museums where touching is the point",
+              "tocLabel": "Hands-on museums",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "volkskundemuseum",
+                  "heading": "Folklore Museum: great-grandad's classroom",
+                  "text": "If you only do one museum, make it this one. A row of restored workers' cottages holds an old classroom, a chemist's, a tailor's workshop, a grocer's and a sweet shop. Seven play stations are spread through the rooms: practise copperplate handwriting, weigh coffee on old scales, try on hats. Upstairs, a display about growing up in the 1950s and 60s tends to get grandparents talking.\n\nIn good weather, winter included, folk games go outside along with a case of marbles, spinning tops and skipping ropes, each with instructions.",
+                  "tip": "A sweet-maker works here on Thursday afternoons. Check the museum's site to see whether that includes your Thursday.",
+                  "facts": [
+                    {
+                      "label": "Address",
+                      "value": "Balstraat 43",
+                      "sourceId": "mb-volkskunde"
+                    },
+                    {
+                      "label": "Ticket",
+                      "value": "€8, free up to age 12",
+                      "sourceId": "mb-volkskunde"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "9.30am–5pm; closed Mondays, and also Tuesdays from 3 November to 31 March",
+                      "sourceId": "mb-volkskunde"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "historium",
+                  "heading": "Historium: Bruges in the year 1435",
+                  "text": "Seven rooms follow Jacob, an apprentice to the painter Jan van Eyck, who has to fetch Anna from the harbour. Film, sets and an audio guide tell the story, so nobody needs to read panels. Good for children who like a plot, and for a wet afternoon. It is on the Markt, close to the Belfry.",
+                  "facts": [
+                    {
+                      "label": "Where",
+                      "value": "Markt",
+                      "sourceId": "vb-historium"
+                    },
+                    {
+                      "label": "Ticket",
+                      "value": "At the desk €22, ages 5–12 €14, younger free",
+                      "sourceId": "vb-historium"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "concertgebouw",
+                  "heading": "Concertgebouw Circuit: make some noise",
+                  "text": "A concert hall is an odd place to take children, until you know that a trail runs through the building in the daytime. They get their own version with tasks, collect stamps and play with sound art. It ends on a terrace on the seventh floor, with a view over the rooftops for far less effort than the Belfry.",
+                  "tip": "The roof terrace is not always open. Ask at the desk before you buy a ticket.",
+                  "facts": [
+                    {
+                      "label": "Address",
+                      "value": "'t Zand 34",
+                      "sourceId": "vb-circuit"
+                    },
+                    {
+                      "label": "Ticket",
+                      "value": "€12, ages 6–26 €6, younger free",
+                      "sourceId": "vb-circuit"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "up-and-afloat",
+              "heading": "Up the tower, down on the water",
+              "tocLabel": "Belfry and boats",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "belfort",
+                  "imageId": "belfort",
+                  "heading": "The Belfry: 366 steps, no lift",
+                  "text": "The tower is 83 metres high and you walk up. On the way you pass the old treasury and the machinery behind a carillon of 47 bells. Children who like counting have their game right there on the stairs. For under-fives it is a long way, and a pushchair has no business on it.",
+                  "tip": "According to Musea Brugge the carillon is played on Wednesdays, Saturdays and Sundays from 11am to noon. You can listen for free from the square.",
+                  "facts": [
+                    {
+                      "label": "Steps",
+                      "value": "366",
+                      "sourceId": "mb-belfort"
+                    },
+                    {
+                      "label": "Ticket",
+                      "value": "€15 or €16 depending on day and season; under 18 €13 or €14; under 7 free",
+                      "sourceId": "mb-belfort"
+                    },
+                    {
+                      "label": "Booking",
+                      "value": "Online, for a fixed time. Arrive late and you may not get in",
+                      "sourceId": "mb-faq"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "boot",
+                  "imageId": "rozenhoedkaai",
+                  "heading": "Half an hour on the canals",
+                  "text": "This is the easy win of the day: everyone sits down, nobody has to walk and there are usually swans about. Five landing stages in the centre all sail the same route at the same price. If the queue near Rozenhoedkaai is long, walk on to the next one.",
+                  "facts": [
+                    {
+                      "label": "Length",
+                      "value": "About 30 minutes",
+                      "sourceId": "vb-boot"
+                    },
+                    {
+                      "label": "Price in 2026",
+                      "value": "€15, ages 4–11 €9, younger free",
+                      "sourceId": "vb-boot"
+                    },
+                    {
+                      "label": "Booking",
+                      "value": "Not possible for families, you just queue",
+                      "sourceId": "vb-boot"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "outdoors",
+              "heading": "Outdoors, without a ticket",
+              "tocLabel": "Free and outdoors",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "astridpark",
+                  "heading": "Koningin Astrid Park: a playground in the middle",
+                  "text": "A couple of streets from the Burg is a park with a large playground, a pond with a fountain and a painted bandstand. Put it in the middle of the day instead of the end. After half an hour of climbing, a museum or a treasure hunt is possible again.",
+                  "facts": [
+                    {
+                      "label": "Entry",
+                      "value": "Free",
+                      "sourceId": "vb-astridpark"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "sint-janshuismolen",
+                  "imageId": "molen",
+                  "heading": "The windmill that still works",
+                  "text": "Four mills stand on Kruisvest, the green rampart on the edge of the centre. Only the Sint-Janshuis Mill, from 1770, still grinds grain. When it is open, the millers explain how and you can climb the steep stairs. When it is closed, the mound is still worth it: there is a view over the city and room to run.",
+                  "tip": "Pair it with the Folklore Museum. They are within walking distance of each other, in a quiet part of town.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€5, under 13 free",
+                      "sourceId": "mb-molen"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "1 April–2 November, 9.30am–12.30pm and 1.30–5pm, closed Mondays. In winter only the odd Sunday",
+                      "sourceId": "mb-molen"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "minnewater",
+                  "imageId": "minnewater",
+                  "heading": "Minnewater: swans and grass",
+                  "text": "If you come by train, this makes a gentle start. There is water, there are trees and there are swans. The Beguinage next door is free and beautiful, but people live there and silence is the rule. With younger children, a quick look through the gate will do.",
+                  "facts": [
+                    {
+                      "label": "Entry",
+                      "value": "Free",
+                      "sourceId": "vb-minnewater"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "treasure-hunt",
+              "heading": "Let them lead the way",
+              "tocLabel": "A treasure hunt in town",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "There is a lot of walking between the sights. What helps is giving children a job. A statue becomes a clue, a gate becomes a riddle, and the question of how far it still is goes away for a while."
+                },
+                {
+                  "type": "game",
+                  "variant": "kids",
+                  "text": "In our own treasure hunt, children look for the last egg of a golden dragon. They solve 12 puzzles outdoors, from the Markt to Minnewater, so you finish on the station side of town."
+                },
+                {
+                  "type": "game",
+                  "variant": "preview"
+                },
+                {
+                  "type": "game",
+                  "variant": "teaser"
+                }
+              ]
+            },
+            {
+              "id": "sample-days",
+              "heading": "Three days that work",
+              "tocLabel": "Sample days",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "**Dry, ages 6 to 9:** Folklore Museum in the morning, a picnic by the mills, the boat, then a treasure hunt from the Markt to Minnewater.",
+                    "**Rain:** Historium on the Markt, lunch, then the Concertgebouw Circuit or the Folklore Museum.",
+                    "**With a toddler in tow:** Minnewater, a boat ride, a long stop in Astrid Park. Leave the Belfry for another year."
+                  ]
+                },
+                {
+                  "type": "tip",
+                  "title": "Agree on a way out",
+                  "text": "Decide beforehand where you will stop if the day falls apart. Astrid Park is a good choice: it is central and it has a playground."
+                },
+                {
+                  "type": "map"
+                }
+              ]
+            }
+          ],
+          "practical": [
+            {
+              "label": "By train",
+              "text": "Get off at **Brugge**, not Brugge Sint-Pieters. The centre is within walking distance. From Brussels-South the ride takes about an hour.",
+              "sourceIds": [
+                "vb-bereikbaar"
+              ]
+            },
+            {
+              "label": "By car",
+              "text": "You pay to park anywhere in the centre. The city recommends its free car parks on the edge of town. Some streets are closed to cars at certain times.",
+              "sourceIds": [
+                "vb-parkeren",
+                "vb-bereikbaar"
+              ]
+            },
+            {
+              "label": "Pushchairs",
+              "text": "The centre has a lot of cobbles, which are easier on large wheels. The stairs of the Belfry and the mill are not for pushchairs."
+            },
+            {
+              "label": "Museums",
+              "text": "Children up to 12 usually get into the city's museums free. The Belfry is the exception: free only up to 6. The museums close on 25 December and 1 January.",
+              "sourceIds": [
+                "mb-volkskunde",
+                "mb-belfort"
+              ]
+            }
+          ],
+          "faqs": [
+            {
+              "q": "What is the best museum in Bruges for children?",
+              "a": "For ages 6 to 10 we would pick the Folklore Museum: seven play stations, an old classroom and games outside, and children up to 12 go in free. If yours prefer a story with film and sets, choose Historium."
+            },
+            {
+              "q": "Can children climb the Belfry in Bruges?",
+              "a": "Yes, if they can manage 366 steps on their own. There are rooms on the way where you can pause. Book online first, because you get a fixed time."
+            },
+            {
+              "q": "What is free in Bruges for kids?",
+              "a": "Koningin Astrid Park and its playground, Minnewater, the mills on Kruisvest from the outside, and many of the city's museums up to age 12."
+            },
+            {
+              "q": "Do you need to book a canal boat in Bruges?",
+              "a": "No. Families can't reserve; you queue at one of the five landing stages. Route and price are the same at each of them."
+            },
+            {
+              "q": "Is one day in Bruges enough with kids?",
+              "a": "Yes, if you choose. Two or three activities and one long break make a full day. If you want to see everything, stay the night."
+            }
+          ],
+          "related": [
+            {
+              "label": "Bruges in one day: the walking route",
+              "to": "guide:bruges:one-day-itinerary"
+            },
+            {
+              "label": "Bruges for couples and friends",
+              "to": "guide:bruges:adult-experiences"
+            },
+            {
+              "label": "All games in Bruges",
+              "to": "/destinations/belgium/bruges"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "one-day-itinerary",
+      "heroImageId": "markt-luchtfoto",
+      "products": [
+        "bruges-adult",
+        "bruges-kids",
+        "bruges-bundle"
+      ],
+      "reviewBy": "2027-01-15",
+      "route": {
+        "placeIds": [
+          "minnewater",
+          "begijnhof",
+          "walplein",
+          "sint-janshospitaal",
+          "olv-kerk",
+          "bonifaciusbrug",
+          "rozenhoedkaai",
+          "huidenvettersplein",
+          "vismarkt",
+          "groenerei",
+          "burg",
+          "markt",
+          "jan-van-eyckplein"
+        ],
+        "text": {
+          "nl": "Je begint aan de kant van het station en eindigt in de oude havenwijk. Alles ligt in één richting, dus je hoeft bijna nergens terug te keren. Van het Jan van Eyckplein wandel je langs de Markt terug, of je neemt een bus naar het station.",
+          "en": "You start on the station side and finish in the old harbour quarter. It all runs in one direction, so you hardly ever double back. From Jan van Eyckplein, stroll back past the Markt or take a bus to the station."
+        }
+      },
+      "translations": {
+        "nl": {
+          "slug": "brugge-in-een-dag-wandelroute",
+          "metaTitle": "Brugge in één dag: de mooiste wandelroute met kaart",
+          "metaDescription": "Brugge in één dag te voet: 13 stops van het Minnewater tot het Jan van Eyckplein, in een logische volgorde, met kaart, tijdschema en prijzen.",
+          "kicker": "Eén dag, te voet",
+          "h1": "Brugge in één dag: de mooiste wandelroute",
+          "intro": "Eén dag is genoeg om te begrijpen waarom iedereen over Brugge begint. Deze route brengt je in dertien stops van het Minnewater naar de oude haven. Onderweg kies je zelf één plek waar je naar binnen gaat, en dat is meteen het belangrijkste advies.",
+          "summary": [
+            {
+              "label": "Start",
+              "value": "Minnewater, op wandelafstand van station Brugge"
+            },
+            {
+              "label": "Einde",
+              "value": "Jan van Eyckplein, ten noorden van de Markt"
+            },
+            {
+              "label": "Stops",
+              "value": "13, bijna allemaal gratis te bekijken"
+            },
+            {
+              "label": "Tijd",
+              "value": "Een halve dag zonder bezoeken, een hele dag met lunch, boot en één museum"
+            },
+            {
+              "label": "Vooraf boeken",
+              "value": "Het Belfort of de brouwerij, als je erin wil"
+            }
+          ],
+          "sections": [
+            {
+              "id": "plan",
+              "heading": "Het plan in één oogopslag",
+              "tocLabel": "Tijdschema",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "Veel dagjesmensen lopen vanaf het station recht naar de Markt en blijven daar hangen. Deze route doet het omgekeerd: eerst het groene zuiden, dan de reien, en pas na de middag het grote plein. Zo spaar je het hoogtepunt op en eindig je waar het rustiger wordt."
+                },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "**Voormiddag:** Minnewater, Begijnhof, Walplein, het oude hospitaal en de Onze-Lieve-Vrouwekerk.",
+                    "**Rond de middag:** Bonifaciusbrug, Rozenhoedkaai en Huidenvettersplein, met lunch in de buurt.",
+                    "**Namiddag:** Vismarkt, Groenerei, Burg en Markt.",
+                    "**Tegen de avond:** het Jan van Eyckplein, en terug langs het water als de lichten aangaan."
+                  ]
+                },
+                {
+                  "type": "route"
+                },
+                {
+                  "type": "map"
+                }
+              ]
+            },
+            {
+              "id": "voormiddag",
+              "heading": "Voormiddag: het groene zuiden",
+              "tocLabel": "Voormiddag",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "minnewater",
+                  "imageId": "minnewater",
+                  "heading": "Minnewater",
+                  "text": "Een langgerekte vijver met bomen, zwanen en aan de rand een ronde toren: de Poertoren. Vanaf hier zie je nog niets van de drukte. Wandel langs het water in de richting van de torens, want dat is meteen ook de richting van de route.",
+                  "facts": [
+                    {
+                      "label": "Toegang",
+                      "value": "Gratis",
+                      "sourceId": "vb-minnewater"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "begijnhof",
+                  "heading": "Begijnhof",
+                  "text": "Witte gevels rond een binnentuin met hoge bomen. Het begijnhof werd in 1245 gesticht en staat op de werelderfgoedlijst. Er wonen nog altijd uitsluitend vrouwen. De stad vraagt om het in stilte te bezoeken, en dat is net wat de plek bijzonder maakt.",
+                  "facts": [
+                    {
+                      "label": "Toegang",
+                      "value": "Gratis",
+                      "sourceId": "vb-begijnhof"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "walplein",
+                  "heading": "Walplein",
+                  "text": "Een klein kasseiplein met terrassen onder de bomen. Hier zit de laatste brouwerij van de binnenstad die nog brouwt, De Halve Maan. Kijk ook naar het beeld van Jef Claerhout: een ode aan de Brugse koetsiers, met Zeus en een gevleugeld paard erbij.",
+                  "tip": "Sla vlakbij even de Stoofstraat in. Ze is zo smal dat je je armen er amper kan strekken."
+                },
+                {
+                  "type": "place",
+                  "placeId": "sint-janshospitaal",
+                  "heading": "Sint-Janshospitaal",
+                  "text": "Midden twaalfde eeuw werden hier al zieken verzorgd. Nu is het een museum, met zeven werken van Hans Memling als bekendste bezit. Hou je van oude kunst en wil je maar één museum doen, dan is dit een sterke kandidaat: het gebouw vertelt evenveel als de schilderijen.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€ 15, jonger dan 26 € 13, jonger dan 18 € 7, jonger dan 13 gratis",
+                      "sourceId": "mb-hospitaal"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "9.30–17 uur, dicht op maandag",
+                      "sourceId": "mb-hospitaal"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "olv-kerk",
+                  "heading": "Onze-Lieve-Vrouwekerk",
+                  "text": "De bakstenen toren van 115,5 meter wijst je al de hele ochtend de weg. De kerk zelf kan je gratis binnen. Voor de Madonna van Michelangelo en de praalgraven koop je een ticket.",
+                  "facts": [
+                    {
+                      "label": "Museumdeel",
+                      "value": "€ 10, jonger dan 26 € 9, jonger dan 18 € 5, jonger dan 13 gratis",
+                      "sourceId": "mb-olv"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "9.30–17 uur, op zondag vanaf 13.30 uur",
+                      "sourceId": "mb-olv"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "reien",
+              "heading": "Middag: langs de reien",
+              "tocLabel": "Middag",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "bonifaciusbrug",
+                  "imageId": "bonifaciusbrug",
+                  "heading": "Bonifaciusbrug",
+                  "text": "Achter de kerk ligt een smal stenen bruggetje tussen houten gevels die over het water hangen. Het lijkt middeleeuws, maar het is een van de jongste bruggen van de stad. Aan de overkant kom je bij de stille tuin van Hof Arents, met bronzen ruiters.",
+                  "tip": "Is het te druk voor een foto? Loop door naar de tuin en kijk terug als de groep weg is."
+                },
+                {
+                  "type": "place",
+                  "placeId": "rozenhoedkaai",
+                  "imageId": "rozenhoedkaai",
+                  "heading": "Rozenhoedkaai",
+                  "text": "Het water maakt hier een bocht en het Belfort steekt boven de daken uit. Ooit verkocht men er rozenkransen, vandaag is het de plek waar iedereen dezelfde foto maakt. Doe dat gerust ook. Kom 's avonds terug en je krijgt een heel ander beeld.",
+                  "tip": "Hier vlakbij stap je op de boot: een halfuur varen kost in 2026 € 15 en reserveren kan niet."
+                },
+                {
+                  "type": "place",
+                  "placeId": "huidenvettersplein",
+                  "heading": "Huidenvettersplein en Vismarkt",
+                  "text": "Het Huidenvettersplein was het werkterrein van de leerlooiers en is nu een klein plein vol terrassen. Een paar stappen verder ligt de Vismarkt, een zuilengalerij die in 1820 werd ontworpen. Van woensdag tot en met zaterdagochtend verkoopt men er nog altijd verse zeevis.",
+                  "facts": [
+                    {
+                      "label": "Vismarkt",
+                      "value": "Woensdag tot en met zaterdag, in de ochtend",
+                      "sourceId": "vb-vismarkt"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "groenerei",
+                  "imageId": "groenerei",
+                  "heading": "Groenerei: de korte omweg die je wil maken",
+                  "text": "De meeste mensen slaan aan de Vismarkt linksaf naar de Burg. Loop eerst een stukje de Groenerei op. Er staan bankjes aan het water, er liggen twee oude bruggen en het is er merkbaar stiller. Volgens Visit Bruges is dit de mooiste rei van de stad."
+                }
+              ]
+            },
+            {
+              "id": "namiddag",
+              "heading": "Namiddag: de twee grote pleinen",
+              "tocLabel": "Namiddag",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "burg",
+                  "heading": "Burg",
+                  "text": "Op dit plein werd eeuwenlang beslist. Het stadhuis werd gebouwd tussen 1376 en 1421 en heeft binnen een gotische zaal. Ernaast staan gebouwen uit bijna elke stijl die daarna kwam. In de hoek zit de Basiliek van het Heilig Bloed: beneden een sobere romaanse kapel, boven een kleurrijke. Vergeet de benedenkapel niet.",
+                  "facts": [
+                    {
+                      "label": "Stadhuis",
+                      "value": "€ 8, jonger dan 26 € 7, jonger dan 18 € 4, jonger dan 13 gratis",
+                      "sourceId": "mb-stadhuis"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "Dagelijks 9.30–17 uur; op 13 en 14 januari dicht voor onderhoud",
+                      "sourceId": "mb-stadhuis"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "markt",
+                  "imageId": "belfort",
+                  "heading": "Markt en Belfort",
+                  "text": "Trapgevels, koetsen en een toren van 83 meter. Wie naar boven wil, neemt 366 treden en krijgt er het beste overzicht van de dag voor terug: je ziet de hele route liggen. Wie beneden blijft, heeft het carillon. Een halfuur op een trap van het plein is ook een activiteit.",
+                  "facts": [
+                    {
+                      "label": "Belfort",
+                      "value": "€ 15 of € 16, volgens dag en seizoen",
+                      "sourceId": "mb-belfort"
+                    },
+                    {
+                      "label": "Boeken",
+                      "value": "Online met een vast uur; de laatste toegang is een uur voor sluiting",
+                      "sourceId": "mb-belfort"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "jan-van-eyckplein",
+                  "heading": "Jan van Eyckplein",
+                  "text": "Vijf minuten verder en de stroom mensen valt stil. In de middeleeuwen legden hier schepen aan en hoorde je alle talen van Europa. Het Tolhuis en de Poortersloge staan er nog, met de schilder zelf op een sokkel in het midden.",
+                  "tip": "Aan de waterkant staat een kijker met een beeld van de haven in de vijftiende eeuw."
+                }
+              ]
+            },
+            {
+              "id": "spelen",
+              "heading": "Liever wandelen met een verhaal?",
+              "tocLabel": "De stad als spel",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "Deze route eindigt waar een andere begint. De wijk rond het Jan van Eyckplein was de buurt van de kooplieden, en de meeste bezoekers komen er nooit."
+                },
+                {
+                  "type": "game",
+                  "variant": "adult",
+                  "text": "In ons detectivespel zoek je er een verdwenen antiquair. Je leest echte details op gevels en bruggen en ontmaskert zo een dief. Reken op 90 tot 150 minuten."
+                },
+                {
+                  "type": "game",
+                  "variant": "kids",
+                  "text": "Met kinderen speel je de route liever omgekeerd: deze speurtocht loopt van de Markt naar het Minnewater."
+                }
+              ]
+            },
+            {
+              "id": "inkorten",
+              "heading": "Inkorten of verlengen",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "**Maar een halve dag?** Start aan de Bonifaciusbrug en eindig op de Markt. Je mist het Begijnhof, maar je ziet de kern.",
+                    "**Slechte benen?** Vervang het stuk tussen Rozenhoedkaai en Groenerei door een boottocht.",
+                    "**Een avond extra?** Loop na het eten nog eens langs Rozenhoedkaai en Groenerei. De dagjesmensen zijn dan weg."
+                  ]
+                },
+                {
+                  "type": "tip",
+                  "title": "Kies één binnenbezoek",
+                  "text": "Belfort, Sint-Janshospitaal, stadhuis en brouwerij op één dag klinkt haalbaar, maar dan zie je vooral wachtrijen en jassen. Kies er één en geef de rest van je tijd aan de straten."
+                }
+              ]
+            }
+          ],
+          "practical": [
+            {
+              "label": "Aankomen met de trein",
+              "text": "Station **Brugge** is de juiste halte, niet Brugge Sint-Pieters. Vanuit Brussel-Zuid rijden er drie treinen per uur en je bent ongeveer een uur onderweg.",
+              "sourceIds": [
+                "vb-bereikbaar"
+              ]
+            },
+            {
+              "label": "Parkeren",
+              "text": "In het centrum parkeer je overal betalend. De randparkings en Park & Rides zijn gratis en worden door de stad aangeraden.",
+              "sourceIds": [
+                "vb-parkeren"
+              ]
+            },
+            {
+              "label": "Beste dag",
+              "text": "Op maandag zijn verschillende musea dicht, maar het stadhuis blijft open. De vismarkt draait van woensdag tot zaterdag.",
+              "sourceIds": [
+                "mb-hospitaal",
+                "mb-stadhuis",
+                "vb-vismarkt"
+              ]
+            },
+            {
+              "label": "Musea Brugge Card",
+              "text": "Wie toch meer musea wil doen, bekijkt de kaart waarmee je 72 uur lang de stedelijke musea kan bezoeken.",
+              "sourceIds": [
+                "vb-vrije"
+              ]
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Kan je Brugge in één dag bezoeken?",
+              "a": "Ja. De belangrijkste plekken liggen dicht bij elkaar en je doet alles te voet. Op één dag zie je de reien, de twee grote pleinen, het Begijnhof en één museum of de toren."
+            },
+            {
+              "q": "Waar begin je het best met wandelen in Brugge?",
+              "a": "Aan het Minnewater als je met de trein komt. Je loopt dan vanzelf naar het centrum toe en houdt de Markt voor later op de dag."
+            },
+            {
+              "q": "Hoeveel kilometer is deze wandeling?",
+              "a": "De afstand tussen de stops staat bij de routekaart. In werkelijkheid loop je wat meer, want je volgt straten en kades."
+            },
+            {
+              "q": "Is het Belfort beklimmen de moeite op een korte dag?",
+              "a": "Als je van uitzichten houdt wel. Boek dan vooraf een uur in de namiddag, zodat je er langskomt wanneer de route de Markt bereikt."
+            },
+            {
+              "q": "Is de route geschikt voor een rolstoel of buggy?",
+              "a": "Er zijn veel kasseien en de Bonifaciusbrug is volgens Visit Bruges niet optimaal toegankelijk. Visit Bruges heeft een aparte toegankelijke wandeling langs de bekende plekken."
+            }
+          ],
+          "related": [
+            {
+              "label": "Wat te doen in Brugge met kinderen?",
+              "to": "guide:bruges:family-guide"
+            },
+            {
+              "label": "Brugge met z'n tweeën of met vrienden",
+              "to": "guide:bruges:adult-experiences"
+            },
+            {
+              "label": "Alle spellen in Brugge",
+              "to": "/destinations/belgium/bruges"
+            }
+          ]
+        },
+        "en": {
+          "slug": "bruges-in-one-day-walking-route",
+          "metaTitle": "Bruges in One Day: A Walking Route with Map",
+          "metaDescription": "See Bruges in one day on foot: 13 stops from Minnewater to Jan van Eyckplein in a sensible order, with a map, a timetable, prices and quieter corners.",
+          "kicker": "One day, on foot",
+          "h1": "Bruges in one day: the best walking route",
+          "intro": "You can see a lot of Bruges in a day, provided you stop trying to see all of it. This route links thirteen places between Minnewater and the old harbour. Pick one of them to go inside and leave the rest of the day for the streets.",
+          "summary": [
+            {
+              "label": "Start",
+              "value": "Minnewater, within walking distance of Brugge station"
+            },
+            {
+              "label": "Finish",
+              "value": "Jan van Eyckplein, north of the Markt"
+            },
+            {
+              "label": "Stops",
+              "value": "13, nearly all free to look at"
+            },
+            {
+              "label": "Time",
+              "value": "Half a day without visits, a full day with lunch, a boat and one museum"
+            },
+            {
+              "label": "Book ahead",
+              "value": "The Belfry or the brewery, if you want to go in"
+            }
+          ],
+          "sections": [
+            {
+              "id": "plan",
+              "heading": "The day at a glance",
+              "tocLabel": "Timetable",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "Most day trippers walk straight from the station to the Markt and get stuck there. This route does the opposite: the green south first, then the canals, and the big square only after lunch. You keep the main event for later and end where it gets quiet."
+                },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "**Morning:** Minnewater, the Beguinage, Walplein, the old hospital and the Church of Our Lady.",
+                    "**Around noon:** Bonifacius Bridge, Rozenhoedkaai and Huidenvettersplein, with lunch nearby.",
+                    "**Afternoon:** the Fish Market, Groenerei, the Burg and the Markt.",
+                    "**Towards evening:** Jan van Eyckplein, then back along the water once the lights come on."
+                  ]
+                },
+                {
+                  "type": "route"
+                },
+                {
+                  "type": "map"
+                }
+              ]
+            },
+            {
+              "id": "morning",
+              "heading": "Morning: the green south",
+              "tocLabel": "Morning",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "minnewater",
+                  "imageId": "minnewater",
+                  "heading": "Minnewater",
+                  "text": "A long pond with trees, swans and a round medieval tower, the Poertoren, on its edge. None of the bustle has reached you yet. Follow the water towards the church towers; that is the direction of the whole route.",
+                  "facts": [
+                    {
+                      "label": "Entry",
+                      "value": "Free",
+                      "sourceId": "vb-minnewater"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "begijnhof",
+                  "heading": "The Beguinage",
+                  "text": "White façades around a garden with tall trees. It was founded in 1245, it is World Heritage, and to this day only women live here. The city asks visitors to keep silent. Do, because the quiet is what you came for.",
+                  "facts": [
+                    {
+                      "label": "Entry",
+                      "value": "Free",
+                      "sourceId": "vb-begijnhof"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "walplein",
+                  "heading": "Walplein",
+                  "text": "A small cobbled square with café tables under the trees. De Halve Maan, the last working brewery in the old town, is here. So is Jef Claerhout's sculpture for the city's coachmen, which somehow involves Zeus and a winged horse.",
+                  "tip": "Duck into Stoofstraat close by. It is so narrow you can barely stretch out your arms."
+                },
+                {
+                  "type": "place",
+                  "placeId": "sint-janshospitaal",
+                  "heading": "St John's Hospital",
+                  "text": "The sick were cared for here from the middle of the twelfth century. It is now a museum, best known for seven works by Hans Memling. If you like old art and want just one museum, this is a strong candidate: the building tells as much as the paintings.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€15, under 26 €13, under 18 €7, under 13 free",
+                      "sourceId": "mb-hospitaal"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "9.30am–5pm, closed Mondays",
+                      "sourceId": "mb-hospitaal"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "olv-kerk",
+                  "heading": "Church of Our Lady",
+                  "text": "Its brick tower, 115.5 metres tall, has been your signpost all morning. The church is free to enter. You need a ticket for the part with Michelangelo's Madonna and the ducal tombs.",
+                  "facts": [
+                    {
+                      "label": "Museum part",
+                      "value": "€10, under 26 €9, under 18 €5, under 13 free",
+                      "sourceId": "mb-olv"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "9.30am–5pm, Sundays from 1.30pm",
+                      "sourceId": "mb-olv"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "canals",
+              "heading": "Midday: along the canals",
+              "tocLabel": "Midday",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "bonifaciusbrug",
+                  "imageId": "bonifaciusbrug",
+                  "heading": "Bonifacius Bridge",
+                  "text": "Behind the church, a narrow stone bridge squeezes between timber fronts that lean over the water. It looks medieval and is in fact one of the youngest bridges in town. On the far side is the quiet garden of Hof Arents, with its bronze horsemen.",
+                  "tip": "Too busy for a photo? Walk on into the garden and look back once the group has gone."
+                },
+                {
+                  "type": "place",
+                  "placeId": "rozenhoedkaai",
+                  "imageId": "rozenhoedkaai",
+                  "heading": "Rozenhoedkaai",
+                  "text": "The canal bends here and the Belfry rises above the roofs. Rosaries were once sold on this quay. Now it is where everybody takes the same picture, and you should too. Come back after dark for a different one.",
+                  "tip": "You can board a boat close by. Half an hour costs €15 in 2026 and there is no booking."
+                },
+                {
+                  "type": "place",
+                  "placeId": "huidenvettersplein",
+                  "heading": "Huidenvettersplein and the Fish Market",
+                  "text": "Tanners worked on Huidenvettersplein; now it is a pocket-sized square full of tables. A few steps on is the Fish Market, a colonnade designed in 1820, where fresh sea fish is still sold from Wednesday to Saturday morning.",
+                  "facts": [
+                    {
+                      "label": "Fish Market",
+                      "value": "Wednesday to Saturday, mornings",
+                      "sourceId": "vb-vismarkt"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "groenerei",
+                  "imageId": "groenerei",
+                  "heading": "Groenerei: a short detour worth making",
+                  "text": "From the Fish Market most people head left for the Burg. Walk a little way along Groenerei first. There are benches by the water and two old bridges, and the noise drops away. Visit Bruges calls it the loveliest canal in the city."
+                }
+              ]
+            },
+            {
+              "id": "afternoon",
+              "heading": "Afternoon: the two big squares",
+              "tocLabel": "Afternoon",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "burg",
+                  "heading": "The Burg",
+                  "text": "For centuries this is where decisions were made. City Hall went up between 1376 and 1421 and has a Gothic hall inside; the neighbours cover almost every style that came later. In the corner is the Basilica of the Holy Blood, a plain Romanesque chapel below and a colourful one above. Don't skip the lower one.",
+                  "facts": [
+                    {
+                      "label": "City Hall",
+                      "value": "€8, under 26 €7, under 18 €4, under 13 free",
+                      "sourceId": "mb-stadhuis"
+                    },
+                    {
+                      "label": "Open",
+                      "value": "Daily 9.30am–5pm; closed 13 and 14 January for maintenance",
+                      "sourceId": "mb-stadhuis"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "markt",
+                  "imageId": "belfort",
+                  "heading": "The Markt and the Belfry",
+                  "text": "Stepped gables, horse-drawn carriages and a tower of 83 metres. Climb its 366 steps and you can trace your whole day from above. Stay on the ground and you still get the bells. Sitting still on the square for half an hour counts as sightseeing.",
+                  "facts": [
+                    {
+                      "label": "Belfry",
+                      "value": "€15 or €16 depending on day and season",
+                      "sourceId": "mb-belfort"
+                    },
+                    {
+                      "label": "Booking",
+                      "value": "Online, for a fixed time; last entry is an hour before closing",
+                      "sourceId": "mb-belfort"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "jan-van-eyckplein",
+                  "heading": "Jan van Eyckplein",
+                  "text": "A few streets further and the crowd thins out. Ships used to moor here, and traders from all over Europe did business on the quay. The Toll House and the Poortersloge are still standing, with the painter himself on a plinth in the middle.",
+                  "tip": "There is a viewer by the waterside that shows the harbour as it was in the fifteenth century."
+                }
+              ]
+            },
+            {
+              "id": "play",
+              "heading": "Rather walk with a story?",
+              "tocLabel": "The city as a game",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "This route ends where another begins. The streets around Jan van Eyckplein belonged to the merchants, and most visitors never get this far."
+                },
+                {
+                  "type": "game",
+                  "variant": "adult",
+                  "text": "Our detective game sends you there to find a missing antique dealer. You read real details on façades and bridges to unmask a thief. Allow 90 to 150 minutes."
+                },
+                {
+                  "type": "game",
+                  "variant": "kids",
+                  "text": "With children, walk it the other way round: this treasure hunt runs from the Markt to Minnewater."
+                }
+              ]
+            },
+            {
+              "id": "shorter-longer",
+              "heading": "Shorter or longer",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "**Only half a day?** Start at Bonifacius Bridge and finish on the Markt. You lose the Beguinage but keep the core.",
+                    "**Tired legs?** Swap the stretch from Rozenhoedkaai to Groenerei for a boat trip.",
+                    "**Staying the evening?** Walk past Rozenhoedkaai and Groenerei again after dinner, when the day trippers have left."
+                  ]
+                },
+                {
+                  "type": "tip",
+                  "title": "Go inside once",
+                  "text": "Belfry, hospital, City Hall and brewery in one day sounds possible. In practice you would mostly see queues and cloakrooms. Choose one and give the rest of your time to the streets."
+                }
+              ]
+            }
+          ],
+          "practical": [
+            {
+              "label": "Arriving by train",
+              "text": "The stop you want is **Brugge**, not Brugge Sint-Pieters. Three trains an hour run from Brussels-South and the journey takes about an hour.",
+              "sourceIds": [
+                "vb-bereikbaar"
+              ]
+            },
+            {
+              "label": "Parking",
+              "text": "Parking is paid throughout the centre. The car parks and Park & Rides on the edge of town are free, and they are what the city recommends.",
+              "sourceIds": [
+                "vb-parkeren"
+              ]
+            },
+            {
+              "label": "Best day",
+              "text": "Several museums close on Mondays, though City Hall stays open. The fish market runs from Wednesday to Saturday.",
+              "sourceIds": [
+                "mb-hospitaal",
+                "mb-stadhuis",
+                "vb-vismarkt"
+              ]
+            },
+            {
+              "label": "Musea Brugge Card",
+              "text": "If you do want more museums, look at the card that covers the city's museums for 72 hours.",
+              "sourceIds": [
+                "vb-vrije"
+              ]
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can you see Bruges in one day?",
+              "a": "Yes. The main sights are close together and you do everything on foot. In a day you can see the canals, both big squares, the Beguinage and one museum or the tower."
+            },
+            {
+              "q": "Where should you start a walk in Bruges?",
+              "a": "At Minnewater if you arrive by train. You then walk towards the centre naturally and keep the Markt for later in the day."
+            },
+            {
+              "q": "How long is this walk?",
+              "a": "The distance between the stops is shown with the route. In practice you walk a little more, because you follow streets and quays."
+            },
+            {
+              "q": "Is the Belfry worth it on a short visit?",
+              "a": "If you like views, yes. Book an afternoon time beforehand, so that you are there when the route reaches the Markt."
+            },
+            {
+              "q": "Is the route suitable for wheelchairs or pushchairs?",
+              "a": "There are many cobbles, and Visit Bruges says Bonifacius Bridge is not optimally accessible. The tourist office has a separate accessible walk past the best-known places."
+            }
+          ],
+          "related": [
+            {
+              "label": "What to do in Bruges with kids",
+              "to": "guide:bruges:family-guide"
+            },
+            {
+              "label": "Bruges for couples and friends",
+              "to": "guide:bruges:adult-experiences"
+            },
+            {
+              "label": "All games in Bruges",
+              "to": "/destinations/belgium/bruges"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "adult-experiences",
+      "heroImageId": "rozenhoedkaai-nacht",
+      "products": [
+        "bruges-adult",
+        "bruges-bundle",
+        "bruges-kids"
+      ],
+      "reviewBy": "2027-01-15",
+      "translations": {
+        "nl": {
+          "slug": "originele-activiteiten-brugge-koppels-vrienden",
+          "metaTitle": "Originele activiteiten in Brugge voor koppels en vrienden",
+          "metaDescription": "Voorbij de Markt: een brouwerij met uitzicht, een detectivespel in de koopmanswijk, klankkunst op een dak en stille reien. Voor twee of een groep.",
+          "kicker": "Met twee of met de hele bende",
+          "h1": "Originele activiteiten in Brugge voor koppels en vriendengroepen",
+          "intro": "Je hebt het Belfort al eens gezien, of je hebt geen zin om in de rij te staan. Dan wordt Brugge pas leuk. Dit zijn plekken en activiteiten waar je met twee of met een groep iets doet in plaats van iets bekijkt, met wat ze kosten en wanneer ze werken.",
+          "summary": [
+            {
+              "label": "Voor koppels",
+              "value": "Groenerei bij avondlicht, 't Putje, de Coupure"
+            },
+            {
+              "label": "Voor groepen",
+              "value": "Brouwerij, bierproeven, detectivespel vanaf 16 jaar"
+            },
+            {
+              "label": "Bij regen",
+              "value": "De Halve Maan, BRUSK of het Concertgebouw Circuit"
+            },
+            {
+              "label": "Kost niets",
+              "value": "De reien, de koopmanswijk en de open ruimte van BRUSK"
+            },
+            {
+              "label": "Vooraf regelen",
+              "value": "De brouwerijrondleiding, zeker met een groep"
+            }
+          ],
+          "sections": [
+            {
+              "id": "spelen",
+              "heading": "Los samen een zaak op",
+              "tocLabel": "Detectivespel in de stad",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "Een stadswandeling met gids is prima, maar in een groep luistert altijd de helft. Een spel werkt beter: iedereen heeft iets te zoeken en je bepaalt zelf wanneer je pauzeert."
+                },
+                {
+                  "type": "place",
+                  "placeId": "jan-van-eyckplein",
+                  "heading": "De oude koopmanswijk",
+                  "text": "Ten noorden van de Markt ligt het deel van Brugge waar het geld werd verdiend. Rond het Jan van Eyckplein stonden de huizen van handelaren uit heel Europa. De Poortersloge, waar de Brugse poorters hun gasten ontvingen, staat er nog. Vandaag is het er stil genoeg om hardop te overleggen.",
+                  "tip": "In de Poortersloge is geregeld een tentoonstelling met hedendaagse kunst. De toegang is gratis."
+                },
+                {
+                  "type": "game",
+                  "variant": "adult",
+                  "text": "Ons detectivespel speelt zich in deze wijk af. Een antiquair is verdwenen en zijn koopmansboek uit 1478 is vervangen door een vervalsing. Je leest aanwijzingen op echte gevels en bruggen en wijst aan het einde de dief aan."
+                },
+                {
+                  "type": "game",
+                  "variant": "preview"
+                }
+              ]
+            },
+            {
+              "id": "bier",
+              "heading": "Bier, maar dan met een verhaal",
+              "tocLabel": "Brouwerij en proeven",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "halve-maan",
+                  "heading": "De Halve Maan: onder de ketels en op het dak",
+                  "text": "De laatste actieve brouwerij in de binnenstad, al zes generaties in dezelfde familie. Een gids neemt je in ongeveer drie kwartier mee door de oude en de nieuwe installaties, met 220 treden, waarvan sommige steil. Boven zie je de stad rondom rond. Beneden wacht een ongefilterde Brugse Zot, die je nergens anders krijgt.",
+                  "tip": "Per rondleiding gaan er maximaal 25 mensen mee. Met een vriendengroep boek je dus beter vooraf.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€ 16, één proefglas inbegrepen",
+                      "sourceId": "halvemaan"
+                    },
+                    {
+                      "label": "Duur",
+                      "value": "Ongeveer 45 minuten",
+                      "sourceId": "halvemaan"
+                    },
+                    {
+                      "label": "Talen",
+                      "value": "Nederlands, Frans en Engels",
+                      "sourceId": "halvemaan"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "beer-experience",
+                  "heading": "Bruges Beer Experience: ruiken, voelen, proeven",
+                  "text": "Een bezoek met een tablet langs grondstoffen, brouwproces en abdijbieren. Geen zin in het museum? De bar is voor iedereen open, met zestien bieren van het vat en zicht op de Markt. Dat is meteen een van de betere excuses om op het drukste plein van de stad te gaan zitten.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€ 20 met drie proefbieren, € 14 zonder",
+                      "sourceId": "vb-beer"
+                    },
+                    {
+                      "label": "Adres",
+                      "value": "Breidelstraat 3",
+                      "sourceId": "vb-beer"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "heading": "Voor twee: de stille kant van het water",
+              "tocLabel": "Romantische plekken",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "groenerei",
+                  "imageId": "groenerei",
+                  "heading": "Groenerei",
+                  "text": "De Rozenhoedkaai is beroemder, de Groenerei is mooier om te blijven. Neem een bankje aan het water en wacht tot er een boot voorbij is. Daarna is het weer van jullie. De Meebrug en de Peerdenbrug liggen vlak bij elkaar en zijn allebei eeuwen oud."
+                },
+                {
+                  "type": "place",
+                  "placeId": "bonifaciusbrug",
+                  "imageId": "bonifaciusbrug",
+                  "heading": "Bonifaciusbrug, vroeg of laat",
+                  "text": "Overdag schuifel je er in een rij over. Kom voor het ontbijt of na het avondeten, dan heb je de houten gevels en de kerktoren voor jezelf. De brug ernaast draagt een huis: het witte Arentshuis staat er gewoon bovenop."
+                },
+                {
+                  "type": "place",
+                  "placeId": "t-putje",
+                  "heading": "'t Putje",
+                  "text": "Een klein plein aan het water, in de schaduw van het Concertgebouw. Er zijn banken en terrassen, en op de muren zie je street art van vier Brugse Zotten, naar de bijnaam van de inwoners. Een goede plek om af te spreken als niet iedereen op tijd is."
+                },
+                {
+                  "type": "place",
+                  "placeId": "coupure",
+                  "heading": "Coupure",
+                  "text": "Bomen, aangemeerde boten en gekleurde arbeidershuisjes. Hier woont de stad. Er staat ook een beeld van Marieke, uit het lied van Jacques Brel. In de winter zijn de boten verlicht."
+                }
+              ]
+            },
+            {
+              "id": "cultuur",
+              "heading": "Cultuur zonder eerbiedige stilte",
+              "tocLabel": "Kunst en klank",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "concertgebouw",
+                  "heading": "Concertgebouw Circuit",
+                  "text": "Overdag loop je zelf door het concertgebouw: achter de schermen, langs hedendaagse kunst en langs installaties waar je geluid mee maakt. Het eindpunt is een dakterras op de zevende verdieping. Wie het Belfort te druk vindt, heeft hier een alternatief met minder publiek op de trap.",
+                  "tip": "Vraag aan de balie of het dakterras open is. Dat is niet elke dag zo.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€ 12, 6 tot 26 jaar € 6",
+                      "sourceId": "vb-circuit"
+                    },
+                    {
+                      "label": "Adres",
+                      "value": "'t Zand 34",
+                      "sourceId": "vb-circuit"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": "Aan de Dijver opende in 2026 kunsthal **BRUSK**. Voor de tentoonstellingen koop je een ticket van € 20, maar het gebouw zelf is een open ruimte waar je vrij binnenloopt. Er is ook een bar. Tot en met 14 maart 2027 loopt er een tentoonstelling over mens en zee in mode en kunst. Kijk bij [Musea Brugge](https://www.museabrugge.be/bezoek/locaties/brusk) wat er nu te zien is."
+                }
+              ]
+            },
+            {
+              "id": "avond",
+              "heading": "Zo maak je er een dag van",
+              "tocLabel": "Twee dagplannen",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "**Met twee:** laat ontbijten, Groenerei en Bonifaciusbrug, in de namiddag het Concertgebouw Circuit, aperitief aan 't Putje en na het eten een ronde langs de verlichte reien.",
+                    "**Met vrienden:** verzamelen op de Markt, detectivespel in de koopmanswijk, lunch, brouwerijrondleiding en om te eindigen de bar van de Bruges Beer Experience.",
+                    "**Met een gemengde groep:** speel in teams van twee of drie en spreek af waar je elkaar terugziet. Wie het eerst de dief heeft, kiest het café."
+                  ]
+                },
+                {
+                  "type": "tip",
+                  "title": "Blijf na zessen",
+                  "text": "Een groot deel van de bezoekers komt voor een dag. Wie blijft eten, krijgt de reien verlicht en zonder drukte. Neem gerust een trein later."
+                },
+                {
+                  "type": "map"
+                },
+                {
+                  "type": "game",
+                  "variant": "compare",
+                  "text": "Komen er ook kinderen mee? Dan is er een aparte speurtocht voor 6 tot 12 jaar, of een bundel met beide spellen."
+                }
+              ]
+            }
+          ],
+          "practical": [
+            {
+              "label": "Bereikbaarheid",
+              "text": "Station **Brugge** ligt op wandelafstand van het centrum. Vanuit Brussel-Zuid is het ongeveer een uur, vanuit Antwerpen-Centraal ongeveer anderhalf uur. Met bier op het programma is de trein de logische keuze.",
+              "sourceIds": [
+                "vb-bereikbaar"
+              ]
+            },
+            {
+              "label": "Trappen",
+              "text": "De brouwerij telt 220 treden, sommige steil. Het Belfort telt er 366.",
+              "sourceIds": [
+                "halvemaan",
+                "mb-belfort"
+              ]
+            },
+            {
+              "label": "Sluitingsdagen",
+              "text": "BRUSK is dicht op maandag. Op 25 december en 1 januari zijn de stedelijke musea gesloten.",
+              "sourceIds": [
+                "mb-brusk"
+              ]
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Wat kan je doen in Brugge met een vriendengroep?",
+              "a": "Een detectivespel in de koopmanswijk, een rondleiding in brouwerij De Halve Maan en bier proeven aan de Markt passen samen in één dag. Boek de brouwerij vooraf, want er mogen maximaal 25 mensen per rondleiding mee."
+            },
+            {
+              "q": "Wat is er romantisch in Brugge buiten de Rozenhoedkaai?",
+              "a": "De Groenerei met zijn bankjes, de Bonifaciusbrug vroeg in de ochtend, het pleintje 't Putje en de Coupure met haar boten."
+            },
+            {
+              "q": "Wat doe je in Brugge als je er al geweest bent?",
+              "a": "Trek naar het noorden van de Markt, naar de oude koopmanswijk. Loop BRUSK binnen en neem het Concertgebouw Circuit in plaats van het Belfort."
+            },
+            {
+              "q": "Is er een escape game buiten in Brugge?",
+              "a": "Ons detectivespel lijkt daarop, maar zonder klok en zonder slot op de deur. Je speelt het buiten, op eigen tempo, met een print of je smartphone. Het is geschreven voor 16 jaar en ouder."
+            },
+            {
+              "q": "Wat kan je 's avonds doen in Brugge?",
+              "a": "Wandelen langs de verlichte reien kost niets. Kijk ook naar de agenda van het Concertgebouw voor muziek en dans."
+            }
+          ],
+          "related": [
+            {
+              "label": "Brugge in één dag: de wandelroute",
+              "to": "guide:bruges:one-day-itinerary"
+            },
+            {
+              "label": "Wat te doen in Brugge met kinderen?",
+              "to": "guide:bruges:family-guide"
+            },
+            {
+              "label": "Alle spellen in Brugge",
+              "to": "/destinations/belgium/bruges"
+            }
+          ]
+        },
+        "en": {
+          "slug": "unusual-things-to-do-in-bruges-couples-friends",
+          "metaTitle": "Unusual Things to Do in Bruges for Couples & Friends",
+          "metaDescription": "Beyond the Markt: a brewery with a view, a detective game in the merchants' quarter, sound art on a rooftop and quiet canals. Ideas for two or for a group.",
+          "kicker": "For two, or for the whole gang",
+          "h1": "Unusual things to do in Bruges for couples and friends",
+          "intro": "Perhaps you have seen the Belfry before, or you simply don't fancy the queue. Good: that is when Bruges gets interesting. These are places where you do something together instead of looking at something, with what they cost and when they work best.",
+          "summary": [
+            {
+              "label": "For couples",
+              "value": "Groenerei in evening light, 't Putje, the Coupure"
+            },
+            {
+              "label": "For groups",
+              "value": "Brewery tour, beer tasting, a detective game for ages 16 and up"
+            },
+            {
+              "label": "If it rains",
+              "value": "De Halve Maan, BRUSK or the Concertgebouw Circuit"
+            },
+            {
+              "label": "Costs nothing",
+              "value": "The canals, the merchants' quarter and the open space at BRUSK"
+            },
+            {
+              "label": "Arrange ahead",
+              "value": "The brewery tour, certainly with a group"
+            }
+          ],
+          "sections": [
+            {
+              "id": "play",
+              "heading": "Solve a case together",
+              "tocLabel": "Detective game in town",
+              "blocks": [
+                {
+                  "type": "text",
+                  "text": "Guided walks are fine, but in any group half the people are not listening. A game does better. Everyone has something to look for, and you decide when to stop for a drink."
+                },
+                {
+                  "type": "place",
+                  "placeId": "jan-van-eyckplein",
+                  "heading": "The old merchants' quarter",
+                  "text": "North of the Markt is the part of Bruges where the money was made. Traders from across Europe had their houses around Jan van Eyckplein, and the Poortersloge, where local merchants received them, still stands. These days it is quiet enough to argue out loud about a clue.",
+                  "tip": "The Poortersloge regularly shows contemporary art. Entry is free."
+                },
+                {
+                  "type": "game",
+                  "variant": "adult",
+                  "text": "Our detective game is set in these streets. An antique dealer has vanished and his merchant's ledger from 1478 has been swapped for a forgery. You read clues off real façades and bridges and name the thief at the end."
+                },
+                {
+                  "type": "game",
+                  "variant": "preview"
+                }
+              ]
+            },
+            {
+              "id": "beer",
+              "heading": "Beer with a story attached",
+              "tocLabel": "Brewery and tasting",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "halve-maan",
+                  "heading": "De Halve Maan: from the kettles to the roof",
+                  "text": "The last working brewery in the old town, in the same family for six generations. A guide takes you through the old and new installations in about 45 minutes, up and down 220 steps, some of them steep. At the top you see the city in every direction. At the bottom there is an unfiltered Brugse Zot, which is served nowhere else.",
+                  "tip": "A tour takes 25 people at most, so book ahead if there are several of you.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€16, one tasting glass included",
+                      "sourceId": "halvemaan"
+                    },
+                    {
+                      "label": "Length",
+                      "value": "About 45 minutes",
+                      "sourceId": "halvemaan"
+                    },
+                    {
+                      "label": "Languages",
+                      "value": "Dutch, French and English",
+                      "sourceId": "halvemaan"
+                    }
+                  ]
+                },
+                {
+                  "type": "place",
+                  "placeId": "beer-experience",
+                  "heading": "Bruges Beer Experience: smell, touch, taste",
+                  "text": "You go round with a tablet, past ingredients, brewing and abbey beers. Not in the mood for a museum? The bar is open to everybody, with sixteen beers on tap and a view of the Markt. It is one of the better excuses for sitting down on the busiest square in town.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€20 with three tasters, €14 without",
+                      "sourceId": "vb-beer"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "Breidelstraat 3",
+                      "sourceId": "vb-beer"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "heading": "For two: the quiet side of the water",
+              "tocLabel": "Romantic spots",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "groenerei",
+                  "imageId": "groenerei",
+                  "heading": "Groenerei",
+                  "text": "Rozenhoedkaai is more famous; Groenerei is better for staying. Take a bench by the water and let the boat go past. After that it is yours again. Two bridges, Meebrug and Peerdenbrug, stand close together, and both are centuries old."
+                },
+                {
+                  "type": "place",
+                  "placeId": "bonifaciusbrug",
+                  "imageId": "bonifaciusbrug",
+                  "heading": "Bonifacius Bridge, early or late",
+                  "text": "In the daytime you shuffle across in a line. Come before breakfast or after dinner and you have the timber fronts and the church tower to yourselves. The next bridge along has a house on it: the white Arentshuis sits right on top."
+                },
+                {
+                  "type": "place",
+                  "placeId": "t-putje",
+                  "heading": "'t Putje",
+                  "text": "A small square by the water, in the shadow of the Concertgebouw. It has benches, café terraces and street art of four Brugse Zotten, the 'fools' that locals are nicknamed after. Useful as a meeting point when one of you is always late."
+                },
+                {
+                  "type": "place",
+                  "placeId": "coupure",
+                  "heading": "Coupure",
+                  "text": "Trees, moored boats and coloured workers' houses: this is where the city lives. Look for the statue of Marieke, from the Jacques Brel song. In winter the boats are lit up."
+                }
+              ]
+            },
+            {
+              "id": "culture",
+              "heading": "Culture without the whispering",
+              "tocLabel": "Art and sound",
+              "blocks": [
+                {
+                  "type": "place",
+                  "placeId": "concertgebouw",
+                  "heading": "Concertgebouw Circuit",
+                  "text": "In the daytime you can walk through the concert hall on your own: backstage, past contemporary art and past installations you play yourself. The last stop is a terrace on the seventh floor. If the Belfry is too crowded for you, this is the calmer way to get above the roofs.",
+                  "tip": "Ask at the desk whether the roof terrace is open. It isn't every day.",
+                  "facts": [
+                    {
+                      "label": "Ticket",
+                      "value": "€12, ages 6–26 €6",
+                      "sourceId": "vb-circuit"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "'t Zand 34",
+                      "sourceId": "vb-circuit"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": "The art hall **BRUSK** opened on the Dijver in 2026. Exhibitions cost €20, but the building itself is an open space you can walk into for nothing, and it has a bar. Until 14 March 2027 there is a show about people and the sea in fashion and art. See [Musea Brugge](https://www.museabrugge.be/bezoek/locaties/brusk) for what is on now."
+                }
+              ]
+            },
+            {
+              "id": "evening",
+              "heading": "Turning it into a day",
+              "tocLabel": "Two day plans",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "**For two:** a late breakfast, Groenerei and Bonifacius Bridge, the Concertgebouw Circuit in the afternoon, a drink at 't Putje and, after dinner, a loop past the lit canals.",
+                    "**With friends:** meet on the Markt, play the detective game in the merchants' quarter, have lunch, tour the brewery and finish at the bar of the Bruges Beer Experience.",
+                    "**A mixed group:** play in teams of two or three and agree where to meet again. Whoever names the thief first picks the pub."
+                  ]
+                },
+                {
+                  "type": "tip",
+                  "title": "Stay past six",
+                  "text": "Many visitors come for the day only. If you stay for dinner, you get the canals lit up and without the crowd. Take a later train."
+                },
+                {
+                  "type": "map"
+                },
+                {
+                  "type": "game",
+                  "variant": "compare",
+                  "text": "Bringing children as well? There is a separate treasure hunt for ages 6 to 12, or a bundle with both games."
+                }
+              ]
+            }
+          ],
+          "practical": [
+            {
+              "label": "Getting there",
+              "text": "**Brugge** station is within walking distance of the centre. It is about an hour from Brussels-South and about an hour and a half from Antwerp-Central. With beer on the programme, the train makes sense.",
+              "sourceIds": [
+                "vb-bereikbaar"
+              ]
+            },
+            {
+              "label": "Stairs",
+              "text": "The brewery has 220 steps, some steep. The Belfry has 366.",
+              "sourceIds": [
+                "halvemaan",
+                "mb-belfort"
+              ]
+            },
+            {
+              "label": "Closing days",
+              "text": "BRUSK is closed on Mondays. The city's museums close on 25 December and 1 January.",
+              "sourceIds": [
+                "mb-brusk"
+              ]
+            }
+          ],
+          "faqs": [
+            {
+              "q": "What can a group of friends do in Bruges?",
+              "a": "A detective game in the merchants' quarter, a tour of De Halve Maan and a beer tasting by the Markt fit into one day. Book the brewery first, because each tour takes 25 people at most."
+            },
+            {
+              "q": "What is romantic in Bruges apart from Rozenhoedkaai?",
+              "a": "Groenerei with its benches, Bonifacius Bridge early in the morning, the little square 't Putje and the Coupure with its boats."
+            },
+            {
+              "q": "What should you do in Bruges on a second visit?",
+              "a": "Go north of the Markt, into the old merchants' quarter. Walk into BRUSK, and take the Concertgebouw Circuit instead of the Belfry."
+            },
+            {
+              "q": "Is there an outdoor escape game in Bruges?",
+              "a": "Our detective game comes close, minus the clock and the locked door. You play outdoors at your own pace, on paper or on your phone. It is written for ages 16 and up."
+            },
+            {
+              "q": "What is there to do in Bruges in the evening?",
+              "a": "Walking along the lit canals costs nothing. Check the Concertgebouw programme too, for music and dance."
+            }
+          ],
+          "related": [
+            {
+              "label": "Bruges in one day: the walking route",
+              "to": "guide:bruges:one-day-itinerary"
+            },
+            {
+              "label": "What to do in Bruges with kids",
+              "to": "guide:bruges:family-guide"
+            },
+            {
+              "label": "All games in Bruges",
+              "to": "/destinations/belgium/bruges"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
