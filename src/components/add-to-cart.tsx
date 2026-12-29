@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { useCart } from "./cart-provider";
 import { Button } from "./ui/button";
 
-const locales = ["nl", "en", "fr", "de"] as const;
+const locales = ["nl", "en", "fr", "de", "es", "it"] as const;
 
 export function AddToCart({
   slug,
@@ -35,7 +35,7 @@ export function AddToCart({
   return (
     <div>
       <p className="text-sm font-semibold text-sea-night">{t("fileLanguage")}</p>
-      <div className="mt-2.5 grid grid-cols-4 gap-2">
+      <div className={`mt-2.5 grid gap-2 ${choices.length > 4 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-4"}`}>
         {choices.map((code) => (
           <button
             key={code}

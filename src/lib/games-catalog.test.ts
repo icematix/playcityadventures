@@ -32,7 +32,7 @@ test("Bruges listings are confirmed, all languages, bundle without English", () 
   assert.equal(bruges[0]?.listings[0]?.idStatus, "verified");
   assert.equal(bruges[1]?.listings[0]?.etsyListingId, "4626801882");
   assert.equal(bruges[1]?.listings[0]?.idStatus, "verified");
-  assert.deepEqual(bruges[0]?.fileLocales, ["en", "nl", "fr", "de"]);
+  assert.deepEqual(bruges[0]?.fileLocales, ["nl", "en", "fr", "de", "es", "it"]);
   assert.deepEqual(bruges[1]?.fileLocales, ["en", "nl", "fr", "de"]);
   assert.deepEqual(bruges[2]?.fileLocales, ["nl", "fr", "de"]);
 });

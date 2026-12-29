@@ -5,7 +5,7 @@
  */
 export type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
 
-export const FAQ: Record<"nl" | "en" | "fr" | "de", FaqItem[]> = {
+export const FAQ: Record<"nl" | "en" | "fr" | "de" | "es" | "it", FaqItem[]> = {
   nl: [
     {
       q: "Hoe werkt een City Adventures-spel?",
@@ -228,6 +228,44 @@ export const FAQ: Record<"nl" | "en" | "fr" | "de", FaqItem[]> = {
       q: "Kann ich meinen Kauf zurückgeben?",
       a: "Da die Dateien direkt nach der Zahlung bereitstehen, erlischt das Widerrufsrecht, sobald der Download verfügbar ist; dem stimmst du an der Kasse zu. Funktioniert eine Datei nicht oder fehlt etwas, schreib uns innerhalb von 30 Tagen: Wir senden eine Ersatzdatei oder einen neuen Link, und klappt das nicht, erstatten wir dieses Spiel.",
       link: { href: "/legal/terms", label: "AGB" },
+    },
+  ],
+  es: [
+    {
+      q: "¿Cómo funciona un juego de City Adventures?",
+      a: "Eliges ciudad y juego, pagas de forma segura y recibes al instante el enlace de descarga. Puedes jugar directamente en tu smartphone (PDF interactivo sin instalar ninguna app y 100 % offline) o imprimir la versión A4 en color o ahorro de tinta.",
+      link: { href: "/how-it-works", label: "Cómo funciona" },
+    },
+    {
+      q: "¿Para qué edades es Brujas Kids?",
+      a: "Una sola compra incluye AMBOS niveles completos: 6–8 años y 9–12 años (6 PDF en total en tu idioma: Smartphone interactivo, A4 Color Premium y A4 Ahorro de tinta para cada franja de edad).",
+    },
+    {
+      q: "¿Necesito conexión a internet o una app durante el paseo?",
+      a: "No. Una vez descargados los PDF en tu teléfono (o impresos en papel), todo funciona 100 % sin conexión y sin cuentas ni aplicaciones.",
+    },
+    {
+      q: "¿Necesito comprar una copia por cada persona?",
+      a: "No. Una sola compra (€9,95 para Brujas Kids) sirve para toda la familia o grupo.",
+    },
+  ],
+  it: [
+    {
+      q: "Come funziona un gioco di City Adventures?",
+      a: "Scegli città e gioco, paghi in sicurezza e ricevi subito il link di download. Puoi giocare direttamente sullo smartphone (PDF interattivo senza app e 100% offline) oppure stampare la versione A4 a colori o a risparmio di inchiostro.",
+      link: { href: "/how-it-works", label: "Come funziona" },
+    },
+    {
+      q: "Per quali età è pensato Bruges Kids?",
+      a: "Un solo acquisto include ENTRAMBI i livelli completi: 6–8 anni e 9–12 anni (6 PDF totali nella lingua scelta: Smartphone interattivo, A4 Colore Premium e A4 Risparmio inchiostro per ciascuna fascia d’età).",
+    },
+    {
+      q: "Serve internet o un’app durante la passeggiata?",
+      a: "No. Una volta scaricati i PDF sul telefono (o stampati su carta), tutto funziona 100% offline, senza account né app da installare.",
+    },
+    {
+      q: "Devo acquistare una copia per ogni persona?",
+      a: "No. Un solo acquisto (€9,95 per Bruges Kids) vale per tutta la famiglia o il gruppo.",
     },
   ],
 };

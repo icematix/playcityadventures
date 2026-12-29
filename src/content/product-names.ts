@@ -5,12 +5,16 @@ const TITLES: Record<string, Partial<Record<string, string>>> = {
     nl: "Het geheim van de Gouden Draak",
     fr: "Le secret du dragon d’or",
     de: "Das Geheimnis des Goldenen Drachen",
+    es: "El secreto del Dragón Dorado",
+    it: "Il segreto del Drago d’Oro",
   },
   "bruges-adult": {
     en: "The Mystery of the Missing Merchant",
     nl: "Het mysterie van de verdwenen koopman",
     fr: "Le mystère du marchand disparu",
     de: "Das Rätsel um den verschwundenen Kaufmann",
+    es: "El misterio del mercader desaparecido",
+    it: "Il mistero del mercante scomparso",
   },
   "paris-kids": {
     nl: "De waterspuwer en de gouden ster",

@@ -42,4 +42,20 @@ export const COOKIE_BANNER_COPY: Record<Locale, CookieBannerCopy> = {
     settings: "Cookie-Einstellungen",
     policy: "Cookie-Richtlinie",
   },
+  es: {
+    title: "Cookies",
+    body: "Las cookies necesarias mantienen en funcionamiento la tienda, tu idioma y tu cesta. Con tu consentimiento también usamos cookies analíticas de Google Analytics 4 y de marketing de Meta (Pixel y API de Conversiones). Puedes cambiar tu elección en cualquier momento en Configuración de cookies.",
+    accept: "Aceptar",
+    necessary: "Solo necesarias",
+    settings: "Configuración de cookies",
+    policy: "Política de cookies",
+  },
+  it: {
+    title: "Cookie",
+    body: "I cookie necessari fanno funzionare il negozio, la tua lingua e il carrello. Con il tuo consenso utilizziamo anche cookie analitici Google Analytics 4 e di marketing Meta (Pixel e API Conversioni). Puoi modificare la tua scelta in qualsiasi momento in Impostazioni cookie.",
+    accept: "Accetta",
+    necessary: "Solo necessari",
+    settings: "Impostazioni cookie",
+    policy: "Politica sui cookie",
+  },
 };

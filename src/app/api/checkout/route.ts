@@ -10,7 +10,7 @@ import { createStripeCheckout } from "@/lib/stripe-fulfill";
 import { parseUtmRecord, utmFromCookieHeader } from "@/lib/utm";
 
 const schema = z.object({
-  locale: z.enum(["nl", "en", "fr", "de"]),
+  locale: z.enum(["nl", "en", "fr", "de", "es", "it"]),
   email: z.string().email().max(200),
   buyerName: z.string().trim().min(2).max(120),
   countryCode: z.string().regex(/^[A-Za-z]{2}$/),
@@ -29,7 +29,7 @@ const schema = z.object({
     .array(
       z.object({
         slug: z.string().min(1).max(80),
-        fileLocale: z.enum(["nl", "en", "fr", "de"]),
+        fileLocale: z.enum(["nl", "en", "fr", "de", "es", "it"]),
         qty: z.number().int().min(1).max(3),
       }),
     )

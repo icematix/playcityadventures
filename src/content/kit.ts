@@ -51,7 +51,7 @@ type KitCopy = {
 };
 
 /** {venue}, {city} and {link} are filled in per partner and channel. */
-export const KIT: Record<Locale, KitCopy> = {
+const _BASE_KIT: Record<"nl" | "en" | "fr" | "de", KitCopy> = {
   nl: {
     eyebrow: "Aanbevolen door {venue}",
     headline: "Elke stad heeft een geheim.",
@@ -208,3 +208,5 @@ export function fillKit(text: string, values: { venue?: string; city?: string; l
     .replaceAll("{city}", values.city ?? "")
     .replaceAll("{link}", values.link ?? "");
 }
+
+export const KIT: Record<Locale, KitCopy> = { ..._BASE_KIT, es: _BASE_KIT.en, it: _BASE_KIT.en };

@@ -10,10 +10,12 @@ import { isLocale, type Locale } from "@/lib/locales";
 export type CityFaqItem = { q: string; a: string };
 
 const LANG_NAME: Record<Locale, Record<string, string>> = {
-  en: { en: "English", nl: "Dutch", fr: "French", de: "German" },
-  nl: { en: "Engels", nl: "Nederlands", fr: "Frans", de: "Duits" },
-  fr: { en: "anglais", nl: "néerlandais", fr: "français", de: "allemand" },
-  de: { en: "Englisch", nl: "Niederländisch", fr: "Französisch", de: "Deutsch" },
+  en: { en: "English", nl: "Dutch", fr: "French", de: "German", es: "Spanish", it: "Italian" },
+  nl: { en: "Engels", nl: "Nederlands", fr: "Frans", de: "Duits", es: "Spaans", it: "Italiaans" },
+  fr: { en: "anglais", nl: "néerlandais", fr: "français", de: "allemand", es: "espagnol", it: "italien" },
+  de: { en: "Englisch", nl: "Niederländisch", fr: "Französisch", de: "Deutsch", es: "Spanisch", it: "Italienisch" },
+  es: { en: "inglés", nl: "neerlandés", fr: "francés", de: "alemán", es: "español", it: "italiano" },
+  it: { en: "inglese", nl: "olandese", fr: "francese", de: "tedesco", es: "spagnolo", it: "italiano" },
 };
 
 function cityName(slug: string, locale: Locale): string {
@@ -37,7 +39,7 @@ function title(product: GameProduct, locale: Locale, city: string): string {
 
 function facts(product: GameProduct, locale: Locale): string {
   if (locale === "en") return product.facts;
-  return productTexts[product.slug]?.facts[locale] ?? product.facts;
+  return (productTexts[product.slug]?.facts as Partial<Record<Locale, string>> | undefined)?.[locale] ?? product.facts;
 }
 
 function languageList(codes: string[], locale: Locale): string {

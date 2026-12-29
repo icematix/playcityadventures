@@ -328,7 +328,16 @@
     "faqLangOneA": "Die Spieldateien sind auf {lang}.",
     "fileLangOne": "Sprache",
     "routeBundle": "Zwei Spaziergänge mit zusammen {count} Stationen: {kids} für das Kinderspiel und {adult} für das Spiel für Erwachsene.",
-    "faqDuration": "Plant {duration} ein."
+    "faqDuration": "Plant {duration} ein.",
+    "fileDualAge": "2 Altersstufen inklusive (6–8 & 9–12 Jahre)",
+    "fileDualAgeText": "Ein Kauf enthält beide vollständigen Altersversionen — 6 PDFs in deiner gewählten Sprache.",
+    "fileMobilePdf": "Interaktives Smartphone-PDF (9:16)",
+    "fileMobilePdfText": "Direkt auf dem Handy spielbar, 100 % offline und ohne App-Installation.",
+    "fileA4Colour": "A4 Premium-Farbe PDF",
+    "fileA4ColourText": "Illustrierte Druckausgabe in Farbe (25 A4-Seiten pro Altersstufe).",
+    "fileA4InkSaver": "A4 Tintensparendes PDF",
+    "fileA4InkSaverText": "Klare, tintensparende Druckversion mit identischen Rätseln und Illustrationen.",
+    "trust2Dual": "Smartphone (ohne App) + druckbare A4-Farb- & Sparversion"
   },
   "cart": {
     "title": "Korb",
@@ -429,12 +438,27 @@
       "adult-a4": "Spiel für Erwachsene · A4",
       "adult-letter": "Spiel für Erwachsene · US Letter",
       "companions": "Handy-Version",
-      "companionsZip": "Handy-Version und Extras"
+      "companionsZip": "Handy-Version und Extras",
+      "kids-6-8-mobile": "Kinder 6–8 Jahre · Interaktives Smartphone-PDF (9:16)",
+      "kids-6-8-a4-colour": "Kinder 6–8 Jahre · A4 Premium-Farbe (Druckversion)",
+      "kids-6-8-a4-inksaver": "Kinder 6–8 Jahre · A4 Tintensparend (Druckversion)",
+      "kids-9-12-mobile": "Kinder 9–12 Jahre · Interaktives Smartphone-PDF (9:16)",
+      "kids-9-12-a4-colour": "Kinder 9–12 Jahre · A4 Premium-Farbe (Druckversion)",
+      "kids-9-12-a4-inksaver": "Kinder 9–12 Jahre · A4 Tintensparend (Druckversion)"
     },
     "validNote": "Sieben Tage gültig, bis zu 30 Downloads. ZIP-Dateien zuerst entpacken und mit der Datei beginnen, deren Name mit 00 anfängt.",
     "giftFrom": "Ein Geschenk von {name}",
     "giftLead": "Viel Spaß mit deinem Stadtspiel! Lade die Dateien herunter, drucke sie aus und los geht’s.",
-    "giftMessageLabel": "Nachricht"
+    "giftMessageLabel": "Nachricht",
+    "groups": {
+      "kids68": "Kinder 6–8 Jahre · 3 Formate",
+      "kids912": "Kinder 9–12 Jahre · 3 Formate",
+      "adult": "Erwachsene (16+)",
+      "other": "Weitere Dateien",
+      "badgeMobile": "Smartphone 9:16",
+      "badgeColour": "A4 Farbe",
+      "badgeInkSaver": "A4 Tintensparend"
+    }
   },
   "destination": {
     "planned": "Geplant",
@@ -1106,7 +1130,12 @@
       "suspects": "Die Verdächtigen",
       "certificate": "Die Urkunde",
       "dossier": "Die Akte",
-      "evidence": "Die Beweisstücke"
+      "evidence": "Die Beweisstücke",
+      "stop68": "Aufgabe 6–8 Jahre",
+      "stop912": "Aufgabe 9–12 Jahre",
+      "smartphone": "Smartphone-Ausgabe (9:16)",
+      "a4colour": "A4 Premium-Farbe",
+      "inksaver": "A4 Tintensparend"
     },
     "viewGame": "Dieses Spiel ansehen",
     "stepsTitle": "So funktioniert’s",

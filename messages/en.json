@@ -328,7 +328,16 @@
     "faqLangOneA": "The game files are in {lang}.",
     "fileLangOne": "Language",
     "routeBundle": "Two walks with {count} stops in total: {kids} for the kids' game and {adult} for the adult game.",
-    "faqDuration": "Allow {duration}."
+    "faqDuration": "Allow {duration}.",
+    "fileDualAge": "2 age levels included (6–8 & 9–12)",
+    "fileDualAgeText": "One purchase includes both complete age editions — 6 PDFs in your chosen language.",
+    "fileMobilePdf": "Smartphone Interactive PDF (9:16)",
+    "fileMobilePdfText": "Play directly on your phone, 100% offline with no app to install.",
+    "fileA4Colour": "A4 Premium Colour PDF",
+    "fileA4ColourText": "Full-colour illustrated print edition (25 A4 pages per age level).",
+    "fileA4InkSaver": "A4 Ink-Saver PDF",
+    "fileA4InkSaverText": "Crisp ink-friendly print edition with identical puzzles and illustrations.",
+    "trust2Dual": "Smartphone (no app) + printable A4 Colour & Ink-Saver"
   },
   "cart": {
     "title": "Basket",
@@ -429,12 +438,27 @@
       "adult-a4": "Adult game · A4",
       "adult-letter": "Adult game · US Letter",
       "companions": "Phone edition",
-      "companionsZip": "Phone edition and extras"
+      "companionsZip": "Phone edition and extras",
+      "kids-6-8-mobile": "Kids 6–8 · Smartphone Interactive PDF (9:16)",
+      "kids-6-8-a4-colour": "Kids 6–8 · A4 Premium Colour (printable)",
+      "kids-6-8-a4-inksaver": "Kids 6–8 · A4 Ink-Saver (printable)",
+      "kids-9-12-mobile": "Kids 9–12 · Smartphone Interactive PDF (9:16)",
+      "kids-9-12-a4-colour": "Kids 9–12 · A4 Premium Colour (printable)",
+      "kids-9-12-a4-inksaver": "Kids 9–12 · A4 Ink-Saver (printable)"
     },
     "validNote": "Valid for seven days, up to 30 downloads. Unzip ZIP files first and start with the file whose name begins with 00.",
     "giftFrom": "A gift from {name}",
     "giftLead": "Enjoy your city game! Download the files, print them and head out.",
-    "giftMessageLabel": "Message"
+    "giftMessageLabel": "Message",
+    "groups": {
+      "kids68": "Kids Ages 6–8 · 3 formats",
+      "kids912": "Kids Ages 9–12 · 3 formats",
+      "adult": "Adults (16+)",
+      "other": "Other files",
+      "badgeMobile": "Smartphone 9:16",
+      "badgeColour": "A4 Colour",
+      "badgeInkSaver": "A4 Ink-Saver"
+    }
   },
   "destination": {
     "planned": "Planned",
@@ -1106,7 +1130,12 @@
       "suspects": "The suspects",
       "certificate": "The certificate",
       "dossier": "The case file",
-      "evidence": "The evidence"
+      "evidence": "The evidence",
+      "stop68": "Task for ages 6–8",
+      "stop912": "Task for ages 9–12",
+      "smartphone": "Smartphone Interactive (9:16)",
+      "a4colour": "A4 Premium Colour",
+      "inksaver": "A4 Ink-Saver"
     },
     "viewGame": "See this game",
     "stepsTitle": "How it works",

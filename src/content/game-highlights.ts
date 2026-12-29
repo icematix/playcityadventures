@@ -12,7 +12,7 @@ export type { GameHighlights };
  * and the product page loads only that file.
  */
 
-export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
+export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighlights>> & Record<"nl" | "en" | "fr" | "de", GameHighlights>> = {
   "bruges-kids": {
     "nl": {
       "missionHook": "Op een regenachtige dag vindt Fien een oude kaart van Brugge op de zolder van haar grootmoeder, en in de hoek knippert een piepklein gouden draakje naar haar. Glinster, de Gouden Draak van Brugge, verstopte ooit zijn laatste ei ergens in de stad, en sindsdien bewaken stenen leeuwen, heiligen, een dichter en bronzen ruiters het. Maar Ekster is dol op blinkende dingen… Worden jullie Drakenwachters en volgen jullie het spoor van de Markt naar het Minnewater?",
@@ -165,6 +165,38 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
       ],
       "whoIsItFor": "Für Familien mit Kindern von 6 bis 12 Jahren, die gemeinsam mit einem Erwachsenen auf Entdeckung gehen, mit 2 bis 6 Spielern. Ein sanfter Einstieg ins Stadtspiel.",
       "metaDescriptionSuggestion": "Schatzsuche in Brügge für Kinder von 6 bis 12: Helft Fien und dem goldenen Drachen Glinster mit 12 Hinweisen vom Markt zum Minnewater. Drucken oder Handy."
+    },
+    "es": {
+      "missionHook": "En el desván de su abuela, Fien encuentra un misterioso mapa antiguo de Brujas y de pronto salta de él un diminuto dragón dorado: ¡Glinster! Juntos seguís 12 paradas interactivas desde el Markt hasta el Minnewater para proteger el último huevo de dragón dorado antes de que la urraca Ekster lo encuentre.",
+      "whatYouWillSee": [
+        { "name": "El Markt y la estatua de los dos héroes", "note": "La gran plaza medieval donde arranca la aventura frente al Campanario." },
+        { "name": "La plaza Burg y el Ayuntamiento gótico", "note": "Fachadas llenas de detalles esculpidos a pocos pasos del Markt." },
+        { "name": "Vismarkt, Huidenvettersplein y Rozenhoedkaai", "note": "El rincón más fotogénico de los canales de Brujas." },
+        { "name": "Hof Arents, Walplein, Begijnhof y Minnewater", "note": "Jardines escondidos, puentes de piedra y el romántico Lago del Amor." }
+      ],
+      "whatToExpect": [
+        "Dos niveles de edad completos incluidos en una sola compra: 6–8 años y 9–12 años.",
+        "6 PDF descargables al instante en español: Smartphone interactivo (9:16, sin app y 100 % offline), A4 Color Premium y A4 Ahorro de tinta para ambos niveles.",
+        "12 paradas interactivas de observación real (±2,5 km · ±1,5–2 horas), con mapas a pie, sistema de pistas progresivas en 3 niveles y diploma oficial."
+      ],
+      "whoIsItFor": "Familias con niños de 6 a 12 años que quieren descubrir Brujas jugando, a su propio ritmo, en móvil o en papel.",
+      "metaDescriptionSuggestion": "Búsqueda del tesoro familiar en Brujas (6–8 y 9–12 años incluidos): 12 paradas, ±2,5 km, 6 PDF en español (Smartphone sin app + A4 Color y Ahorro de tinta)."
+    },
+    "it": {
+      "missionHook": "Nella soffitta della nonna, Fien trova un’antica mappa misteriosa di Bruges e all’improvviso prende vita un minuscolo drago dorato: Glinster! Insieme seguirete 12 tappe interattive dal Markt al Minnewater per proteggere l’ultimo uovo di drago dorato prima che la gazza Ekster lo trovi.",
+      "whatYouWillSee": [
+        { "name": "Il Markt e la statua dei due eroi", "note": "La grande piazza medievale dove inizia l’avventura di fronte al Belfort." },
+        { "name": "Piazza Burg e il Municipio gotico", "note": "Facciate ricche di statue e dettagli a pochi passi dal Markt." },
+        { "name": "Vismarkt, Huidenvettersplein e Rozenhoedkaai", "note": "Lo scorcio più celebre sui canali di Bruges." },
+        { "name": "Hof Arents, Walplein, Beghinaggio e Minnewater", "note": "Giardini nascosti, ponti in pietra e il Lago dell’Amore." }
+      ],
+      "whatToExpect": [
+        "Due livelli di età completi inclusi in un solo acquisto: 6–8 anni e 9–12 anni.",
+        "6 PDF scaricabili subito in italiano: Smartphone interattivo (9:16, senza app e 100% offline), A4 Colore Premium e A4 Risparmio inchiostro per entrambe le età.",
+        "12 tappe interattive con osservazioni dal vivo (±2,5 km · ±1,5–2 ore), mappe a piedi, aiuti progressivi su 3 livelli e diploma ufficiale."
+      ],
+      "whoIsItFor": "Famiglie con bambini dai 6 ai 12 anni che vogliono scoprire Bruges giocando, al proprio ritmo, sullo smartphone o su carta.",
+      "metaDescriptionSuggestion": "Caccia al tesoro per famiglie a Bruges (6–8 e 9–12 anni inclusi): 12 tappe, ±2,5 km, 6 PDF in italiano (Smartphone senza app + A4 Colore e Risparmio inchiostro)."
     }
   },
   "bruges-adult": {

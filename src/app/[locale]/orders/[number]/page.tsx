@@ -134,46 +134,100 @@ export default async function OrderPage({
                       <p className="mt-1 text-sm text-ink/65">{anySample ? t("sampleNote") : t("validNote")}</p>
                     </div>
                   </div>
-                  <ul className="mt-6 space-y-3">
-                    {order.items.flatMap((item) =>
-                      item.product.files
+                  <div className="mt-6 space-y-6">
+                    {order.items.map((item) => {
+                      const files = item.product.files
                         .filter((file) => file.locale === item.locale)
-                        .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role))
-                        .map((file) => (
-                          <li key={file.id} className="min-w-0">
-                            <a
-                              className="group flex items-center gap-4 rounded-2xl border border-line bg-paper p-3 pr-4 transition hover:-translate-y-0.5 hover:border-sea/40 hover:shadow-[var(--shadow-card)]"
-                              href={`/api/downloads/${encodeURIComponent(query.t!)}/${file.id}`}
-                            >
-                              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-sand text-sea">
-                                {file.filename.toLowerCase().endsWith(".zip") ? (
-                                  <FileArchive className="size-5" aria-hidden />
-                                ) : (
-                                  <FileText className="size-5" aria-hidden />
-                                )}
-                              </span>
-                              <span className="min-w-0 flex-1">
-                                <span className="block truncate font-semibold text-sea-night">
-                                  {fileLabel(file.role, file.filename)}
-                                </span>
-                                <span className="block truncate text-xs text-ink/65">
-                                  {item.name} · {item.locale.toUpperCase()} ·{" "}
-                                  {file.filename.toLowerCase().endsWith(".zip") ? "ZIP" : "PDF"} ·{" "}
-                                  {file.bytes >= 1_000_000
-                                    ? `${sizeFormat.format(file.bytes / 1_000_000)} MB`
-                                    : `${Math.max(1, Math.round(file.bytes / 1000))} KB`}
-                                </span>
-                              </span>
-                              <span className="hidden items-center gap-1.5 rounded-full bg-sea px-4 py-2 text-sm font-semibold text-paper transition group-hover:bg-sea-night sm:inline-flex">
-                                <Download className="size-4" aria-hidden />
-                                {t("download")}
-                              </span>
-                              <Download className="size-5 text-sea sm:hidden" aria-hidden />
-                            </a>
-                          </li>
-                        )),
-                    )}
-                  </ul>
+                        .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
+                      const hasAgeGroups = files.some((f) => f.role.startsWith("kids-6-8-") || f.role.startsWith("kids-9-12-"));
+                      const groups = hasAgeGroups
+                        ? [
+                            { key: "kids68", label: t("groups.kids68"), items: files.filter((f) => f.role.startsWith("kids-6-8-")) },
+                            { key: "kids912", label: t("groups.kids912"), items: files.filter((f) => f.role.startsWith("kids-9-12-")) },
+                            { key: "adult", label: t("groups.adult"), items: files.filter((f) => f.role.startsWith("adult-") || f.role === "companions") },
+                            {
+                              key: "other",
+                              label: t("groups.other"),
+                              items: files.filter(
+                                (f) =>
+                                  !f.role.startsWith("kids-6-8-") &&
+                                  !f.role.startsWith("kids-9-12-") &&
+                                  !f.role.startsWith("adult-") &&
+                                  f.role !== "companions",
+                              ),
+                            },
+                          ].filter((g) => g.items.length > 0)
+                        : [{ key: "all", label: "", items: files }];
+
+                      const formatBadge = (role: string) => {
+                        if (role.endsWith("-mobile")) return t("groups.badgeMobile");
+                        if (role.endsWith("-a4-colour")) return t("groups.badgeColour");
+                        if (role.endsWith("-a4-inksaver")) return t("groups.badgeInkSaver");
+                        return null;
+                      };
+
+                      return (
+                        <div key={item.id} className="space-y-4">
+                          {groups.map((group) => (
+                            <div key={`${item.id}-${group.key}`} className="space-y-2.5">
+                              {group.label ? (
+                                <div className="flex items-center justify-between border-b border-line pb-1.5">
+                                  <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-sea-deep">
+                                    {group.label} · {item.locale.toUpperCase()}
+                                  </h3>
+                                </div>
+                              ) : null}
+                              <ul className="space-y-2.5">
+                                {group.items.map((file) => {
+                                  const badge = formatBadge(file.role);
+                                  return (
+                                    <li key={file.id} className="min-w-0">
+                                      <a
+                                        className="group flex items-center gap-4 rounded-2xl border border-line bg-paper p-3 pr-4 transition hover:-translate-y-0.5 hover:border-sea/40 hover:shadow-[var(--shadow-card)]"
+                                        href={`/api/downloads/${encodeURIComponent(query.t!)}/${file.id}`}
+                                      >
+                                        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-sand text-sea">
+                                          {file.filename.toLowerCase().endsWith(".zip") ? (
+                                            <FileArchive className="size-5" aria-hidden />
+                                          ) : (
+                                            <FileText className="size-5" aria-hidden />
+                                          )}
+                                        </span>
+                                        <span className="min-w-0 flex-1">
+                                          <span className="flex flex-wrap items-center gap-2">
+                                            <span className="truncate font-semibold text-sea-night">
+                                              {fileLabel(file.role, file.filename)}
+                                            </span>
+                                            {badge ? (
+                                              <span className="rounded-full bg-sand px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-sea-deep">
+                                                {badge}
+                                              </span>
+                                            ) : null}
+                                          </span>
+                                          <span className="block truncate text-xs text-ink/65">
+                                            {item.name} · {item.locale.toUpperCase()} ·{" "}
+                                            {file.filename.toLowerCase().endsWith(".zip") ? "ZIP" : "PDF"} ·{" "}
+                                            {file.bytes >= 1_000_000
+                                              ? `${sizeFormat.format(file.bytes / 1_000_000)} MB`
+                                              : `${Math.max(1, Math.round(file.bytes / 1000))} KB`}
+                                          </span>
+                                        </span>
+                                        <span className="hidden items-center gap-1.5 rounded-full bg-sea px-4 py-2 text-sm font-semibold text-paper transition group-hover:bg-sea-night sm:inline-flex">
+                                          <Download className="size-4" aria-hidden />
+                                          {t("download")}
+                                        </span>
+                                        <Download className="size-5 text-sea sm:hidden" aria-hidden />
+                                      </a>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </section>
               ) : (
                 <section className="flex items-start gap-4 rounded-[28px] border border-line bg-sand/70 p-6 sm:p-8">

@@ -328,7 +328,16 @@
     "faqLangOneA": "De spelbestanden zijn in het {lang}.",
     "fileLangOne": "Taal",
     "routeBundle": "Twee wandelingen met samen {count} haltes: {kids} voor het kinderspel en {adult} voor het spel voor volwassenen.",
-    "faqDuration": "Reken op {duration}."
+    "faqDuration": "Reken op {duration}.",
+    "fileDualAge": "2 leeftijdsniveaus inbegrepen (6–8 & 9–12 jaar)",
+    "fileDualAgeText": "Eén aankoop bevat beide volledige leeftijdsversies — 6 PDF’s in jouw gekozen taal.",
+    "fileMobilePdf": "Smartphone Interactive PDF (9:16)",
+    "fileMobilePdfText": "Direct speelbaar op je telefoon, 100% offline en zonder app te installeren.",
+    "fileA4Colour": "A4 Premium Kleur PDF",
+    "fileA4ColourText": "Geïllustreerde printversie in kleur (25 A4-pagina’s per leeftijdsniveau).",
+    "fileA4InkSaver": "A4 Inktvriendelijke PDF",
+    "fileA4InkSaverText": "Scherpe zwart-wit/inktbesparende printversie met identieke opdrachten en illustraties.",
+    "trust2Dual": "Smartphone (geen app) + printbare A4 Kleur & Inktvriendelijk"
   },
   "cart": {
     "title": "Mandje",
@@ -429,12 +438,27 @@
       "adult-a4": "Spel voor volwassenen · A4",
       "adult-letter": "Spel voor volwassenen · US Letter",
       "companions": "Gsm-versie",
-      "companionsZip": "Gsm-versie en extra's"
+      "companionsZip": "Gsm-versie en extra's",
+      "kids-6-8-mobile": "Kids 6–8 jaar · Smartphone Interactive PDF (9:16)",
+      "kids-6-8-a4-colour": "Kids 6–8 jaar · A4 Premium Kleur (printversie)",
+      "kids-6-8-a4-inksaver": "Kids 6–8 jaar · A4 Inktvriendelijk (printversie)",
+      "kids-9-12-mobile": "Kids 9–12 jaar · Smartphone Interactive PDF (9:16)",
+      "kids-9-12-a4-colour": "Kids 9–12 jaar · A4 Premium Kleur (printversie)",
+      "kids-9-12-a4-inksaver": "Kids 9–12 jaar · A4 Inktvriendelijk (printversie)"
     },
     "validNote": "Zeven dagen geldig, tot 30 downloads. Pak ZIP-bestanden eerst uit en begin met het bestand dat met 00 begint.",
     "giftFrom": "Een cadeau van {name}",
     "giftLead": "Veel plezier met je stadsspel! Download de bestanden, print ze en ga op pad.",
-    "giftMessageLabel": "Boodschap"
+    "giftMessageLabel": "Boodschap",
+    "groups": {
+      "kids68": "Kids 6–8 jaar · 3 formaten",
+      "kids912": "Kids 9–12 jaar · 3 formaten",
+      "adult": "Volwassenen (16+)",
+      "other": "Overige bestanden",
+      "badgeMobile": "Smartphone 9:16",
+      "badgeColour": "A4 Kleur",
+      "badgeInkSaver": "A4 Inktvriendelijk"
+    }
   },
   "destination": {
     "planned": "Gepland",
@@ -1106,7 +1130,12 @@
       "suspects": "De verdachten",
       "certificate": "Het certificaat",
       "dossier": "Het dossier",
-      "evidence": "Het bewijsmateriaal"
+      "evidence": "Het bewijsmateriaal",
+      "stop68": "Opdracht 6–8 jaar",
+      "stop912": "Opdracht 9–12 jaar",
+      "smartphone": "Smartphone-editie (9:16)",
+      "a4colour": "A4 Premium Kleur",
+      "inksaver": "A4 Inktvriendelijk"
     },
     "viewGame": "Bekijk dit spel",
     "stepsTitle": "Zo werkt het",

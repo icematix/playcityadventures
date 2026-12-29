@@ -187,7 +187,7 @@ test("city FAQs are city-specific in every shop language", () => {
   assert.equal(bruges.length, 4);
   assert.notEqual(bruges[0]?.q, barcelona[0]?.q);
   assert.match(bruges[0]?.a ?? "", /12 checkpoints/);
-  assert.match(bruges[0]?.a ?? "", /1\.8 km/);
+  assert.match(bruges[0]?.a ?? "", /2\.5 km/);
   assert.match(bruges[1]?.a ?? "", /Markt/);
   assert.match(bruges[1]?.a ?? "", /Minnewater/);
   assert.match(barcelona[1]?.a ?? "", /Palau de la Música Catalana/);

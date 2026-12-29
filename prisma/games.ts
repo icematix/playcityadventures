@@ -8,8 +8,8 @@
  */
 export const SHELF_CENTS = { kids: 995, adult: 1495, bundle: 1995 } as const;
 
-type Lang = "nl" | "en" | "fr" | "de";
-type Texts = { en: string } & Partial<Record<"nl" | "fr" | "de", string>>;
+type Lang = "nl" | "en" | "fr" | "de" | "es" | "it";
+type Texts = { en: string } & Partial<Record<"nl" | "fr" | "de" | "es" | "it", string>>;
 
 export type GameDestination = {
   slug: string;
@@ -55,10 +55,14 @@ export const destinations: GameDestination[] = [
     slug: "bruges",
     countryCode: "BE",
     sortOrder: 1,
-    name: { en: "Bruges", nl: "Brugge", fr: "Bruges", de: "Brügge" },
+    name: { en: "Bruges", nl: "Brugge", fr: "Bruges", de: "Brügge", es: "Brujas", it: "Bruges" },
     summary: {
-      en: "A short, practical family guide to the medieval centre of Bruges, plus a printable self-guided treasure hunt that turns the walk into a story. The guide follows the route of the kids’ game, from the Markt to the Minnewater.",
-      nl: "Een korte, praktische gids voor het middeleeuwse centrum van Brugge, plus een printbare schattenjacht die de wandeling in een verhaal verandert. De gids volgt de route van het kinderspel, van de Markt tot het Minnewater.",
+      en: "A practical family guide to medieval Bruges with two self-guided walking games: our Kids treasure hunt (6–8 & 9–12 both included, 6 PDFs in 6 languages, smartphone & print) from Markt to Minnewater, and our 16+ detective trail.",
+      nl: "Een praktische gezinsgids voor middeleeuws Brugge met twee zelfstandige wandelspellen: onze vernieuwde Kids-speurtocht (6–8 & 9–12 beide inbegrepen, 6 PDF’s in 6 talen, smartphone & print) van de Markt tot het Minnewater, en het 16+ detectivespel.",
+      fr: "Un guide pratique pour les familles à Bruges médiévale avec deux jeux de piste autonomes : notre jeu enfants (6–8 et 9–12 ans inclus, 6 PDF en 6 langues, smartphone et papier) du Markt au Minnewater, et notre enquête 16+.",
+      de: "Ein praktischer Familienführer für das mittelalterliche Brügge mit zwei selbstgeführten Stadtspielen: unserer Kinder-Schatzsuche (6–8 & 9–12 inklusive, 6 PDFs in 6 Sprachen, Handy & Druck) vom Markt zum Minnewater sowie dem 16+-Krimispiel.",
+      es: "Una guía práctica para familias en la Brujas medieval con nuestra búsqueda del tesoro (niveles 6–8 y 9–12 años incluidos, 6 PDF en 6 idiomas, móvil e impresión) desde el Markt hasta el Minnewater.",
+      it: "Una guida pratica per famiglie nella Bruges medievale con la nostra caccia al tesoro (livelli 6–8 e 9–12 anni inclusi, 6 PDF in 6 lingue, smartphone e stampa) dal Markt al Minnewater.",
     },
   },
   {
@@ -151,21 +155,25 @@ export const products: GameProduct[] = [
     destinationSlug: "bruges",
     kind: "kids",
     stops: 12,
-    distanceKm: 1.8,
+    distanceKm: 2.5,
     routeFrom: "Markt",
     routeTo: "Minnewater",
     ageMin: 6,
     ageMax: 12,
     playersMin: 2,
     playersMax: 6,
-    fileLocales: ["en", "nl", "fr", "de"],
+    fileLocales: ["nl", "en", "fr", "de", "es", "it"],
     listings: [listing("en", "4626791603", "verified", "Owner confirmed 2026-12-07: kids game The Secret of the Golden Dragon.")],
     name: "The Secret of the Golden Dragon",
-    ages: "6–12 with a grown-up",
-    facts: "12 checkpoints · about 1.8 km (1.1 miles) · 60–90 minutes. For 2–6 players.",
+    ages: "6–8 & 9–12 (both levels included)",
+    facts: "12 stops · about 2.5 km (1.55 miles) · 1.5–2 hours. Two age levels (6–8 & 9–12) included · 6 PDFs per language.",
     summary: {
-      en: "A printable treasure hunt for children aged 6–12 and their grown-ups. A golden dragon egg has been hidden somewhere in Bruges. Young dragon keeper Fien, the tiny golden dragon Glinster and Ekster the magpie follow 12 outdoor clues from the Markt to the Minnewater. Available in English, Dutch, French and German.",
-      nl: "Een printbare schattenjacht voor kinderen van 6–12 jaar en hun volwassenen. Ergens in Brugge ligt een gouden drakenei verstopt. Fien, het draakje Glinster en de ekster Ekster volgen 12 aanwijzingen buiten, van de Markt tot het Minnewater. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      en: "One purchase for the whole family: includes BOTH complete age levels (6–8 and 9–12) in 3 formats each — Smartphone Interactive PDF (no app, 100% offline), A4 Premium Colour, and A4 Ink-Saver (6 PDFs in your chosen language). Follow Fien and tiny golden dragon Glinster across 12 interactive stops (~2.5 km, 1.5–2 h) from Markt to Minnewater. Available in NL, EN, FR, DE, ES and IT.",
+      nl: "Eén aankoop voor het hele gezin: inclusief BEIDE volledige leeftijdsniveaus (6–8 en 9–12 jaar) in telkens 3 formaten — Smartphone Interactive PDF (geen app, 100% offline), A4 Premium Kleur en A4 Inktvriendelijk (6 PDF’s in jouw gekozen taal). Volg Fien en het gouden draakje Glinster langs 12 interactieve stops (±2,5 km, ±1,5–2 uur) van de Markt tot het Minnewater. Beschikbaar in NL, EN, FR, DE, ES en IT.",
+      fr: "Un seul achat pour toute la famille : inclut les DEUX niveaux d’âge complets (6–8 ans et 9–12 ans) en 3 formats chacun — PDF Interactif Smartphone (sans app, 100 % hors ligne), A4 Couleur Premium et A4 Éco-Encre (6 PDF dans la langue choisie). Suivez Fien et le petit dragon d’or Glinster sur 12 étapes interactives (~2,5 km, 1h30–2h) du Markt au Minnewater. Disponible en NL, EN, FR, DE, ES et IT.",
+      de: "Ein Kauf für die ganze Familie: enthält BEIDE vollständigen Altersstufen (6–8 und 9–12 Jahre) in je 3 Formaten — Interaktives Smartphone-PDF (ohne App, 100 % offline), A4 Premium-Farbe und A4 Tintensparend (6 PDFs in deiner gewählten Sprache). Folge Fien und dem kleinen goldenen Drachen Glinster über 12 interaktive Stationen (ca. 2,5 km, 1,5–2 Std.) vom Markt zum Minnewater. Verfügbar in NL, EN, FR, DE, ES und IT.",
+      es: "Una sola compra para toda la familia: incluye AMBOS niveles de edad completos (6–8 y 9–12 años) en 3 formatos cada uno — PDF Interactivo Smartphone (sin app, 100 % offline), A4 Color Premium y A4 Ahorro de tinta (6 PDF en el idioma elegido). Sigue a Fien y al pequeño dragón dorado Glinster por 12 paradas interactivas (±2,5 km, 1,5–2 h) del Markt al Minnewater. Disponible en NL, EN, FR, DE, ES e IT.",
+      it: "Un solo acquisto per tutta la famiglia: include ENTRAMBI i livelli di età completi (6–8 e 9–12 anni) in 3 formati ciascuno — PDF Interattivo Smartphone (senza app, 100% offline), A4 Colore Premium e A4 Risparmio inchiostro (6 PDF nella lingua scelta). Segui Fien e il piccolo drago d’oro Glinster lungo 12 tappe interattive (±2,5 km, 1,5–2 ore) dal Markt al Minnewater. Disponibile in NL, EN, FR, DE, ES e IT.",
     },
   },
   {
@@ -209,7 +217,7 @@ export const products: GameProduct[] = [
     listings: [],
     name: "Bruges bundle",
     ages: "families with older kids, teens and adults",
-    facts: "Two walks, 24 stops in total: 1.8 km for the kids’ game and 2.1 km for the adult game.",
+    facts: "Two walks, 24 stops in total: 2.5 km for the kids’ game (6–8 & 9–12, 6 PDFs) and 2.1 km for the adult game.",
     summary: {
       en: "The Secret of the Golden Dragon and The Mystery of the Missing Merchant together. Available in Dutch, French and German.",
       nl: "The Secret of the Golden Dragon en The Mystery of the Missing Merchant samen. Verkrijgbaar in het Nederlands, Frans en Duits.",

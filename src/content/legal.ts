@@ -1,4 +1,3 @@
-import type { Locale } from "@/lib/locales";
 
 export const legalSlugs = ["terms", "privacy", "cookies", "partners"] as const;
 export type LegalSlug = (typeof legalSlugs)[number];
@@ -8,7 +7,7 @@ type Doc = { title: string; paragraphs: string[] };
 /** The day these texts last changed. Shown at the top of each legal page. */
 export const LEGAL_UPDATED = "2026-12-27";
 
-const docs: Record<LegalSlug, Record<Locale, Doc>> = {
+const docs: Record<LegalSlug, Record<"nl" | "en" | "fr" | "de", Doc>> = {
   terms: {
     nl: {
       title: "Verkoopvoorwaarden",
@@ -246,5 +245,5 @@ const docs: Record<LegalSlug, Record<Locale, Doc>> = {
 export function legalDocument(slug: string, locale: string): Doc | null {
   if (!legalSlugs.includes(slug as LegalSlug)) return null;
   const localized = docs[slug as LegalSlug];
-  return localized[locale as Locale] ?? localized.en;
+  return localized[(locale === "es" || locale === "it" ? "en" : locale) as "nl" | "en" | "fr" | "de"] ?? localized.en;
 }

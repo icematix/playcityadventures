@@ -95,6 +95,40 @@ export const SAMPLE_CLUES: Record<Locale, SampleClue> = {
     ],
     answerId: "C",
   },
+  es: {
+    citySlug: "bruges",
+    kind: "kids",
+    checkpoint: "Parada 4 · Vismarkt",
+    title: "La antigua fuente de la plaza",
+    story: "Bajo las galerías de piedra de la Vismarkt, Fien y Glinster observan la vieja bomba de agua de hierro y piedra en el centro de la plaza.",
+    question: "¿Qué forma corona la parte superior de la bomba de agua?",
+    hint: "Mira hacia arriba en el extremo de la columna de piedra de la fuente.",
+    instruction: "Elige la respuesta que coincide con lo que ves.",
+    options: [
+      { id: "A", label: "Un pez de piedra", letter: "A" },
+      { id: "B", label: "Una corona real", letter: "B" },
+      { id: "C", label: "Un alto obelisco puntiagudo", letter: "C" },
+      { id: "D", label: "Un pequeño león", letter: "D" },
+    ],
+    answerId: "C",
+  },
+  it: {
+    citySlug: "bruges",
+    kind: "kids",
+    checkpoint: "Tappa 4 · Vismarkt",
+    title: "L’antica pompa sulla piazza",
+    story: "Sotto i portici in pietra del Vismarkt, Fien e Glinster osservano l’antica pompa dell’acqua in pietra e ferro al centro della piazza.",
+    question: "Quale forma corona la sommità della pompa dell’acqua?",
+    hint: "Guarda in alto sulla punta della colonna in pietra della fontana.",
+    instruction: "Scegli la risposta che corrisponde a ciò che vedi.",
+    options: [
+      { id: "A", label: "Un pesce di pietra", letter: "A" },
+      { id: "B", label: "Una corona reale", letter: "B" },
+      { id: "C", label: "Un alto obelisco a punta", letter: "C" },
+      { id: "D", label: "Un piccolo leone", letter: "D" },
+    ],
+    answerId: "C",
+  },
 };
 
 export function sampleClue(locale: string): SampleClue {

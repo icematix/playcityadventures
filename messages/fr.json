@@ -328,7 +328,16 @@
     "faqLangOneA": "Les fichiers du jeu sont en {lang}.",
     "fileLangOne": "Langue",
     "routeBundle": "Deux balades, {count} étapes au total : {kids} pour le jeu enfants et {adult} pour le jeu adultes.",
-    "faqDuration": "Comptez {duration}."
+    "faqDuration": "Comptez {duration}.",
+    "fileDualAge": "2 niveaux d’âge inclus (6–8 et 9–12 ans)",
+    "fileDualAgeText": "Un seul achat inclut les deux versions complètes — 6 PDF dans la langue choisie.",
+    "fileMobilePdf": "PDF Interactif Smartphone (9:16)",
+    "fileMobilePdfText": "Jouable directement sur smartphone, 100 % hors ligne et sans application.",
+    "fileA4Colour": "PDF A4 Couleur Premium",
+    "fileA4ColourText": "Édition imprimable illustrée en couleur (25 pages A4 par niveau d’âge).",
+    "fileA4InkSaver": "PDF A4 Éco-Encre",
+    "fileA4InkSaverText": "Version imprimable économique en encre avec les mêmes énigmes et illustrations.",
+    "trust2Dual": "Smartphone (sans app) + A4 Couleur & Éco-Encre à imprimer"
   },
   "cart": {
     "title": "Panier",
@@ -429,12 +438,27 @@
       "adult-a4": "Jeu adultes · A4",
       "adult-letter": "Jeu adultes · US Letter",
       "companions": "Version mobile",
-      "companionsZip": "Version mobile et compléments"
+      "companionsZip": "Version mobile et compléments",
+      "kids-6-8-mobile": "Enfants 6–8 ans · PDF Interactif Smartphone (9:16)",
+      "kids-6-8-a4-colour": "Enfants 6–8 ans · A4 Couleur Premium (à imprimer)",
+      "kids-6-8-a4-inksaver": "Enfants 6–8 ans · A4 Éco-Encre (à imprimer)",
+      "kids-9-12-mobile": "Enfants 9–12 ans · PDF Interactif Smartphone (9:16)",
+      "kids-9-12-a4-colour": "Enfants 9–12 ans · A4 Couleur Premium (à imprimer)",
+      "kids-9-12-a4-inksaver": "Enfants 9–12 ans · A4 Éco-Encre (à imprimer)"
     },
     "validNote": "Valable sept jours, jusqu’à 30 téléchargements. Décompressez d’abord les fichiers ZIP et commencez par le fichier dont le nom commence par 00.",
     "giftFrom": "Un cadeau de {name}",
     "giftLead": "Amusez-vous bien ! Téléchargez les fichiers, imprimez-les et partez à l’aventure.",
-    "giftMessageLabel": "Message"
+    "giftMessageLabel": "Message",
+    "groups": {
+      "kids68": "Enfants 6–8 ans · 3 formats",
+      "kids912": "Enfants 9–12 ans · 3 formats",
+      "adult": "Adultes (16+)",
+      "other": "Autres fichiers",
+      "badgeMobile": "Smartphone 9:16",
+      "badgeColour": "A4 Couleur",
+      "badgeInkSaver": "A4 Éco-Encre"
+    }
   },
   "destination": {
     "planned": "Prévu",
@@ -1106,7 +1130,12 @@
       "suspects": "Les suspects",
       "certificate": "Le diplôme",
       "dossier": "Le dossier",
-      "evidence": "Les pièces à conviction"
+      "evidence": "Les pièces à conviction",
+      "stop68": "Énigme 6–8 ans",
+      "stop912": "Énigme 9–12 ans",
+      "smartphone": "Édition Smartphone (9:16)",
+      "a4colour": "A4 Couleur Premium",
+      "inksaver": "A4 Éco-Encre"
     },
     "viewGame": "Voir ce jeu",
     "stepsTitle": "Comment ça marche",
