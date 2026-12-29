@@ -6,6 +6,7 @@ import { ScopedMessages } from "@/components/scoped-messages";
 import { prisma } from "@/lib/db";
 import { isAdmin } from "@/lib/session";
 import { pageMetadata } from "@/lib/seo";
+import { seoEngineEnabled } from "@/seo-engine/flag";
 
 export const dynamic = "force-dynamic";
 
@@ -54,7 +55,7 @@ export default async function AdminLayout({
           </div>
           <LogoutButton action="/api/admin/logout" label={t("logout")} />
         </div>
-        <AdminNav pending={pending} />
+        <AdminNav pending={pending} guides={seoEngineEnabled()} />
         <div className="mt-8">{children}</div>
       </div>
     </ScopedMessages>

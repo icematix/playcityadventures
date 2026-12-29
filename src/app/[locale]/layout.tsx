@@ -15,6 +15,8 @@ import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/company";
 import { resolveGa4MeasurementId } from "@/lib/ga4";
 import { normalizePixelId } from "@/lib/meta-pixel";
+import { GuideJourneyLoader } from "@/seo-engine/components/journey-loader";
+import { seoEngineEnabled } from "@/seo-engine/flag";
 import { organizationJsonLd, TITLE_TEMPLATE, websiteJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -73,6 +75,7 @@ export default async function LocaleLayout({
             <MetaPixel pixelId={pixelId} />
             <GoogleAnalytics measurementId={ga4Id} />
             <CookieBanner />
+            {seoEngineEnabled() ? <GuideJourneyLoader /> : null}
             <div className="flex min-h-screen flex-col">
               <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-3 focus:py-2 focus:text-foam">
                 {t("skip")}

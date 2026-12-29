@@ -3,6 +3,8 @@
  * public pages do not run Next.js (and its CPU) on every visit.
  */
 
+import { isGuideOnlyPath } from "../seo-engine/locales";
+
 const LOCALES = new Set(["nl", "en", "fr", "de"]);
 
 /** Public, cookie-free sections. Cart, checkout, orders, partners, admin, guest pages and the API never are. */
@@ -15,11 +17,14 @@ const PUBLIC_SECTIONS = new Set([
   "destinations",
   "faq",
   "free-teaser",
+  "gidsen",
   "gratis-proefspel",
+  "guides",
   "how-it-works",
   "indoor",
   "kostenlose-vorschau",
   "legal",
+  "reisefuehrer",
 ]);
 
 const PUBLIC_FILES = new Set(["/sitemap.xml", "/robots.txt", "/llms.txt"]);
@@ -59,6 +64,7 @@ export function isEdgeCacheable(method: string, url: URL, headers: Headers): boo
   if (headers.has("rsc") || headers.has("next-router-prefetch") || headers.has("next-action")) return false;
   if (PUBLIC_FILES.has(url.pathname)) return true;
   if (/^\/api\/search-index\/(nl|en|fr|de)$/.test(url.pathname)) return true;
+  if (isGuideOnlyPath(url.pathname)) return !url.pathname.includes("/guide-preview/");
   const parts = url.pathname.split("/").filter(Boolean);
   if (parts.length === 0 || !LOCALES.has(parts[0])) return false;
   return PUBLIC_SECTIONS.has(parts[1] ?? "");

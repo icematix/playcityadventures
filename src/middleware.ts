@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { legacyCountryRedirectPath } from "./lib/legacy-country-redirect";
 import { strayFileRewrite } from "./lib/stray-paths";
+import { seoEngineEnabled } from "./seo-engine/flag";
+import { isGuideOnlyPath } from "./seo-engine/locales";
 
 const handleI18n = createMiddleware(routing);
 
@@ -23,7 +25,8 @@ export default function middleware(request: NextRequest) {
     url.pathname = canonicalCountry;
     return NextResponse.redirect(url, 301);
   }
-  const response = handleI18n(request);
+  // Spanish and Italian have guides but no shop, so the shop's language handling leaves those paths alone.
+  const response = seoEngineEnabled() && isGuideOnlyPath(pathname) ? NextResponse.next() : handleI18n(request);
   const ref = request.nextUrl.searchParams.get("ref");
   if (ref && /^[A-Za-z0-9-]{3,24}$/.test(ref)) {
     // Last click wins: a code link replaces an earlier partner visit.

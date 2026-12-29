@@ -19,6 +19,7 @@ import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata, touris
 import { JsonLd } from "@/components/json-ld";
 import { MetaViewContent } from "@/components/meta-view-content";
 import { countryName, formatMoney } from "@/lib/money";
+import { CityGuides } from "@/seo-engine/pages";
 import { countryCodeFromSlug, countrySlug, destinationPath } from "@/lib/places";
 
 export const revalidate = 3600;
@@ -325,6 +326,8 @@ export default async function CityPage({
           </div>
         </section>
       ) : null}
+
+      <CityGuides locale={locale} citySlug={city} cityName={destination.name} />
 
       {/* FAQ */}
       <section className="border-t border-line bg-sand/50">
