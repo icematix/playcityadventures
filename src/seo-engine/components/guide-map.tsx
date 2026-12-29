@@ -7,11 +7,11 @@ import { useEffect, useRef, useState } from "react";
 export type MapPoint = { id: string; name: string; lat: number; lng: number; note?: string; number: number };
 const LiveMap = dynamic(() => import("./guide-map-live"), { ssr: false });
 
-const WIDTH = 720;
+const WIDTH = 460;
 const HEIGHT = 420;
 const PAD = 46;
 /** Room for the button under the drawing. */
-const FOOT = 84;
+const FOOT = 118;
 
 /** Positions for the drawn overview: real coordinates, scaled to the frame. */
 function project(points: MapPoint[]) {

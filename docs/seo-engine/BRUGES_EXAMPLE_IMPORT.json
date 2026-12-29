@@ -253,76 +253,16 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rozenhoedkaai_(canal)_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_(Ank_Kumar%2C_Infosys_Limited)_02.jpg"
     },
     {
-      "id": "rozenhoedkaai",
-      "file": "images/rozenhoedkaai.jpg",
-      "alt": {
-        "nl": "Aangemeerde rondvaartboten aan de Rozenhoedkaai, met bakstenen huizen rond het water",
-        "en": "Moored sightseeing boats at Rozenhoedkaai, with brick houses around the water"
-      },
-      "credit": "Falk2",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:J33_583_Rozenhoedkaai.jpg"
-    },
-    {
       "id": "belfort",
       "file": "images/belfort.jpg",
       "alt": {
-        "nl": "Het Belfort van Brugge gezien vanaf de Markt",
-        "en": "The Belfry of Bruges seen from the Markt"
+        "nl": "Het Belfort van Brugge van onderaf gezien",
+        "en": "The Belfry of Bruges seen from below"
       },
       "credit": "Fred Romero",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brugge_-_Belfort_van_Brugge_(48196317111).jpg"
-    },
-    {
-      "id": "molen",
-      "file": "images/molen.jpg",
-      "alt": {
-        "nl": "De houten Sint-Janshuismolen op de groene Kruisvest in Brugge",
-        "en": "The wooden Sint-Janshuis windmill on the green Kruisvest rampart in Bruges"
-      },
-      "credit": "VWAmFot",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windmolen%2C_Sint-Janshuismolen_of_Schellemolen%2C_Kruisvest%2C_Brugge.JPG"
-    },
-    {
-      "id": "groenerei",
-      "file": "images/groenerei.jpg",
-      "alt": {
-        "nl": "De Groenerei in Brugge met bomen, oude gevels en een stenen brug",
-        "en": "Groenerei in Bruges with trees, old façades and a stone bridge"
-      },
-      "credit": "Dietmar Rabich",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Br%C3%BCgge_(B)%2C_Groenerei_--_2018_--_8493-7.jpg"
-    },
-    {
-      "id": "bonifaciusbrug",
-      "file": "images/bonifaciusbrug.jpg",
-      "alt": {
-        "nl": "De smalle Bonifaciusbrug tussen houten gevels boven het water",
-        "en": "The narrow Bonifacius Bridge between timber-fronted houses over the water"
-      },
-      "credit": "Dietmar Rabich",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Br%C3%BCgge_(B)%2C_Bonifatius-Br%C3%BCcke_--_2018_--_8605.jpg"
-    },
-    {
-      "id": "minnewater",
-      "file": "images/minnewater.jpg",
-      "alt": {
-        "nl": "Het Minnewater in Brugge met bomen en oude gebouwen langs het water",
-        "en": "Minnewater in Bruges, with trees and old buildings along the water"
-      },
-      "credit": "Sally V",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brugge_zicht_op_Minnewater_en_Begijnhofgebouwen.jpg"
     }
   ],
   "places": [
@@ -872,7 +812,6 @@
                 {
                   "type": "place",
                   "placeId": "boot",
-                  "imageId": "rozenhoedkaai",
                   "heading": "Een halfuur op de reien",
                   "text": "Varen is de makkelijkste winst van de dag: iedereen zit, niemand moet stappen en de zwanen zwemmen mee. Er zijn vijf aanlegsteigers, allemaal in het centrum en allemaal met dezelfde route en dezelfde prijs. Is de rij aan de Rozenhoedkaai lang, loop dan door naar een andere steiger.",
                   "facts": [
@@ -916,7 +855,6 @@
                 {
                   "type": "place",
                   "placeId": "sint-janshuismolen",
-                  "imageId": "molen",
                   "heading": "De molen die nog altijd maalt",
                   "text": "Op de Kruisvest, een groene wal aan de rand van het centrum, staan vier molens. Alleen de Sint-Janshuismolen uit 1770 maalt nog graan. Als hij open is, vertellen de molenaars hoe dat gaat en mag je langs een steile trap naar boven. Is hij dicht, dan blijft de heuvel leuk: je kijkt er over de stad en er is plaats om te rennen.",
                   "tip": "Combineer de molen met het Volkskundemuseum. Ze liggen op wandelafstand van elkaar, in een rustige buurt.",
@@ -936,7 +874,6 @@
                 {
                   "type": "place",
                   "placeId": "minnewater",
-                  "imageId": "minnewater",
                   "heading": "Minnewater: zwanen en gras",
                   "text": "Kom je met de trein, dan is dit een mooi begin van de dag. Er is water, er zijn bomen en er zijn zwanen. Daarnaast ligt het Begijnhof. Dat is gratis en prachtig, maar er wonen mensen en stilte is er de regel. Bij jongere kinderen is een korte blik door de poort dus genoeg.",
                   "facts": [
@@ -978,6 +915,11 @@
               "heading": "Drie dagen die werken",
               "tocLabel": "Voorbeelden van een dag",
               "blocks": [
+                {
+                  "type": "image",
+                  "imageId": "markt-luchtfoto",
+                  "caption": "Het Belfort en de Markt vanuit de lucht. Alles hieronder ligt op wandelafstand."
+                },
                 {
                   "type": "list",
                   "items": [
@@ -1214,7 +1156,6 @@
                 {
                   "type": "place",
                   "placeId": "boot",
-                  "imageId": "rozenhoedkaai",
                   "heading": "Half an hour on the canals",
                   "text": "This is the easy win of the day: everyone sits down, nobody has to walk and there are usually swans about. Five landing stages in the centre all sail the same route at the same price. If the queue near Rozenhoedkaai is long, walk on to the next one.",
                   "facts": [
@@ -1258,7 +1199,6 @@
                 {
                   "type": "place",
                   "placeId": "sint-janshuismolen",
-                  "imageId": "molen",
                   "heading": "The windmill that still works",
                   "text": "Four mills stand on Kruisvest, the green rampart on the edge of the centre. Only the Sint-Janshuis Mill, from 1770, still grinds grain. When it is open, the millers explain how and you can climb the steep stairs. When it is closed, the mound is still worth it: there is a view over the city and room to run.",
                   "tip": "Pair it with the Folklore Museum. They are within walking distance of each other, in a quiet part of town.",
@@ -1278,7 +1218,6 @@
                 {
                   "type": "place",
                   "placeId": "minnewater",
-                  "imageId": "minnewater",
                   "heading": "Minnewater: swans and grass",
                   "text": "If you come by train, this makes a gentle start. There is water, there are trees and there are swans. The Beguinage next door is free and beautiful, but people live there and silence is the rule. With younger children, a quick look through the gate will do.",
                   "facts": [
@@ -1320,6 +1259,11 @@
               "heading": "Three days that work",
               "tocLabel": "Sample days",
               "blocks": [
+                {
+                  "type": "image",
+                  "imageId": "markt-luchtfoto",
+                  "caption": "The Belfry and the Markt from the air. Everything below is within walking distance."
+                },
                 {
                   "type": "list",
                   "items": [
@@ -1503,7 +1447,6 @@
                 {
                   "type": "place",
                   "placeId": "minnewater",
-                  "imageId": "minnewater",
                   "heading": "Minnewater",
                   "text": "Een langgerekte vijver met bomen, zwanen en aan de rand een ronde toren: de Poertoren. Vanaf hier zie je nog niets van de drukte. Wandel langs het water in de richting van de torens, want dat is meteen ook de richting van de route.",
                   "facts": [
@@ -1580,7 +1523,6 @@
                 {
                   "type": "place",
                   "placeId": "bonifaciusbrug",
-                  "imageId": "bonifaciusbrug",
                   "heading": "Bonifaciusbrug",
                   "text": "Achter de kerk ligt een smal stenen bruggetje tussen houten gevels die over het water hangen. Het lijkt middeleeuws, maar het is een van de jongste bruggen van de stad. Aan de overkant kom je bij de stille tuin van Hof Arents, met bronzen ruiters.",
                   "tip": "Is het te druk voor een foto? Loop door naar de tuin en kijk terug als de groep weg is."
@@ -1588,7 +1530,7 @@
                 {
                   "type": "place",
                   "placeId": "rozenhoedkaai",
-                  "imageId": "rozenhoedkaai",
+                  "imageId": "reien",
                   "heading": "Rozenhoedkaai",
                   "text": "Het water maakt hier een bocht en het Belfort steekt boven de daken uit. Ooit verkocht men er rozenkransen, vandaag is het de plek waar iedereen dezelfde foto maakt. Doe dat gerust ook. Kom 's avonds terug en je krijgt een heel ander beeld.",
                   "tip": "Hier vlakbij stap je op de boot: een halfuur varen kost in 2026 € 15 en reserveren kan niet."
@@ -1609,7 +1551,6 @@
                 {
                   "type": "place",
                   "placeId": "groenerei",
-                  "imageId": "groenerei",
                   "heading": "Groenerei: de korte omweg die je wil maken",
                   "text": "De meeste mensen slaan aan de Vismarkt linksaf naar de Burg. Loop eerst een stukje de Groenerei op. Er staan bankjes aan het water, er liggen twee oude bruggen en het is er merkbaar stiller. Volgens Visit Bruges is dit de mooiste rei van de stad."
                 }
@@ -1691,6 +1632,11 @@
               "id": "inkorten",
               "heading": "Inkorten of verlengen",
               "blocks": [
+                {
+                  "type": "image",
+                  "imageId": "rozenhoedkaai-nacht",
+                  "caption": "Rozenhoedkaai na zonsondergang, een goede reden om te blijven eten."
+                },
                 {
                   "type": "list",
                   "items": [
@@ -1841,7 +1787,6 @@
                 {
                   "type": "place",
                   "placeId": "minnewater",
-                  "imageId": "minnewater",
                   "heading": "Minnewater",
                   "text": "A long pond with trees, swans and a round medieval tower, the Poertoren, on its edge. None of the bustle has reached you yet. Follow the water towards the church towers; that is the direction of the whole route.",
                   "facts": [
@@ -1918,7 +1863,6 @@
                 {
                   "type": "place",
                   "placeId": "bonifaciusbrug",
-                  "imageId": "bonifaciusbrug",
                   "heading": "Bonifacius Bridge",
                   "text": "Behind the church, a narrow stone bridge squeezes between timber fronts that lean over the water. It looks medieval and is in fact one of the youngest bridges in town. On the far side is the quiet garden of Hof Arents, with its bronze horsemen.",
                   "tip": "Too busy for a photo? Walk on into the garden and look back once the group has gone."
@@ -1926,7 +1870,7 @@
                 {
                   "type": "place",
                   "placeId": "rozenhoedkaai",
-                  "imageId": "rozenhoedkaai",
+                  "imageId": "reien",
                   "heading": "Rozenhoedkaai",
                   "text": "The canal bends here and the Belfry rises above the roofs. Rosaries were once sold on this quay. Now it is where everybody takes the same picture, and you should too. Come back after dark for a different one.",
                   "tip": "You can board a boat close by. Half an hour costs €15 in 2026 and there is no booking."
@@ -1947,7 +1891,6 @@
                 {
                   "type": "place",
                   "placeId": "groenerei",
-                  "imageId": "groenerei",
                   "heading": "Groenerei: a short detour worth making",
                   "text": "From the Fish Market most people head left for the Burg. Walk a little way along Groenerei first. There are benches by the water and two old bridges, and the noise drops away. Visit Bruges calls it the loveliest canal in the city."
                 }
@@ -2029,6 +1972,11 @@
               "id": "shorter-longer",
               "heading": "Shorter or longer",
               "blocks": [
+                {
+                  "type": "image",
+                  "imageId": "rozenhoedkaai-nacht",
+                  "caption": "Rozenhoedkaai after dark: a good reason to stay for dinner."
+                },
                 {
                   "type": "list",
                   "items": [
@@ -2238,16 +2186,19 @@
               "tocLabel": "Romantische plekken",
               "blocks": [
                 {
+                  "type": "image",
+                  "imageId": "reien",
+                  "caption": "De reien met het Belfort. Wat verder langs het water wordt het stiller."
+                },
+                {
                   "type": "place",
                   "placeId": "groenerei",
-                  "imageId": "groenerei",
                   "heading": "Groenerei",
                   "text": "De Rozenhoedkaai is beroemder, de Groenerei is mooier om te blijven. Neem een bankje aan het water en wacht tot er een boot voorbij is. Daarna is het weer van jullie. De Meebrug en de Peerdenbrug liggen vlak bij elkaar en zijn allebei eeuwen oud."
                 },
                 {
                   "type": "place",
                   "placeId": "bonifaciusbrug",
-                  "imageId": "bonifaciusbrug",
                   "heading": "Bonifaciusbrug, vroeg of laat",
                   "text": "Overdag schuifel je er in een rij over. Kom voor het ontbijt of na het avondeten, dan heb je de houten gevels en de kerktoren voor jezelf. De brug ernaast draagt een huis: het witte Arentshuis staat er gewoon bovenop."
                 },
@@ -2300,6 +2251,11 @@
               "heading": "Zo maak je er een dag van",
               "tocLabel": "Twee dagplannen",
               "blocks": [
+                {
+                  "type": "image",
+                  "imageId": "markt-luchtfoto",
+                  "caption": "De Markt bij valavond, met kerstkraampjes onder het Belfort."
+                },
                 {
                   "type": "list",
                   "items": [
@@ -2497,16 +2453,19 @@
               "tocLabel": "Romantic spots",
               "blocks": [
                 {
+                  "type": "image",
+                  "imageId": "reien",
+                  "caption": "The canals and the Belfry. It gets quieter further along the water."
+                },
+                {
                   "type": "place",
                   "placeId": "groenerei",
-                  "imageId": "groenerei",
                   "heading": "Groenerei",
                   "text": "Rozenhoedkaai is more famous; Groenerei is better for staying. Take a bench by the water and let the boat go past. After that it is yours again. Two bridges, Meebrug and Peerdenbrug, stand close together, and both are centuries old."
                 },
                 {
                   "type": "place",
                   "placeId": "bonifaciusbrug",
-                  "imageId": "bonifaciusbrug",
                   "heading": "Bonifacius Bridge, early or late",
                   "text": "In the daytime you shuffle across in a line. Come before breakfast or after dinner and you have the timber fronts and the church tower to yourselves. The next bridge along has a house on it: the white Arentshuis sits right on top."
                 },
@@ -2559,6 +2518,11 @@
               "heading": "Turning it into a day",
               "tocLabel": "Two day plans",
               "blocks": [
+                {
+                  "type": "image",
+                  "imageId": "markt-luchtfoto",
+                  "caption": "The Markt at dusk, with Christmas stalls below the Belfry."
+                },
                 {
                   "type": "list",
                   "items": [
