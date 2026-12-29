@@ -10,6 +10,8 @@ const LiveMap = dynamic(() => import("./guide-map-live"), { ssr: false });
 const WIDTH = 720;
 const HEIGHT = 420;
 const PAD = 46;
+/** Room for the button under the drawing. */
+const FOOT = 84;
 
 /** Positions for the drawn overview: real coordinates, scaled to the frame. */
 function project(points: MapPoint[]) {
@@ -17,9 +19,9 @@ function project(points: MapPoint[]) {
   const lngs = points.map((point) => point.lng);
   const [top, bottom, left, right] = [Math.max(...lats), Math.min(...lats), Math.min(...lngs), Math.max(...lngs)];
   const squeeze = Math.cos((((top + bottom) / 2) * Math.PI) / 180);
-  const scale = Math.min((WIDTH - 2 * PAD) / Math.max((right - left) * squeeze, 1e-6), (HEIGHT - 2 * PAD) / Math.max(top - bottom, 1e-6));
+  const scale = Math.min((WIDTH - 2 * PAD) / Math.max((right - left) * squeeze, 1e-6), (HEIGHT - PAD - FOOT) / Math.max(top - bottom, 1e-6));
   const x0 = (WIDTH - (right - left) * squeeze * scale) / 2;
-  const y0 = (HEIGHT - (top - bottom) * scale) / 2;
+  const y0 = PAD + (HEIGHT - PAD - FOOT - (top - bottom) * scale) / 2;
   return points.map((point) => ({ ...point, x: x0 + (point.lng - left) * squeeze * scale, y: y0 + (top - point.lat) * scale }));
 }
 
@@ -67,7 +69,7 @@ export function GuideMap({ points, routeIds, labels }: { points: MapPoint[]; rou
               </g>
             ))}
           </svg>
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 bg-gradient-to-t from-sand via-sand/90 to-transparent p-4 pt-16 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 bg-gradient-to-t from-sand via-sand/90 to-transparent p-4 pt-8 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
             <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-sea px-6 text-sm font-semibold text-paper transition hover:bg-sea-deep">
               <MapIcon className="h-4 w-4" aria-hidden />
               {labels.open}

@@ -22,6 +22,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
   const money = (cents: number) => formatMoney(cents, locale);
   const show = (value: number | null | undefined) => (value === null || value === undefined ? l.na : n.format(value));
+  const none = <span className="text-ink/55" title={l.na}>–</span>;
+  const cell = (value: number | null | undefined) => (value === null || value === undefined ? none : n.format(value));
   const live = rows.filter((row) => row.liveSlug);
   const missing = missingTranslations(rows);
   const stats = [...numbers.guides.values()];
@@ -100,12 +102,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <td className="py-2 text-right">
                         <StatusMark status={row.status} l={l} />
                       </td>
-                      <td className="py-2 text-right tabular-nums">{show(item?.views)}</td>
-                      <td className="py-2 text-right tabular-nums">{show(item?.organic)}</td>
-                      <td className="py-2 text-right tabular-nums">{show(item && counted ? (item.events.guide_product_click ?? 0) : null)}</td>
-                      <td className="py-2 text-right tabular-nums">{item ? `${item.directOrders}${item.assistedOrders ? ` + ${item.assistedOrders}` : ""}` : l.na}</td>
-                      <td className="py-2 text-right tabular-nums">{item ? money(item.directCents) : l.na}</td>
-                      <td className="py-2 text-right tabular-nums">{item?.entries ? percent.format(item.directOrders / item.entries) : l.na}</td>
+                      <td className="py-2 text-right tabular-nums">{cell(item?.views)}</td>
+                      <td className="py-2 text-right tabular-nums">{cell(item?.organic)}</td>
+                      <td className="py-2 text-right tabular-nums">{cell(item && counted ? (item.events.guide_product_click ?? 0) : null)}</td>
+                      <td className="py-2 text-right tabular-nums">{item ? `${item.directOrders}${item.assistedOrders ? ` + ${item.assistedOrders}` : ""}` : none}</td>
+                      <td className="py-2 text-right tabular-nums">{item ? money(item.directCents) : none}</td>
+                      <td className="py-2 text-right tabular-nums">{item?.entries ? percent.format(item.directOrders / item.entries) : none}</td>
                     </tr>
                   );
                 })}
@@ -113,7 +115,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             </table>
           </div>
         )}
-        <p className="mt-3 text-xs leading-5 text-ink/65">{l.measuring}</p>
+        <p className="mt-3 text-xs leading-5 text-ink/65">{l.measuring} {l.dash}</p>
       </Panel>
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title={l.perCity}>
