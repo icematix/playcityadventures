@@ -1,3 +1,4 @@
+import type { Locale } from "@/lib/locales";
 
 export const legalSlugs = ["terms", "privacy", "cookies", "partners"] as const;
 export type LegalSlug = (typeof legalSlugs)[number];
@@ -7,7 +8,7 @@ type Doc = { title: string; paragraphs: string[] };
 /** The day these texts last changed. Shown at the top of each legal page. */
 export const LEGAL_UPDATED = "2026-12-27";
 
-const docs: Record<LegalSlug, Record<"nl" | "en" | "fr" | "de", Doc>> = {
+const docs: Record<LegalSlug, Record<Locale, Doc>> = {
   terms: {
     nl: {
       title: "Verkoopvoorwaarden",
@@ -67,6 +68,36 @@ const docs: Record<LegalSlug, Record<"nl" | "en" | "fr" | "de", Doc>> = {
         "Du spielst auf öffentlichen Straßen auf eigene Verantwortung. Achte auf den Verkehr, die örtlichen Regeln und die Sicherheitshinweise in den Dateien. Kinder spielen unter Aufsicht eines Erwachsenen.",
         "Für eine Beschwerde schreib an info@playcityadventures.com. Wir antworten innerhalb von 14 Tagen. Finden wir gemeinsam keine Lösung, können sich Verbraucher an den belgischen Verbraucherombudsdienst wenden (Consumentenombudsdienst, Koning Albert II-laan 8, 1000 Brüssel, consumentenombudsdienst.be). Die europäische OS-Plattform für Online-Streitigkeiten gibt es seit dem 20. Juli 2025 nicht mehr.",
         "Es gilt belgisches Recht, ohne den zwingenden Verbraucherschutz deines Wohnsitzlandes zu kürzen.",
+      ],
+    },
+    es: {
+      title: "Condiciones de venta",
+      paragraphs: [
+        "City Adventures es una marca de The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Bélgica, número de empresa 0690.980.290. Puedes contactarnos en info@playcityadventures.com.",
+        "City Adventures vende juegos urbanos digitales: archivos PDF para imprimir o abrir en el teléfono. No se envía ningún artículo físico por correo postal.",
+        "Los precios están en euros. Para compradores en Bélgica incluyen un 21% de IVA. Si resides en otro país de la UE aplicamos el IVA de ese país; fuera de la Unión Europea no cobramos IVA. Verás el total antes de pagar. Si indicas un número de IVA, aparecerá en la factura. No aplicamos inversión del sujeto pasivo.",
+        "Pagas online mediante Stripe. En cuanto se confirma el pago, los archivos están disponibles en la página del pedido y por correo electrónico. Los enlaces de descarga funcionan durante 7 días con un número limitado de aperturas.",
+        "Antes de pagar solicitas expresamente que la entrega comience de inmediato y aceptas perder el derecho de desistimiento de 14 días una vez disponible la descarga. Es la excepción legal para contenidos digitales no suministrados en soporte material.",
+        "Si un archivo no funciona, falta una parte o no se abre una descarga, escríbenos en los 30 días posteriores a la compra con tu número de pedido. Te enviaremos gratis un archivo correcto o un nuevo enlace. Si no fuera posible, reembolsaremos el precio de ese juego. Esto no afecta a tus derechos legales de conformidad.",
+        "Una compra otorga una licencia de uso privado para un hogar o un grupo que juegue junto. No puedes revender los archivos, compartirlos públicamente ni ofrecerlos a huéspedes sucesivos sin un acuerdo aparte con nosotros.",
+        "Juegas en la vía pública bajo tu propia responsabilidad. Respeta el tráfico, las normas locales y los consejos de seguridad de los archivos. Los niños juegan bajo la supervisión de un adulto.",
+        "Si tienes una reclamación, escribe a info@playcityadventures.com. Respondemos en un plazo de 14 días. Si no logramos resolverlo juntos, los consumidores pueden acudir al Servicio Belga de Mediación del Consumidor (Consumentenombudsdienst, Boulevard du Roi Albert II 8, 1000 Bruselas, consumentenombudsdienst.be). La plataforma europea ODR dejó de existir el 20 de julio de 2025.",
+        "Se aplica la legislación belga, sin menoscabar la protección obligatoria del consumidor del país donde resides.",
+      ],
+    },
+    it: {
+      title: "Condizioni di vendita",
+      paragraphs: [
+        "City Adventures è un marchio di The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Belgio, numero d'impresa 0690.980.290. Puoi contattarci a info@playcityadventures.com.",
+        "City Adventures vende giochi di città digitali: file PDF da stampare o aprire sullo smartphone. Non viene spedito nulla di fisico.",
+        "I prezzi sono in euro. Per gli acquirenti in Belgio includono il 21% di IVA. Se vivi in un altro Paese dell'UE applichiamo l'IVA di quel Paese; fuori dall'Unione Europea non applichiamo IVA. Vedi il totale prima di pagare. Se inserisci una partita IVA, compare in fattura. Non applichiamo il reverse charge.",
+        "Paghi online tramite Stripe. Appena il pagamento va a buon fine, i file sono disponibili nella pagina dell'ordine e via email. I link di download valgono 7 giorni e consentono un numero limitato di aperture.",
+        "Prima di pagare richiedi espressamente l'inizio immediato della consegna e accetti di perdere il diritto di recesso di 14 giorni non appena il download è disponibile. È l'eccezione legale per i contenuti digitali non forniti su supporto materiale.",
+        "Se un file non funziona, manca una parte o il download non si apre, scrivici entro 30 giorni dall'acquisto indicando il numero d'ordine. Ti invieremo gratuitamente il file corretto o un nuovo link. Se non fosse possibile, rimborseremo il prezzo del gioco. Restano salvi i tuoi diritti legali di conformità.",
+        "Un acquisto concede una licenza per uso privato di una famiglia o di un gruppo che gioca insieme. Non puoi rivendere i file, condividerli pubblicamente o farli usare a ospiti successivi in una struttura senza un accordo separato con noi.",
+        "Giochi sulle strade pubbliche sotto la tua responsabilità. Rispetta il traffico, le norme locali e i consigli di sicurezza nei file. I bambini giocano sotto la supervisione di un adulto.",
+        "In caso di reclamo, scrivi a info@playcityadventures.com. Rispondiamo entro 14 giorni. Se non riusciamo a risolvere insieme, i consumatori possono rivolgersi al Servizio di Mediazione per i Consumatori belga (Consumentenombudsdienst, Boulevard du Roi Albert II 8, 1000 Bruxelles, consumentenombudsdienst.be). La piattaforma europea ODR non esiste più dal 20 luglio 2025.",
+        "Si applica la legge belga, senza ridurre la tutela obbligatoria dei consumatori del tuo Paese di residenza.",
       ],
     },
   },
@@ -131,6 +162,36 @@ const docs: Record<LegalSlug, Record<"nl" | "en" | "fr" | "de", Doc>> = {
         "Du kannst Auskunft, Berichtigung, Löschung oder eine Kopie deiner Daten über info@playcityadventures.com verlangen. Eine Beschwerde kannst du bei der belgischen Datenschutzbehörde (Gegevensbeschermingsautoriteit) einlegen.",
       ],
     },
+    es: {
+      title: "Privacidad",
+      paragraphs: [
+        "El responsable del tratamiento es el vendedor de City Adventures: The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Bélgica, número de empresa 0690.980.290.",
+        "Para un pedido guardamos tu nombre, correo electrónico, país, nombre de empresa y número de IVA opcionales, las aventuras y el idioma elegidos, el importe, el estado del pago y un código de socio si llegaste desde un enlace de alojamiento. Pagas mediante Stripe; tus datos de tarjeta nunca llegan a nosotros.",
+        "Si regalas un juego, guardamos también el nombre y correo del destinatario, tu mensaje y la fecha de entrega. Los usamos solo para entregar el regalo y no enviamos nada más al destinatario.",
+        "Si solicitas la muestra gratuita de Brujas, guardamos tu correo, idioma, ciudad y hora de registro. Enviamos la muestra al instante y un correo de seguimiento a los dos días. Puedes darte de baja en 1 clic desde esos correos.",
+        "Usamos estos datos para entregar el pedido, emitir la factura y declarar el IVA, evitar abusos en los enlaces de descarga y, si corresponde, calcular la comisión de un socio.",
+        "Los enlaces de descarga funcionan durante 7 días. Los registros de pedidos y facturas se conservan según exige la ley contable belga (actualmente diez años). Los datos de solicitudes de socios no aprobadas se eliminan en un año.",
+        "Contamos las visitas de forma anónima, sin cookies ni perfiles personales. No guardamos tu dirección IP ni vendemos datos.",
+        "Solo si aceptas cookies opcionales podemos cargar Google Analytics 4 y el Píxel de Meta (y API de Conversiones con tu correo cifrado con hash). Sin consentimiento no cargamos cookies analíticas ni de marketing. Puedes retirar tu consentimiento en Configuración de cookies en el pie de página.",
+        "Encargados de tratamiento: Stripe (pagos), Resend (correos de pedidos y socios), Brevo (correos de muestra), Cloudflare (alojamiento, archivos y estadísticas) y, solo con consentimiento, Google Ireland Ltd. y Meta Platforms Ireland Ltd.",
+        "Puedes solicitar acceso, rectificación, supresión o copia de tus datos en info@playcityadventures.com, o reclamar ante la autoridad belga de protección de datos.",
+      ],
+    },
+    it: {
+      title: "Privacy",
+      paragraphs: [
+        "Il titolare del trattamento è il venditore di City Adventures: The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Belgio, numero d'impresa 0690.980.290.",
+        "Per un ordine conserviamo nome, email, Paese, eventuale azienda e partita IVA, avventure e lingua scelte, importo, stato del pagamento e codice partner se provieni da un link di una struttura. Paghi tramite Stripe; i dati della carta non arrivano mai a noi.",
+        "Se regali un gioco, conserviamo anche nome ed email del destinatario, il tuo messaggio e la data di invio. Li usiamo solo per consegnare il regalo e non inviamo nient'altro al destinatario.",
+        "Se richiedi il campione gratuito di Bruges, conserviamo email, lingua, città e data di iscrizione. Inviamo subito il campione e una sola email di follow-up dopo due giorni. Puoi disiscriverti con 1 clic.",
+        "Usiamo questi dati per consegnare l'ordine, emettere fattura e adempiere agli obblighi IVA, prevenire abusi sui link di download e calcolare le commissioni dei partner.",
+        "I link di download valgono 7 giorni. I dati di ordini e fatture sono conservati secondo la legge contabile belga (attualmente dieci anni). Le candidature partner non approvate vengono eliminate entro un anno.",
+        "Conteggiamo le visite in modo anonimo, senza cookie e senza profili personali. Non salviamo il tuo indirizzo IP e non vendiamo dati.",
+        "Solo se accetti i cookie facoltativi carichiamo Google Analytics 4 e Meta Pixel (e API Conversioni con email sottoposta a hash). Senza consenso non carichiamo cookie analitici né di marketing. Puoi revocare il consenso in Impostazioni cookie nel footer.",
+        "Responsabili del trattamento: Stripe (pagamenti), Resend (email ordini e partner), Brevo (email campione), Cloudflare (hosting, file e statistiche) e, solo con consenso, Google Ireland Ltd. e Meta Platforms Ireland Ltd.",
+        "Puoi richiedere accesso, rettifica, cancellazione o copia dei tuoi dati a info@playcityadventures.com, oppure presentare reclamo all'autorità belga per la protezione dei dati.",
+      ],
+    },
   },
   cookies: {
     nl: {
@@ -183,6 +244,32 @@ const docs: Record<LegalSlug, Record<"nl" | "en" | "fr" | "de", Doc>> = {
         "pca_utm und der Sitzungsspeicher deines Browsers merken sich Kampagnencodes (utm_source, utm_medium, utm_campaign, utm_content) aus dem Link, über den du kamst, damit eine Bestellung oder Vorschau-Anfrage dieser Kampagne zugeordnet werden kann. Das ist first-party Zuordnung, kein Werbeprofil.",
         "Wählst du Akzeptieren, kann Google Analytics 4 Cookies wie _ga und _ga_* setzen und wir messen Seitenaufrufe, Produktansichten, Vorschau-Anfragen, Checkout und Käufe. Diese Analyse-Cookies werden erst nach der Einwilligung gesetzt. Das Meta-Pixel kann dann Cookies wie _fbp setzen. Wo nötig senden wir auch ein Server-Ereignis über die Meta Conversions API. Wählst du Nur notwendige, oder widerrufst du später unter Cookie-Einstellungen in der Fußzeile, laden wir weder Google Analytics noch das Pixel, setzen keine _ga-, _ga_*- oder _fbp-Cookies und senden keine Analyse- oder Marketing-Ereignisse.",
         "Dein Warenkorb liegt im lokalen Speicher deines Browsers, nicht in einem Cookie. Du kannst Cookies und lokalen Speicher jederzeit im Browser löschen; ohne ca_ref wird eine spätere Bestellung keinem Partner zugeordnet.",
+      ],
+    },
+    es: {
+      title: "Cookies",
+      paragraphs: [
+        "Las cookies necesarias mantienen en funcionamiento la tienda. Solo cargamos cookies analíticas de Google Analytics 4 y de marketing de Meta si lo eliges en el banner de cookies.",
+        "pca_cookie_consent recuerda durante 6 meses si aceptaste las cookies opcionales (all) o solo las necesarias (necessary). SameSite=Lax, de origen.",
+        "NEXT_LOCALE recuerda el idioma elegido. ca_cur recuerda la moneda en la que quieres ver los precios (siempre pagas en euros).",
+        "ca_ref y ca_sid recuerdan durante 30 días el código de socio de un alojamiento si llegaste mediante su enlace o código QR. Son httpOnly y no guardan datos personales.",
+        "ca_partner es una cookie de sesión para el portal de socios y solo se establece tras iniciar sesión.",
+        "pca_utm y el almacenamiento de sesión del navegador recuerdan códigos de campaña (utm_source, utm_medium, utm_campaign, utm_content) del enlace de entrada para atribución propia, no para perfiles publicitarios.",
+        "Si eliges Aceptar, Google Analytics 4 puede establecer _ga y _ga_* y Meta Pixel puede establecer _fbp. Si eliges Solo necesarias o retiras el consentimiento en Configuración de cookies en el pie de página, no cargamos Google Analytics ni Meta Pixel ni enviamos eventos de marketing.",
+        "Tu cesta se guarda en el almacenamiento local del navegador, no en una cookie. Siempre puedes borrar cookies y datos locales en tu navegador.",
+      ],
+    },
+    it: {
+      title: "Cookie",
+      paragraphs: [
+        "I cookie necessari fanno funzionare il negozio. Carichiamo i cookie analitici di Google Analytics 4 e i cookie di marketing di Meta solo se lo scegli nel banner cookie.",
+        "pca_cookie_consent ricorda per 6 mesi se hai accettato i cookie facoltativi (all) o scelto solo i necessari (necessary). SameSite=Lax, prima parte.",
+        "NEXT_LOCALE ricorda la lingua scelta. ca_cur ricorda la valuta in cui visualizzare i prezzi (paghi sempre in euro).",
+        "ca_ref e ca_sid ricordano per 30 giorni il codice partner di una struttura se provieni dal suo link o QR code. Sono httpOnly e non contengono dati personali.",
+        "ca_partner è un cookie di sessione per il portale partner e viene impostato solo dopo l'accesso.",
+        "pca_utm e il session storage del browser ricordano i parametri di campagna (utm_source, utm_medium, utm_campaign, utm_content) per attribuzione di prima parte, non per profilazione pubblicitaria.",
+        "Se scegli Accetta, Google Analytics 4 può impostare _ga e _ga_* e Meta Pixel può impostare _fbp. Se scegli Solo necessari o revochi il consenso in Impostazioni cookie nel footer, non carichiamo Google Analytics né Meta Pixel e non inviamo eventi di marketing.",
+        "Il carrello è salvato nel local storage del browser, non in un cookie. Puoi sempre cancellare cookie e dati locali dalle impostazioni del browser.",
       ],
     },
   },
@@ -239,11 +326,37 @@ const docs: Record<LegalSlug, Record<"nl" | "en" | "fr" | "de", Doc>> = {
         "Beide Seiten können die Zusammenarbeit jederzeit beenden. Bereits verdiente Provision wird noch ausgezahlt, außer bei Missbrauch. Es gilt belgisches Recht.",
       ],
     },
+    es: {
+      title: "Condiciones para socios",
+      paragraphs: [
+        "El programa de socios de City Adventures es ofrecido por The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Bélgica, número de empresa 0690.980.290.",
+        "Un hotel, B&B u oficina de turismo puede solicitar un código de socio. Las solicitudes se revisan primero. Solo tras la aprobación recibes acceso, código y página de huéspedes por correo. Podemos rechazar una solicitud sin indicar motivo.",
+        "Ganas comisión sobre el importe sin IVA de cada pedido pagado cuando tu enlace o código QR haya sido el último utilizado por el cliente en los últimos 30 días.",
+        "La comisión depende del número de ventas con tu código en el mismo mes natural: 20% en ventas 1 a 9, 25% desde la 10.ª venta y 30% desde la 25.ª venta. Cada mes vuelve a empezar en el 20%.",
+        "En caso de reembolso la comisión se anula en la misma proporción. Los pedidos de prueba y las compras del propio socio no generan comisión.",
+        "Pagamos mensualmente por transferencia bancaria los pedidos con al menos 14 días de antigüedad y a partir de un saldo abierto de €25. Un saldo inferior pasa al mes siguiente. Envía tu cuenta bancaria y, si procede, número de IVA a info@playcityadventures.com.",
+        "El código es personal. Úsalo en tus propios canales para huéspedes (web, correo de bienvenida, tarjeta en la habitación) y no en sitios públicos de cupones o descuentos.",
+        "Cualquiera de las partes puede finalizar la colaboración en cualquier momento. La comisión ya ganada se abona igualmente, salvo en caso de abuso. Se aplica la legislación belga.",
+      ],
+    },
+    it: {
+      title: "Condizioni per partner",
+      paragraphs: [
+        "Il programma partner di City Adventures è offerto da The Botanist BV, Lippenslaan 278, 8300 Knokke-Heist, Belgio, numero d'impresa 0690.980.290.",
+        "Un hotel, B&B o ufficio turistico può richiedere un codice partner. Le richieste vengono prima esaminate. Solo dopo l'approvazione ricevi via email accesso, codice e pagina ospiti. Possiamo rifiutare una richiesta senza obbligo di motivazione.",
+        "Guadagni una commissione sull'importo IVA esclusa di ogni ordine pagato quando il tuo link o QR code è stato l'ultimo usato dal cliente nei 30 giorni precedenti.",
+        "La commissione dipende dal numero di vendite con il tuo codice nello stesso mese solare: 20% dalle vendite 1 a 9, 25% dalla 10ª vendita e 30% dalla 25ª vendita. Ogni mese riparte dal 20%.",
+        "In caso di rimborso la commissione decade nella stessa proporzione. Gli ordini di prova e gli acquisti effettuati dal partner stesso non generano commissioni.",
+        "Paghiamo mensilmente con bonifico bancario per ordini di almeno 14 giorni e a partire da un saldo aperto di €25. Un saldo inferiore si riporta al mese successivo. Invia IBAN ed eventuale partita IVA a info@playcityadventures.com.",
+        "Il codice è personale. Usalo nei tuoi canali per gli ospiti (sito web, email di benvenuto, scheda in camera) e non su siti pubblici di coupon o sconti.",
+        "Ciascuna parte può terminare la collaborazione in qualsiasi momento. Le commissioni già maturate vengono comunque liquidate, salvo in caso di abuso. Si applica la legge belga.",
+      ],
+    },
   },
 };
 
 export function legalDocument(slug: string, locale: string): Doc | null {
   if (!legalSlugs.includes(slug as LegalSlug)) return null;
   const localized = docs[slug as LegalSlug];
-  return localized[(locale === "es" || locale === "it" ? "en" : locale) as "nl" | "en" | "fr" | "de"] ?? localized.en;
+  return localized[locale as Locale] ?? localized.en;
 }

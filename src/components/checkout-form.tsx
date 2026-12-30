@@ -38,7 +38,7 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
   const ga4Id = useGa4MeasurementId();
   const [email, setEmail] = useState("");
   const [buyerName, setBuyerName] = useState("");
-  const [countryCode, setCountryCode] = useState(locale === "de" ? "DE" : locale === "fr" ? "FR" : locale === "en" ? "BE" : "BE");
+  const [countryCode, setCountryCode] = useState(locale === "de" ? "DE" : locale === "fr" ? "FR" : locale === "es" ? "ES" : locale === "it" ? "IT" : "BE");
   const [companyName, setCompanyName] = useState("");
   const [vatNumber, setVatNumber] = useState("");
   const [business, setBusiness] = useState(false);

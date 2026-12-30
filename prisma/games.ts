@@ -70,7 +70,7 @@ export const destinations: GameDestination[] = [
     slug: "amsterdam",
     countryCode: "NL",
     sortOrder: 2,
-    name: { en: "Amsterdam", nl: "Amsterdam", fr: "Amsterdam", de: "Amsterdam" },
+    name: { en: "Amsterdam", nl: "Amsterdam", fr: "Amsterdam", de: "Amsterdam", es: "Ámsterdam", it: "Amsterdam" },
     summary: {
       en: "A short, practical family guide to the old centre of Amsterdam, plus a printable self-guided scavenger hunt. The kids’ game runs from Amsterdam Centraal to the Jordaan. The game files are in English.",
       nl: "Een korte, praktische gids voor het oude centrum van Amsterdam, plus een printbare speurtocht. Het kinderspel loopt van Amsterdam Centraal tot de Jordaan. De spelbestanden zijn in het Engels.",
@@ -80,7 +80,7 @@ export const destinations: GameDestination[] = [
     slug: "paris",
     countryCode: "FR",
     sortOrder: 3,
-    name: { en: "Paris", nl: "Parijs", fr: "Paris", de: "Paris" },
+    name: { en: "Paris", nl: "Parijs", fr: "Paris", de: "Paris", es: "París", it: "Parigi" },
     summary: {
       en: "A short, practical family guide to a classic walk through central Paris, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Notre-Dame to the Tuileries Garden.",
     },
@@ -89,7 +89,7 @@ export const destinations: GameDestination[] = [
     slug: "new-york",
     countryCode: "US",
     sortOrder: 4,
-    name: { en: "New York", nl: "New York", fr: "New York", de: "New York" },
+    name: { en: "New York", nl: "New York", fr: "New York", de: "New York", es: "Nueva York", it: "New York" },
     summary: {
       en: "A short, practical family guide to a walk through Lower Manhattan, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Battery Park to the Brooklyn Bridge.",
     },
@@ -98,7 +98,7 @@ export const destinations: GameDestination[] = [
     slug: "london",
     countryCode: "GB",
     sortOrder: 5,
-    name: { en: "London", nl: "Londen", fr: "Londres", de: "London" },
+    name: { en: "London", nl: "Londen", fr: "Londres", de: "London", es: "Londres", it: "Londra" },
     summary: {
       en: "A short, practical family guide to a classic walk through Westminster, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Trafalgar Square to the London Eye. The games are available in English, Dutch, French and German.",
     },
@@ -107,7 +107,7 @@ export const destinations: GameDestination[] = [
     slug: "rome",
     countryCode: "IT",
     sortOrder: 6,
-    name: { en: "Rome", nl: "Rome", fr: "Rome", de: "Rom" },
+    name: { en: "Rome", nl: "Rome", fr: "Rome", de: "Rom", es: "Roma", it: "Roma" },
     summary: {
       en: "A short, practical family guide to a walk through the historic centre of Rome, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Piazza Navona to the Trevi Fountain. The games are available in English, Dutch, French and German.",
       nl: "Een korte, praktische gezinsgids voor een wandeling door het historische centrum van Rome, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van Piazza Navona tot de Trevifontein. De spellen bestaan in het Nederlands, Engels, Frans en Duits.",
@@ -117,7 +117,7 @@ export const destinations: GameDestination[] = [
     slug: "barcelona",
     countryCode: "ES",
     sortOrder: 7,
-    name: { en: "Barcelona", nl: "Barcelona", fr: "Barcelone", de: "Barcelona" },
+    name: { en: "Barcelona", nl: "Barcelona", fr: "Barcelone", de: "Barcelona", es: "Barcelona", it: "Barcellona" },
     summary: {
       en: "A short, practical family guide to a walk through the old town of Barcelona, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from the Palau de la Música Catalana to Plaça Reial. The game files are in English.",
       nl: "Een korte, praktische gezinsgids voor een wandeling door de oude stad van Barcelona, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van het Palau de la Música Catalana tot de Plaça Reial. De spelbestanden zijn in het Engels.",
@@ -127,7 +127,7 @@ export const destinations: GameDestination[] = [
     slug: "venice",
     countryCode: "IT",
     sortOrder: 8,
-    name: { en: "Venice", nl: "Venetië", fr: "Venise", de: "Venedig" },
+    name: { en: "Venice", nl: "Venetië", fr: "Venise", de: "Venedig", es: "Venecia", it: "Venezia" },
     summary: {
       en: "A short, practical family guide to a walk through Cannaregio and Castello, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Campo della Madonna dell’Orto to Campo Santa Maria Formosa. The game files are in English.",
       nl: "Een korte, praktische gezinsgids voor een wandeling door Cannaregio en Castello, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van de Campo della Madonna dell’Orto tot Campo Santa Maria Formosa. De spelbestanden zijn in het Engels.",
@@ -137,7 +137,7 @@ export const destinations: GameDestination[] = [
     slug: "edinburgh",
     countryCode: "GB",
     sortOrder: 9,
-    name: { en: "Edinburgh", nl: "Edinburgh", fr: "Édimbourg", de: "Edinburgh" },
+    name: { en: "Edinburgh", nl: "Edinburgh", fr: "Édimbourg", de: "Edinburgh", es: "Edimburgo", it: "Edimburgo" },
     summary: {
       en: "Two illustrated, self-guided walking games through Edinburgh’s Old Town, played from public streets, closes and gardens, with no tickets: a magical family adventure with Isla the unicorn from Greyfriars Bobby to the Canongate, and The Thirteenth Close, an investigation through the closes of the Royal Mile for adults and teens. The game files are in English.",
       nl: "Twee geïllustreerde wandelspellen om zelf te spelen door de Old Town van Edinburgh, gespeeld vanaf openbare straten, closes en tuinen, zonder tickets: een magisch gezinsavontuur met eenhoorn Isla van Greyfriars Bobby tot de Canongate, en The Thirteenth Close, een onderzoek door de closes van de Royal Mile voor volwassenen en tieners. De spelbestanden zijn in het Engels.",

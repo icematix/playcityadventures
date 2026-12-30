@@ -1,17 +1,21 @@
 import de from "../../messages/de.json";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
+import es from "../../messages/es.json";
+import it from "../../messages/it.json";
 import nl from "../../messages/nl.json";
 
 type Copy = typeof nl.partnerMail;
-const COPY: Record<string, Copy> = { nl: nl.partnerMail, en: en.partnerMail, fr: fr.partnerMail, de: de.partnerMail };
+const COPY: Record<string, Copy> = { nl: nl.partnerMail, en: en.partnerMail, fr: fr.partnerMail, de: de.partnerMail, es: es.partnerMail, it: it.partnerMail };
 
 /** The mail language for a partner, from the country it gave. */
-export function partnerLocale(countryCode: string): "nl" | "en" | "fr" | "de" {
+export function partnerLocale(countryCode: string): "nl" | "en" | "fr" | "de" | "es" | "it" {
   const code = countryCode.toUpperCase();
   if (code === "BE" || code === "NL") return "nl";
   if (code === "FR" || code === "LU" || code === "MC") return "fr";
   if (code === "DE" || code === "AT" || code === "CH" || code === "LI") return "de";
+  if (code === "ES") return "es";
+  if (code === "IT" || code === "SM" || code === "VA") return "it";
   return "en";
 }
 

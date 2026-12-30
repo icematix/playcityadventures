@@ -51,7 +51,7 @@ type KitCopy = {
 };
 
 /** {venue}, {city} and {link} are filled in per partner and channel. */
-const _BASE_KIT: Record<"nl" | "en" | "fr" | "de", KitCopy> = {
+export const KIT: Record<Locale, KitCopy> = {
   nl: {
     eyebrow: "Aanbevolen door {venue}",
     headline: "Elke stad heeft een geheim.",
@@ -200,6 +200,80 @@ const _BASE_KIT: Record<"nl" | "en" | "fr" | "de", KitCopy> = {
       },
     },
   },
+  es: {
+    eyebrow: "Recomendado por {venue}",
+    headline: "Cada ciudad guarda un secreto.",
+    sub: "Explora la ciudad con un juego urbano autoguiado: una búsqueda del tesoro para niños o un caso de detectives para adultos.",
+    facts: "Sin guía · A tu ritmo · Desde €9,95",
+    scan: "Escanea y juega",
+    cta: "Ver los juegos",
+    asset: {
+      "email-banner": { name: "Banner de correo", use: "Arriba o abajo de tu correo de confirmación. 600 píxeles de ancho." },
+      "website-banner": { name: "Banner web", use: "En tu sitio web, con tus recomendaciones locales o como noticia." },
+      "social-post": { name: "Publicación social", use: "Cuadrada, para Instagram y Facebook." },
+      "social-story": { name: "Story", use: "Vertical, para Instagram, Facebook y estado de WhatsApp." },
+      "qr-card": { name: "Tarjeta QR", use: "En tu guía digital de huéspedes, en una tablet o pantalla de bienvenida." },
+    },
+    text: {
+      "pre-arrival": {
+        name: "Correo previo a la llegada",
+        use: "Pégalo en el correo que reciben tus huéspedes unos días antes de llegar.",
+        body: "¿Buscas algo divertido durante tu estancia? Te recomendamos City Adventures: juegos urbanos autoguiados a tu ritmo. Los niños hacen una búsqueda del tesoro y los adultos resuelven un caso de detectives con la ciudad como tablero. Sin guía ni entradas: abre el juego en el móvil o imprímelo. Ver los juegos: {link}",
+      },
+      messaging: {
+        name: "WhatsApp o SMS",
+        use: "Mensaje corto para huéspedes con los que contactas por WhatsApp o SMS.",
+        body: "¡Hola! Una idea para tu estancia: un juego urbano autoguiado de City Adventures, para niños o adultos. Puedes jugar al instante en tu móvil: {link}",
+      },
+      website: {
+        name: "Texto para tu web",
+        use: "Con tus recomendaciones, FAQ o en una página de ‘Qué hacer’.",
+        body: "Explora la ciudad como un auténtico detective. Junto con City Adventures ofrecemos a nuestros huéspedes juegos urbanos autoguiados: búsqueda del tesoro para niños o caso de detectives para adultos. A tu ritmo, sin guía, en papel o móvil. Ver los juegos: {link}",
+      },
+      social: {
+        name: "Texto para redes sociales",
+        use: "Para acompañar la publicación o story. Pon el enlace en tu bio o sticker.",
+        body: "Cada ciudad guarda un secreto. 🗺️ Nuestros huéspedes lo descubren con City Adventures: búsqueda del tesoro para niños o caso de detectives para adultos. Sin guía, a tu ritmo. Enlace: {link} #cityadventures #citygame #citytrip",
+      },
+    },
+  },
+  it: {
+    eyebrow: "Consigliato da {venue}",
+    headline: "Ogni città ha un segreto.",
+    sub: "Esplora la città con un gioco di città in autonomia: una caccia al tesoro per bambini o un caso investigativo per adulti.",
+    facts: "Senza guida · Al tuo ritmo · Da €9,95",
+    scan: "Scansiona e gioca",
+    cta: "Vedi i giochi",
+    asset: {
+      "email-banner": { name: "Banner email", use: "In alto o in basso nella tua email di conferma. Larghezza 600 pixel." },
+      "website-banner": { name: "Banner sito web", use: "Sul tuo sito, tra i consigli locali o come notizia." },
+      "social-post": { name: "Post social", use: "Quadrato, per Instagram e Facebook." },
+      "social-story": { name: "Story", use: "Verticale, per Instagram, Facebook e stato WhatsApp." },
+      "qr-card": { name: "Scheda QR", use: "Nella guida digitale ospiti, su tablet o schermo di benvenuto." },
+    },
+    text: {
+      "pre-arrival": {
+        name: "Email pre-arrivo",
+        use: "Incolla nell'email che gli ospiti ricevono qualche giorno prima dell'arrivo.",
+        body: "Cerchi un'attività divertente durante il soggiorno? Consigliamo City Adventures: giochi di città in autonomia da fare al tuo ritmo. I bambini fanno una caccia al tesoro, gli adulti risolvono un caso investigativo con la città come tabellone. Nessuna guida né biglietto: gioca sullo smartphone o stampa i PDF. Vedi i giochi: {link}",
+      },
+      messaging: {
+        name: "WhatsApp o SMS",
+        use: "Messaggio breve per ospiti contattati via WhatsApp o SMS.",
+        body: "Ciao! Un consiglio per il tuo soggiorno: un gioco di città in autonomia di City Adventures, per bambini o adulti. Puoi giocare subito sullo smartphone: {link}",
+      },
+      website: {
+        name: "Testo per il sito web",
+        use: "Tra i tuoi consigli, nelle FAQ o nella pagina ‘Esplora la zona’.",
+        body: "Esplora la città come un vero detective. Con City Adventures offriamo ai nostri ospiti giochi di città in autonomia: caccia al tesoro per bambini o caso investigativo per adulti. Al tuo ritmo, senza guida, su carta o smartphone. Vedi i giochi: {link}",
+      },
+      social: {
+        name: "Didascalia social",
+        use: "Per accompagnare il post o la story. Inserisci il link in bio o nello sticker.",
+        body: "Ogni città ha un segreto. 🗺️ I nostri ospiti lo scoprono con City Adventures: caccia al tesoro per bambini o caso investigativo per adulti. Senza guida, al tuo ritmo. Link: {link} #cityadventures #citygame #citytrip",
+      },
+    },
+  },
 };
 
 export function fillKit(text: string, values: { venue?: string; city?: string; link?: string }): string {
@@ -209,4 +283,3 @@ export function fillKit(text: string, values: { venue?: string; city?: string; l
     .replaceAll("{link}", values.link ?? "");
 }
 
-export const KIT: Record<Locale, KitCopy> = { ..._BASE_KIT, es: _BASE_KIT.en, it: _BASE_KIT.en };
