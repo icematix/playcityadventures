@@ -6,7 +6,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { productCovers, smallSrc } from "@/content/previews";
 import { formatMoney } from "@/lib/money";
-import { useCart } from "./cart-provider";
+import { cartLineKey, useCart } from "./cart-provider";
+import { ageGroupLabel, gameLocaleLabel } from "@/lib/locales";
 import { RouteArt } from "./route-art";
 import { Button } from "./ui/button";
 
@@ -54,7 +55,7 @@ export function CartView() {
           const kind = line.slug.endsWith("-kids") ? "kids" : line.slug.endsWith("-adult") ? "adult" : "bundle";
           const cover = productCovers(line.slug.replace(/-(kids|adult|bundle)$/, ""), kind, line.fileLocale)[0];
           return (
-            <li key={line.slug} className="flex gap-3 p-3.5 sm:items-center sm:gap-4 sm:p-5">
+            <li key={cartLineKey(line.slug, line.ageGroup)} className="flex gap-3 p-3.5 sm:items-center sm:gap-4 sm:p-5">
               <Link
                 href={`/adventures/${line.slug}`}
                 className="relative block h-[4.5rem] w-[3.25rem] shrink-0 overflow-hidden rounded-lg border border-line bg-sand sm:h-24 sm:w-[4.25rem]"
@@ -69,7 +70,7 @@ export function CartView() {
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 font-serif text-base font-semibold leading-snug sm:text-xl">{line.name}</p>
                 <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-ink/65">
-                  {t("files")} · {line.fileLocale.toUpperCase()}
+                  {t("files")} · {gameLocaleLabel(line.fileLocale)}{line.ageGroup ? ` · ${ageGroupLabel(line.ageGroup, locale) ?? line.ageGroup}` : ""}
                 </p>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-1">
@@ -80,7 +81,7 @@ export function CartView() {
                     <select
                       className="h-11 rounded-xl border border-line bg-white px-2.5 text-base"
                       value={line.qty}
-                      onChange={(event) => cart.setQty(line.slug, Number(event.target.value))}
+                      onChange={(event) => cart.setQty(line.slug, Number(event.target.value), line.ageGroup)}
                     >
                       {[1, 2, 3].map((qty) => (
                         <option key={qty} value={qty}>
@@ -91,7 +92,7 @@ export function CartView() {
                   </label>
                   <button
                     className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink/65 transition hover:bg-stamp/10 hover:text-stamp"
-                    onClick={() => cart.remove(line.slug)}
+                    onClick={() => cart.remove(line.slug, line.ageGroup)}
                     aria-label={t("remove")}
                     title={t("remove")}
                   >

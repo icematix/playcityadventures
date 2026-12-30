@@ -6,6 +6,7 @@ import { PageHero } from "@/components/page-hero";
 import { RouteArt } from "@/components/route-art";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
+import { ageGroupLabel, fileMatchesAgeGroup, gameLocaleLabel } from "@/lib/locales";
 import { formatMoney } from "@/lib/money";
 import { FILE_ROLES } from "@/lib/locales";
 import { sha256 } from "@/lib/secrets";
@@ -137,7 +138,7 @@ export default async function OrderPage({
                   <div className="mt-6 space-y-6">
                     {order.items.map((item) => {
                       const files = item.product.files
-                        .filter((file) => file.locale === item.locale)
+                        .filter((file) => file.locale === item.locale && fileMatchesAgeGroup(file.role, item.ageGroup))
                         .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
                       const hasAgeGroups = files.some(
                         (f) =>
@@ -180,7 +181,7 @@ export default async function OrderPage({
                               {group.label ? (
                                 <div className="flex items-center justify-between border-b border-line pb-1.5">
                                   <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-sea-deep">
-                                    {group.label} · {item.locale.toUpperCase()}
+                                    {group.label} · {gameLocaleLabel(item.locale)}{item.ageGroup ? ` · ${ageGroupLabel(item.ageGroup, locale) ?? item.ageGroup}` : ""}
                                   </h3>
                                 </div>
                               ) : null}
@@ -260,7 +261,7 @@ export default async function OrderPage({
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-sea-night">{item.name}</p>
                         <p className="mt-0.5 text-sm text-ink/65">
-                          {t("language")}: {item.locale.toUpperCase()} · × {item.quantity}
+                          {t("language")}: {gameLocaleLabel(item.locale)}{item.ageGroup ? ` · ${ageGroupLabel(item.ageGroup, locale) ?? item.ageGroup}` : ""} · × {item.quantity}
                         </p>
                       </div>
                     </li>

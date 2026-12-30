@@ -341,7 +341,16 @@
     "fileA4ColourText": "Edición imprimible ilustrada a todo color (25 páginas A4 por nivel de edad).",
     "fileA4InkSaver": "PDF A4 Ahorro de Tinta",
     "fileA4InkSaverText": "Versión imprimible de bajo consumo de tinta con los mismos retos e ilustraciones.",
-    "trust2Dual": "Smartphone (sin app) + A4 Color y Ahorro de tinta imprimibles"
+    "trust2Dual": "Smartphone (sin app) + A4 Color y Ahorro de tinta imprimibles",
+    "chooseAge": "Elige la edad",
+    "chooseGameLanguage": "Elige el idioma del juego",
+    "age68": "6–8 años",
+    "age912": "9–12 años",
+    "age68Hint": "3 formatos incluidos",
+    "age912Hint": "3 formatos incluidos",
+    "ageFormatNote": "Recibes automáticamente los 3 formatos para la edad y el idioma elegidos: Smartphone Interactivo + A4 Color Premium + A4 Ahorro de Tinta.",
+    "fileSelectableAge": "Elige edad (6–8 o 9–12) e idioma del juego",
+    "fileSelectableAgeText": "Elige un grupo de edad y un idioma de juego para recibir automáticamente los 3 formatos (Smartphone + A4 Color + A4 Ahorro de Tinta)."
   },
   "cart": {
     "title": "Basket",

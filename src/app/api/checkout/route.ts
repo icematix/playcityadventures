@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { AGE_GROUPS, GAME_LOCALES, LOCALES } from "@/lib/locales";
 import { referralCode, referralSessionId } from "@/lib/session";
 import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
 import { parseGiftSendOn } from "@/lib/gift";
@@ -10,7 +11,7 @@ import { createStripeCheckout } from "@/lib/stripe-fulfill";
 import { parseUtmRecord, utmFromCookieHeader } from "@/lib/utm";
 
 const schema = z.object({
-  locale: z.enum(["nl", "en", "fr", "de", "es", "it"]),
+  locale: z.enum(LOCALES),
   email: z.string().email().max(200),
   buyerName: z.string().trim().min(2).max(120),
   countryCode: z.string().regex(/^[A-Za-z]{2}$/),
@@ -29,7 +30,8 @@ const schema = z.object({
     .array(
       z.object({
         slug: z.string().min(1).max(80),
-        fileLocale: z.enum(["nl", "en", "fr", "de", "es", "it"]),
+        fileLocale: z.enum(GAME_LOCALES),
+        ageGroup: z.enum(AGE_GROUPS).optional(),
         qty: z.number().int().min(1).max(3),
       }),
     )

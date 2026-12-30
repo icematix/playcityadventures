@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, Check, ChevronRight, Clock, Download, FileText, F
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AddToCart } from "@/components/add-to-cart";
+import { productRequiresAgeGroup } from "@/lib/locales";
 import { MobileBuyAction } from "@/components/mobile-buy-action";
 import { ageLabel, ProductCard } from "@/components/product-card";
 import { CoverStack } from "@/components/cover-stack";
@@ -169,7 +170,7 @@ export default async function AdventurePage({
 
   const downloads = (hasDualAgeKids
     ? [
-        { icon: Users, title: t("fileDualAge"), text: t("fileDualAgeText") },
+        { icon: Users, title: productRequiresAgeGroup(product.slug) ? t("fileSelectableAge") : t("fileDualAge"), text: productRequiresAgeGroup(product.slug) ? t("fileSelectableAgeText") : t("fileDualAgeText") },
         { icon: Smartphone, title: t("fileMobilePdf"), text: t("fileMobilePdfText") },
         hasA4Colour ? { icon: Printer, title: t("fileA4Colour"), text: t("fileA4ColourText") } : null,
         hasA4InkSaver ? { icon: FileText, title: t("fileA4InkSaver"), text: t("fileA4InkSaverText") } : null,
@@ -337,7 +338,7 @@ export default async function AdventurePage({
               <p className="text-xs text-ink/65">{home("inclBe")}</p>
             </div>
             <div className="mt-4">
-              <AddToCart slug={product.slug} name={product.name} priceGrossBeCents={product.priceGrossBeCents} defaultLocale={locale} fileLocales={fileLocales} />
+              <AddToCart slug={product.slug} name={product.name} priceGrossBeCents={product.priceGrossBeCents} defaultLocale={locale} fileLocales={fileLocales} ageSelectable={productRequiresAgeGroup(product.slug)} />
             </div>
             <ul className="mt-4 space-y-2 border-t border-line pt-4 text-sm text-ink/70">
               {trust.map(([Icon, label]) => (
@@ -589,7 +590,7 @@ export default async function AdventurePage({
                 <p className="text-xs text-ink/65">{home("inclBe")}</p>
               </div>
               <div className="mt-6">
-                <AddToCart slug={product.slug} name={product.name} priceGrossBeCents={product.priceGrossBeCents} defaultLocale={locale} fileLocales={fileLocales} />
+                <AddToCart slug={product.slug} name={product.name} priceGrossBeCents={product.priceGrossBeCents} defaultLocale={locale} fileLocales={fileLocales} ageSelectable={productRequiresAgeGroup(product.slug)} />
               </div>
               <ul className="mt-6 space-y-3 border-t border-line pt-5 text-sm text-ink/70">
                 {[...trust, [Gift, t("trust.gift")] as const, [Lock, t("trust.4")] as const].map(([Icon, label]) => (

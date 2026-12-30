@@ -10,7 +10,8 @@ import { hasMarketingConsent, readBrowserConsent } from "@/lib/cookie-consent";
 import { ga4ValueFromCents, trackGa4BeginCheckout } from "@/lib/ga4";
 import { centsToEur, trackMetaEvent } from "@/lib/meta-pixel";
 import { readStoredUtm } from "@/lib/utm";
-import { useCart } from "./cart-provider";
+import { cartLineKey, useCart } from "./cart-provider";
+import { ageGroupLabel, gameLocaleLabel } from "@/lib/locales";
 import { useGa4MeasurementId } from "./google-analytics";
 import { useMetaPixelId } from "./meta-pixel";
 import { Button } from "./ui/button";
@@ -64,7 +65,8 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
           lines: cart.lines.map((line) => ({
             slug: line.slug,
             fileLocale: line.fileLocale,
-            qty: line.qty,
+          ...(line.ageGroup ? { ageGroup: line.ageGroup } : {}),
+          qty: line.qty,
           })),
         }),
       })
@@ -104,7 +106,8 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
           lines: cart.lines.map((line) => ({
             slug: line.slug,
             fileLocale: line.fileLocale,
-            qty: line.qty,
+          ...(line.ageGroup ? { ageGroup: line.ageGroup } : {}),
+          qty: line.qty,
           })),
         }),
       });
@@ -162,11 +165,12 @@ export function CheckoutForm({ cancelled, simulate }: { cancelled?: boolean; sim
     <>
         <ul className="space-y-3 text-sm">
           {cart.lines.map((line) => (
-            <li key={line.slug} className="flex justify-between gap-4">
+            <li key={cartLineKey(line.slug, line.ageGroup)} className="flex justify-between gap-4">
               <span>
                 {line.name}
-                <span className="block text-xs uppercase tracking-wider text-ink/65">
-                  {line.fileLocale} · × {line.qty}
+                <span className="block text-xs tracking-wider text-ink/65">
+                  {gameLocaleLabel(line.fileLocale)}
+                  {line.ageGroup ? ` · ${ageGroupLabel(line.ageGroup, locale) ?? line.ageGroup}` : ""} · × {line.qty}
                 </span>
               </span>
             </li>

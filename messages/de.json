@@ -337,7 +337,16 @@
     "fileA4ColourText": "Illustrierte Druckausgabe in Farbe (25 A4-Seiten pro Altersstufe).",
     "fileA4InkSaver": "A4 Tintensparendes PDF",
     "fileA4InkSaverText": "Klare, tintensparende Druckversion mit identischen Rätseln und Illustrationen.",
-    "trust2Dual": "Smartphone (ohne App) + druckbare A4-Farb- & Sparversion"
+    "trust2Dual": "Smartphone (ohne App) + druckbare A4-Farb- & Sparversion",
+    "chooseAge": "Altersgruppe wählen",
+    "chooseGameLanguage": "Spielsprache wählen",
+    "age68": "6–8 Jahre",
+    "age912": "9–12 Jahre",
+    "age68Hint": "3 Formate inklusive",
+    "age912Hint": "3 Formate inklusive",
+    "ageFormatNote": "Du erhältst automatisch alle 3 Formate für deine gewählte Altersgruppe und Spielsprache: Smartphone Interaktiv + A4 Premium Farbe + A4 Ink-Saver.",
+    "fileSelectableAge": "Alter (6–8 oder 9–12) & Spielsprache wählen",
+    "fileSelectableAgeText": "Wähle eine Altersgruppe und eine Spielsprache und erhalte automatisch alle 3 Formate (Smartphone + A4 Farbe + A4 Ink-Saver)."
   },
   "cart": {
     "title": "Korb",

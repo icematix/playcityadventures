@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { AGE_GROUPS, GAME_LOCALES } from "@/lib/locales";
 import { allow, assertSameOrigin, clientIp } from "@/lib/rate-limit";
 import { OrderError, quoteLines } from "@/lib/orders";
 import { CHECKOUT_COUNTRIES } from "@/lib/vat";
@@ -12,7 +13,8 @@ const schema = z.object({
     .array(
       z.object({
         slug: z.string().min(1).max(80),
-        fileLocale: z.enum(["nl", "en", "fr", "de", "es", "it"]),
+        fileLocale: z.enum(GAME_LOCALES),
+        ageGroup: z.enum(AGE_GROUPS).optional(),
         qty: z.number().int().min(1).max(3),
       }),
     )

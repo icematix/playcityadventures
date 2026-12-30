@@ -9,6 +9,7 @@
 export const SHELF_CENTS = { kids: 995, adult: 1495, bundle: 1995 } as const;
 
 type Lang = "nl" | "en" | "fr" | "de" | "es" | "it";
+type GameLang = Lang | "pt";
 type Texts = { en: string } & Partial<Record<"nl" | "fr" | "de" | "es" | "it", string>>;
 
 export type GameDestination = {
@@ -40,7 +41,7 @@ export type GameProduct = {
   ageMax: number | null;
   playersMin: number;
   playersMax: number;
-  fileLocales: Lang[];
+  fileLocales: GameLang[];
   listings: EtsyRef[];
   name: string;
   /** Ages, as written in the info site. */
@@ -140,6 +141,20 @@ export const destinations: GameDestination[] = [
     summary: {
       en: "Two illustrated, self-guided walking games through Edinburgh’s Old Town, played from public streets, closes and gardens, with no tickets: a magical family adventure with Isla the unicorn from Greyfriars Bobby to the Canongate, and The Thirteenth Close, an investigation through the closes of the Royal Mile for adults and teens. The game files are in English.",
       nl: "Twee geïllustreerde wandelspellen om zelf te spelen door de Old Town van Edinburgh, gespeeld vanaf openbare straten, closes en tuinen, zonder tickets: een magisch gezinsavontuur met eenhoorn Isla van Greyfriars Bobby tot de Canongate, en The Thirteenth Close, een onderzoek door de closes van de Royal Mile voor volwassenen en tieners. De spelbestanden zijn in het Engels.",
+    },
+  },
+  {
+    slug: "lisbon",
+    countryCode: "PT",
+    sortOrder: 10,
+    name: { en: "Lisbon", nl: "Lissabon", fr: "Lisbonne", de: "Lissabon", es: "Lisboa", it: "Lisbona" },
+    summary: {
+      en: "A family walking adventure through historic Lisbon from Cais das Colunas to Casa dos Bicos: choose ages 6–8 or 9–12 and any of 7 game languages (incl. PT-PT) and receive all 3 formats (Smartphone Interactive, A4 Premium Colour & A4 Ink-Saver).",
+      nl: "Een gezinsavontuur te voet door historisch Lissabon van Cais das Colunas tot Casa dos Bicos: kies leeftijd 6–8 of 9–12 jaar en een van de 7 speltalen (incl. PT-PT) en ontvang meteen alle 3 formaten (Smartphone Interactive, A4 Premium Kleur & A4 Ink-Saver).",
+      fr: "Une aventure familiale à pied dans le Lisbonne historique, de Cais das Colunas à la Casa dos Bicos : choisissez 6–8 ou 9–12 ans et l’une des 7 langues de jeu (dont PT-PT) et recevez les 3 formats (Smartphone, A4 Couleur et A4 Économe).",
+      de: "Ein Familien-Stadtabenteuer durch das historische Lissabon von Cais das Colunas bis zur Casa dos Bicos: Wähle 6–8 oder 9–12 Jahre sowie eine von 7 Spielsprachen (inkl. PT-PT) und erhalte automatisch alle 3 Formate (Smartphone, A4 Farbe & A4 Ink-Saver).",
+      es: "Una aventura familiar a pie por la Lisboa histórica, desde Cais das Colunas hasta la Casa dos Bicos: elige 6–8 o 9–12 años y uno de los 7 idiomas de juego (incl. PT-PT) y recibe los 3 formatos (Smartphone, A4 Color y A4 Ahorro de Tinta).",
+      it: "Un’avventura per famiglie a piedi nella Lisbona storica, da Cais das Colunas a Casa dos Bicos: scegli 6–8 o 9–12 anni e una delle 7 lingue di gioco (incl. PT-PT) e ricevi tutti e 3 i formati (Smartphone, A4 Colori e A4 Risparmio Inchiostro).",
     },
   },
 ];
@@ -791,6 +806,33 @@ export const products: GameProduct[] = [
     summary: {
       en: "The Secret Guardians of Edinburgh and The Thirteenth Close. Both routes run through the Old Town: play them on two days, or let the children do their adventure while the grown-ups work on the case. The game files are in English.",
       nl: "The Secret Guardians of Edinburgh en The Thirteenth Close. Beide routes lopen door de Old Town: speel ze op twee dagen, of laat de kinderen hun avontuur doen terwijl de volwassenen aan de zaak werken. De spelbestanden zijn in het Engels.",
+    },
+  },
+  {
+    slug: "lisbon-kids",
+    sku: "CA-LIS-KID",
+    destinationSlug: "lisbon",
+    kind: "kids",
+    stops: 12,
+    distanceKm: 2.48,
+    routeFrom: "Cais das Colunas",
+    routeTo: "Casa dos Bicos",
+    ageMin: 6,
+    ageMax: 12,
+    playersMin: 1,
+    playersMax: 6,
+    fileLocales: ["nl", "en", "fr", "de", "es", "it", "pt"],
+    listings: [],
+    name: "The Lost Azulejo Compass",
+    ages: "6–8 or 9–12 with a grown-up",
+    facts: "12 stops · 2.48 km · 60–90 min · 100% offline.",
+    summary: {
+      en: "A self-guided kids’ treasure hunt through historic Baixa and Lisbon’s riverfront, from Cais das Colunas to Casa dos Bicos. Pick ages 6–8 (The Lost Azulejo Compass) or 9–12 (The Navigator’s Azulejo Code) and any of 7 game languages (NL, EN, FR, DE, ES, IT, PT-PT). You automatically receive all 3 formats: Smartphone Interactive, A4 Premium Colour and A4 Ink-Saver.",
+      nl: "Een zelfstandige kinderspeurtocht door historisch Lissabon van Cais das Colunas tot Casa dos Bicos. Kies de leeftijd 6–8 jaar (Het Verloren Azulejo-Kompas) of 9–12 jaar (De Azulejo-Code van de Zeevaarder) en een van de 7 speltalen (NL, EN, FR, DE, ES, IT, PT-PT). Je ontvangt automatisch alle 3 formaten: Smartphone Interactive, A4 Premium Kleur en A4 Ink-Saver.",
+      fr: "Un jeu de piste autonome pour enfants dans le Lisbonne historique, de Cais das Colunas à la Casa dos Bicos. Choisissez 6–8 ans ou 9–12 ans et l’une des 7 langues de jeu (NL, EN, FR, DE, ES, IT, PT-PT). Vous recevez automatiquement les 3 formats : Smartphone Interactif, A4 Couleur et A4 Économe en encre.",
+      de: "Eine selbstgeführte Kinder-Schatzsuche durch das historische Lissabon von Cais das Colunas bis zur Casa dos Bicos. Wähle 6–8 oder 9–12 Jahre und eine von 7 Spielsprachen (NL, EN, FR, DE, ES, IT, PT-PT). Du erhältst automatisch alle 3 Formate: Smartphone Interaktiv, A4 Farbe und A4 Ink-Saver.",
+      es: "Una búsqueda del tesoro autoguiada para niños por la Lisboa histórica, de Cais das Colunas a la Casa dos Bicos. Elige 6–8 o 9–12 años y uno de los 7 idiomas de juego (NL, EN, FR, DE, ES, IT, PT-PT). Recibes automáticamente los 3 formatos: Smartphone Interactivo, A4 Color y A4 Ahorro de Tinta.",
+      it: "Una caccia al tesoro autoguidata per bambini nella Lisbona storica, da Cais das Colunas a Casa dos Bicos. Scegli 6–8 o 9–12 anni e una delle 7 lingue di gioco (NL, EN, FR, DE, ES, IT, PT-PT). Ricevi automaticamente tutti e 3 i formati: Smartphone Interattivo, A4 Colori e A4 Risparmio Inchiostro.",
     },
   },
 ];

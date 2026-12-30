@@ -1,5 +1,14 @@
 // Game titles in the shop language, as printed on the covers of the game files in that language.
 const TITLES: Record<string, Partial<Record<string, string>>> = {
+  "lisbon-kids": {
+    en: "The Lost Azulejo Compass",
+    nl: "Het Verloren Azulejo-Kompas",
+    fr: "La Boussole d’Azulejos Perdue",
+    de: "Der Verlorene Azulejo-Kompass",
+    es: "La Brújula de Azulejos Perdida",
+    it: "La Bussola di Azulejos Perduta",
+    pt: "A Bússola de Azulejos Perdida",
+  },
   "bruges-kids": {
     en: "The Secret of the Golden Dragon",
     nl: "Het geheim van de Gouden Draak",

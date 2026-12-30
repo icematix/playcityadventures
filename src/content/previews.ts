@@ -51,6 +51,7 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "berlin-adult": { en: 3 },
   "porto-kids": { en: 3 },
   "porto-adult": { en: 3 },
+  "lisbon-kids": { de: 7, en: 7, es: 7, fr: 7, it: 7, nl: 7, pt: 7 },
 };
 
 export type PreviewKind = "kids" | "adult";
@@ -82,6 +83,7 @@ export const GAME_ROLES: Record<string, readonly string[]> = {
   "berlin-adult": ["cover", "map", "suspects"],
   "porto-kids": ["cover", "map", "stop"],
   "porto-adult": ["cover", "map", "stop"],
+  "lisbon-kids": ["cover", "story", "stop68", "stop912", "smartphone", "a4colour", "inksaver"],
 };
 
 /** The role of page `index` (0-based) of a game. */

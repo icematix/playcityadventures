@@ -337,7 +337,16 @@
     "fileA4ColourText": "Full-colour illustrated print edition (25 A4 pages per age level).",
     "fileA4InkSaver": "A4 Ink-Saver PDF",
     "fileA4InkSaverText": "Crisp ink-friendly print edition with identical puzzles and illustrations.",
-    "trust2Dual": "Smartphone (no app) + printable A4 Colour & Ink-Saver"
+    "trust2Dual": "Smartphone (no app) + printable A4 Colour & Ink-Saver",
+    "chooseAge": "Choose age group",
+    "chooseGameLanguage": "Choose game language",
+    "age68": "6–8 years",
+    "age912": "9–12 years",
+    "age68Hint": "3 formats included",
+    "age912Hint": "3 formats included",
+    "ageFormatNote": "You automatically receive all 3 formats for your chosen age group and game language: Smartphone Interactive + A4 Premium Colour + A4 Ink-Saver.",
+    "fileSelectableAge": "Choose age (6–8 or 9–12) & game language",
+    "fileSelectableAgeText": "Pick one age group and one game language to receive all 3 formats automatically (Smartphone Interactive + A4 Colour + A4 Ink-Saver)."
   },
   "cart": {
     "title": "Basket",

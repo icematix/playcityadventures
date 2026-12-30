@@ -337,7 +337,16 @@
     "fileA4ColourText": "Édition imprimable illustrée en couleur (25 pages A4 par niveau d’âge).",
     "fileA4InkSaver": "PDF A4 Éco-Encre",
     "fileA4InkSaverText": "Version imprimable économique en encre avec les mêmes énigmes et illustrations.",
-    "trust2Dual": "Smartphone (sans app) + A4 Couleur & Éco-Encre à imprimer"
+    "trust2Dual": "Smartphone (sans app) + A4 Couleur & Éco-Encre à imprimer",
+    "chooseAge": "Choisissez l’âge",
+    "chooseGameLanguage": "Choisissez la langue du jeu",
+    "age68": "6–8 ans",
+    "age912": "9–12 ans",
+    "age68Hint": "3 formats inclus",
+    "age912Hint": "3 formats inclus",
+    "ageFormatNote": "Vous recevez automatiquement les 3 formats pour l’âge et la langue choisis : Smartphone Interactif + A4 Premium Couleur + A4 Économe en encre.",
+    "fileSelectableAge": "Choisissez l’âge (6–8 ou 9–12 ans) et la langue",
+    "fileSelectableAgeText": "Choisissez une tranche d’âge et une langue de jeu pour recevoir automatiquement les 3 formats (Smartphone + A4 Couleur + A4 Économe)."
   },
   "cart": {
     "title": "Panier",

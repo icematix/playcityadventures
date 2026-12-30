@@ -337,7 +337,16 @@
     "fileA4ColourText": "Geïllustreerde printversie in kleur (25 A4-pagina’s per leeftijdsniveau).",
     "fileA4InkSaver": "A4 Inktvriendelijke PDF",
     "fileA4InkSaverText": "Scherpe zwart-wit/inktbesparende printversie met identieke opdrachten en illustraties.",
-    "trust2Dual": "Smartphone (geen app) + printbare A4 Kleur & Inktvriendelijk"
+    "trust2Dual": "Smartphone (geen app) + printbare A4 Kleur & Inktvriendelijk",
+    "chooseAge": "Kies de leeftijd",
+    "chooseGameLanguage": "Kies de speltaal",
+    "age68": "6–8 jaar",
+    "age912": "9–12 jaar",
+    "age68Hint": "3 formaten inbegrepen",
+    "age912Hint": "3 formaten inbegrepen",
+    "ageFormatNote": "Je ontvangt automatisch alle 3 formaten voor de gekozen leeftijd en speltaal: Smartphone Interactive + A4 Premium Kleur + A4 Ink-Saver.",
+    "fileSelectableAge": "Kies leeftijd (6–8 of 9–12 jaar) & speltaal",
+    "fileSelectableAgeText": "Je kiest 1 leeftijdsgroep en 1 speltaal en ontvangt automatisch alle 3 formaten (Smartphone Interactive + A4 Kleur + A4 Ink-Saver)."
   },
   "cart": {
     "title": "Mandje",

@@ -10,12 +10,12 @@ import { isLocale, type Locale } from "@/lib/locales";
 export type CityFaqItem = { q: string; a: string };
 
 const LANG_NAME: Record<Locale, Record<string, string>> = {
-  en: { en: "English", nl: "Dutch", fr: "French", de: "German", es: "Spanish", it: "Italian" },
-  nl: { en: "Engels", nl: "Nederlands", fr: "Frans", de: "Duits", es: "Spaans", it: "Italiaans" },
-  fr: { en: "anglais", nl: "néerlandais", fr: "français", de: "allemand", es: "espagnol", it: "italien" },
-  de: { en: "Englisch", nl: "Niederländisch", fr: "Französisch", de: "Deutsch", es: "Spanisch", it: "Italienisch" },
-  es: { en: "inglés", nl: "neerlandés", fr: "francés", de: "alemán", es: "español", it: "italiano" },
-  it: { en: "inglese", nl: "olandese", fr: "francese", de: "tedesco", es: "spagnolo", it: "italiano" },
+  en: { en: "English", nl: "Dutch", fr: "French", de: "German", es: "Spanish", it: "Italian", pt: "Portuguese" },
+  nl: { en: "Engels", nl: "Nederlands", fr: "Frans", de: "Duits", es: "Spaans", it: "Italiaans", pt: "Portugees" },
+  fr: { en: "anglais", nl: "néerlandais", fr: "français", de: "allemand", es: "espagnol", it: "italien", pt: "portugais" },
+  de: { en: "Englisch", nl: "Niederländisch", fr: "Französisch", de: "Deutsch", es: "Spanisch", it: "Italienisch", pt: "Portugiesisch" },
+  es: { en: "inglés", nl: "neerlandés", fr: "francés", de: "alemán", es: "español", it: "italiano", pt: "portugués" },
+  it: { en: "inglese", nl: "olandese", fr: "francese", de: "tedesco", es: "spagnolo", it: "italiano", pt: "portoghese" },
 };
 
 function cityName(slug: string, locale: Locale): string {
@@ -24,12 +24,12 @@ function cityName(slug: string, locale: Locale): string {
   return city.name[locale] ?? city.name.en;
 }
 
-function gamesFor(slug: string): { kids: GameProduct; adult: GameProduct; bundle: GameProduct } | null {
+function gamesFor(slug: string): { kids: GameProduct; adult?: GameProduct; bundle?: GameProduct } | null {
   const rows = products.filter((item) => item.destinationSlug === slug);
   const kids = rows.find((item) => item.kind === "kids");
   const adult = rows.find((item) => item.kind === "adult");
   const bundle = rows.find((item) => item.kind === "bundle");
-  if (!kids || !adult || !bundle) return null;
+  if (!kids) return null;
   return { kids, adult, bundle };
 }
 
@@ -64,8 +64,16 @@ function statedRoute(product: GameProduct): product is GameProduct & { routeFrom
   return Boolean(product.routeFrom && product.routeTo && product.routeFrom !== "not stated" && product.routeTo !== "not stated");
 }
 
-function walkAnswer(locale: Locale, city: string, kids: GameProduct, adult: GameProduct): string {
+function walkAnswer(locale: Locale, city: string, kids: GameProduct, adult?: GameProduct): string {
   const kidsTitle = title(kids, locale, city);
+  if (!adult) {
+    if (locale === "nl") return `Het kinderspel ${kidsTitle} in ${city}: ${facts(kids, locale)}`;
+    if (locale === "fr") return `Le jeu enfants ${kidsTitle} à ${city} : ${facts(kids, locale)}`;
+    if (locale === "de") return `Das Kinderspiel ${kidsTitle} in ${city}: ${facts(kids, locale)}`;
+    if (locale === "es") return `El juego infantil ${kidsTitle} en ${city}: ${facts(kids, locale)}`;
+    if (locale === "it") return `Il gioco per bambini ${kidsTitle} a ${city}: ${facts(kids, locale)}`;
+    return `The kids’ game ${kidsTitle} in ${city}: ${facts(kids, locale)}`;
+  }
   const adultTitle = title(adult, locale, city);
   if (locale === "nl") {
     return `Het kinderspel ${kidsTitle}: ${facts(kids, locale)} Het spel voor volwassenen ${adultTitle}: ${facts(adult, locale)}`;
@@ -79,9 +87,9 @@ function walkAnswer(locale: Locale, city: string, kids: GameProduct, adult: Game
   return `The kids’ game ${kidsTitle}: ${facts(kids, locale)} The adult game ${adultTitle}: ${facts(adult, locale)}`;
 }
 
-function routeAnswer(locale: Locale, city: string, kids: GameProduct, adult: GameProduct): string {
+function routeAnswer(locale: Locale, city: string, kids: GameProduct, adult?: GameProduct): string {
   const kidsTitle = title(kids, locale, city);
-  const adultTitle = title(adult, locale, city);
+  const adultTitle = adult ? title(adult, locale, city) : "";
   const parts: string[] = [];
   if (statedRoute(kids)) {
     if (locale === "nl") parts.push(`Het kinderspel ${kidsTitle} start bij ${kids.routeFrom} en eindigt bij ${kids.routeTo}.`);
@@ -89,7 +97,7 @@ function routeAnswer(locale: Locale, city: string, kids: GameProduct, adult: Gam
     else if (locale === "de") parts.push(`Das Kinderspiel ${kidsTitle} startet bei ${kids.routeFrom} und endet bei ${kids.routeTo}.`);
     else parts.push(`The kids’ game ${kidsTitle} starts at ${kids.routeFrom} and ends at ${kids.routeTo}.`);
   }
-  if (statedRoute(adult)) {
+  if (adult && statedRoute(adult)) {
     if (locale === "nl") parts.push(`Het spel voor volwassenen ${adultTitle} start bij ${adult.routeFrom} en eindigt bij ${adult.routeTo}.`);
     else if (locale === "fr") parts.push(`Le jeu adultes ${adultTitle} commence à ${adult.routeFrom} et se termine à ${adult.routeTo}.`);
     else if (locale === "de") parts.push(`Das Spiel für Erwachsene ${adultTitle} startet bei ${adult.routeFrom} und endet bei ${adult.routeTo}.`);
@@ -98,9 +106,17 @@ function routeAnswer(locale: Locale, city: string, kids: GameProduct, adult: Gam
   return parts.join(" ");
 }
 
-function ageAnswer(locale: Locale, city: string, kids: GameProduct, adult: GameProduct, bundle: GameProduct): string {
+function ageAnswer(locale: Locale, city: string, kids: GameProduct, adult?: GameProduct, bundle?: GameProduct): string {
   const { ageMin, ageMax } = kids;
   const kidsTitle = title(kids, locale, city);
+  if (!adult || !bundle) {
+    if (locale === "nl") return `${kidsTitle} is voor kinderen van ${ageMin} tot ${ageMax} jaar (met aparte edities voor 6–8 en 9–12 jaar), samen met een volwassene.`;
+    if (locale === "fr") return `${kidsTitle} s’adresse aux enfants de ${ageMin} à ${ageMax} ans (éditions 6–8 et 9–12 ans), avec un adulte.`;
+    if (locale === "de") return `${kidsTitle} ist für Kinder von ${ageMin} bis ${ageMax} Jahren (Ausgaben für 6–8 und 9–12 Jahre) mit einem Erwachsenen.`;
+    if (locale === "es") return `${kidsTitle} es para niños de ${ageMin} a ${ageMax} años (ediciones 6–8 y 9–12 años), con un adulto.`;
+    if (locale === "it") return `${kidsTitle} è per bambini dai ${ageMin} ai ${ageMax} anni (edizioni 6–8 e 9–12 anni), con un adulto.`;
+    return `${kidsTitle} is for children aged ${ageMin} to ${ageMax} (separate 6–8 and 9–12 editions), with a grown-up.`;
+  }
   const adultTitle = title(adult, locale, city);
   const bundleTitle = title(bundle, locale, city);
   if (locale === "nl") {
@@ -115,8 +131,16 @@ function ageAnswer(locale: Locale, city: string, kids: GameProduct, adult: GameP
   return `${kidsTitle} is for children aged ${ageMin} to ${ageMax}, with a grown-up. ${adultTitle} is for adults and teens from 16. ${bundleTitle} includes both games.`;
 }
 
-function languageAnswer(locale: Locale, city: string, kids: GameProduct, adult: GameProduct, bundle: GameProduct): string {
+function languageAnswer(locale: Locale, city: string, kids: GameProduct, adult?: GameProduct, bundle?: GameProduct): string {
   const kidsLangs = languageList(kids.fileLocales, locale);
+  if (!adult || !bundle) {
+    if (locale === "nl") return `De spelbestanden voor ${city} zijn beschikbaar in het ${kidsLangs}.`;
+    if (locale === "fr") return `Les fichiers du jeu pour ${city} sont disponibles en ${kidsLangs}.`;
+    if (locale === "de") return `Die Spieldateien für ${city} gibt es auf ${kidsLangs}.`;
+    if (locale === "es") return `Los archivos del juego para ${city} están disponibles en ${kidsLangs}.`;
+    if (locale === "it") return `I file del gioco per ${city} sono disponibili in ${kidsLangs}.`;
+    return `The game files for ${city} are available in ${kidsLangs}.`;
+  }
   const adultLangs = languageList(adult.fileLocales, locale);
   const bundleLangs = languageList(bundle.fileLocales, locale);
   const sameKidsAdult = kids.fileLocales.join() === adult.fileLocales.join();

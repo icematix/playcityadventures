@@ -5,6 +5,92 @@ export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
 }
 
+/**
+ * Game / file languages — independent of website UI locales.
+ * Portugal Portuguese (pt / PT-PT) is a game language without adding a PT website UI locale.
+ */
+export const GAME_LOCALES = ["nl", "en", "fr", "de", "es", "it", "pt"] as const;
+export type GameLocale = (typeof GAME_LOCALES)[number];
+
+export function isGameLocale(value: string): value is GameLocale {
+  return (GAME_LOCALES as readonly string[]).includes(value);
+}
+
+export type GameLanguageMeta = {
+  code: GameLocale;
+  bcp47: string;
+  nativeName: string;
+  flag: string;
+  label: string;
+};
+
+export const GAME_LANGUAGE_META: Record<GameLocale, GameLanguageMeta> = {
+  nl: { code: "nl", bcp47: "NL-BE", nativeName: "Nederlands", flag: "🇧🇪", label: "Nederlands (NL-BE)" },
+  en: { code: "en", bcp47: "EN-GB", nativeName: "English", flag: "🇬🇧", label: "English (EN-GB)" },
+  fr: { code: "fr", bcp47: "FR-FR", nativeName: "Français", flag: "🇫🇷", label: "Français (FR-FR)" },
+  de: { code: "de", bcp47: "DE-DE", nativeName: "Deutsch", flag: "🇩🇪", label: "Deutsch (DE-DE)" },
+  es: { code: "es", bcp47: "ES-ES", nativeName: "Español", flag: "🇪🇸", label: "Español (ES-ES)" },
+  it: { code: "it", bcp47: "IT-IT", nativeName: "Italiano", flag: "🇮🇹", label: "Italiano (IT-IT)" },
+  pt: {
+    code: "pt",
+    bcp47: "PT-PT",
+    nativeName: "Português (Portugal)",
+    flag: "🇵🇹",
+    label: "Português (Portugal) (PT-PT)",
+  },
+};
+
+export function gameLocaleLabel(code: string): string {
+  return isGameLocale(code) ? GAME_LANGUAGE_META[code].label : code.toUpperCase();
+}
+
+export const AGE_GROUPS = ["6-8", "9-12"] as const;
+export type AgeGroup = (typeof AGE_GROUPS)[number];
+
+export function isAgeGroup(value: string | null | undefined): value is AgeGroup {
+  return typeof value === "string" && (AGE_GROUPS as readonly string[]).includes(value);
+}
+
+const AGE_SELECTABLE_SLUGS = new Set<string>(["lisbon-kids"]);
+
+export function productRequiresAgeGroup(slug: string): boolean {
+  return AGE_SELECTABLE_SLUGS.has(slug);
+}
+
+/**
+ * Filter a ProductFile role by the purchased ageGroup.
+ * When ageGroup is null/undefined (all legacy & dual-age products like Bruges Kids),
+ * every file for that product + game locale is entitled.
+ */
+export function fileMatchesAgeGroup(role: string, ageGroup: string | null | undefined): boolean {
+  if (!ageGroup) return true;
+  if (ageGroup === "6-8") return role.startsWith("kids-6-8-");
+  if (ageGroup === "9-12") return role.startsWith("kids-9-12-");
+  return false;
+}
+
+export function ageGroupLabel(ageGroup: string | null | undefined, uiLocale: string): string | null {
+  if (!isAgeGroup(ageGroup)) return null;
+  if (ageGroup === "6-8") {
+    switch (uiLocale) {
+      case "nl": return "6–8 jaar";
+      case "fr": return "6–8 ans";
+      case "de": return "6–8 Jahre";
+      case "es": return "6–8 años";
+      case "it": return "6–8 anni";
+      default: return "6–8 years";
+    }
+  }
+  switch (uiLocale) {
+    case "nl": return "9–12 jaar";
+    case "fr": return "9–12 ans";
+    case "de": return "9–12 Jahre";
+    case "es": return "9–12 años";
+    case "it": return "9–12 anni";
+    default: return "9–12 years";
+  }
+}
+
 export function localeTag(locale: string): string {
   switch (locale) {
     case "nl":
@@ -17,6 +103,8 @@ export function localeTag(locale: string): string {
       return "es-ES";
     case "it":
       return "it-IT";
+    case "pt":
+      return "pt-PT";
     default:
       return "en-GB";
   }

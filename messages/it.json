@@ -341,7 +341,16 @@
     "fileA4ColourText": "Edizione stampabile illustrata a colori (25 pagine A4 per fascia d’età).",
     "fileA4InkSaver": "PDF A4 Risparmio Inchiostro",
     "fileA4InkSaverText": "Versione stampabile a basso consumo di inchiostro con enigmi e illustrazioni identici.",
-    "trust2Dual": "Smartphone (senza app) + A4 Colore e Risparmio inchiostro stampabili"
+    "trust2Dual": "Smartphone (senza app) + A4 Colore e Risparmio inchiostro stampabili",
+    "chooseAge": "Scegli l’età",
+    "chooseGameLanguage": "Scegli la lingua del gioco",
+    "age68": "6–8 anni",
+    "age912": "9–12 anni",
+    "age68Hint": "3 formati inclusi",
+    "age912Hint": "3 formati inclusi",
+    "ageFormatNote": "Ricevi automaticamente tutti e 3 i formati per l’età e la lingua scelte: Smartphone Interattivo + A4 Colori Premium + A4 Risparmio Inchiostro.",
+    "fileSelectableAge": "Scegli età (6–8 o 9–12) e lingua di gioco",
+    "fileSelectableAgeText": "Scegli una fascia d’età e una lingua di gioco per ricevere automaticamente tutti e 3 i formati (Smartphone + A4 Colori + A4 Risparmio Inchiostro)."
   },
   "cart": {
     "title": "Basket",
