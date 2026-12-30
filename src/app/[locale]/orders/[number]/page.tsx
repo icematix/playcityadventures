@@ -139,7 +139,14 @@ export default async function OrderPage({
                       const files = item.product.files
                         .filter((file) => file.locale === item.locale)
                         .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
-                      const hasAgeGroups = files.some((f) => f.role.startsWith("kids-6-8-") || f.role.startsWith("kids-9-12-"));
+                      const hasAgeGroups = files.some(
+                        (f) =>
+                          f.role.startsWith("kids-6-8-") ||
+                          f.role.startsWith("kids-9-12-") ||
+                          f.role === "adult-mobile" ||
+                          f.role === "adult-a4-colour" ||
+                          f.role === "adult-a4-inksaver",
+                      );
                       const groups = hasAgeGroups
                         ? [
                             { key: "kids68", label: t("groups.kids68"), items: files.filter((f) => f.role.startsWith("kids-6-8-")) },

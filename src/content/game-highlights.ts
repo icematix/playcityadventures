@@ -351,7 +351,47 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
       ],
       "whoIsItFor": "Für Erwachsene und Jugendliche ab 16, Paare, Freunde oder Familien mit älteren Kindern, die Krimigeschichten mit echter Geschichte mögen.",
       "metaDescriptionSuggestion": "Detektivspiel in Brügge ab 16: Folgt der Spur eines verschwundenen Antiquars durch das alte Kaufmannsviertel und entlarvt den Dieb des Kaufmannsbuchs."
-    }
+    },
+    "es": {
+      "missionHook": "Un domingo por la mañana en Brujas, aparece un sobre bajo la puerta de Verlinde Antiquariaat: una hoja con símbolos extraños, una ruta a pie y una sola frase del propietario desaparecido. Su sobrina Lotte sabe por qué se marchó su tío Ambroos: su libro mayor de 1478 fue sustituido por una falsificación y el lunes sale a subasta. Cinco personas tuvieron acceso y una es el ladrón. Sigue el rastro de Ambroos por el antiguo barrio mercantil y resuelve el caso antes del anochecer.",
+      "whatYouWillSee": [
+        { "name": "El Markt", "note": "El prólogo comienza en el lado norte de la gran plaza, junto a Vlamingstraat." },
+        { "name": "Hof Bladelin y la Logia Genovesa", "note": "Casas mercantiles de la época dorada de Brujas, llenas de detalles tallados." },
+        { "name": "La Poortersloge", "note": "La antigua lonja burguesa en Academiestraat, con su pórtico y el oso blanco." },
+        { "name": "Jan van Eyckplein", "note": "La antigua plaza portuaria con el Tolhuis y la estatua del pintor Jan van Eyck." },
+        { "name": "El puente de la Torre y Sint-Gilliskerk", "note": "El puente al final de Spaanse Loskaai y la iglesia de San Gil." },
+        { "name": "Spanjaardstraat y el Augustijnenbrug", "note": "Portadas renacentistas, la casa de los notarios y el puente de tres arcos." }
+      ],
+      "whatToExpect": [
+        "Recorre 12 paradas más un prólogo, unos 2,1 km por el antiguo barrio mercantil de Brujas.",
+        "En cada parada observas detalles reales en fachadas, pórticos o puentes para desbloquear la siguiente pista.",
+        "Analizas a los cinco sospechosos, sus coartadas y los hechos del caso en tu registro de pruebas.",
+        "Juega a tu ritmo: calcula 90–150 minutos con tiempo para una pausa junto a los canales.",
+        "Incluye pistas progresivas, soluciones y los 3 formatos: PDF interactivo para móvil (9:16), A4 Color y A4 Ahorro de tinta."
+      ],
+      "whoIsItFor": "Para adultos y jóvenes desde 16 años, parejas, amigos o familias con hijos mayores que disfrutan de un misterio histórico al aire libre.",
+      "metaDescriptionSuggestion": "Juego de detectives en Brujas (16+): sigue el rastro de un anticuario desaparecido por el barrio mercantil y descubre al ladrón. 12 paradas."
+    },
+    "it": {
+      "missionHook": "Una domenica mattina a Bruges, una busta viene infilata sotto la porta di Verlinde Antiquariaat: un foglio con strani simboli, un vecchio percorso a piedi e una frase del proprietario scomparso. Sua nipote Lotte sa perché lo zio Ambroos se n’è andato: il suo libro mastro del 1478 è stato sostituito con un falso e lunedì andrà all’asta. Cinque persone potevano accedervi e una è il ladro. Segui le tracce di Ambroos nel quartiere mercantile e trova la prova decisiva.",
+      "whatYouWillSee": [
+        { "name": "Il Markt", "note": "Il prologo inizia sul lato nord della piazza principale, all’angolo con Vlamingstraat." },
+        { "name": "Hof Bladelin e la Loggia Genovese", "note": "Dimore mercantili dell’epoca d’oro di Bruges, ricche di dettagli scolpiti." },
+        { "name": "La Poortersloge", "note": "L’antica loggia borghese in Academiestraat, con il portale decorato e l’orso bianco." },
+        { "name": "Jan van Eyckplein", "note": "L’antica piazza del porto con il Tolhuis e la statua del pittore Jan van Eyck." },
+        { "name": "Il Ponte della Torre e Sint-Gilliskerk", "note": "Il ponte in fondo a Spaanse Loskaai e la chiesa di San Gilles." },
+        { "name": "Spanjaardstraat e l’Augustijnenbrug", "note": "Portali rinascimentali, la casa dei notai e il ponte a tre archi." }
+      ],
+      "whatToExpect": [
+        "Percorri 12 tappe più un prologo, circa 2,1 km nell’antico quartiere mercantile di Bruges.",
+        "A ogni tappa osservi dettagli reali su facciate, portali o ponti per sbloccare il documento successivo.",
+        "Esamini i cinque sospettati, i loro numeri e i fatti del caso nel tuo registro delle prove.",
+        "Gioca al tuo ritmo: calcola 90–150 minuti, con tutto il tempo per una pausa lungo i canali.",
+        "Include indizi progressivi, soluzioni e tutti e 3 i formati: PDF interattivo smartphone (9:16), A4 Colore e A4 Risparmio inchiostro."
+      ],
+      "whoIsItFor": "Per adulti e ragazzi dai 16 anni in su, coppie, amici o famiglie con figli grandi che amano un giallo storico all’aperto.",
+      "metaDescriptionSuggestion": "Gioco investigativo a Bruges (16+): segui le tracce di un antiquario scomparso nel quartiere mercantile e smaschera il ladro. 12 tappe."
+    },
   },
   "bruges-bundle": {
     "nl": {
@@ -505,7 +545,45 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
       ],
       "whoIsItFor": "Für Familien mit gemischtem Alter: Kinder von 6 bis 12 spielen die Drachenschatzsuche mit einem Erwachsenen, während Teenager und Erwachsene ab 16 den Detektivfall übernehmen.",
       "metaDescriptionSuggestion": "Brügge-Paket: eine Drachenschatzsuche für Kinder von 6 bis 12 und ein Detektivfall ab 16, zwei selbstgeführte Spaziergänge durch das alte Brügge."
-    }
+    },
+    "es": {
+      "missionHook": "Dos aventuras completas en una misma ciudad medieval. En El secreto del Dragón Dorado, Fien y el pequeño dragón Glinster buscan un huevo dorado escondido mientras Ekster la urraca vigila cada brillo. En El misterio del mercader desaparecido, un anticuario ha desaparecido y su libro mayor fue cambiado por una falsificación en el antiguo barrio mercantil. Los niños siguen al dragón del Markt al Minnewater y los adultos resuelven el crimen entre casas mercantiles y puentes.",
+      "whatYouWillSee": [
+        { "name": "El Markt", "note": "Punto de partida de la búsqueda del dragón y prólogo del caso del mercader." },
+        { "name": "Rozenhoedkaai", "note": "La célebre vista de los canales en el recorrido infantil." },
+        { "name": "El Begijnhof y el Minnewater", "note": "La puerta del beguinaje y el lago donde termina la aventura infantil." },
+        { "name": "Hof Bladelin y la Poortersloge", "note": "Casas mercantiles de la Brujas comercial en la ruta de detectives." },
+        { "name": "Jan van Eyckplein", "note": "La antigua plaza portuaria con la estatua del pintor." },
+        { "name": "Spanjaardstraat y el Augustijnenbrug", "note": "Portadas renacentistas y el puente de tres arcos." }
+      ],
+      "whatToExpect": [
+        "Dos juegos completos: 12 paradas para niños (niveles 6–8 y 9–12) y 12 paradas más prólogo para adultos (16+).",
+        "La ruta infantil recorre unos 2,5 km (1,5–2 h) y la ruta de detectives unos 2,1 km (90–150 min).",
+        "Recibes los 9 PDF en tu idioma: móvil 9:16 offline, A4 Color Premium y A4 Ahorro de tinta para ambos juegos.",
+        "Incluye pistas progresivas y soluciones completas para que nadie se quede atascado en ningún momento."
+      ],
+      "whoIsItFor": "Para familias de distintas edades: los niños de 6 a 12 años juegan la búsqueda del dragón y los jóvenes y adultos de 16+ resuelven el caso de detectives.",
+      "metaDescriptionSuggestion": "Pack Brujas: búsqueda del tesoro infantil (6–12) y juego de detectives (16+), dos rutas autónomas por la Brujas medieval con 9 PDF."
+    },
+    "it": {
+      "missionHook": "Due avventure complete nella stessa città medievale. Ne Il segreto del Drago d’Oro, Fien e il piccolo drago Glinster cercano un uovo d’oro nascosto mentre la gazza Ekster tiene d’occhio ogni luccichio. Ne Il mistero del mercante scomparso, un antiquario è sparito e il suo libro mastro è stato sostituito con un falso nel quartiere mercantile. I bambini seguono il drago dal Markt al Minnewater, mentre ragazzi e adulti risolvono il caso tra palazzi e ponti antichi.",
+      "whatYouWillSee": [
+        { "name": "Il Markt", "note": "Punto di partenza della caccia al drago e prologo del caso del mercante." },
+        { "name": "Rozenhoedkaai", "note": "La celebre veduta sui canali lungo il percorso per bambini." },
+        { "name": "Il Begijnhof e il Minnewater", "note": "La porta del beghinaggio e il lago dove si conclude la caccia al drago." },
+        { "name": "Hof Bladelin e la Poortersloge", "note": "Dimore mercantili della Bruges commerciale lungo la pista investigativa." },
+        { "name": "Jan van Eyckplein", "note": "L’antica piazza del porto con la statua del pittore." },
+        { "name": "Spanjaardstraat e l’Augustijnenbrug", "note": "Portali rinascimentali e il ponte a tre archi." }
+      ],
+      "whatToExpect": [
+        "Due giochi completi: 12 tappe per bambini (livelli 6–8 e 9–12) e 12 tappe più prologo per adulti (16+).",
+        "Il percorso bambini è di circa 2,5 km (1,5–2 ore) e il giallo adulti di circa 2,1 km (90–150 minuti).",
+        "Ricevi tutti i 9 PDF nella tua lingua: smartphone 9:16 offline, A4 Colore Premium e A4 Risparmio inchiostro.",
+        "Include indizi progressivi e soluzioni complete per entrambi i giochi, da giocare in due giorni o in parallelo."
+      ],
+      "whoIsItFor": "Per famiglie di età diverse: i bambini di 6–12 anni giocano la caccia al drago mentre ragazzi e adulti 16+ affrontano il caso investigativo.",
+      "metaDescriptionSuggestion": "Pacchetto Bruges: caccia al tesoro bambini (6–12) e gioco investigativo (16+), due percorsi autonomi nella Bruges medievale con 9 PDF."
+    },
   },
   "amsterdam-kids": {
     "nl": {

@@ -444,7 +444,10 @@
       "kids-6-8-a4-inksaver": "Kinder 6–8 Jahre · A4 Tintensparend (Druckversion)",
       "kids-9-12-mobile": "Kinder 9–12 Jahre · Interaktives Smartphone-PDF (9:16)",
       "kids-9-12-a4-colour": "Kinder 9–12 Jahre · A4 Premium-Farbe (Druckversion)",
-      "kids-9-12-a4-inksaver": "Kinder 9–12 Jahre · A4 Tintensparend (Druckversion)"
+      "kids-9-12-a4-inksaver": "Kinder 9–12 Jahre · A4 Tintensparend (Druckversion)",
+      "adult-mobile": "Erwachsene (16+) · Interaktives Smartphone-PDF (9:16)",
+      "adult-a4-colour": "Erwachsene (16+) · A4 Premium-Farbe (Druckversion)",
+      "adult-a4-inksaver": "Erwachsene (16+) · A4 Tintensparend (Druckversion)"
     },
     "validNote": "Sieben Tage gültig, bis zu 30 Downloads. ZIP-Dateien zuerst entpacken und mit der Datei beginnen, deren Name mit 00 anfängt.",
     "giftFrom": "Ein Geschenk von {name}",

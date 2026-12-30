@@ -22,7 +22,7 @@ test("shelf prices are the round Belgian amounts", () => {
   }
 });
 
-test("Bruges listings are confirmed, all languages, bundle without English", () => {
+test("Bruges listings are confirmed across all 6 languages (kids, adult, bundle)", () => {
   const bruges = products.filter((product) => product.destinationSlug === "bruges");
   assert.deepEqual(
     bruges.map((product) => product.kind),
@@ -33,8 +33,8 @@ test("Bruges listings are confirmed, all languages, bundle without English", () 
   assert.equal(bruges[1]?.listings[0]?.etsyListingId, "4626801882");
   assert.equal(bruges[1]?.listings[0]?.idStatus, "verified");
   assert.deepEqual(bruges[0]?.fileLocales, ["nl", "en", "fr", "de", "es", "it"]);
-  assert.deepEqual(bruges[1]?.fileLocales, ["en", "nl", "fr", "de"]);
-  assert.deepEqual(bruges[2]?.fileLocales, ["nl", "fr", "de"]);
+  assert.deepEqual(bruges[1]?.fileLocales, ["nl", "en", "fr", "de", "es", "it"]);
+  assert.deepEqual(bruges[2]?.fileLocales, ["nl", "en", "fr", "de", "es", "it"]);
 });
 
 test("bundles do not invent a combined distance", () => {

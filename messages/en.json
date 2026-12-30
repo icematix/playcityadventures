@@ -444,7 +444,10 @@
       "kids-6-8-a4-inksaver": "Kids 6–8 · A4 Ink-Saver (printable)",
       "kids-9-12-mobile": "Kids 9–12 · Smartphone Interactive PDF (9:16)",
       "kids-9-12-a4-colour": "Kids 9–12 · A4 Premium Colour (printable)",
-      "kids-9-12-a4-inksaver": "Kids 9–12 · A4 Ink-Saver (printable)"
+      "kids-9-12-a4-inksaver": "Kids 9–12 · A4 Ink-Saver (printable)",
+      "adult-mobile": "Adults (16+) · Smartphone Interactive PDF (9:16)",
+      "adult-a4-colour": "Adults (16+) · A4 Premium Colour (print edition)",
+      "adult-a4-inksaver": "Adults (16+) · A4 Ink-Saver (print edition)"
     },
     "validNote": "Valid for seven days, up to 30 downloads. Unzip ZIP files first and start with the file whose name begins with 00.",
     "giftFrom": "A gift from {name}",

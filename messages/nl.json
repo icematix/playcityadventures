@@ -444,7 +444,10 @@
       "kids-6-8-a4-inksaver": "Kids 6–8 jaar · A4 Inktvriendelijk (printversie)",
       "kids-9-12-mobile": "Kids 9–12 jaar · Smartphone Interactive PDF (9:16)",
       "kids-9-12-a4-colour": "Kids 9–12 jaar · A4 Premium Kleur (printversie)",
-      "kids-9-12-a4-inksaver": "Kids 9–12 jaar · A4 Inktvriendelijk (printversie)"
+      "kids-9-12-a4-inksaver": "Kids 9–12 jaar · A4 Inktvriendelijk (printversie)",
+      "adult-mobile": "Volwassenen (16+) · Smartphone Interactive PDF (9:16)",
+      "adult-a4-colour": "Volwassenen (16+) · A4 Premium Kleur (printversie)",
+      "adult-a4-inksaver": "Volwassenen (16+) · A4 Inktvriendelijk (printversie)"
     },
     "validNote": "Zeven dagen geldig, tot 30 downloads. Pak ZIP-bestanden eerst uit en begin met het bestand dat met 00 begint.",
     "giftFrom": "Een cadeau van {name}",

@@ -67,6 +67,8 @@ const BUNDLE: Record<string, (city: string) => string> = {
   en: (city) => `${city} bundle`,
   fr: (city) => `Pack ${city}`,
   de: (city) => `${city}-Paket`,
+  es: (city) => `Pack ${city}`,
+  it: (city) => `Pacchetto ${city}`,
 };
 
 /** The product name to show in a shop language. Falls back to the catalogue name. */

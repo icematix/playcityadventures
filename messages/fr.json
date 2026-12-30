@@ -444,7 +444,10 @@
       "kids-6-8-a4-inksaver": "Enfants 6–8 ans · A4 Éco-Encre (à imprimer)",
       "kids-9-12-mobile": "Enfants 9–12 ans · PDF Interactif Smartphone (9:16)",
       "kids-9-12-a4-colour": "Enfants 9–12 ans · A4 Couleur Premium (à imprimer)",
-      "kids-9-12-a4-inksaver": "Enfants 9–12 ans · A4 Éco-Encre (à imprimer)"
+      "kids-9-12-a4-inksaver": "Enfants 9–12 ans · A4 Éco-Encre (à imprimer)",
+      "adult-mobile": "Adultes (16+) · PDF Interactif Smartphone (9:16)",
+      "adult-a4-colour": "Adultes (16+) · A4 Couleur Premium (impression)",
+      "adult-a4-inksaver": "Adultes (16+) · A4 Éco-Encre (impression)"
     },
     "validNote": "Valable sept jours, jusqu’à 30 téléchargements. Décompressez d’abord les fichiers ZIP et commencez par le fichier dont le nom commence par 00.",
     "giftFrom": "Un cadeau de {name}",

@@ -4,7 +4,7 @@
  * Texts are written for shoppers: facts (stops, distance, time, file language) match games.ts.
  */
 
-type Lang3 = { nl: string; fr: string; de: string };
+type Lang3 = { nl: string; fr: string; de: string; es?: string; it?: string };
 
 export const destinationSummaries: Record<string, Partial<Lang3>> = {
   bruges: {
@@ -61,14 +61,13 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
     },
   },
   "bruges-adult": {
-    summary: {
-      fr: "Une enquête en autonomie dans l’ancien quartier des marchands. Un antiquaire a disparu et son registre a été remplacé par un faux. Écrit pour les 16 ans et plus. Disponible en français, anglais, néerlandais et allemand.",
-      de: "Ein Detektivspiel auf eigene Faust durch das alte Kaufmannsviertel. Ein Antiquitätenhändler ist verschwunden, und sein Geschäftsbuch wurde gegen eine Fälschung getauscht. Geschrieben ab 16 Jahren. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
-    },
+    summary: {},
     facts: {
-      nl: "12 haltes plus een proloog · ongeveer 2,1 km · 90–150 minuten.",
-      fr: "12 étapes plus un prologue · environ 2,1 km · 90 à 150 minutes.",
-      de: "12 Stationen plus Prolog · etwa 2,1 km · 90–150 Minuten.",
+      nl: "12 haltes plus een proloog · ±2,1 km · 90–150 minuten · 3 PDF’s per taal.",
+      fr: "12 étapes plus un prologue · ~2,1 km · 90 à 150 minutes · 3 PDF par langue.",
+      de: "12 Stationen plus Prolog · ca. 2,1 km · 90–150 Minuten · 3 PDFs pro Sprache.",
+      es: "12 paradas más prólogo · ~2,1 km · 90–150 minutos · 3 PDF por idioma.",
+      it: "12 tappe più prologo · ~2,1 km · 90–150 minuti · 3 PDF per lingua.",
     },
   },
   "amsterdam-kids": {
@@ -236,14 +235,13 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
     },
   },
   "bruges-bundle": {
-    summary: {
-      fr: "The Secret of the Golden Dragon et The Mystery of the Missing Merchant ensemble. Disponible en français, néerlandais et allemand.",
-      de: "The Secret of the Golden Dragon und The Mystery of the Missing Merchant zusammen. Erhältlich auf Deutsch, Niederländisch und Französisch.",
-    },
+    summary: {},
     facts: {
-      nl: "Twee wandelingen met samen 24 haltes: 1,8 km voor het kinderspel en 2,1 km voor het spel voor volwassenen.",
-      fr: "Deux balades, 24 étapes au total : 1,8 km pour le jeu enfants et 2,1 km pour le jeu adultes.",
-      de: "Zwei Spaziergänge mit zusammen 24 Stationen: 1,8 km für das Kinderspiel und 2,1 km für das Spiel für Erwachsene.",
+      nl: "Twee wandelingen met samen 24 haltes: 2,5 km voor het kinderspel (6 PDF’s) en 2,1 km voor volwassenen (3 PDF’s) — 9 PDF’s per taal.",
+      fr: "Deux balades, 24 étapes au total : 2,5 km pour le jeu enfants (6 PDF) et 2,1 km pour le jeu adultes (3 PDF) — 9 PDF par langue.",
+      de: "Zwei Spaziergänge mit 24 Stationen: 2,5 km Kinderspiel (6 PDFs) und 2,1 km Erwachsenenspiel (3 PDFs) — 9 PDFs pro Sprache.",
+      es: "Dos recorridos, 24 paradas en total: 2,5 km infantil (6 PDF) y 2,1 km adultos (3 PDF) — 9 PDF por idioma.",
+      it: "Due percorsi, 24 tappe in totale: 2,5 km bambini (6 PDF) e 2,1 km adulti (3 PDF) — 9 PDF per lingua.",
     },
   },
   "rome-bundle": {
