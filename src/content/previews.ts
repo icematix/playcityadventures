@@ -6,7 +6,7 @@
  * Those folders are cached for a week, so the query string forces browsers and
  * Cloudflare to fetch the new cover instead of a stale copy.
  */
-export const ASSET_VERSION = "20261230";
+export const ASSET_VERSION = "20261231";
 
 /** Append `?v=` to a preview or share-image path. Leaves other URLs unchanged. */
 export function withAssetVersion(path: string): string {
@@ -52,6 +52,7 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "porto-kids": { en: 3 },
   "porto-adult": { en: 3 },
   "lisbon-kids": { de: 7, en: 7, es: 7, fr: 7, it: 7, nl: 7, pt: 7 },
+  "lisbon-adult": { de: 7, en: 7, es: 7, fr: 7, it: 7, nl: 7, pt: 7 },
 };
 
 export type PreviewKind = "kids" | "adult";
@@ -84,6 +85,7 @@ export const GAME_ROLES: Record<string, readonly string[]> = {
   "porto-kids": ["cover", "map", "stop"],
   "porto-adult": ["cover", "map", "stop"],
   "lisbon-kids": ["cover", "story", "stop68", "stop912", "smartphone", "a4colour", "inksaver"],
+  "lisbon-adult": ["cover", "story", "brief", "map", "stop", "smartphone", "inksaver"],
 };
 
 /** The role of page `index` (0-based) of a game. */

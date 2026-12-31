@@ -180,7 +180,7 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
         "12 paradas interactivas de observación real (±2,5 km · ±1,5–2 horas), con mapas a pie, sistema de pistas progresivas en 3 niveles y diploma oficial."
       ],
       "whoIsItFor": "Familias con niños de 6 a 12 años que quieren descubrir Brujas jugando, a su propio ritmo, en móvil o en papel.",
-      "metaDescriptionSuggestion": "Búsqueda del tesoro familiar en Brujas (6–8 y 9–12 años incluidos): 12 paradas, ±2,5 km, 6 PDF en español (Smartphone sin app + A4 Color y Ahorro de tinta)."
+      "metaDescriptionSuggestion": "Búsqueda del tesoro familiar en Brujas (6–8 y 9–12 años): 12 paradas, ±2,5 km, 6 PDF en español (Smartphone sin app + A4 Color y Ahorro de tinta)."
     },
     "it": {
       "missionHook": "Nella soffitta della nonna, Fien trova un’antica mappa misteriosa di Bruges e all’improvviso prende vita un minuscolo drago dorato: Glinster! Insieme seguirete 12 tappe interattive dal Markt al Minnewater per proteggere l’ultimo uovo di drago dorato prima che la gazza Ekster lo trovi.",
@@ -196,7 +196,7 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
         "12 tappe interattive con osservazioni dal vivo (±2,5 km · ±1,5–2 ore), mappe a piedi, aiuti progressivi su 3 livelli e diploma ufficiale."
       ],
       "whoIsItFor": "Famiglie con bambini dai 6 ai 12 anni che vogliono scoprire Bruges giocando, al proprio ritmo, sullo smartphone o su carta.",
-      "metaDescriptionSuggestion": "Caccia al tesoro per famiglie a Bruges (6–8 e 9–12 anni inclusi): 12 tappe, ±2,5 km, 6 PDF in italiano (Smartphone senza app + A4 Colore e Risparmio inchiostro)."
+      "metaDescriptionSuggestion": "Caccia al tesoro in famiglia a Bruges (6–8 e 9–12 anni): 12 tappe, ±2,5 km, 6 PDF in italiano (Smartphone senza app + A4 Colore e Ink-Saver)."
     }
   },
   "bruges-adult": {
@@ -6128,6 +6128,418 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
       "whoIsItFor": "Für die ganze Familie: Kinder von 6 bis 12 werden mit einem Erwachsenen zu Wirklichkeitsprüfern, während Teenager und Erwachsene ab 14 dem Rätsel der blauen Fliesen folgen.",
       "metaDescriptionSuggestion": "Porto-Paket: eine Schatzsuche zum Wirklichkeitsprüfen für Kinder von 6 bis 12 und das Rätsel The Blue Tile Codex ab 14, zwei Spaziergänge zum Douro."
     }
-  }
+  },
+  "lisbon-adult": {
+    "nl": {
+      "missionHook": "Oktober 1941. Neutraal Lissabon is de laatste open haven van Europa. Vanavond om middernacht vervallen de transitvisa van arts Dr. Clara Lindemann en haar tienjarige dochter Hannah. Hun enige uitweg is het neutrale schip Alvorada. Volg het inktregister van de verdwenen koerier Tomasz bergaf van Príncipe Real naar Cais do Sodré, toets elke potloodnotitie van Vesper aan de echte straten en ontgrendel de drie havensloten voor middernacht.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Start onder de grote ceder bij de centrale vijver waar Clara’s briefje begint."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "Het boventerras met zicht over de benedenstad richting de kasteelheuvel."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "De historische kabeltramhelling waar de derde halte en het geponste tramkaartje samenkomen."
+        },
+        {
+          "name": "Bairro Alto & Chiado",
+          "note": "Azulejo-portalen, stille steegjes en pleinen waar inkt en potlood elkaar tegenspreken."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "De kade aan de Taag waar de drie havensloten en de ontknoping wachten."
+        }
+      ],
+      "whatToExpect": [
+        "12 haltes bergaf over 3,16 km (90–150 min) van Príncipe Real naar Cais do Sodré, 100% offline.",
+        "Vergelijk aan elke halte Tomasz’ inktregister en Vespers potloodnotities met echte details op straat.",
+        "Houd je bevestigde bevindingen bij in het Field Dossier en ontgrendel drie havensloten.",
+        "Kies 1 van de 7 speltalen (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT) — los van de websitetaal.",
+        "Ontvang automatisch alle 3 formaten: Smartphone Interactive (9:16), A4 Kleur en A4 Ink-Saver, incl. hints en oplossingen."
+      ],
+      "whoIsItFor": "Voor volwassenen en tieners vanaf 16 jaar, koppels, vrienden of reizigers die houden van historische spionagemysteries en codes.",
+      "metaDescriptionSuggestion": "Lissabon 1941 (16+): wandelend spionagemysterie van Príncipe Real naar Cais do Sodré. 12 haltes, 3,16 km, 7 talen & 3 PDF-formaten."
+    },
+    "en": {
+      "missionHook": "October 1941. Neutral Lisbon is Europe’s last open harbour. Tonight at midnight, the transit visas of physician Dr Clara Lindemann and her ten-year-old daughter Hannah expire. Their only passage out is aboard the neutral liner Alvorada. Follow vanished courier Tomasz’s ink ledger downhill from Príncipe Real to Cais do Sodré, test every pencil claim signed by Vesper against the real streets, and clear all three harbour locks before midnight.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Begin beneath the great cedar beside the ornamental lake where Clara’s note opens the ledger."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "The upper terrace overlooking the lower town and castle hill."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "The historic funicular lane where Stop 3 and a twice-punched tram ticket meet."
+        },
+        {
+          "name": "Bairro Alto & Chiado",
+          "note": "Tiled doorways, quiet alleys and squares where ink and pencil contradict each other."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "The Tagus waterfront where all three harbour locks come together before midnight."
+        }
+      ],
+      "whatToExpect": [
+        "12 downhill stops over 3.16 km (90–150 min) from Príncipe Real to Cais do Sodré, 100% offline.",
+        "At every stop, weigh Tomasz’s ink ledger against Vesper’s pencil margin using real street details.",
+        "Record confirmed findings in your Field Dossier to clear three harbour locks at the finale.",
+        "Choose any of 7 game languages (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT), independent of site language.",
+        "Receive all 3 formats automatically: Smartphone Interactive (9:16), A4 Premium Colour and A4 Ink-Saver, with sealed hints and solutions."
+      ],
+      "whoIsItFor": "For adults and teens aged 16+, couples, friends or travellers who love historical espionage mysteries, ciphers and real-world observation.",
+      "metaDescriptionSuggestion": "Lisbon 1941 (16+): walking espionage mystery from Príncipe Real to Cais do Sodré. 12 stops, 3.16 km, 7 languages & 3 PDF formats."
+    },
+    "fr": {
+      "missionHook": "Octobre 1941. Lisbonne neutre est le dernier port ouvert d’Europe. À minuit, les visas de transit du Dr Clara Lindemann et de sa fille Hannah expirent. Leur seul passage est le paquebot Alvorada. Suivez le registre à l’encre du courrier disparu Tomasz en descente de Príncipe Real à Cais do Sodré, confrontez chaque note au crayon de Vesper aux vraies rues et débloquez les trois verrous du port.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Départ sous le grand cèdre près du bassin où la lettre de Clara ouvre le dossier."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "La terrasse supérieure avec vue sur la ville basse et la colline du château."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "La montée du funiculaire historique où vous attendent l’étape 3 et le ticket poinçonné."
+        },
+        {
+          "name": "Bairro Alto & Chiado",
+          "note": "Portails d’azulejos, ruelles calmes et places où l’encre et le crayon s’opposent."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Le quai du Tage où se dénouent les trois verrous du port avant minuit."
+        }
+      ],
+      "whatToExpect": [
+        "12 étapes en descente sur 3,16 km (90–150 min) de Príncipe Real à Cais do Sodré, 100 % hors ligne.",
+        "À chaque étape, vérifiez le registre de Tomasz et les notes de Vesper grâce aux vrais détails de la rue.",
+        "Consignez vos preuves dans le dossier de terrain pour ouvrir les trois verrous portuaires.",
+        "Choisissez 1 des 7 langues de jeu (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT).",
+        "Recevez automatiquement les 3 formats : Smartphone Interactif (9:16), A4 Couleur et A4 Éco-Encre, indices et solutions inclus."
+      ],
+      "whoIsItFor": "Pour adultes et ados dès 16 ans, couples, amis ou voyageurs amateurs d’espionnage historique et d’énigmes en plein air.",
+      "metaDescriptionSuggestion": "Lisbonne 1941 (16+) : jeu d’espionnage à pied de Príncipe Real à Cais do Sodré. 12 étapes, 3,16 km, 7 langues et 3 formats PDF."
+    },
+    "de": {
+      "missionHook": "Oktober 1941. Das neutrale Lissabon ist Europas letzter offener Hafen. Um Mitternacht laufen die Transitvisa von Ärztin Dr. Clara Lindemann und ihrer Tochter Hannah ab. Ihre einzige Passage ist die Alvorada. Folge dem Tinten-Register des verschwundenen Kuriers Tomasz bergab von Príncipe Real zum Cais do Sodré, prüfe Vespers Bleistiftnotizen an den echten Straßen und öffne alle drei Hafenschlösser.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Start unter der großen Zeder am Zierteich, wo Claras Notiz den Fall eröffnet."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "Die obere Terrasse mit Blick über die Unterstadt zum Burghügel."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "Die historische Standseilbahn-Gasse für Station 3 und das gelochte Ticket."
+        },
+        {
+          "name": "Bairro Alto & Chiado",
+          "note": "Azulejo-Portale, ruhige Gassen und Plätze voller Widersprüche zwischen Tinte und Bleistift."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Der Kai am Tejo, an dem sich vor Mitternacht alle drei Hafenschlösser schließen."
+        }
+      ],
+      "whatToExpect": [
+        "12 Stationen bergab über 3,16 km (90–150 Min.) von Príncipe Real zum Cais do Sodré, 100 % offline.",
+        "Vergleiche an jeder Station Tomasz’ Register und Vespers Randnotizen mit echten Details vor Ort.",
+        "Sammle deine Beweise im Feld-Dossier und entschlüssele drei Hafenschlösser.",
+        "Wähle 1 von 7 Spielsprachen (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT).",
+        "Erhalte automatisch alle 3 Formate: Smartphone Interaktiv (9:16), A4 Farbe und A4 Ink-Saver inkl. Hinweisen & Lösungen."
+      ],
+      "whoIsItFor": "Für Erwachsene und Jugendliche ab 16 Jahren, Paare, Freunde und Reisende mit Lust auf historische Spionage-Rätsel.",
+      "metaDescriptionSuggestion": "Lissabon 1941 (16+): Spionage-Stadtspiel bergab von Príncipe Real zum Cais do Sodré. 12 Stationen, 3,16 km, 7 Sprachen & 3 PDF-Formate."
+    },
+    "es": {
+      "missionHook": "Octubre de 1941. La Lisboa neutral es el último puerto abierto de Europa. Esta noche a medianoche caducan los visados de la doctora Clara Lindemann y su hija Hannah. Su único pasaje es el buque Alvorada. Sigue el registro del correo desaparecido Tomasz cuesta abajo desde Príncipe Real hasta Cais do Sodré, contrasta cada nota de Vesper con las calles reales y abre los tres cierres del puerto.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Comienzo bajo el gran cedro junto al estanque donde la nota de Clara inicia el dossier."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "La terraza superior con vistas sobre la ciudad baja hacia la colina del castillo."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "La histórica cuesta del funicular donde confluyen la parada 3 y el billete perforado."
+        },
+        {
+          "name": "Bairro Alto y Chiado",
+          "note": "Portales de azulejos, callejuelas y plazas donde tinta y lápiz se contradicen."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "El muelle junto al Tajo donde se resuelven los tres cierres del puerto antes de medianoche."
+        }
+      ],
+      "whatToExpect": [
+        "12 paradas cuesta abajo en 3,16 km (90–150 min) de Príncipe Real a Cais do Sodré, 100 % sin conexión.",
+        "Comprueba en cada parada el registro de Tomasz frente a las notas a lápiz de Vesper en la calle real.",
+        "Anota tus hallazgos en el dossier de campo para abrir los tres cierres portuarios.",
+        "Elige 1 de los 7 idiomas de juego (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT).",
+        "Recibe automáticamente los 3 formatos: Smartphone Interactivo (9:16), A4 Color y A4 Ahorro de Tinta, con pistas y soluciones."
+      ],
+      "whoIsItFor": "Para adultos y jóvenes desde 16 años, parejas, amigos o viajeros amantes del espionaje histórico y los códigos.",
+      "metaDescriptionSuggestion": "Lisboa 1941 (16+): misterio de espionaje a pie de Príncipe Real a Cais do Sodré. 12 paradas, 3,16 km, 7 idiomas y 3 formatos PDF."
+    },
+    "it": {
+      "missionHook": "Ottobre 1941. La Lisbona neutrale è l’ultimo porto aperto d’Europa. A mezzanotte scadono i visti della dottoressa Clara Lindemann e di sua figlia Hannah. L’unica via d’uscita è la nave Alvorada. Segui il registro del corriere scomparso Tomasz in discesa da Príncipe Real a Cais do Sodré, verifica ogni nota a matita di Vesper sulle strade reali e sblocca i tre sigilli del porto.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Partenza sotto il grande cedro presso il laghetto dove il biglietto di Clara apre il dossier."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "La terrazza superiore affacciata sulla città bassa e sulla collina del castello."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "La storica salita della funicolare con la tappa 3 e il biglietto forato."
+        },
+        {
+          "name": "Bairro Alto e Chiado",
+          "note": "Portali in azulejos, vicoli e piazze dove inchiostro e matita si contraddicono."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Il molo sul Tago dove si decidono i tre sigilli del porto prima di mezzanotte."
+        }
+      ],
+      "whatToExpect": [
+        "12 tappe in discesa su 3,16 km (90–150 min) da Príncipe Real a Cais do Sodré, 100 % offline.",
+        "Confronta a ogni tappa il registro di Tomasz e le note di Vesper con i veri dettagli della città.",
+        "Annota le prove nel dossier di campo per sbloccare i tre sigilli del porto.",
+        "Scegli 1 delle 7 lingue di gioco (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT).",
+        "Ricevi automaticamente tutti e 3 i formati: Smartphone Interattivo (9:16), A4 Colore e A4 Ink-Saver, con indizi e soluzioni."
+      ],
+      "whoIsItFor": "Per adulti e ragazzi dai 16 anni in su, coppie, amici o viaggiatori appassionati di spionaggio storico ed enigmi all’aperto.",
+      "metaDescriptionSuggestion": "Lisbona 1941 (16+): gioco di spionaggio a piedi da Príncipe Real a Cais do Sodré. 12 tappe, 3,16 km, 7 lingue e 3 formati PDF."
+    }
+  },
+  "lisbon-bundle": {
+    "nl": {
+      "missionHook": "Twee complete Lissabon-avonturen in één voordelige bundel (€19,95). Kinderen (kies 6–8 of 9–12 jaar) zoeken het Verloren Azulejo-Kompas langs de Baixa en de Taag, terwijl volwassenen en tieners (16+) het 1941-spionagemysterie bergaf van Príncipe Real naar Cais do Sodré ontrafelen. Kies je leeftijdsgroep en 1 van de 7 speltalen en ontvang meteen alle 6 PDF’s.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas & Baixa",
+          "note": "Het startpunt van de kinderspeurtocht langs pleinen, tegelgevels en de Taag."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "De beroemde puntgevel waar de kinderroute eindigt."
+        },
+        {
+          "name": "Jardim do Príncipe Real & Miradouro",
+          "note": "De start en het panoramaterras van Lissabon 1941."
+        },
+        {
+          "name": "Elevador da Glória & Bairro Alto",
+          "note": "Historische tramrails en azulejo-straten op de volwassenenroute."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "De havenkade voor de finale van De Laatste Overtocht."
+        }
+      ],
+      "whatToExpect": [
+        "Twee volledige spellen (24 haltes samen): 2,48 km voor kinderen en 3,16 km bergaf voor volwassenen (16+).",
+        "Kies de kinderleeftijd (6–8 of 9–12 jaar) én 1 van de 7 speltalen (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Automatische levering van alle 6 PDF’s: Smartphone Interactive (9:16), A4 Kleur en A4 Ink-Saver voor beide spellen.",
+        "100% offline te spelen op eigen tempo, op twee verschillende dagen of elk met een eigen dossier.",
+        "Inclusief stapsgewijze hints en oplossingen achteraan elk spel."
+      ],
+      "whoIsItFor": "Voor gezinnen met kinderen (6–12) en tieners of volwassenen (16+) die Lissabon met beide spellen willen beleven en €4,95 besparen.",
+      "metaDescriptionSuggestion": "Lissabon Bundel (€19,95): kinderspeurtocht (6–8 of 9–12) + Lissabon 1941 (16+) samen. 24 haltes, 7 speltalen en 6 PDF’s inbegrepen."
+    },
+    "en": {
+      "missionHook": "Two complete Lisbon walking games in one value bundle (€19.95). Kids (pick ages 6–8 or 9–12) hunt for The Lost Azulejo Compass across Baixa and the riverfront, while adults and teens (16+) solve Lisbon 1941 — The Last Passage downhill from Príncipe Real to Cais do Sodré. Pick your kids’ age band and any of 7 game languages to receive all 6 PDFs.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas & Baixa",
+          "note": "The starting point of the kids’ trail along squares, tiled facades and the river."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "The spiked Renaissance facade where the kids’ adventure concludes."
+        },
+        {
+          "name": "Jardim do Príncipe Real & Miradouro",
+          "note": "The opening cedar garden and terrace overlook of Lisbon 1941."
+        },
+        {
+          "name": "Elevador da Glória & Bairro Alto",
+          "note": "Historic funicular rails and tiled alleys on the adult espionage route."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "The Tagus quay where The Last Passage reaches its midnight finale."
+        }
+      ],
+      "whatToExpect": [
+        "Two full games (24 stops total): 2.48 km for kids and 3.16 km downhill for adults (16+).",
+        "Choose the kids’ age band (6–8 or 9–12) plus any of 7 game languages (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Automatic delivery of all 6 PDFs: Smartphone Interactive (9:16), A4 Premium Colour and A4 Ink-Saver for both games.",
+        "100% offline at your own pace — play on two separate days or split into two teams.",
+        "Includes progressive hints and solutions at the back of each dossier."
+      ],
+      "whoIsItFor": "For families with kids (6–12) and teens or adults (16+) who want both Lisbon adventures together and save €4.95.",
+      "metaDescriptionSuggestion": "Lisbon Bundle (€19.95): Kids’ treasure hunt (6–8 or 9–12) + Lisbon 1941 (16+) together. 24 stops, 7 game languages & 6 PDFs included."
+    },
+    "fr": {
+      "missionHook": "Deux jeux de piste complets à Lisbonne dans un seul pack avantageux (19,95 €). Les enfants (6–8 ou 9–12 ans au choix) suivent La Boussole d’Azulejos Perdue, tandis que les adultes et ados (16+) mènent l’enquête Lisbonne 1941 en descente de Príncipe Real à Cais do Sodré. Choisissez la tranche d’âge et 1 des 7 langues pour recevoir les 6 PDF.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas & Baixa",
+          "note": "Départ du jeu enfants entre places historiques, azulejos et bord du Tage."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "La célèbre façade à pointes où se conclut le parcours enfants."
+        },
+        {
+          "name": "Jardim do Príncipe Real & Miradouro",
+          "note": "Le jardin du cèdre et le belvédère du jeu Lisbonne 1941."
+        },
+        {
+          "name": "Elevador da Glória & Bairro Alto",
+          "note": "Rails du funiculaire et ruelles d’azulejos sur le parcours adultes."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Le quai du Tage où s’achève La Dernière Traversée."
+        }
+      ],
+      "whatToExpect": [
+        "Deux jeux complets (24 étapes au total) : 2,48 km pour enfants et 3,16 km en descente pour adultes (16+).",
+        "Choisissez l’âge enfants (6–8 ou 9–12 ans) et 1 des 7 langues de jeu (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Livraison automatique des 6 PDF : Smartphone Interactif (9:16), A4 Couleur et A4 Éco-Encre pour les deux jeux.",
+        "100 % hors ligne à votre rythme, sur deux jours ou en deux équipes.",
+        "Indices progressifs et solutions inclus à la fin de chaque jeu."
+      ],
+      "whoIsItFor": "Pour les familles avec enfants (6–12 ans) et ados ou adultes (16+) souhaitant profiter des deux jeux à Lisbonne et économiser 4,95 €.",
+      "metaDescriptionSuggestion": "Pack Lisbonne (19,95 €) : jeu enfants (6–8 ou 9–12 ans) + Lisbonne 1941 (16+) réunis. 24 étapes, 7 langues de jeu et 6 PDF inclus."
+    },
+    "de": {
+      "missionHook": "Zwei komplette Lissabon-Stadtspiele in einem Vorteilspaket (19,95 €). Kinder (6–8 oder 9–12 Jahre nach Wahl) suchen den Verlorenen Azulejo-Kompass, während Erwachsene und Jugendliche (16+) Lissabon 1941 bergab von Príncipe Real zum Cais do Sodré lösen. Wähle die Kinder-Altersstufe und 1 von 7 Spielsprachen für alle 6 PDFs.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas & Baixa",
+          "note": "Start der Kinder-Schatzsuche entlang historischer Plätze und des Tejo."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "Die berühmte Steinfassade am Ziel der Kinderroute."
+        },
+        {
+          "name": "Jardim do Príncipe Real & Miradouro",
+          "note": "Zederngarten und Aussichtsterrasse zum Start von Lissabon 1941."
+        },
+        {
+          "name": "Elevador da Glória & Bairro Alto",
+          "note": "Standseilbahn-Gasse und Azulejo-Gassen auf der Erwachsenenroute."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Der Hafen-Kai für das Finale von Die Letzte Überfahrt."
+        }
+      ],
+      "whatToExpect": [
+        "Zwei vollständige Spiele (24 Stationen): 2,48 km für Kinder und 3,16 km bergab für Erwachsene (16+).",
+        "Wähle die Kinder-Altersstufe (6–8 oder 9–12 Jahre) sowie 1 von 7 Spielsprachen (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Automatische Lieferung aller 6 PDFs: Smartphone Interaktiv (9:16), A4 Farbe und A4 Ink-Saver für beide Spiele.",
+        "100 % offline im eigenen Tempo, an zwei Tagen oder parallel spielbar.",
+        "Inklusive gestaffelter Hinweise und Lösungen am Ende jedes Dossiers."
+      ],
+      "whoIsItFor": "Für Familien mit Kindern (6–12) und Jugendlichen oder Erwachsenen (16+), die beide Lissabon-Abenteuer kombinieren und 4,95 € sparen möchten.",
+      "metaDescriptionSuggestion": "Lissabon-Paket (19,95 €): Kinderspiel (6–8 oder 9–12) + Lissabon 1941 (16+) zusammen. 24 Stationen, 7 Spielsprachen & 6 PDFs."
+    },
+    "es": {
+      "missionHook": "Dos juegos completos por Lisboa en un solo pack (19,95 €). Los niños (elige 6–8 o 9–12 años) buscan La Brújula de Azulejos Perdida por la Baixa, mientras adultos y jóvenes (16+) resuelven Lisboa 1941 cuesta abajo de Príncipe Real a Cais do Sodré. Elige la edad infantil y 1 de los 7 idiomas para recibir los 6 PDF.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas y Baixa",
+          "note": "Inicio de la búsqueda del tesoro infantil entre plazas, azulejos y el Tajo."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "La fachada renacentista donde termina el recorrido infantil."
+        },
+        {
+          "name": "Jardim do Príncipe Real y Miradouro",
+          "note": "El jardín del cedro y el mirador con los que arranca Lisboa 1941."
+        },
+        {
+          "name": "Elevador da Glória y Bairro Alto",
+          "note": "Vías históricas del funicular y callejuelas de la ruta de adultos."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "El muelle del Tajo donde culmina La Última Travesía."
+        }
+      ],
+      "whatToExpect": [
+        "Dos juegos completos (24 paradas en total): 2,48 km infantil y 3,16 km cuesta abajo para adultos (16+).",
+        "Elige la edad infantil (6–8 o 9–12 años) y 1 de los 7 idiomas de juego (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Entrega automática de los 6 PDF: Smartphone Interactivo (9:16), A4 Color y A4 Ahorro de Tinta para ambos juegos.",
+        "100 % sin conexión y a tu ritmo, en dos días distintos o en dos equipos.",
+        "Incluye pistas progresivas y soluciones al final de cada juego."
+      ],
+      "whoIsItFor": "Para familias con niños (6–12) y jóvenes o adultos (16+) que quieren ambos juegos de Lisboa y ahorrar 4,95 €.",
+      "metaDescriptionSuggestion": "Pack Lisboa (19,95 €): juego infantil (6–8 o 9–12) + Lisboa 1941 (16+) juntos. 24 paradas, 7 idiomas de juego y 6 PDF incluidos."
+    },
+    "it": {
+      "missionHook": "Due giochi completi a Lisbona in un unico pacchetto (19,95 €). I bambini (scegli 6–8 o 9–12 anni) cercano La Bussola di Azulejos Perduta tra Baixa e Tago, mentre adulti e ragazzi (16+) risolvono Lisbona 1941 in discesa da Príncipe Real a Cais do Sodré. Scegli la fascia d’età e 1 delle 7 lingue per ricevere tutti e 6 i PDF.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas e Baixa",
+          "note": "Partenza del percorso bambini tra piazze storiche, azulejos e lungofiume."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "La celebre facciata a punte dove si conclude la caccia al tesoro bambini."
+        },
+        {
+          "name": "Jardim do Príncipe Real e Miradouro",
+          "note": "Il giardino del cedro e il belvedere all’inizio di Lisbona 1941."
+        },
+        {
+          "name": "Elevador da Glória e Bairro Alto",
+          "note": "Binari storici della funicolare e vicoli del percorso adulti."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Il molo sul Tago dove si compie il finale de L’Ultimo Passaggio."
+        }
+      ],
+      "whatToExpect": [
+        "Due giochi completi (24 tappe totali): 2,48 km per bambini e 3,16 km in discesa per adulti (16+).",
+        "Scegli l’età bambini (6–8 o 9–12 anni) e 1 delle 7 lingue di gioco (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Consegna automatica di tutti e 6 i PDF: Smartphone Interattivo (9:16), A4 Colore e A4 Ink-Saver per entrambi i giochi.",
+        "100 % offline al proprio ritmo, in due giornate diverse o in due squadre.",
+        "Include indizi progressivi e soluzioni alla fine di ogni fascicolo."
+      ],
+      "whoIsItFor": "Per famiglie con bambini (6–12) e ragazzi o adulti (16+) che vogliono entrambi i giochi di Lisbona risparmiando 4,95 €.",
+      "metaDescriptionSuggestion": "Pacchetto Lisbona (19,95 €): gioco bambini (6–8 o 9–12) + Lisbona 1941 (16+) insieme. 24 tappe, 7 lingue di gioco e 6 PDF inclusi."
+    }
+  },
 };
 

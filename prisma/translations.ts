@@ -234,6 +234,26 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       de: "9 Stationen · etwa 2,7 km · 2½–3½ Stunden mit Pausen.",
     },
   },
+  "lisbon-adult": {
+    summary: {},
+    facts: {
+      nl: "12 haltes · 3,16 km · 90–150 min · 100% offline.",
+      fr: "12 étapes · 3,16 km · 90–150 min · 100 % hors ligne.",
+      de: "12 Stationen · 3,16 km · 90–150 Min. · 100 % offline.",
+      es: "12 paradas · 3,16 km · 90–150 min · 100 % sin conexión.",
+      it: "12 tappe · 3,16 km · 90–150 min · 100 % offline.",
+    },
+  },
+  "lisbon-bundle": {
+    summary: {},
+    facts: {
+      nl: "Twee wandelingen, 24 haltes: 2,48 km kinderspel (6–8 of 9–12, 3 PDF’s) en 3,16 km volwassenen (16+, 3 PDF’s) — 6 PDF’s in jouw taal.",
+      fr: "Deux balades, 24 étapes : 2,48 km enfants (6–8 ou 9–12 ans, 3 PDF) et 3,16 km adultes (16+, 3 PDF) — 6 PDF dans votre langue.",
+      de: "Zwei Spaziergänge, 24 Stationen: 2,48 km Kinder (6–8 oder 9–12, 3 PDFs) und 3,16 km Erwachsene (16+, 3 PDFs) — 6 PDFs in deiner Sprache.",
+      es: "Dos recorridos, 24 paradas: 2,48 km infantil (6–8 o 9–12 años, 3 PDF) y 3,16 km adultos (16+, 3 PDF) — 6 PDF en tu idioma.",
+      it: "Due percorsi, 24 tappe: 2,48 km bambini (6–8 o 9–12 anni, 3 PDF) e 3,16 km adulti (16+, 3 PDF) — 6 PDF nella tua lingua.",
+    },
+  },
   "bruges-bundle": {
     summary: {},
     facts: {

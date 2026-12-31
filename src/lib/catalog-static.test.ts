@@ -14,8 +14,10 @@ test("static catalog fallback still lists the seeded cities when the database is
 
 test("static catalog fallback still lists published games", () => {
   const items = staticProducts("en");
-  assert.equal(items.length, 28);
+  assert.equal(items.length, 30);
   assert.equal(staticProduct("bruges-kids", "en")?.destinationSlug, "bruges");
   assert.equal(staticProduct("lisbon-kids", "en")?.destinationSlug, "lisbon");
+  assert.equal(staticProduct("lisbon-adult", "en")?.destinationSlug, "lisbon");
+  assert.equal(staticProduct("lisbon-bundle", "en")?.destinationSlug, "lisbon");
   assert.equal(staticProduct("missing-game", "en"), null);
 });

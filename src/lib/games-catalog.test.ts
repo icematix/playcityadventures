@@ -76,6 +76,20 @@ test("ageGroup file entitlement delivers only the 3 matching PDFs when selected 
   );
   assert.equal(allRoles.filter((r) => fileMatchesAgeGroup(r, null)).length, 6);
   assert.equal(allRoles.filter((r) => fileMatchesAgeGroup(r, undefined)).length, 6);
+
+  const lisbonAdult = products.find((product) => product.slug === "lisbon-adult");
+  assert.ok(lisbonAdult, "lisbon-adult should exist in products");
+  assert.deepEqual(lisbonAdult.fileLocales, ["nl", "en", "fr", "de", "es", "it", "pt"]);
+  assert.equal(productRequiresAgeGroup("lisbon-adult"), false);
+
+  const lisbonBundle = products.find((product) => product.slug === "lisbon-bundle");
+  assert.ok(lisbonBundle, "lisbon-bundle should exist in products");
+  assert.deepEqual(lisbonBundle.fileLocales, ["nl", "en", "fr", "de", "es", "it", "pt"]);
+  assert.equal(productRequiresAgeGroup("lisbon-bundle"), true);
+
+  const bundleRoles = [...allRoles, "adult-mobile", "adult-a4-colour", "adult-a4-inksaver"];
+  assert.equal(bundleRoles.filter((r) => fileMatchesAgeGroup(r, "6-8")).length, 6);
+  assert.equal(bundleRoles.filter((r) => fileMatchesAgeGroup(r, "9-12")).length, 6);
 });
 
 test("bundles do not invent a combined distance", () => {

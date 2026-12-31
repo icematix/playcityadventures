@@ -33,6 +33,7 @@ export function AddToCart({
     choices.includes(defaultLocale) ? defaultLocale : choices[0],
   );
   const [added, setAdded] = useState(false);
+  const useRichLanguageGrid = ageSelectable || choices.length > 6;
 
   return (
     <div>
@@ -72,9 +73,9 @@ export function AddToCart({
       ) : null}
 
       <p className="text-sm font-semibold text-sea-night">
-        {ageSelectable ? t("chooseGameLanguage") : t("fileLanguage")}
+        {useRichLanguageGrid ? t("chooseGameLanguage") : t("fileLanguage")}
       </p>
-      {ageSelectable ? (
+      {useRichLanguageGrid ? (
         <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2" role="group" aria-label={t("chooseGameLanguage")}>
           {choices.map((code, index) => {
             const meta = isGameLocale(code) ? GAME_LANGUAGE_META[code] : null;

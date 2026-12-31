@@ -9,6 +9,15 @@ const TITLES: Record<string, Partial<Record<string, string>>> = {
     it: "La Bussola di Azulejos Perduta",
     pt: "A Bússola de Azulejos Perdida",
   },
+  "lisbon-adult": {
+    en: "Lisbon 1941 — The Last Passage",
+    nl: "Lissabon 1941 — De Laatste Overtocht",
+    fr: "Lisbonne 1941 — La Dernière Traversée",
+    de: "Lissabon 1941 — Die Letzte Überfahrt",
+    es: "Lisboa 1941 — La Última Travesía",
+    it: "Lisbona 1941 — L’Ultimo Passaggio",
+    pt: "Lisboa 1941 — A Última Travessia",
+  },
   "bruges-kids": {
     en: "The Secret of the Golden Dragon",
     nl: "Het geheim van de Gouden Draak",

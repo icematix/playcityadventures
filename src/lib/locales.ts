@@ -51,7 +51,7 @@ export function isAgeGroup(value: string | null | undefined): value is AgeGroup 
   return typeof value === "string" && (AGE_GROUPS as readonly string[]).includes(value);
 }
 
-const AGE_SELECTABLE_SLUGS = new Set<string>(["lisbon-kids"]);
+const AGE_SELECTABLE_SLUGS = new Set<string>(["lisbon-kids", "lisbon-bundle"]);
 
 export function productRequiresAgeGroup(slug: string): boolean {
   return AGE_SELECTABLE_SLUGS.has(slug);
@@ -64,9 +64,10 @@ export function productRequiresAgeGroup(slug: string): boolean {
  */
 export function fileMatchesAgeGroup(role: string, ageGroup: string | null | undefined): boolean {
   if (!ageGroup) return true;
-  if (ageGroup === "6-8") return role.startsWith("kids-6-8-");
-  if (ageGroup === "9-12") return role.startsWith("kids-9-12-");
-  return false;
+  if (role.startsWith("kids-6-8-")) return ageGroup === "6-8";
+  if (role.startsWith("kids-9-12-")) return ageGroup === "9-12";
+  // Non-age-banded roles (e.g. adult-mobile, adult-a4-colour, adult-a4-inksaver in lisbon-bundle) always match
+  return true;
 }
 
 export function ageGroupLabel(ageGroup: string | null | undefined, uiLocale: string): string | null {
