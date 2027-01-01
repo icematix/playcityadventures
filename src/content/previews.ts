@@ -6,7 +6,7 @@
  * Those folders are cached for a week, so the query string forces browsers and
  * Cloudflare to fetch the new cover instead of a stale copy.
  */
-export const ASSET_VERSION = "20270101c";
+export const ASSET_VERSION = "20270101d";
 
 /** Append `?v=` to a preview or share-image path. Leaves other URLs unchanged. */
 export function withAssetVersion(path: string): string {
