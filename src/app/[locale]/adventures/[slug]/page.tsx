@@ -16,6 +16,7 @@ import { getBlogIndexEntry } from "@/lib/blog";
 import { Link } from "@/i18n/navigation";
 import { distanceLabel, formatHours, getProduct, listProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
+import { CityGuides } from "@/seo-engine/pages";
 import { LOCALES, localeTag } from "@/lib/locales";
 import { routeExtras } from "@/lib/route-facts";
 import { formatMoney } from "@/lib/money";
@@ -615,6 +616,8 @@ export default async function AdventurePage({
           <MobileBuyAction slug={product.slug} addLabel={t("add")} cartLabel={t("viewCart")} />
         </div>
       </div>
+
+      <CityGuides locale={locale} citySlug={product.destinationSlug} cityName={product.destinationName} />
 
       {/* 7. More in this city */}
       <section className="border-t border-line bg-sand/50" aria-labelledby="more">

@@ -204,7 +204,11 @@ export async function GuideIndexRoute({ locale, section }: Omit<Address, "slug">
   if (!seoEngineEnabled() || !isGuideLocale(locale)) notFound();
   setRequestLocale(locale);
   const guides = await listLiveGuides(locale);
-  if (guides.length === 0) notFound();
+  if (guides.length === 0) {
+    // The language menu keeps the address: a language without guides yet goes to the cities.
+    if (await prisma.seoTranslation.findFirst({ where: { liveSlug: { not: null } }, select: { id: true } })) redirect(`/${locale}/destinations`);
+    notFound();
+  }
   if (GUIDE_SECTION[locale] !== section) permanentRedirect(guideIndexPath(locale));
   const l = GUIDE_LABELS[locale];
   const slugs = [...new Set(guides.map((guide) => guide.citySlug))];
@@ -252,7 +256,7 @@ function GuideList({ guides, locale }: { guides: { key: string; type: string; sl
   );
 }
 
-/** On the existing city page: its published guides. Nothing at all while there are none or the module is off. */
+/** On the city and game pages: the published guides of the city. Nothing at all while there are none or the module is off. */
 export async function CityGuides({ locale, citySlug, cityName }: { locale: string; citySlug: string; cityName: string }) {
   if (!seoEngineEnabled() || !isGuideLocale(locale)) return null;
   const guides = await listLiveGuides(locale, citySlug).catch(() => []);

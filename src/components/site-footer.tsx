@@ -8,7 +8,7 @@ import { SOCIAL_PROFILES } from "@/lib/social";
 import { CookieSettingsButton } from "./cookie-settings-button";
 import { Mark } from "./site-header";
 
-export async function SiteFooter({ locale }: { locale: string }) {
+export async function SiteFooter({ locale, guides = null }: { locale: string; guides?: { href: string; label: string } | null }) {
   const t = await getTranslations({ locale, namespace: "footer" });
   const nav = await getTranslations({ locale, namespace: "nav" });
   const product = await getTranslations({ locale, namespace: "product" });
@@ -98,6 +98,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
             <Link href="/adventures">{nav("adventures")}</Link>
             <Link href="/how-it-works">{nav("how")}</Link>
             <Link href="/faq">{nav("faq")}</Link>
+            {guides ? <Link href={guides.href}>{guides.label}</Link> : null}
             <Link href="/blog">{nav("blog")}</Link>
             <Link href="/about">{nav("about")}</Link>
             <Link href="/cart">{nav("cart")}</Link>

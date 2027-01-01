@@ -36,7 +36,7 @@ function useCurrency() {
   return [current, choose] as const;
 }
 
-export function SiteHeader() {
+export function SiteHeader({ guides = null }: { guides?: { href: string; menu: string } | null }) {
   const t = useTranslations("nav");
   const locale = useLocale();
   const pathname = usePathname();
@@ -67,6 +67,7 @@ export function SiteHeader() {
     ["/adventures?kind=adult", t("adults")],
     ["/adventures?kind=bundle", t("families")],
     ["/how-it-works", t("how")],
+    ...(guides ? [[guides.href, guides.menu] as const] : []),
     ["/blog", t("blog")],
   ] as const;
 
@@ -76,24 +77,24 @@ export function SiteHeader() {
         scrolled ? "border-b border-line/80 bg-paper/85 shadow-[0_8px_30px_-20px_rgba(36,40,36,0.35)] backdrop-blur-xl" : "border-b border-transparent bg-paper"
       }`}
     >
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-3 px-4 sm:gap-6 sm:px-8">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-3 px-4 sm:gap-6 sm:px-8 xl:gap-4">
         <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2.5 sm:shrink-0 sm:gap-3" onClick={() => setOpen(false)}>
           <Mark className="h-10 w-10 shrink-0" />
           <span className="min-w-0 leading-none">
             <span className="block font-serif text-lg font-bold tracking-tight text-sea-night">City Adventures</span>
-            <span className="mt-1 block truncate text-[10px] font-medium uppercase tracking-[0.1em] text-ink/65 sm:tracking-[0.22em]">Self-guided city games</span>
+            <span className="mt-1 block truncate text-[10px] font-medium uppercase tracking-[0.1em] text-ink/65 sm:tracking-[0.22em] xl:tracking-[0.1em]">Self-guided city games</span>
           </span>
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden flex-1 items-center justify-center xl:flex" aria-label="Main">
           {links.map(([href, label]) => {
             const path = href.split("?")[0];
-            const active = pathname === path || (path === "/blog" && pathname.startsWith("/blog/")) || (path === "/destinations" && pathname.startsWith("/destinations"));
+            const active = pathname === path || (path === "/blog" && pathname.startsWith("/blog/")) || (path === "/destinations" && pathname.startsWith("/destinations")) || (path === guides?.href && pathname.startsWith(`${path}/`));
             return (
               <Link
                 key={href}
                 href={href}
-                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition ${
+                className={`whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium transition ${
                   active ? "bg-sea/8 text-sea" : "text-ink/70 hover:bg-ink/5 hover:text-ink"
                 }`}
               >
@@ -106,7 +107,7 @@ export function SiteHeader() {
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <Link
             href="/partners"
-            className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-ink/65 transition hover:text-ink xl:inline-flex"
+            className="hidden whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium text-ink/65 transition hover:text-ink xl:inline-flex"
           >
             {t("hosts")}
           </Link>
@@ -172,7 +173,7 @@ export function SiteHeader() {
           </Link>
 
           <button
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/70 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/70 xl:hidden"
             aria-expanded={open}
             aria-label={open ? t("close") : t("menu")}
             onClick={() => setOpen((value) => !value)}
@@ -183,7 +184,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-t border-line bg-paper px-5 pb-6 pt-2 shadow-[var(--shadow-lift)] lg:hidden">
+        <div className="border-t border-line bg-paper px-5 pb-6 pt-2 shadow-[var(--shadow-lift)] xl:hidden">
           <nav className="grid" aria-label="Mobile">
             {[...links, ["/partners", t("hosts")] as const, ["/orders/lookup", t("myAdventures")] as const].map(([href, label]) => (
               <Link
