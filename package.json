@@ -8,6 +8,7 @@
     "bundle:highlights": "tsx scripts/bundle-game-highlights.ts",
     "build": "npm run bundle:blog && npm run bundle:highlights && next build",
     "start": "next start -H 0.0.0.0 -p 4317",
+    "postinstall": "node scripts/patch-react-hydration.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check:highlights": "node scripts/check-game-highlights.mjs",
