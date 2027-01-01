@@ -6,7 +6,7 @@
  * Those folders are cached for a week, so the query string forces browsers and
  * Cloudflare to fetch the new cover instead of a stale copy.
  */
-export const ASSET_VERSION = "20270101";
+export const ASSET_VERSION = "20270101b";
 
 /** Append `?v=` to a preview or share-image path. Leaves other URLs unchanged. */
 export function withAssetVersion(path: string): string {
@@ -34,7 +34,7 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "new-york-kids": { de: 6, en: 6, fr: 6, nl: 6 },
   "paris-adult": { de: 6, en: 6, fr: 6, nl: 6 },
   "paris-kids": { de: 6, en: 6, fr: 6, nl: 6 },
-  "rome-adult": { de: 6, en: 6, fr: 6, nl: 6 },
+  "rome-adult": { de: 4, en: 4, es: 4, fr: 4, it: 4, nl: 4 },
   "rome-kids": { de: 6, en: 6, es: 6, fr: 6, it: 6, nl: 6 },
   "venice-adult": { en: 6 },
   "venice-kids": { en: 6 },
@@ -86,6 +86,7 @@ export const GAME_ROLES: Record<string, readonly string[]> = {
   "porto-adult": ["cover", "map", "stop"],
   "lisbon-kids": ["cover", "story", "stop68", "stop912", "smartphone", "a4colour", "inksaver"],
   "lisbon-adult": ["cover", "story", "brief", "map", "stop", "smartphone", "inksaver"],
+  "rome-adult": ["cover", "map", "a4colour", "smartphone"],
 };
 
 /** The role of page `index` (0-based) of a game. */

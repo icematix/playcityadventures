@@ -33,7 +33,7 @@ faqs:
 ## City Adventures Rome en un coup d'œil
 
 - **Âge :** Enfants 6–12 ans (avec un adulte), Adultes 16+ et Pack Famille (les deux jeux)
-- **Durée :** Chasse au trésor enfants env. 2–2,5 h avec pauses (12 étapes, 2,8 km) ; Jeu d'enquête adultes 2 h 30–3 h 30 avec pauses (9 étapes, env. 2,7 km)
+- **Durée :** Chasse au trésor enfants env. 2–2,5 h avec pauses (12 étapes, 2,8 km) ; Jeu d'enquête adultes 2 h 30–3 h 30 avec pauses (12 étapes, env. 3,4 km)
 - **Prix :** Enfants 9,95 € · Adultes 14,95 € · Pack Famille 19,95 €
 - **Point de départ :** Le jeu enfants démarre à la **Fontana delle Tartarughe** (arrivée sur la **Piazza Navona**) ; le jeu adultes parcourt le **centre historique**
 - **Jouable hors ligne :** Oui — téléchargement immédiat en PDF imprimable (A4 et US Letter, couleur et version économique) et PDF optimisé pour smartphone ; aucune application ni connexion Internet requise pendant le jeu
@@ -71,7 +71,7 @@ Après 1 h à 1 h 30 dans l'amphithéâtre, entrez dans le **Forum romain** puis
 
 Une fois les batteries rechargées, explorez le **Centro Storico** piétonnier : la grande balade qui relie la **Piazza Navona**, le **Panthéon**, la **fontaine de Trevi** et la **place d'Espagne**. Pour les adultes, flâner entre les fontaines baroques suffit au plaisir ; pour des enfants, enchaîner les places sans fil conducteur finit vite par sembler répétitif.
 
-Un jeu de piste en autonomie donne immédiatement du relief à la promenade. La [chasse au trésor pour enfants à Rome de City Adventures](https://playcityadventures.com/fr/adventures/rome-kids) (*La Parade de Pierre*, 9,95 €) s'adresse aux 6 à 12 ans et relie 12 étapes emblématiques du centre historique autour d'une histoire, d'énigmes à observer dans la rue et d'un diplôme à l'arrivée. On joue sur téléphone ou avec le PDF imprimé avant le départ, on s'arrête pour une glace quand on veut, sans guide ni horaire fixe. Si des ados ou des parents veulent mener leur propre enquête en parallèle, [Le Médaillon Brisé](https://playcityadventures.com/fr/adventures/rome-adult) (14,95 €, dès 16 ans) couvre 9 lieux de Rome, et le [Pack Rome](https://playcityadventures.com/fr/adventures/rome-bundle) regroupe les deux jeux pour 19,95 €. Tous les jeux de Rome sont disponibles en français, néerlandais, anglais et allemand.
+Un jeu de piste en autonomie donne immédiatement du relief à la promenade. La [chasse au trésor pour enfants à Rome de City Adventures](https://playcityadventures.com/fr/adventures/rome-kids) (*La Parade de Pierre*, 9,95 €) s'adresse aux 6 à 12 ans et relie 12 étapes emblématiques du centre historique autour d'une histoire, d'énigmes à observer dans la rue et d'un diplôme à l'arrivée. On joue sur téléphone ou avec le PDF imprimé avant le départ, on s'arrête pour une glace quand on veut, sans guide ni horaire fixe. Si des ados ou des parents veulent mener leur propre enquête en parallèle, [Rome 1676 — Le Protocole du Passetto](https://playcityadventures.com/fr/adventures/rome-adult) (14,95 €, dès 16 ans) couvre 12 lieux de Rome, et le [Pack Rome](https://playcityadventures.com/fr/adventures/rome-bundle) regroupe les deux jeux pour 19,95 €. Tous les jeux de Rome sont disponibles en français, néerlandais, anglais et allemand.
 
 Terminez votre boucle en traversant le **pont Saint-Ange**, bordé de statues d'anges, jusqu'au **château Saint-Ange (Castel Sant'Angelo)**. La rampe hélicoïdale, les remparts, les canons et la terrasse panoramique sur le Tibre et la coupole de Saint-Pierre plaisent généralement beaucoup aux enfants.
 
@@ -112,7 +112,7 @@ Pour entrer dans la basilique Saint-Pierre et les grandes églises, épaules et 
 Donnez aux enfants une bonne raison de lever les yeux vers chaque statue, fontaine et façade. Retrouvez tous les parcours sur la [page Rome de City Adventures](https://playcityadventures.com/fr/destinations/italy/rome) :
 
 - **Chasse au trésor enfants (6–12 ans) :** [La Parade de Pierre](https://playcityadventures.com/fr/adventures/rome-kids) — 12 étapes historiques, histoire, énigmes et diplôme (9,95 €)
-- **Enquête ados & adultes (16+) :** [Le Médaillon Brisé](https://playcityadventures.com/fr/adventures/rome-adult) — 9 lieux, suspects et indices dans la rue (14,95 €)
+- **Enquête ados & adultes (16+) :** [Rome 1676 — Le Protocole du Passetto](https://playcityadventures.com/fr/adventures/rome-adult) — 12 lieux, suspects et indices dans la rue (14,95 €)
 - **Pack famille :** [Pack Rome](https://playcityadventures.com/fr/adventures/rome-bundle) — les deux jeux réunis pour 19,95 €
 
 Accès numérique immédiat sur téléphone ou en PDF imprimable, disponible en français, néerlandais, anglais et allemand. Sans guide ni horaire imposé : avancez à votre rythme.

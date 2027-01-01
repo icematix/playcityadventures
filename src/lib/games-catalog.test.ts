@@ -94,6 +94,19 @@ test("ageGroup file entitlement delivers only the 3 matching PDFs when selected 
   assert.deepEqual(lisbonBundle.fileLocales, ["nl", "en", "fr", "de", "es", "it", "pt"]);
   assert.equal(productRequiresAgeGroup("lisbon-bundle"), true);
 
+  const romeAdult = products.find((product) => product.slug === "rome-adult");
+  assert.ok(romeAdult, "rome-adult should exist in products");
+  assert.equal(romeAdult.stops, 12);
+  assert.equal(romeAdult.distanceKm, 3.4);
+  assert.deepEqual(romeAdult.fileLocales, ["nl", "en", "fr", "de", "es", "it"]);
+  assert.equal(productRequiresAgeGroup("rome-adult"), false);
+
+  const romeBundle = products.find((product) => product.slug === "rome-bundle");
+  assert.ok(romeBundle, "rome-bundle should exist in products");
+  assert.equal(romeBundle.stops, 24);
+  assert.deepEqual(romeBundle.fileLocales, ["nl", "en", "fr", "de", "es", "it"]);
+  assert.equal(productRequiresAgeGroup("rome-bundle"), true);
+
   const bundleRoles = [...allRoles, "adult-mobile", "adult-a4-colour", "adult-a4-inksaver"];
   assert.equal(bundleRoles.filter((r) => fileMatchesAgeGroup(r, "6-8")).length, 6);
   assert.equal(bundleRoles.filter((r) => fileMatchesAgeGroup(r, "9-12")).length, 6);
