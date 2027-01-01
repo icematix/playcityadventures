@@ -8,8 +8,9 @@
  */
 export const SHELF_CENTS = { kids: 995, adult: 1495, bundle: 1995 } as const;
 
-type Lang = "nl" | "en" | "fr" | "de";
-type Texts = { en: string } & Partial<Record<"nl" | "fr" | "de", string>>;
+type Lang = "nl" | "en" | "fr" | "de" | "es" | "it";
+type GameLang = Lang | "pt";
+type Texts = { en: string } & Partial<Record<"nl" | "fr" | "de" | "es" | "it", string>>;
 
 export type GameDestination = {
   slug: string;
@@ -40,7 +41,7 @@ export type GameProduct = {
   ageMax: number | null;
   playersMin: number;
   playersMax: number;
-  fileLocales: Lang[];
+  fileLocales: GameLang[];
   listings: EtsyRef[];
   name: string;
   /** Ages, as written in the info site. */
@@ -55,17 +56,21 @@ export const destinations: GameDestination[] = [
     slug: "bruges",
     countryCode: "BE",
     sortOrder: 1,
-    name: { en: "Bruges", nl: "Brugge", fr: "Bruges", de: "Brügge" },
+    name: { en: "Bruges", nl: "Brugge", fr: "Bruges", de: "Brügge", es: "Brujas", it: "Bruges" },
     summary: {
-      en: "A short, practical family guide to the medieval centre of Bruges, plus a printable self-guided treasure hunt that turns the walk into a story. The guide follows the route of the kids’ game, from the Markt to the Minnewater.",
-      nl: "Een korte, praktische gids voor het middeleeuwse centrum van Brugge, plus een printbare schattenjacht die de wandeling in een verhaal verandert. De gids volgt de route van het kinderspel, van de Markt tot het Minnewater.",
+      en: "A practical family guide to medieval Bruges with two self-guided walking games: our Kids treasure hunt (6–8 & 9–12 both included, 6 PDFs in 6 languages, smartphone & print) from Markt to Minnewater, and our 16+ detective trail.",
+      nl: "Een praktische gezinsgids voor middeleeuws Brugge met twee zelfstandige wandelspellen: onze vernieuwde Kids-speurtocht (6–8 & 9–12 beide inbegrepen, 6 PDF’s in 6 talen, smartphone & print) van de Markt tot het Minnewater, en het 16+ detectivespel.",
+      fr: "Un guide pratique pour les familles à Bruges médiévale avec deux jeux de piste autonomes : notre jeu enfants (6–8 et 9–12 ans inclus, 6 PDF en 6 langues, smartphone et papier) du Markt au Minnewater, et notre enquête 16+.",
+      de: "Ein praktischer Familienführer für das mittelalterliche Brügge mit zwei selbstgeführten Stadtspielen: unserer Kinder-Schatzsuche (6–8 & 9–12 inklusive, 6 PDFs in 6 Sprachen, Handy & Druck) vom Markt zum Minnewater sowie dem 16+-Krimispiel.",
+      es: "Una guía práctica para familias en la Brujas medieval con dos juegos a pie autónomos: la búsqueda del tesoro infantil (6–8 y 9–12 años incluidos, 6 PDF) y la ruta de detectives 16+ (3 PDF), ambos en 6 idiomas.",
+      it: "Una guida pratica per famiglie nella Bruges medievale con due giochi a piedi autonomi: la caccia al tesoro bambini (6–8 e 9–12 anni inclusi, 6 PDF) e il giallo 16+ (3 PDF), entrambi in 6 lingue.",
     },
   },
   {
     slug: "amsterdam",
     countryCode: "NL",
     sortOrder: 2,
-    name: { en: "Amsterdam", nl: "Amsterdam", fr: "Amsterdam", de: "Amsterdam" },
+    name: { en: "Amsterdam", nl: "Amsterdam", fr: "Amsterdam", de: "Amsterdam", es: "Ámsterdam", it: "Amsterdam" },
     summary: {
       en: "A short, practical family guide to the old centre of Amsterdam, plus a printable self-guided scavenger hunt. The kids’ game runs from Amsterdam Centraal to the Jordaan. The game files are in English.",
       nl: "Een korte, praktische gids voor het oude centrum van Amsterdam, plus een printbare speurtocht. Het kinderspel loopt van Amsterdam Centraal tot de Jordaan. De spelbestanden zijn in het Engels.",
@@ -75,7 +80,7 @@ export const destinations: GameDestination[] = [
     slug: "paris",
     countryCode: "FR",
     sortOrder: 3,
-    name: { en: "Paris", nl: "Parijs", fr: "Paris", de: "Paris" },
+    name: { en: "Paris", nl: "Parijs", fr: "Paris", de: "Paris", es: "París", it: "Parigi" },
     summary: {
       en: "A short, practical family guide to a classic walk through central Paris, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Notre-Dame to the Tuileries Garden.",
     },
@@ -84,7 +89,7 @@ export const destinations: GameDestination[] = [
     slug: "new-york",
     countryCode: "US",
     sortOrder: 4,
-    name: { en: "New York", nl: "New York", fr: "New York", de: "New York" },
+    name: { en: "New York", nl: "New York", fr: "New York", de: "New York", es: "Nueva York", it: "New York" },
     summary: {
       en: "A short, practical family guide to a walk through Lower Manhattan, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Battery Park to the Brooklyn Bridge.",
     },
@@ -93,7 +98,7 @@ export const destinations: GameDestination[] = [
     slug: "london",
     countryCode: "GB",
     sortOrder: 5,
-    name: { en: "London", nl: "Londen", fr: "Londres", de: "London" },
+    name: { en: "London", nl: "Londen", fr: "Londres", de: "London", es: "Londres", it: "Londra" },
     summary: {
       en: "A short, practical family guide to a classic walk through Westminster, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Trafalgar Square to the London Eye. The games are available in English, Dutch, French and German.",
     },
@@ -102,7 +107,7 @@ export const destinations: GameDestination[] = [
     slug: "rome",
     countryCode: "IT",
     sortOrder: 6,
-    name: { en: "Rome", nl: "Rome", fr: "Rome", de: "Rom" },
+    name: { en: "Rome", nl: "Rome", fr: "Rome", de: "Rom", es: "Roma", it: "Roma" },
     summary: {
       en: "A short, practical family guide to a walk through the historic centre of Rome, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Piazza Navona to the Trevi Fountain. The games are available in English, Dutch, French and German.",
       nl: "Een korte, praktische gezinsgids voor een wandeling door het historische centrum van Rome, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van Piazza Navona tot de Trevifontein. De spellen bestaan in het Nederlands, Engels, Frans en Duits.",
@@ -112,7 +117,7 @@ export const destinations: GameDestination[] = [
     slug: "barcelona",
     countryCode: "ES",
     sortOrder: 7,
-    name: { en: "Barcelona", nl: "Barcelona", fr: "Barcelone", de: "Barcelona" },
+    name: { en: "Barcelona", nl: "Barcelona", fr: "Barcelone", de: "Barcelona", es: "Barcelona", it: "Barcellona" },
     summary: {
       en: "A short, practical family guide to a walk through the old town of Barcelona, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from the Palau de la Música Catalana to Plaça Reial. The game files are in English.",
       nl: "Een korte, praktische gezinsgids voor een wandeling door de oude stad van Barcelona, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van het Palau de la Música Catalana tot de Plaça Reial. De spelbestanden zijn in het Engels.",
@@ -122,7 +127,7 @@ export const destinations: GameDestination[] = [
     slug: "venice",
     countryCode: "IT",
     sortOrder: 8,
-    name: { en: "Venice", nl: "Venetië", fr: "Venise", de: "Venedig" },
+    name: { en: "Venice", nl: "Venetië", fr: "Venise", de: "Venedig", es: "Venecia", it: "Venezia" },
     summary: {
       en: "A short, practical family guide to a walk through Cannaregio and Castello, plus a printable self-guided scavenger hunt. The guide follows the route of the kids’ game, from Campo della Madonna dell’Orto to Campo Santa Maria Formosa. The game files are in English.",
       nl: "Een korte, praktische gezinsgids voor een wandeling door Cannaregio en Castello, plus een printbare speurtocht. De gids volgt de route van het kinderspel, van de Campo della Madonna dell’Orto tot Campo Santa Maria Formosa. De spelbestanden zijn in het Engels.",
@@ -132,10 +137,24 @@ export const destinations: GameDestination[] = [
     slug: "edinburgh",
     countryCode: "GB",
     sortOrder: 9,
-    name: { en: "Edinburgh", nl: "Edinburgh", fr: "Édimbourg", de: "Edinburgh" },
+    name: { en: "Edinburgh", nl: "Edinburgh", fr: "Édimbourg", de: "Edinburgh", es: "Edimburgo", it: "Edimburgo" },
     summary: {
       en: "Two illustrated, self-guided walking games through Edinburgh’s Old Town, played from public streets, closes and gardens, with no tickets: a magical family adventure with Isla the unicorn from Greyfriars Bobby to the Canongate, and The Thirteenth Close, an investigation through the closes of the Royal Mile for adults and teens. The game files are in English.",
       nl: "Twee geïllustreerde wandelspellen om zelf te spelen door de Old Town van Edinburgh, gespeeld vanaf openbare straten, closes en tuinen, zonder tickets: een magisch gezinsavontuur met eenhoorn Isla van Greyfriars Bobby tot de Canongate, en The Thirteenth Close, een onderzoek door de closes van de Royal Mile voor volwassenen en tieners. De spelbestanden zijn in het Engels.",
+    },
+  },
+  {
+    slug: "lisbon",
+    countryCode: "PT",
+    sortOrder: 10,
+    name: { en: "Lisbon", nl: "Lissabon", fr: "Lisbonne", de: "Lissabon", es: "Lisboa", it: "Lisbona" },
+    summary: {
+      en: "Two self-guided walking games through historic Lisbon in 7 game languages (incl. PT-PT): a kids’ treasure hunt (6–8 or 9–12) from Cais das Colunas to Casa dos Bicos, and Lisbon 1941 — The Last Passage (16+), a downhill espionage mystery from Príncipe Real to Cais do Sodré.",
+      nl: "Twee zelfstandige wandelspellen door historisch Lissabon in 7 speltalen (incl. PT-PT): een kinderspeurtocht (6–8 of 9–12 jaar) van Cais das Colunas tot Casa dos Bicos, en Lissabon 1941 — De Laatste Overtocht (16+), een spionagemysterie bergaf van Príncipe Real naar Cais do Sodré.",
+      fr: "Deux jeux de piste autonomes dans le Lisbonne historique en 7 langues (dont PT-PT) : une chasse au trésor enfants (6–8 ou 9–12 ans) de Cais das Colunas à la Casa dos Bicos, et Lisbonne 1941 — La Dernière Traversée (16+), une enquête d’espionnage de Príncipe Real à Cais do Sodré.",
+      de: "Zwei selbstgeführte Stadtspiele durch das historische Lissabon in 7 Spielsprachen (inkl. PT-PT): eine Kinder-Schatzsuche (6–8 oder 9–12 Jahre) und Lissabon 1941 — Die Letzte Überfahrt (16+), ein Spionage-Spaziergang bergab von Príncipe Real zum Cais do Sodré.",
+      es: "Dos juegos de ciudad autoguiados por la Lisboa histórica en 7 idiomas (incl. PT-PT): una búsqueda del tesoro infantil (6–8 o 9–12 años) y Lisboa 1941 — La Última Travesía (16+), un misterio de espionaje cuesta abajo de Príncipe Real a Cais do Sodré.",
+      it: "Due giochi a piedi autoguidati nella Lisbona storica in 7 lingue (incl. PT-PT): una caccia al tesoro per bambini (6–8 o 9–12 anni) e Lisbona 1941 — L’Ultimo Passaggio (16+), un mistero di spionaggio in discesa da Príncipe Real a Cais do Sodré.",
     },
   },
 ];
@@ -151,21 +170,25 @@ export const products: GameProduct[] = [
     destinationSlug: "bruges",
     kind: "kids",
     stops: 12,
-    distanceKm: 1.8,
+    distanceKm: 2.5,
     routeFrom: "Markt",
     routeTo: "Minnewater",
     ageMin: 6,
     ageMax: 12,
     playersMin: 2,
     playersMax: 6,
-    fileLocales: ["en", "nl", "fr", "de"],
+    fileLocales: ["nl", "en", "fr", "de", "es", "it"],
     listings: [listing("en", "4626791603", "verified", "Owner confirmed 2026-12-07: kids game The Secret of the Golden Dragon.")],
     name: "The Secret of the Golden Dragon",
-    ages: "6–12 with a grown-up",
-    facts: "12 checkpoints · about 1.8 km (1.1 miles) · 60–90 minutes. For 2–6 players.",
+    ages: "6–8 & 9–12 (both levels included)",
+    facts: "12 stops · about 2.5 km (1.55 miles) · 1.5–2 hours. Two age levels (6–8 & 9–12) included · 6 PDFs per language.",
     summary: {
-      en: "A printable treasure hunt for children aged 6–12 and their grown-ups. A golden dragon egg has been hidden somewhere in Bruges. Young dragon keeper Fien, the tiny golden dragon Glinster and Ekster the magpie follow 12 outdoor clues from the Markt to the Minnewater. Available in English, Dutch, French and German.",
-      nl: "Een printbare schattenjacht voor kinderen van 6–12 jaar en hun volwassenen. Ergens in Brugge ligt een gouden drakenei verstopt. Fien, het draakje Glinster en de ekster Ekster volgen 12 aanwijzingen buiten, van de Markt tot het Minnewater. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      en: "One purchase for the whole family: includes BOTH complete age levels (6–8 and 9–12) in 3 formats each — Smartphone Interactive PDF (no app, 100% offline), A4 Premium Colour, and A4 Ink-Saver (6 PDFs in your chosen language). Follow Fien and tiny golden dragon Glinster across 12 interactive stops (~2.5 km, 1.5–2 h) from Markt to Minnewater. Available in NL, EN, FR, DE, ES and IT.",
+      nl: "Eén aankoop voor het hele gezin: inclusief BEIDE volledige leeftijdsniveaus (6–8 en 9–12 jaar) in telkens 3 formaten — Smartphone Interactive PDF (geen app, 100% offline), A4 Premium Kleur en A4 Inktvriendelijk (6 PDF’s in jouw gekozen taal). Volg Fien en het gouden draakje Glinster langs 12 interactieve stops (±2,5 km, ±1,5–2 uur) van de Markt tot het Minnewater. Beschikbaar in NL, EN, FR, DE, ES en IT.",
+      fr: "Un seul achat pour toute la famille : inclut les DEUX niveaux d’âge complets (6–8 ans et 9–12 ans) en 3 formats chacun — PDF Interactif Smartphone (sans app, 100 % hors ligne), A4 Couleur Premium et A4 Éco-Encre (6 PDF dans la langue choisie). Suivez Fien et le petit dragon d’or Glinster sur 12 étapes interactives (~2,5 km, 1h30–2h) du Markt au Minnewater. Disponible en NL, EN, FR, DE, ES et IT.",
+      de: "Ein Kauf für die ganze Familie: enthält BEIDE vollständigen Altersstufen (6–8 und 9–12 Jahre) in je 3 Formaten — Interaktives Smartphone-PDF (ohne App, 100 % offline), A4 Premium-Farbe und A4 Tintensparend (6 PDFs in deiner gewählten Sprache). Folge Fien und dem kleinen goldenen Drachen Glinster über 12 interaktive Stationen (ca. 2,5 km, 1,5–2 Std.) vom Markt zum Minnewater. Verfügbar in NL, EN, FR, DE, ES und IT.",
+      es: "Una sola compra para toda la familia: incluye AMBOS niveles de edad completos (6–8 y 9–12 años) en 3 formatos cada uno — PDF Interactivo Smartphone (sin app, 100 % offline), A4 Color Premium y A4 Ahorro de tinta (6 PDF en el idioma elegido). Sigue a Fien y al pequeño dragón dorado Glinster por 12 paradas interactivas (±2,5 km, 1,5–2 h) del Markt al Minnewater. Disponible en NL, EN, FR, DE, ES e IT.",
+      it: "Un solo acquisto per tutta la famiglia: include ENTRAMBI i livelli di età completi (6–8 e 9–12 anni) in 3 formati ciascuno — PDF Interattivo Smartphone (senza app, 100% offline), A4 Colore Premium e A4 Risparmio inchiostro (6 PDF nella lingua scelta). Segui Fien e il piccolo drago d’oro Glinster lungo 12 tappe interattive (±2,5 km, 1,5–2 ore) dal Markt al Minnewater. Disponibile in NL, EN, FR, DE, ES e IT.",
     },
   },
   {
@@ -181,14 +204,18 @@ export const products: GameProduct[] = [
     ageMax: null,
     playersMin: 1,
     playersMax: 6,
-    fileLocales: ["en", "nl", "fr", "de"],
+    fileLocales: ["nl", "en", "fr", "de", "es", "it"],
     listings: [listing("en", "4626801882", "verified", "Owner confirmed 2026-12-07: adult game The Mystery of the Missing Merchant.")],
     name: "The Mystery of the Missing Merchant",
     ages: "adults and teens from 16",
-    facts: "12 checkpoints plus a prologue · about 2.1 km (1.3 miles) · 90–150 minutes.",
+    facts: "12 checkpoints plus a prologue · about 2.1 km (1.3 miles) · 90–150 minutes · 3 PDFs per language.",
     summary: {
-      en: "A self-guided detective game through the old merchant quarter. An antique dealer has vanished and his ledger has been swapped for a forgery. It is written for ages 16 and up. Available in English, Dutch, French and German.",
-      nl: "Een detectivespel door de oude koopmanswijk. Een antiquair is verdwenen en zijn grootboek is vervangen door een vervalsing. Geschreven voor 16 jaar en ouder. Verkrijgbaar in het Nederlands, Engels, Frans en Duits.",
+      en: "A remastered self-guided detective dossier (16+) through Bruges’ old merchant quarter: 12 checkpoints plus prologue (~2.1 km, 90–150 min). Includes all 3 formats in your chosen language — Smartphone Interactive PDF (9:16, 100% offline), A4 Premium Colour, and A4 Ink-Saver. Available in NL, EN, FR, DE, ES and IT.",
+      nl: "Een vernieuwd zelfstandig detectivedossier (16+) door de oude Brugse koopmanswijk: 12 haltes plus proloog (±2,1 km, 90–150 min). Inclusief alle 3 formaten in jouw gekozen taal — Smartphone Interactive PDF (9:16, 100% offline), A4 Premium Kleur en A4 Inktvriendelijk. Beschikbaar in NL, EN, FR, DE, ES en IT.",
+      fr: "Un dossier d’enquête remasterisé (16+) dans l’ancien quartier des marchands de Bruges : 12 étapes plus prologue (~2,1 km, 90–150 min). Inclut les 3 formats dans votre langue — PDF Interactif Smartphone (9:16, 100 % hors ligne), A4 Couleur Premium et A4 Éco-Encre. Disponible en NL, EN, FR, DE, ES et IT.",
+      de: "Ein überarbeitetes Detektivdossier (16+) durch das alte Brügge-Kaufmannsviertel: 12 Stationen plus Prolog (ca. 2,1 km, 90–150 Min.). Enthält alle 3 Formate in deiner Sprache — Interaktives Smartphone-PDF (9:16, 100 % offline), A4 Premium-Farbe und A4 Tintensparend. Verfügbar in NL, EN, FR, DE, ES und IT.",
+      es: "Un dosier de investigación remasterizado (16+) por el antiguo barrio mercantil de Brujas: 12 paradas más prólogo (~2,1 km, 90–150 min). Incluye los 3 formatos en tu idioma — PDF Interactivo Smartphone (9:16, 100 % offline), A4 Color Premium y A4 Ahorro de tinta. Disponible en NL, EN, FR, DE, ES e IT.",
+      it: "Un dossier investigativo rimasterizzato (16+) nell’antico quartiere mercantile di Bruges: 12 tappe più prologo (~2,1 km, 90–150 min). Include tutti e 3 i formati nella lingua scelta — PDF Interattivo Smartphone (9:16, 100% offline), A4 Colore Premium e A4 Risparmio inchiostro. Disponibile in NL, EN, FR, DE, ES e IT.",
     },
   },
   {
@@ -204,15 +231,18 @@ export const products: GameProduct[] = [
     ageMax: null,
     playersMin: 1,
     playersMax: 6,
-    // The R2 packs exist in Dutch, French and German. There is no English bundle pack.
-    fileLocales: ["nl", "fr", "de"],
+    fileLocales: ["nl", "en", "fr", "de", "es", "it"],
     listings: [],
     name: "Bruges bundle",
     ages: "families with older kids, teens and adults",
-    facts: "Two walks, 24 stops in total: 1.8 km for the kids’ game and 2.1 km for the adult game.",
+    facts: "Two walks, 24 stops in total: 2.5 km for the kids’ game (6–8 & 9–12, 6 PDFs) and 2.1 km for the adult game (3 PDFs) — 9 PDFs per language.",
     summary: {
-      en: "The Secret of the Golden Dragon and The Mystery of the Missing Merchant together. Available in Dutch, French and German.",
-      nl: "The Secret of the Golden Dragon en The Mystery of the Missing Merchant samen. Verkrijgbaar in het Nederlands, Frans en Duits.",
+      en: "The Secret of the Golden Dragon (6–8 & 9–12, 6 PDFs) and The Mystery of the Missing Merchant (16+, 3 PDFs) together — all 9 PDFs (Smartphone 9:16, A4 Premium Colour & A4 Ink-Saver) in your chosen language. Available in NL, EN, FR, DE, ES and IT.",
+      nl: "The Secret of the Golden Dragon (6–8 & 9–12 jaar, 6 PDF’s) en The Mystery of the Missing Merchant (16+, 3 PDF’s) samen — alle 9 PDF’s (Smartphone 9:16, A4 Kleur & A4 Inktvriendelijk) in jouw gekozen taal. Beschikbaar in NL, EN, FR, DE, ES en IT.",
+      fr: "The Secret of the Golden Dragon (6–8 et 9–12 ans, 6 PDF) et The Mystery of the Missing Merchant (16+, 3 PDF) réunis — les 9 PDF (Smartphone 9:16, A4 Couleur et A4 Éco-Encre) dans votre langue. Disponible en NL, EN, FR, DE, ES et IT.",
+      de: "The Secret of the Golden Dragon (6–8 & 9–12 Jahre, 6 PDFs) und The Mystery of the Missing Merchant (16+, 3 PDFs) zusammen — alle 9 PDFs (Smartphone 9:16, A4 Farbe & A4 Tintensparend) in deiner Sprache. Verfügbar in NL, EN, FR, DE, ES und IT.",
+      es: "The Secret of the Golden Dragon (6–8 y 9–12 años, 6 PDF) y The Mystery of the Missing Merchant (16+, 3 PDF) juntos — los 9 PDF (Smartphone 9:16, A4 Color y A4 Ahorro de tinta) en tu idioma. Disponible en NL, EN, FR, DE, ES e IT.",
+      it: "The Secret of the Golden Dragon (6–8 e 9–12 anni, 6 PDF) e The Mystery of the Missing Merchant (16+, 3 PDF) insieme — tutti i 9 PDF (Smartphone 9:16, A4 Colore e A4 Risparmio inchiostro) nella lingua scelta. Disponibile in NL, EN, FR, DE, ES e IT.",
     },
   },
   {
@@ -496,15 +526,15 @@ export const products: GameProduct[] = [
     sku: "CA-ROM-KID",
     destinationSlug: "rome",
     kind: "kids",
-    stops: 6,
-    distanceKm: 1.9,
-    routeFrom: "Piazza Navona",
-    routeTo: "Trevi Fountain",
+    stops: 12,
+    distanceKm: 2.8,
+    routeFrom: "Fontana delle Tartarughe",
+    routeTo: "Piazza Navona",
     ageMin: 6,
     ageMax: 12,
     playersMin: 2,
     playersMax: 6,
-    fileLocales: ["en", "nl", "fr", "de"],
+    fileLocales: ["nl", "en", "fr", "de", "es", "it"],
     listings: [
       listing("en", "4633319989", "verified", "PRODUCTS.json etsy_listing_id, published 2026-12-06."),
       listing("nl", "4633323031", "verified", "PRODUCTS.json, Dutch edition."),
@@ -512,11 +542,11 @@ export const products: GameProduct[] = [
       listing("de", "4633334110", "verified", "PRODUCTS.json, German edition."),
     ],
     name: "The Stone Parade",
-    ages: "6–12 with a grown-up",
-    facts: "6 stops · about 1.9 km (1.2 miles) · about 2 hours with breaks.",
+    ages: "6–8 or 9–12 (selectable) with a grown-up",
+    facts: "12 stops · 2.8 km · about 2–2.5 hours · 100% offline PDF.",
     summary: {
-      en: "A printable self-guided scavenger hunt from Piazza Navona to the Trevi Fountain, for children aged 6–12 and a grown-up. Available in English, Dutch, French and German.",
-      nl: "Een printbare speurtocht van Piazza Navona tot de Trevifontein, voor kinderen van 6–12 jaar met een volwassene. Er is een Nederlandse editie, en ook Franse, Duitse en Engelse edities.",
+      en: "A self-guided walking adventure through historic Rome across 12 real landmarks (2.8 km). Choose Ages 6–8 or 9–12 and your game language (6 languages) to receive all 3 PDF formats.",
+      nl: "Een verhalend wandelspel langs 12 echte haltes in historisch Rome (2,8 km). Kies 6–8 of 9–12 jaar en je speltaal (6 talen) en ontvang direct alle 3 PDF-formaten.",
     },
   },
   {
@@ -551,7 +581,7 @@ export const products: GameProduct[] = [
     sku: "CA-ROM-BND",
     destinationSlug: "rome",
     kind: "bundle",
-    stops: 15,
+    stops: 21,
     distanceKm: 0,
     routeFrom: "not stated",
     routeTo: "not stated",
@@ -568,7 +598,7 @@ export const products: GameProduct[] = [
     ],
     name: "Rome bundle",
     ages: "families with older kids, teens and adults",
-    facts: "Two walks, 15 stops in total: 1.9 km for the kids’ game and 2.7 km for the adult game.",
+    facts: "Two walks, 21 stops in total: 2.8 km for the kids’ game and 2.7 km for the adult game.",
     summary: { en: "The Stone Parade and The Broken Medallion. Available in English, Dutch, French and German." },
   },
   {
@@ -776,6 +806,87 @@ export const products: GameProduct[] = [
     summary: {
       en: "The Secret Guardians of Edinburgh and The Thirteenth Close. Both routes run through the Old Town: play them on two days, or let the children do their adventure while the grown-ups work on the case. The game files are in English.",
       nl: "The Secret Guardians of Edinburgh en The Thirteenth Close. Beide routes lopen door de Old Town: speel ze op twee dagen, of laat de kinderen hun avontuur doen terwijl de volwassenen aan de zaak werken. De spelbestanden zijn in het Engels.",
+    },
+  },
+  {
+    slug: "lisbon-kids",
+    sku: "CA-LIS-KID",
+    destinationSlug: "lisbon",
+    kind: "kids",
+    stops: 12,
+    distanceKm: 2.48,
+    routeFrom: "Cais das Colunas",
+    routeTo: "Casa dos Bicos",
+    ageMin: 6,
+    ageMax: 12,
+    playersMin: 1,
+    playersMax: 6,
+    fileLocales: ["nl", "en", "fr", "de", "es", "it", "pt"],
+    listings: [],
+    name: "The Lost Azulejo Compass",
+    ages: "6–8 or 9–12 with a grown-up",
+    facts: "12 stops · 2.48 km · 60–90 min · 100% offline.",
+    summary: {
+      en: "A self-guided kids’ treasure hunt through historic Baixa and Lisbon’s riverfront, from Cais das Colunas to Casa dos Bicos. Pick ages 6–8 (The Lost Azulejo Compass) or 9–12 (The Navigator’s Azulejo Code) and any of 7 game languages (NL, EN, FR, DE, ES, IT, PT-PT). You automatically receive all 3 formats: Smartphone Interactive, A4 Premium Colour and A4 Ink-Saver.",
+      nl: "Een zelfstandige kinderspeurtocht door historisch Lissabon van Cais das Colunas tot Casa dos Bicos. Kies de leeftijd 6–8 jaar (Het Verloren Azulejo-Kompas) of 9–12 jaar (De Azulejo-Code van de Zeevaarder) en een van de 7 speltalen (NL, EN, FR, DE, ES, IT, PT-PT). Je ontvangt automatisch alle 3 formaten: Smartphone Interactive, A4 Premium Kleur en A4 Ink-Saver.",
+      fr: "Un jeu de piste autonome pour enfants dans le Lisbonne historique, de Cais das Colunas à la Casa dos Bicos. Choisissez 6–8 ans ou 9–12 ans et l’une des 7 langues de jeu (NL, EN, FR, DE, ES, IT, PT-PT). Vous recevez automatiquement les 3 formats : Smartphone Interactif, A4 Couleur et A4 Économe en encre.",
+      de: "Eine selbstgeführte Kinder-Schatzsuche durch das historische Lissabon von Cais das Colunas bis zur Casa dos Bicos. Wähle 6–8 oder 9–12 Jahre und eine von 7 Spielsprachen (NL, EN, FR, DE, ES, IT, PT-PT). Du erhältst automatisch alle 3 Formate: Smartphone Interaktiv, A4 Farbe und A4 Ink-Saver.",
+      es: "Una búsqueda del tesoro autoguiada para niños por la Lisboa histórica, de Cais das Colunas a la Casa dos Bicos. Elige 6–8 o 9–12 años y uno de los 7 idiomas de juego (NL, EN, FR, DE, ES, IT, PT-PT). Recibes automáticamente los 3 formatos: Smartphone Interactivo, A4 Color y A4 Ahorro de Tinta.",
+      it: "Una caccia al tesoro autoguidata per bambini nella Lisbona storica, da Cais das Colunas a Casa dos Bicos. Scegli 6–8 o 9–12 anni e una delle 7 lingue di gioco (NL, EN, FR, DE, ES, IT, PT-PT). Ricevi automaticamente tutti e 3 i formati: Smartphone Interattivo, A4 Colori e A4 Risparmio Inchiostro.",
+    },
+  },
+  {
+    slug: "lisbon-adult",
+    sku: "CA-LIS-ADU",
+    destinationSlug: "lisbon",
+    kind: "adult",
+    stops: 12,
+    distanceKm: 3.16,
+    routeFrom: "Jardim do Príncipe Real",
+    routeTo: "Cais do Sodré",
+    ageMin: 16,
+    ageMax: null,
+    playersMin: 1,
+    playersMax: 6,
+    fileLocales: ["nl", "en", "fr", "de", "es", "it", "pt"],
+    listings: [],
+    name: "Lisbon 1941 — The Last Passage",
+    ages: "16+, teens and adults",
+    facts: "12 stops · 3.16 km · 90–150 min · 100% offline.",
+    summary: {
+      en: "A self-guided 1941 walking espionage mystery through Lisbon from Jardim do Príncipe Real downhill to Cais do Sodré (16+). Follow vanished courier Tomasz’s ink ledger, verify every conflicting pencil claim by Vesper against the real streets, and clear all three harbour locks before midnight. Choose any of 7 game languages (NL, EN, FR, DE, ES, IT, PT-PT) and receive all 3 formats: Smartphone Interactive (9:16), A4 Premium Colour and A4 Ink-Saver.",
+      nl: "Een zelfstandig spionagemysterie te voet door het Lissabon van 1941, bergaf van Jardim do Príncipe Real naar Cais do Sodré (16+). Volg het inktregister van de verdwenen koerier Tomasz, toets elke tegenstrijdige potloodnotitie van Vesper aan de echte straten en ontgrendel de drie havensloten voor middernacht. Kies een van de 7 speltalen (NL, EN, FR, DE, ES, IT, PT-PT) en ontvang automatisch alle 3 formaten: Smartphone Interactive (9:16), A4 Kleur en A4 Ink-Saver.",
+      fr: "Un mystère d’espionnage à pied dans le Lisbonne de 1941, en descente du Jardim do Príncipe Real jusqu’à Cais do Sodré (16+). Suivez le registre du courrier disparu Tomasz, confrontez les notes au crayon de Vesper aux vraies rues et débloquez les trois verrous du port avant minuit. Choisissez l’une des 7 langues de jeu (NL, EN, FR, DE, ES, IT, PT-PT) et recevez les 3 formats : Smartphone Interactif (9:16), A4 Couleur et A4 Éco-Encre.",
+      de: "Ein selbstgeführtes Spionage-Stadtspiel im Lissabon des Jahres 1941, bergab vom Jardim do Príncipe Real bis zum Cais do Sodré (16+). Folge dem Tinten-Register des verschwundenen Kuriers Tomasz, prüfe jede widersprüchliche Bleistiftnotiz von Vesper an den echten Straßen und öffne die drei Hafenschlösser vor Mitternacht. Wähle eine von 7 Spielsprachen (NL, EN, FR, DE, ES, IT, PT-PT) und erhalte alle 3 Formate: Smartphone Interaktiv (9:16), A4 Farbe und A4 Ink-Saver.",
+      es: "Un misterio de espionaje a pie por la Lisboa de 1941, cuesta abajo desde el Jardim do Príncipe Real hasta Cais do Sodré (16+). Sigue el registro del correo desaparecido Tomasz, contrasta cada nota a lápiz de Vesper con las calles reales y desbloquea los tres cierres del puerto antes de medianoche. Elige uno de los 7 idiomas de juego (NL, EN, FR, DE, ES, IT, PT-PT) y recibe los 3 formatos: Smartphone Interactivo (9:16), A4 Color y A4 Ahorro de Tinta.",
+      it: "Un mistero di spionaggio a piedi nella Lisbona del 1941, in discesa dal Jardim do Príncipe Real a Cais do Sodré (16+). Segui il registro del corriere scomparso Tomasz, verifica ogni nota a matita di Vesper sulle strade reali e sblocca i tre sigilli del porto prima di mezzanotte. Scegli una delle 7 lingue di gioco (NL, EN, FR, DE, ES, IT, PT-PT) e ricevi tutti e 3 i formati: Smartphone Interattivo (9:16), A4 Colore e A4 Risparmio Inchiostro.",
+    },
+  },
+  {
+    slug: "lisbon-bundle",
+    sku: "CA-LIS-BND",
+    destinationSlug: "lisbon",
+    kind: "bundle",
+    stops: 24,
+    distanceKm: 0,
+    routeFrom: "not stated",
+    routeTo: "not stated",
+    ageMin: 6,
+    ageMax: null,
+    playersMin: 1,
+    playersMax: 6,
+    fileLocales: ["nl", "en", "fr", "de", "es", "it", "pt"],
+    listings: [],
+    name: "Lisbon bundle",
+    ages: "families with older kids, teens and adults",
+    facts: "Two walks, 24 stops in total: 2.48 km for the kids’ game (6–8 or 9–12, 3 PDFs) and 3.16 km for the adult game (16+, 3 PDFs) — 6 PDFs in your chosen language.",
+    summary: {
+      en: "The Lost Azulejo Compass (choose ages 6–8 or 9–12, 3 PDFs) and Lisbon 1941 — The Last Passage (16+, 3 PDFs) together in one bundle. Pick the kids’ age band and any of 7 game languages (NL, EN, FR, DE, ES, IT, PT-PT) and receive all 6 PDFs (Smartphone Interactive, A4 Premium Colour & A4 Ink-Saver for both games).",
+      nl: "The Lost Azulejo Compass (kies 6–8 of 9–12 jaar, 3 PDF’s) en Lisbon 1941 — The Last Passage (16+, 3 PDF’s) samen in één bundel. Kies de leeftijdsgroep voor kinderen en een van de 7 speltalen (NL, EN, FR, DE, ES, IT, PT-PT) en ontvang meteen alle 6 PDF’s (Smartphone Interactive, A4 Kleur & A4 Ink-Saver voor beide spellen).",
+      fr: "The Lost Azulejo Compass (6–8 ou 9–12 ans au choix, 3 PDF) et Lisbon 1941 — The Last Passage (16+, 3 PDF) réunis dans un seul pack. Choisissez la tranche d’âge enfants et l’une des 7 langues de jeu (NL, EN, FR, DE, ES, IT, PT-PT) pour recevoir les 6 PDF (Smartphone Interactif, A4 Couleur et A4 Éco-Encre pour les deux jeux).",
+      de: "The Lost Azulejo Compass (6–8 oder 9–12 Jahre nach Wahl, 3 PDFs) und Lisbon 1941 — The Last Passage (16+, 3 PDFs) zusammen im Paket. Wähle die Kinder-Altersstufe und eine von 7 Spielsprachen (NL, EN, FR, DE, ES, IT, PT-PT) und erhalte alle 6 PDFs (Smartphone Interaktiv, A4 Farbe & A4 Ink-Saver für beide Spiele).",
+      es: "The Lost Azulejo Compass (elige 6–8 o 9–12 años, 3 PDF) y Lisbon 1941 — The Last Passage (16+, 3 PDF) juntos en un solo pack. Elige la edad infantil y uno de los 7 idiomas de juego (NL, EN, FR, DE, ES, IT, PT-PT) y recibe los 6 PDF (Smartphone Interactivo, A4 Color y A4 Ahorro de Tinta para ambos juegos).",
+      it: "The Lost Azulejo Compass (scegli 6–8 o 9–12 anni, 3 PDF) e Lisbon 1941 — The Last Passage (16+, 3 PDF) insieme in un unico pacchetto. Scegli la fascia d’età bambini e una delle 7 lingue di gioco (NL, EN, FR, DE, ES, IT, PT-PT) e ricevi tutti e 6 i PDF (Smartphone Interattivo, A4 Colore e A4 Risparmio Inchiostro per entrambi i giochi).",
     },
   },
 ];

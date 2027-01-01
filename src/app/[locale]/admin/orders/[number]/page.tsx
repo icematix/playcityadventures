@@ -4,6 +4,7 @@ import { RefundForm, ResendMail } from "@/components/admin-actions";
 import { OrderStatus, Panel, StatusPill } from "@/components/admin-ui";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
+import { ageGroupLabel, gameLocaleLabel } from "@/lib/locales";
 import { countryName, formatMoney } from "@/lib/money";
 import { PLACEMENTS } from "@/lib/places";
 import { isAdmin } from "@/lib/session";
@@ -88,7 +89,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
                 <li key={item.id} className="flex flex-wrap justify-between gap-2 py-2.5">
                   <span>
                     {item.quantity}× {item.name}{" "}
-                    <span className="text-xs uppercase text-ink/65">{item.locale}</span>{" "}
+                    <span className="text-xs text-ink/65">{gameLocaleLabel(item.locale)}{item.ageGroup ? ` · ${ageGroupLabel(item.ageGroup, locale) ?? item.ageGroup}` : ""}</span>{" "}
                     <Link href={`/adventures/${item.product.slug}`} className="text-xs text-ink/65 underline underline-offset-4">
                       {t("view")}
                     </Link>

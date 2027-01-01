@@ -21,7 +21,7 @@ const FORBIDDEN = [
 
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);
-const slugs = CITIES.flatMap((city) => KINDS.map((kind) => `${city}-${kind}`));
+const slugs = [...CITIES.flatMap((city) => KINDS.map((kind) => `${city}-${kind}`)), "lisbon-adult", "lisbon-bundle"];
 const seen = new Map();
 let entries = 0;
 

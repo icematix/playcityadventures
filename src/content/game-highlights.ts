@@ -12,7 +12,7 @@ export type { GameHighlights };
  * and the product page loads only that file.
  */
 
-export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
+export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighlights>> & Record<"nl" | "en" | "fr" | "de", GameHighlights>> = {
   "bruges-kids": {
     "nl": {
       "missionHook": "Op een regenachtige dag vindt Fien een oude kaart van Brugge op de zolder van haar grootmoeder, en in de hoek knippert een piepklein gouden draakje naar haar. Glinster, de Gouden Draak van Brugge, verstopte ooit zijn laatste ei ergens in de stad, en sindsdien bewaken stenen leeuwen, heiligen, een dichter en bronzen ruiters het. Maar Ekster is dol op blinkende dingen… Worden jullie Drakenwachters en volgen jullie het spoor van de Markt naar het Minnewater?",
@@ -165,6 +165,38 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
       ],
       "whoIsItFor": "Für Familien mit Kindern von 6 bis 12 Jahren, die gemeinsam mit einem Erwachsenen auf Entdeckung gehen, mit 2 bis 6 Spielern. Ein sanfter Einstieg ins Stadtspiel.",
       "metaDescriptionSuggestion": "Schatzsuche in Brügge für Kinder von 6 bis 12: Helft Fien und dem goldenen Drachen Glinster mit 12 Hinweisen vom Markt zum Minnewater. Drucken oder Handy."
+    },
+    "es": {
+      "missionHook": "En el desván de su abuela, Fien encuentra un misterioso mapa antiguo de Brujas y de pronto salta de él un diminuto dragón dorado: ¡Glinster! Juntos seguís 12 paradas interactivas desde el Markt hasta el Minnewater para proteger el último huevo de dragón dorado antes de que la urraca Ekster lo encuentre.",
+      "whatYouWillSee": [
+        { "name": "El Markt y la estatua de los dos héroes", "note": "La gran plaza medieval donde arranca la aventura frente al Campanario." },
+        { "name": "La plaza Burg y el Ayuntamiento gótico", "note": "Fachadas llenas de detalles esculpidos a pocos pasos del Markt." },
+        { "name": "Vismarkt, Huidenvettersplein y Rozenhoedkaai", "note": "El rincón más fotogénico de los canales de Brujas." },
+        { "name": "Hof Arents, Walplein, Begijnhof y Minnewater", "note": "Jardines escondidos, puentes de piedra y el romántico Lago del Amor." }
+      ],
+      "whatToExpect": [
+        "Dos niveles de edad completos incluidos en una sola compra: 6–8 años y 9–12 años.",
+        "6 PDF descargables al instante en español: Smartphone interactivo (9:16, sin app y 100 % offline), A4 Color Premium y A4 Ahorro de tinta para ambos niveles.",
+        "12 paradas interactivas de observación real (±2,5 km · ±1,5–2 horas), con mapas a pie, sistema de pistas progresivas en 3 niveles y diploma oficial."
+      ],
+      "whoIsItFor": "Familias con niños de 6 a 12 años que quieren descubrir Brujas jugando, a su propio ritmo, en móvil o en papel.",
+      "metaDescriptionSuggestion": "Búsqueda del tesoro familiar en Brujas (6–8 y 9–12 años): 12 paradas, ±2,5 km, 6 PDF en español (Smartphone sin app + A4 Color y Ahorro de tinta)."
+    },
+    "it": {
+      "missionHook": "Nella soffitta della nonna, Fien trova un’antica mappa misteriosa di Bruges e all’improvviso prende vita un minuscolo drago dorato: Glinster! Insieme seguirete 12 tappe interattive dal Markt al Minnewater per proteggere l’ultimo uovo di drago dorato prima che la gazza Ekster lo trovi.",
+      "whatYouWillSee": [
+        { "name": "Il Markt e la statua dei due eroi", "note": "La grande piazza medievale dove inizia l’avventura di fronte al Belfort." },
+        { "name": "Piazza Burg e il Municipio gotico", "note": "Facciate ricche di statue e dettagli a pochi passi dal Markt." },
+        { "name": "Vismarkt, Huidenvettersplein e Rozenhoedkaai", "note": "Lo scorcio più celebre sui canali di Bruges." },
+        { "name": "Hof Arents, Walplein, Beghinaggio e Minnewater", "note": "Giardini nascosti, ponti in pietra e il Lago dell’Amore." }
+      ],
+      "whatToExpect": [
+        "Due livelli di età completi inclusi in un solo acquisto: 6–8 anni e 9–12 anni.",
+        "6 PDF scaricabili subito in italiano: Smartphone interattivo (9:16, senza app e 100% offline), A4 Colore Premium e A4 Risparmio inchiostro per entrambe le età.",
+        "12 tappe interattive con osservazioni dal vivo (±2,5 km · ±1,5–2 ore), mappe a piedi, aiuti progressivi su 3 livelli e diploma ufficiale."
+      ],
+      "whoIsItFor": "Famiglie con bambini dai 6 ai 12 anni che vogliono scoprire Bruges giocando, al proprio ritmo, sullo smartphone o su carta.",
+      "metaDescriptionSuggestion": "Caccia al tesoro in famiglia a Bruges (6–8 e 9–12 anni): 12 tappe, ±2,5 km, 6 PDF in italiano (Smartphone senza app + A4 Colore e Ink-Saver)."
     }
   },
   "bruges-adult": {
@@ -319,7 +351,47 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
       ],
       "whoIsItFor": "Für Erwachsene und Jugendliche ab 16, Paare, Freunde oder Familien mit älteren Kindern, die Krimigeschichten mit echter Geschichte mögen.",
       "metaDescriptionSuggestion": "Detektivspiel in Brügge ab 16: Folgt der Spur eines verschwundenen Antiquars durch das alte Kaufmannsviertel und entlarvt den Dieb des Kaufmannsbuchs."
-    }
+    },
+    "es": {
+      "missionHook": "Un domingo por la mañana en Brujas, aparece un sobre bajo la puerta de Verlinde Antiquariaat: una hoja con símbolos extraños, una ruta a pie y una sola frase del propietario desaparecido. Su sobrina Lotte sabe por qué se marchó su tío Ambroos: su libro mayor de 1478 fue sustituido por una falsificación y el lunes sale a subasta. Cinco personas tuvieron acceso y una es el ladrón. Sigue el rastro de Ambroos por el antiguo barrio mercantil y resuelve el caso antes del anochecer.",
+      "whatYouWillSee": [
+        { "name": "El Markt", "note": "El prólogo comienza en el lado norte de la gran plaza, junto a Vlamingstraat." },
+        { "name": "Hof Bladelin y la Logia Genovesa", "note": "Casas mercantiles de la época dorada de Brujas, llenas de detalles tallados." },
+        { "name": "La Poortersloge", "note": "La antigua lonja burguesa en Academiestraat, con su pórtico y el oso blanco." },
+        { "name": "Jan van Eyckplein", "note": "La antigua plaza portuaria con el Tolhuis y la estatua del pintor Jan van Eyck." },
+        { "name": "El puente de la Torre y Sint-Gilliskerk", "note": "El puente al final de Spaanse Loskaai y la iglesia de San Gil." },
+        { "name": "Spanjaardstraat y el Augustijnenbrug", "note": "Portadas renacentistas, la casa de los notarios y el puente de tres arcos." }
+      ],
+      "whatToExpect": [
+        "Recorre 12 paradas más un prólogo, unos 2,1 km por el antiguo barrio mercantil de Brujas.",
+        "En cada parada observas detalles reales en fachadas, pórticos o puentes para desbloquear la siguiente pista.",
+        "Analizas a los cinco sospechosos, sus coartadas y los hechos del caso en tu registro de pruebas.",
+        "Juega a tu ritmo: calcula 90–150 minutos con tiempo para una pausa junto a los canales.",
+        "Incluye pistas progresivas, soluciones y los 3 formatos: PDF interactivo para móvil (9:16), A4 Color y A4 Ahorro de tinta."
+      ],
+      "whoIsItFor": "Para adultos y jóvenes desde 16 años, parejas, amigos o familias con hijos mayores que disfrutan de un misterio histórico al aire libre.",
+      "metaDescriptionSuggestion": "Juego de detectives en Brujas (16+): sigue el rastro de un anticuario desaparecido por el barrio mercantil y descubre al ladrón. 12 paradas."
+    },
+    "it": {
+      "missionHook": "Una domenica mattina a Bruges, una busta viene infilata sotto la porta di Verlinde Antiquariaat: un foglio con strani simboli, un vecchio percorso a piedi e una frase del proprietario scomparso. Sua nipote Lotte sa perché lo zio Ambroos se n’è andato: il suo libro mastro del 1478 è stato sostituito con un falso e lunedì andrà all’asta. Cinque persone potevano accedervi e una è il ladro. Segui le tracce di Ambroos nel quartiere mercantile e trova la prova decisiva.",
+      "whatYouWillSee": [
+        { "name": "Il Markt", "note": "Il prologo inizia sul lato nord della piazza principale, all’angolo con Vlamingstraat." },
+        { "name": "Hof Bladelin e la Loggia Genovese", "note": "Dimore mercantili dell’epoca d’oro di Bruges, ricche di dettagli scolpiti." },
+        { "name": "La Poortersloge", "note": "L’antica loggia borghese in Academiestraat, con il portale decorato e l’orso bianco." },
+        { "name": "Jan van Eyckplein", "note": "L’antica piazza del porto con il Tolhuis e la statua del pittore Jan van Eyck." },
+        { "name": "Il Ponte della Torre e Sint-Gilliskerk", "note": "Il ponte in fondo a Spaanse Loskaai e la chiesa di San Gilles." },
+        { "name": "Spanjaardstraat e l’Augustijnenbrug", "note": "Portali rinascimentali, la casa dei notai e il ponte a tre archi." }
+      ],
+      "whatToExpect": [
+        "Percorri 12 tappe più un prologo, circa 2,1 km nell’antico quartiere mercantile di Bruges.",
+        "A ogni tappa osservi dettagli reali su facciate, portali o ponti per sbloccare il documento successivo.",
+        "Esamini i cinque sospettati, i loro numeri e i fatti del caso nel tuo registro delle prove.",
+        "Gioca al tuo ritmo: calcola 90–150 minuti, con tutto il tempo per una pausa lungo i canali.",
+        "Include indizi progressivi, soluzioni e tutti e 3 i formati: PDF interattivo smartphone (9:16), A4 Colore e A4 Risparmio inchiostro."
+      ],
+      "whoIsItFor": "Per adulti e ragazzi dai 16 anni in su, coppie, amici o famiglie con figli grandi che amano un giallo storico all’aperto.",
+      "metaDescriptionSuggestion": "Gioco investigativo a Bruges (16+): segui le tracce di un antiquario scomparso nel quartiere mercantile e smaschera il ladro. 12 tappe."
+    },
   },
   "bruges-bundle": {
     "nl": {
@@ -473,7 +545,45 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
       ],
       "whoIsItFor": "Für Familien mit gemischtem Alter: Kinder von 6 bis 12 spielen die Drachenschatzsuche mit einem Erwachsenen, während Teenager und Erwachsene ab 16 den Detektivfall übernehmen.",
       "metaDescriptionSuggestion": "Brügge-Paket: eine Drachenschatzsuche für Kinder von 6 bis 12 und ein Detektivfall ab 16, zwei selbstgeführte Spaziergänge durch das alte Brügge."
-    }
+    },
+    "es": {
+      "missionHook": "Dos aventuras completas en una misma ciudad medieval. En El secreto del Dragón Dorado, Fien y el pequeño dragón Glinster buscan un huevo dorado escondido mientras Ekster la urraca vigila cada brillo. En El misterio del mercader desaparecido, un anticuario ha desaparecido y su libro mayor fue cambiado por una falsificación en el antiguo barrio mercantil. Los niños siguen al dragón del Markt al Minnewater y los adultos resuelven el crimen entre casas mercantiles y puentes.",
+      "whatYouWillSee": [
+        { "name": "El Markt", "note": "Punto de partida de la búsqueda del dragón y prólogo del caso del mercader." },
+        { "name": "Rozenhoedkaai", "note": "La célebre vista de los canales en el recorrido infantil." },
+        { "name": "El Begijnhof y el Minnewater", "note": "La puerta del beguinaje y el lago donde termina la aventura infantil." },
+        { "name": "Hof Bladelin y la Poortersloge", "note": "Casas mercantiles de la Brujas comercial en la ruta de detectives." },
+        { "name": "Jan van Eyckplein", "note": "La antigua plaza portuaria con la estatua del pintor." },
+        { "name": "Spanjaardstraat y el Augustijnenbrug", "note": "Portadas renacentistas y el puente de tres arcos." }
+      ],
+      "whatToExpect": [
+        "Dos juegos completos: 12 paradas para niños (niveles 6–8 y 9–12) y 12 paradas más prólogo para adultos (16+).",
+        "La ruta infantil recorre unos 2,5 km (1,5–2 h) y la ruta de detectives unos 2,1 km (90–150 min).",
+        "Recibes los 9 PDF en tu idioma: móvil 9:16 offline, A4 Color Premium y A4 Ahorro de tinta para ambos juegos.",
+        "Incluye pistas progresivas y soluciones completas para que nadie se quede atascado en ningún momento."
+      ],
+      "whoIsItFor": "Para familias de distintas edades: los niños de 6 a 12 años juegan la búsqueda del dragón y los jóvenes y adultos de 16+ resuelven el caso de detectives.",
+      "metaDescriptionSuggestion": "Pack Brujas: búsqueda del tesoro infantil (6–12) y juego de detectives (16+), dos rutas autónomas por la Brujas medieval con 9 PDF."
+    },
+    "it": {
+      "missionHook": "Due avventure complete nella stessa città medievale. Ne Il segreto del Drago d’Oro, Fien e il piccolo drago Glinster cercano un uovo d’oro nascosto mentre la gazza Ekster tiene d’occhio ogni luccichio. Ne Il mistero del mercante scomparso, un antiquario è sparito e il suo libro mastro è stato sostituito con un falso nel quartiere mercantile. I bambini seguono il drago dal Markt al Minnewater, mentre ragazzi e adulti risolvono il caso tra palazzi e ponti antichi.",
+      "whatYouWillSee": [
+        { "name": "Il Markt", "note": "Punto di partenza della caccia al drago e prologo del caso del mercante." },
+        { "name": "Rozenhoedkaai", "note": "La celebre veduta sui canali lungo il percorso per bambini." },
+        { "name": "Il Begijnhof e il Minnewater", "note": "La porta del beghinaggio e il lago dove si conclude la caccia al drago." },
+        { "name": "Hof Bladelin e la Poortersloge", "note": "Dimore mercantili della Bruges commerciale lungo la pista investigativa." },
+        { "name": "Jan van Eyckplein", "note": "L’antica piazza del porto con la statua del pittore." },
+        { "name": "Spanjaardstraat e l’Augustijnenbrug", "note": "Portali rinascimentali e il ponte a tre archi." }
+      ],
+      "whatToExpect": [
+        "Due giochi completi: 12 tappe per bambini (livelli 6–8 e 9–12) e 12 tappe più prologo per adulti (16+).",
+        "Il percorso bambini è di circa 2,5 km (1,5–2 ore) e il giallo adulti di circa 2,1 km (90–150 minuti).",
+        "Ricevi tutti i 9 PDF nella tua lingua: smartphone 9:16 offline, A4 Colore Premium e A4 Risparmio inchiostro.",
+        "Include indizi progressivi e soluzioni complete per entrambi i giochi, da giocare in due giorni o in parallelo."
+      ],
+      "whoIsItFor": "Per famiglie di età diverse: i bambini di 6–12 anni giocano la caccia al drago mentre ragazzi e adulti 16+ affrontano il caso investigativo.",
+      "metaDescriptionSuggestion": "Pacchetto Bruges: caccia al tesoro bambini (6–12) e gioco investigativo (16+), due percorsi autonomi nella Bruges medievale con 9 PDF."
+    },
   },
   "amsterdam-kids": {
     "nl": {
@@ -2325,156 +2435,84 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
   },
   "rome-kids": {
     "nl": {
-      "missionHook": "Psst! Hier beneden, bij je schoen! Een piepklein marmeren schildpadje knippert naar je omhoog. Buongiorno! Hij is Tito, het kleinste stenen dier van Rome, en het traagste. Elk jaar houden de stenen vrienden van Rome een geheime optocht, de Stenen Parade, maar dit jaar is het een ramp: niemand weet nog wie waar loopt. Zes stenen vrienden zitten verstopt langs de route, en elk van hen bewaart een Mysteriekaart. Verzamel ze allemaal, zet de parade in de juiste volgorde en ontdek wat de kaarten prijsgeven. O, en Tito vertelt moppen. Heel goede moppen.",
+      "missionHook": "Met Tito de stenen schildpad als gids volg je 12 echte haltes door historisch Rome — van de Fontana delle Tartarughe, het Pantheon en Bernini's olifant tot Piazza Navona. Kies 6–8 jaar (speels speuren, tellen en spiegelpuzzels) of 9–12 jaar (lettercodes, Latijnse inscripties en De Schaduwschrijver) op dezelfde route van 2,8 km.",
       "whatYouWillSee": [
-        {
-          "name": "Piazza Navona",
-          "note": "De Fontein van de Vier Rivieren, waar de parade begint."
-        },
-        {
-          "name": "Het Pantheon",
-          "note": "De antieke tempel aan de Piazza della Rotonda."
-        },
-        {
-          "name": "Piazza della Minerva",
-          "note": "De stenen vriend van Bernini naast de kerk."
-        },
-        {
-          "name": "De Marmeren Voet",
-          "note": "De reusachtige Piè di Marmo in een smal straatje."
-        },
-        {
-          "name": "Piazza di Pietra",
-          "note": "De Tempel van Hadrianus, ingebouwd in de muur van een later gebouw."
-        },
-        {
-          "name": "De Trevifontein",
-          "note": "De beroemde fontein waar de parade samenkomt."
-        }
+        { "name": "Fontana delle Tartarughe", "note": "Startpunt op Piazza Mattei, waar Tito de schildpad het avontuur opent." },
+        { "name": "Sant'Andrea della Valle & Largo Argentina", "note": "Romeinse tempelruïnes en gevels vol verborgen aanwijzingen." },
+        { "name": "Het Pantheon", "note": "De beroemde koepel en het grote plein vol details op kinderooghoogte." },
+        { "name": "Piazza della Minerva", "note": "Bernini's marmeren olifant met de Egyptische obelisk op zijn rug." },
+        { "name": "Fontana dei Libri & Piazza di Pasquino", "note": "Stenen boeken, sprekende beelden en korte raadsels onderweg." },
+        { "name": "Piazza Navona", "note": "Feestelijke finale bij de Vierstromenfontein midden in Rome." }
       ],
       "whatToExpect": [
-        "Wandel langs 6 haltes over ongeveer 1,9 km, van Piazza Navona naar de Trevifontein.",
-        "Twee leeftijdssporen volgen dezelfde route: Kleine Ontdekkers spotten, tellen, spellen en tekenen, terwijl Jonge Avonturiers Latijn ontcijferen, rekenen en schetsen.",
-        "Elke halte verbergt een Mysteriekaart; los je opdracht op en de stenen vriend laat zich zien.",
-        "Alles is buiten en gratis, en je hebt nooit een ticket nodig.",
-        "Reken op ongeveer 2 uur met pauzes, en gebruik het plan B als er ter plaatse iets veranderd is. Op het einde zet je de stenen vrienden in de juiste volgorde en marcheer je zelf mee in de parade."
+        "Wandel 12 echte historische haltes over 2,8 km (ca. 2–2,5 uur op gezinstempo).",
+        "Kies bij je bestelling jouw leeftijdseditie (6–8 of 9–12 jaar) en speltaal (6 talen: NL, EN, FR, DE, ES, IT).",
+        "Ontvang direct alle 3 formaten (3 PDF's): Interactieve Smartphone 9:16, A4 Kleur (24 p.) en A4 Ink-Saver.",
+        "100% offline PDF zonder app, login of gps, met een slim 3-traps hintsysteem zodat niemand vastloopt.",
+        "Alle haltes liggen in de openbare ruimte — geen toegangstickets nodig."
       ],
-      "whoIsItFor": "Voor gezinnen met kinderen van 6 tot 12 jaar en een volwassene, met een speels verhaal en twee moeilijkheidsgraden.",
-      "metaDescriptionSuggestion": "Speurtocht in Rome voor kinderen van 6 tot 12: help schildpadje Tito zes stenen vrienden vinden en zet de Stenen Parade op, van Navona tot de Trevi."
+      "whoIsItFor": "Gezinnen met kinderen van 6 tot 12 jaar (met een volwassene) die historisch Rome speels en schermarm te voet willen verkennen.",
+      "metaDescriptionSuggestion": "Rome met kinderen: 100% offline wandelspel van 2,8 km langs 12 echte haltes. Kies 6–8 of 9–12 jaar en je speltaal en ontvang direct 3 PDF-formaten."
     },
     "en": {
-      "missionHook": "Psst! Down here, by your shoe! A tiny marble turtle blinks up at you. Buongiorno! He is Tito, the smallest stone animal in Rome, and the slowest. Every year the stone friends of Rome hold a secret parade, the Stone Parade, but this year it is a disaster: nobody remembers who walks where. Six stone friends are hiding along the route, and each one keeps a Mystery Card. Collect them all, line up the parade, and see what the cards reveal. Oh, and Tito tells jokes. Very good jokes.",
+      "missionHook": "With Tito the stone turtle as your guide, follow 12 real landmarks through historic Rome — from Fontana delle Tartarughe, the Pantheon and Bernini's elephant to Piazza Navona. Choose Ages 6–8 (playful spotting, counting and mirror puzzles) or Ages 9–12 (letter codes, Latin inscriptions and the Shadow Scribe) along the same 2.8 km route.",
       "whatYouWillSee": [
-        {
-          "name": "Piazza Navona",
-          "note": "The Fountain of the Four Rivers, where the parade begins."
-        },
-        {
-          "name": "The Pantheon",
-          "note": "The ancient temple on Piazza della Rotonda."
-        },
-        {
-          "name": "Piazza della Minerva",
-          "note": "Bernini's stone friend beside the church."
-        },
-        {
-          "name": "The Marble Foot",
-          "note": "The giant Piè di Marmo in a narrow street."
-        },
-        {
-          "name": "Piazza di Pietra",
-          "note": "The Temple of Hadrian, built into the wall of a later building."
-        },
-        {
-          "name": "The Trevi Fountain",
-          "note": "The famous fountain where the parade comes together."
-        }
+        { "name": "Fontana delle Tartarughe", "note": "The starting fountain on Piazza Mattei where Tito opens the quest." },
+        { "name": "Sant'Andrea della Valle & Largo Argentina", "note": "Ancient temple ruins and facades packed with real-world clues." },
+        { "name": "The Pantheon", "note": "The ancient dome and piazza filled with details kids love to spot." },
+        { "name": "Piazza della Minerva", "note": "Bernini's marble elephant carrying an Egyptian obelisk." },
+        { "name": "Fontana dei Libri & Piazza di Pasquino", "note": "Stone books, talking statues and quick puzzles along the lanes." },
+        { "name": "Piazza Navona", "note": "The grand finale by the Fountain of the Four Rivers." }
       ],
       "whatToExpect": [
-        "Walk 6 stops over about 1.9 km, from Piazza Navona to the Trevi Fountain.",
-        "Two age tracks share the route: Little Explorers spot, count, spell and draw, while Junior Adventurers decode Latin, calculate and sketch.",
-        "Each stop hides a Mystery Card; solve your task and the stone friend reveals itself.",
-        "Everything is outdoors and free, and you never need a ticket.",
-        "Allow about 2 hours with breaks, and use the Plan B if something on site has changed. At the end you put the stone friends in the right order and march the parade yourselves."
+        "Walk 12 real historic stops over 2.8 km (about 2–2.5 hours at family pace).",
+        "Choose your age edition (6–8 or 9–12) and game language (6 languages: EN, NL, FR, DE, ES, IT) at checkout.",
+        "Receive all 3 PDF formats immediately: Interactive Smartphone 9:16, A4 Premium Colour (24 p.) and A4 Ink-Saver.",
+        "100% offline PDF with no app, login or GPS, plus a 3-step hint ladder so nobody ever gets stuck.",
+        "Every stop is in the open air — no museum or monument tickets required."
       ],
-      "whoIsItFor": "For families with children aged 6–12 and a grown-up, with a playful story and two difficulty levels.",
-      "metaDescriptionSuggestion": "Rome treasure hunt for kids aged 6–12: help the little turtle Tito find six stone friends and line up the Stone Parade, from Piazza Navona to Trevi."
+      "whoIsItFor": "Families with children aged 6 to 12 (with a grown-up) who want to explore historic Rome on foot with real-world clues instead of screen maps.",
+      "metaDescriptionSuggestion": "Rome with kids: 100% offline 2.8 km walking adventure across 12 real landmarks. Choose Ages 6–8 or 9–12 and your language to get all 3 PDF formats."
     },
     "fr": {
-      "missionHook": "Psst ! Ici, en bas, près de ta chaussure ! Une minuscule tortue de marbre lève les yeux vers toi. Buongiorno ! C'est Tito, le plus petit animal de pierre de Rome, et le plus lent. Chaque année, les amis de pierre de Rome organisent un défilé secret, la Parade de Pierre, mais cette année, c'est la catastrophe : plus personne ne sait qui marche où. Six amis de pierre se cachent le long du parcours, et chacun garde une Carte Mystère. Collectionnez-les toutes, remettez le défilé dans le bon ordre, et découvrez ce que les cartes révèlent. Ah, et Tito raconte des blagues. De très bonnes blagues.",
+      "missionHook": "Avec Tito la tortue de pierre comme guide, suivez 12 vrais arrêts dans le centre historique de Rome — de la Fontana delle Tartarughe au Panthéon, l'éléphant du Bernin et la Piazza Navona. Choisissez 6–8 ans (observation, comptage et énigmes miroir) ou 9–12 ans (codes de lettres et inscriptions latines) sur le même parcours de 2,8 km.",
       "whatYouWillSee": [
-        {
-          "name": "La piazza Navona",
-          "note": "La fontaine des Quatre-Fleuves, où commence le défilé."
-        },
-        {
-          "name": "Le Panthéon",
-          "note": "Le temple antique de la piazza della Rotonda."
-        },
-        {
-          "name": "La piazza della Minerva",
-          "note": "L'ami de pierre du Bernin, à côté de l'église."
-        },
-        {
-          "name": "Le Pied de marbre",
-          "note": "Le gigantesque Piè di Marmo dans une ruelle étroite."
-        },
-        {
-          "name": "La piazza di Pietra",
-          "note": "Le temple d'Hadrien, intégré au mur d'un bâtiment plus tardif."
-        },
-        {
-          "name": "La fontaine de Trevi",
-          "note": "La célèbre fontaine où le défilé se rassemble."
-        }
+        { "name": "Fontana delle Tartarughe", "note": "Point de départ sur la Piazza Mattei où Tito lance l'aventure." },
+        { "name": "Sant'Andrea della Valle et Largo Argentina", "note": "Vestiges antiques et façades riches en indices à observer." },
+        { "name": "Le Panthéon", "note": "La célèbre coupole et sa place pleine de détails à repérer." },
+        { "name": "Piazza della Minerva", "note": "L'éléphant de marbre du Bernin portant un obélisque égyptien." },
+        { "name": "Fontana dei Libri et Piazza di Pasquino", "note": "Livres de pierre, statues parlantes et énigmes en chemin." },
+        { "name": "Piazza Navona", "note": "Final festif devant la fontaine des Quatre-Fleuves." }
       ],
       "whatToExpect": [
-        "Parcourez 6 étapes sur environ 1,9 km, de la piazza Navona à la fontaine de Trevi.",
-        "Deux niveaux d'âge suivent le même parcours : les Petits Explorateurs repèrent, comptent, épellent et dessinent, tandis que les Jeunes Aventuriers décodent le latin, calculent et esquissent.",
-        "Chaque étape cache une Carte Mystère ; résolvez votre défi et l'ami de pierre se révèle.",
-        "Tout est en extérieur et gratuit, et vous n'avez jamais besoin de billet.",
-        "Comptez environ 2 heures avec les pauses, et utilisez le plan B si quelque chose a changé sur place. À la fin, vous placez les amis de pierre dans le bon ordre et vous défilez vous-mêmes !"
+        "Parcourez 12 vraies étapes historiques sur 2,8 km (environ 2 à 2 h 30 à rythme familial).",
+        "Choisissez votre tranche d'âge (6–8 ou 9–12 ans) et votre langue de jeu (6 langues : FR, EN, NL, DE, ES, IT).",
+        "Recevez immédiatement les 3 formats PDF : Smartphone 9:16 interactif, A4 Couleur (24 p.) et A4 Économique.",
+        "PDF 100 % hors ligne sans application ni GPS, avec 3 niveaux d'indices pour ne jamais rester bloqué.",
+        "Toutes les étapes sont en plein air — aucun billet d'entrée nécessaire."
       ],
-      "whoIsItFor": "Pour les familles avec des enfants de 6 à 12 ans et un adulte, avec une histoire ludique et deux niveaux de difficulté.",
-      "metaDescriptionSuggestion": "Chasse au trésor à Rome pour enfants de 6 à 12 ans : aidez la petite tortue Tito à trouver six amis de pierre et à former la Parade de Pierre, à Rome."
+      "whoIsItFor": "Les familles avec des enfants de 6 à 12 ans (avec un adulte) souhaitant découvrir la Rome historique à pied de manière ludique.",
+      "metaDescriptionSuggestion": "Rome avec enfants : jeu de piste 100 % hors ligne de 2,8 km et 12 vrais arrêts. Choisissez 6–8 ou 9–12 ans et votre langue pour recevoir 3 formats PDF."
     },
     "de": {
-      "missionHook": "Psst! Hier unten, neben deinem Schuh! Eine winzige Marmorschildkröte blinzelt zu dir hoch. Buongiorno! Er ist Tito, das kleinste Steintier Roms, und das langsamste. Jedes Jahr halten die Steinfreunde Roms eine geheime Parade, die Stone Parade, aber dieses Jahr ist es eine Katastrophe: Niemand weiß mehr, wer wo geht. Sechs Steinfreunde verstecken sich entlang der Route, und jeder hütet eine Geheimniskarte. Sammelt sie alle, stellt die Parade auf und seht, was die Karten verraten. Und übrigens: Tito erzählt Witze. Sehr gute Witze.",
+      "missionHook": "Mit Tito der Steinschildkröte als Begleiter entdeckt ihr 12 echte Stationen im historischen Rom — von der Fontana delle Tartarughe über das Pantheon und Berninis Elefanten bis zur Piazza Navona. Wählt 6–8 Jahre (spielerisches Suchen, Zählen und Spiegelrätsel) oder 9–12 Jahre (Buchstabencodes und lateinische Inschriften) auf derselben 2,8-km-Route.",
       "whatYouWillSee": [
-        {
-          "name": "Die Piazza Navona",
-          "note": "Der Vierströmebrunnen, wo die Parade beginnt."
-        },
-        {
-          "name": "Das Pantheon",
-          "note": "Der antike Tempel an der Piazza della Rotonda."
-        },
-        {
-          "name": "Die Piazza della Minerva",
-          "note": "Berninis Steinfreund neben der Kirche."
-        },
-        {
-          "name": "Der Marmorfuß",
-          "note": "Der riesige Piè di Marmo in einer schmalen Gasse."
-        },
-        {
-          "name": "Die Piazza di Pietra",
-          "note": "Der Hadrianstempel, eingebaut in die Wand eines späteren Gebäudes."
-        },
-        {
-          "name": "Der Trevi-Brunnen",
-          "note": "Der berühmte Brunnen, wo die Parade zusammenkommt."
-        }
+        { "name": "Fontana delle Tartarughe", "note": "Startpunkt auf der Piazza Mattei, wo Tito die Suche eröffnet." },
+        { "name": "Sant'Andrea della Valle & Largo Argentina", "note": "Antike Tempelruinen und Fassaden voller echter Hinweise." },
+        { "name": "Das Pantheon", "note": "Die berühmte Kuppel und der Platz voller Details auf Augenhöhe." },
+        { "name": "Piazza della Minerva", "note": "Berninis Marmorelefant mit dem ägyptischen Obelisken." },
+        { "name": "Fontana dei Libri & Piazza di Pasquino", "note": "Steinerne Bücher, sprechende Statuen und kurze Rätsel unterwegs." },
+        { "name": "Piazza Navona", "note": "Großes Finale am Vierströmebrunnen mitten in Rom." }
       ],
       "whatToExpect": [
-        "Geht 6 Stationen über etwa 1,9 km, von der Piazza Navona zum Trevi-Brunnen.",
-        "Zwei Altersstufen teilen sich die Route: Kleine Entdecker entdecken, zählen, buchstabieren und zeichnen, Junior-Abenteurer entschlüsseln Latein, rechnen und skizzieren.",
-        "Jede Station verbirgt eine Geheimniskarte; löst eure Aufgabe, und der Steinfreund zeigt sich.",
-        "Alles ist draußen und kostenlos, und ihr braucht nie ein Ticket.",
-        "Plant etwa 2 Stunden mit Pausen ein, und nutzt den Plan B, falls sich vor Ort etwas geändert hat. Am Ende stellt ihr die Steinfreunde in die richtige Reihenfolge und marschiert die Parade selbst."
+        "Entdeckt 12 echte historische Stationen auf 2,8 km (ca. 2–2,5 Stunden im Familientempo).",
+        "Wählt beim Kauf eure Altersedition (6–8 oder 9–12 Jahre) und Spielsprache (6 Sprachen: DE, EN, NL, FR, ES, IT).",
+        "Erhaltet sofort alle 3 PDF-Formate: Interaktives Smartphone 9:16, A4 Farbe (24 S.) und A4 Ink-Saver.",
+        "100 % Offline-PDF ohne App, Login oder GPS, mit 3-stufigem Hinweissystem für entspanntes Spielen.",
+        "Alle Stationen liegen im Freien — keine Eintrittskarten erforderlich."
       ],
-      "whoIsItFor": "Für Familien mit Kindern von 6 bis 12 Jahren und einer erwachsenen Begleitung, mit einer verspielten Geschichte und zwei Schwierigkeitsstufen.",
-      "metaDescriptionSuggestion": "Schatzsuche in Rom für Kinder von 6 bis 12: Helft der kleinen Schildkröte Tito, sechs Steinfreunde zu finden und die geheime Stone Parade aufzustellen."
+      "whoIsItFor": "Familien mit Kindern von 6 bis 12 Jahren (mit einem Erwachsenen), die das historische Rom spielerisch zu Fuß entdecken möchten.",
+      "metaDescriptionSuggestion": "Rom mit Kindern: 100 % Offline-Stadtrallye (2,8 km, 12 echte Stationen). Wähle 6–8 oder 9–12 Jahre und deine Sprache und erhalte sofort 3 PDF-Formate."
     }
   },
   "rome-adult": {
@@ -2661,8 +2699,8 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
         }
       ],
       "whatToExpect": [
-        "Twee volledige spellen: 6 haltes voor de kinderen en 9 haltes voor de volwassenen.",
-        "De kinderroute is ongeveer 1,9 km en duurt ongeveer 2 uur; de route voor volwassenen is ongeveer 2,7 km en duurt 2,5 tot 3,5 uur.",
+        "Twee volledige spellen: 12 haltes voor de kinderen en 9 haltes voor de volwassenen.",
+        "De kinderroute is 2,8 km en duurt ongeveer 2 tot 2,5 uur; de route voor volwassenen is ongeveer 2,7 km en duurt 2,5 tot 3,5 uur.",
         "Kinderen ontgrendelen Mysteriekaarten, met twee leeftijdssporen op dezelfde route.",
         "Detectives beantwoorden vragen aan de hand van de stenen van Rome en herstellen verloren letters op fragmentkaarten.",
         "Hints, oplossingen en plan B-kaarten zijn inbegrepen. Alles is buiten en gratis, zonder tickets."
@@ -2671,7 +2709,7 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
       "metaDescriptionSuggestion": "Bundel Rome: de speurtocht van de Stenen Parade voor kinderen van 6 tot 12 en de detectivezaak Het Gebroken Medaillon voor 16+, twee wandelingen in Rome."
     },
     "en": {
-      "missionHook": "Two adventures in the historic centre of Rome. In The Stone Parade, Tito, the smallest stone animal in Rome, needs help because nobody remembers the order of the secret parade of stone friends. In The Broken Medallion, a retired curator fights to prove that a bronze medal about to be auctioned is a cast, using nine worn rim fragments. Children search for Mystery Cards from Piazza Navona to the Trevi Fountain, while detectives test a dealer's certificate against the stones of Rome.",
+      "missionHook": "Two adventures in the historic centre of Rome. In The Stone Parade, Tito, the smallest stone animal in Rome, needs help because nobody remembers the order of the secret parade of stone friends. In The Broken Medallion, a retired curator fights to prove that a bronze medal about to be auctioned is a cast, using nine worn rim fragments. Children search for Mystery Cards from Fontana delle Tartarughe to Piazza Navona, while detectives test a dealer's certificate against the stones of Rome.",
       "whatYouWillSee": [
         {
           "name": "Piazza Navona",
@@ -2699,8 +2737,8 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
         }
       ],
       "whatToExpect": [
-        "Two complete games: 6 stops for the kids and 9 stops for the adults.",
-        "The kids' route is about 1.9 km and takes about 2 hours; the adult route is about 2.7 km and takes 2½–3½ hours.",
+        "Two complete games: 12 stops for the kids and 9 stops for the adults.",
+        "The kids' route is 2.8 km and takes about 2–2.5 hours; the adult route is about 2.7 km and takes 2½–3½ hours.",
         "Children unlock Mystery Cards with two age tracks on the same route.",
         "Detectives answer questions from the stones of Rome and restore lost letters on fragment cards.",
         "Hints, solutions and Plan B cards are included. Everything is outdoors and free, with no tickets needed."
@@ -2709,7 +2747,7 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
       "metaDescriptionSuggestion": "Rome bundle: the Stone Parade treasure hunt for kids aged 6–12 and The Broken Medallion detective case for ages 16+, two self-guided walks in Rome."
     },
     "fr": {
-      "missionHook": "Deux aventures dans le centre historique de Rome. Dans La Parade de Pierre, Tito, le plus petit animal de pierre de Rome, a besoin d'aide, car plus personne ne connaît l'ordre du défilé secret des amis de pierre. Dans Le Médaillon Brisé, une conservatrice à la retraite lutte pour prouver qu'une médaille de bronze mise aux enchères est un moulage, grâce à neuf fragments de bord usés. Les enfants cherchent des Cartes Mystère de la piazza Navona à la fontaine de Trevi, tandis que les détectives confrontent le certificat d'un marchand aux pierres de Rome.",
+      "missionHook": "Deux aventures dans le centre historique de Rome. Dans La Parade de Pierre, Tito, le plus petit animal de pierre de Rome, a besoin d'aide, car plus personne ne connaît l'ordre du défilé secret des amis de pierre. Dans Le Médaillon Brisé, une conservatrice à la retraite lutte pour prouver qu'une médaille de bronze mise aux enchères est un moulage, grâce à neuf fragments de bord usés. Les enfants cherchent des Cartes Mystère de la Fontana delle Tartarughe à la Piazza Navona, tandis que les détectives confrontent le certificat d'un marchand aux pierres de Rome.",
       "whatYouWillSee": [
         {
           "name": "La piazza Navona",
@@ -2737,8 +2775,8 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
         }
       ],
       "whatToExpect": [
-        "Deux jeux complets : 6 étapes pour les enfants et 9 étapes pour les adultes.",
-        "Le parcours enfants fait environ 1,9 km et dure environ 2 heures ; le parcours adultes fait environ 2,7 km et dure 2 h 30 à 3 h 30.",
+        "Deux jeux complets : 12 étapes pour les enfants et 9 étapes pour les adultes.",
+        "Le parcours enfants fait 2,8 km et dure environ 2 à 2 h 30 ; le parcours adultes fait environ 2,7 km et dure 2 h 30 à 3 h 30.",
         "Les enfants débloquent des Cartes Mystère, avec deux niveaux d'âge sur le même parcours.",
         "Les détectives répondent à des questions grâce aux pierres de Rome et restituent des lettres perdues sur des cartes de fragments.",
         "Des indices, des solutions et des cartes plan B sont inclus. Tout est en extérieur et gratuit, sans billet."
@@ -2747,7 +2785,7 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
       "metaDescriptionSuggestion": "Pack Rome : la chasse au trésor de la Parade de Pierre pour enfants de 6 à 12 ans et l'enquête Le Médaillon Brisé dès 16 ans, deux parcours dans Rome."
     },
     "de": {
-      "missionHook": "Zwei Abenteuer im historischen Zentrum von Rom. In Die Steinparade braucht Tito, das kleinste Steintier Roms, Hilfe, weil niemand mehr die Reihenfolge der geheimen Parade der Steinfreunde kennt. In Das zerbrochene Medaillon kämpft eine pensionierte Kuratorin darum zu beweisen, dass eine Bronzemedaille, die gleich versteigert wird, ein Abguss ist, mithilfe von neun abgenutzten Randfragmenten. Kinder suchen Geheimniskarten von der Piazza Navona zum Trevi-Brunnen, während Detektive das Zertifikat eines Händlers an den Steinen Roms prüfen.",
+      "missionHook": "Zwei Abenteuer im historischen Zentrum von Rom. In Die Steinparade braucht Tito, das kleinste Steintier Roms, Hilfe, weil niemand mehr die Reihenfolge der geheimen Parade der Steinfreunde kennt. In Das zerbrochene Medaillon kämpft eine pensionierte Kuratorin darum zu beweisen, dass eine Bronzemedaille, die gleich versteigert wird, ein Abguss ist, mithilfe von neun abgenutzten Randfragmenten. Kinder suchen Geheimniskarten von der Fontana delle Tartarughe zur Piazza Navona, während Detektive das Zertifikat eines Händlers an den Steinen Roms prüfen.",
       "whatYouWillSee": [
         {
           "name": "Die Piazza Navona",
@@ -2775,8 +2813,8 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
         }
       ],
       "whatToExpect": [
-        "Zwei vollständige Spiele: 6 Stationen für die Kinder und 9 Stationen für die Erwachsenen.",
-        "Die Kinderroute ist etwa 1,9 km lang und dauert etwa 2 Stunden; die Route für Erwachsene ist etwa 2,7 km lang und dauert 2,5 bis 3,5 Stunden.",
+        "Zwei vollständige Spiele: 12 Stationen für die Kinder und 9 Stationen für die Erwachsenen.",
+        "Die Kinderroute ist 2,8 km lang und dauert etwa 2 bis 2,5 Stunden; die Route für Erwachsene ist etwa 2,7 km lang und dauert 2,5 bis 3,5 Stunden.",
         "Kinder schalten Geheimniskarten frei, mit zwei Altersstufen auf derselben Route.",
         "Detektive beantworten Fragen anhand der Steine Roms und stellen verlorene Buchstaben auf Fragmentkarten wieder her.",
         "Hinweise, Lösungen und Plan-B-Karten sind enthalten. Alles ist draußen und kostenlos, ohne Tickets."
@@ -6018,6 +6056,418 @@ export const GAME_HIGHLIGHTS: Record<string, Record<Locale, GameHighlights>> = {
       "whoIsItFor": "Für die ganze Familie: Kinder von 6 bis 12 werden mit einem Erwachsenen zu Wirklichkeitsprüfern, während Teenager und Erwachsene ab 14 dem Rätsel der blauen Fliesen folgen.",
       "metaDescriptionSuggestion": "Porto-Paket: eine Schatzsuche zum Wirklichkeitsprüfen für Kinder von 6 bis 12 und das Rätsel The Blue Tile Codex ab 14, zwei Spaziergänge zum Douro."
     }
-  }
+  },
+  "lisbon-adult": {
+    "nl": {
+      "missionHook": "Oktober 1941. Neutraal Lissabon is de laatste open haven van Europa. Vanavond om middernacht vervallen de transitvisa van arts Dr. Clara Lindemann en haar tienjarige dochter Hannah. Hun enige uitweg is het neutrale schip Alvorada. Volg het inktregister van de verdwenen koerier Tomasz bergaf van Príncipe Real naar Cais do Sodré, toets elke potloodnotitie van Vesper aan de echte straten en ontgrendel de drie havensloten voor middernacht.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Start onder de grote ceder bij de centrale vijver waar Clara’s briefje begint."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "Het boventerras met zicht over de benedenstad richting de kasteelheuvel."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "De historische kabeltramhelling waar de derde halte en het geponste tramkaartje samenkomen."
+        },
+        {
+          "name": "Bairro Alto & Chiado",
+          "note": "Azulejo-portalen, stille steegjes en pleinen waar inkt en potlood elkaar tegenspreken."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "De kade aan de Taag waar de drie havensloten en de ontknoping wachten."
+        }
+      ],
+      "whatToExpect": [
+        "12 haltes bergaf over 3,16 km (90–150 min) van Príncipe Real naar Cais do Sodré, 100% offline.",
+        "Vergelijk aan elke halte Tomasz’ inktregister en Vespers potloodnotities met echte details op straat.",
+        "Houd je bevestigde bevindingen bij in het Field Dossier en ontgrendel drie havensloten.",
+        "Kies 1 van de 7 speltalen (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT) — los van de websitetaal.",
+        "Ontvang automatisch alle 3 formaten: Smartphone Interactive (9:16), A4 Kleur en A4 Ink-Saver, incl. hints en oplossingen."
+      ],
+      "whoIsItFor": "Voor volwassenen en tieners vanaf 16 jaar, koppels, vrienden of reizigers die houden van historische spionagemysteries en codes.",
+      "metaDescriptionSuggestion": "Lissabon 1941 (16+): wandelend spionagemysterie van Príncipe Real naar Cais do Sodré. 12 haltes, 3,16 km, 7 talen & 3 PDF-formaten."
+    },
+    "en": {
+      "missionHook": "October 1941. Neutral Lisbon is Europe’s last open harbour. Tonight at midnight, the transit visas of physician Dr Clara Lindemann and her ten-year-old daughter Hannah expire. Their only passage out is aboard the neutral liner Alvorada. Follow vanished courier Tomasz’s ink ledger downhill from Príncipe Real to Cais do Sodré, test every pencil claim signed by Vesper against the real streets, and clear all three harbour locks before midnight.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Begin beneath the great cedar beside the ornamental lake where Clara’s note opens the ledger."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "The upper terrace overlooking the lower town and castle hill."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "The historic funicular lane where Stop 3 and a twice-punched tram ticket meet."
+        },
+        {
+          "name": "Bairro Alto & Chiado",
+          "note": "Tiled doorways, quiet alleys and squares where ink and pencil contradict each other."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "The Tagus waterfront where all three harbour locks come together before midnight."
+        }
+      ],
+      "whatToExpect": [
+        "12 downhill stops over 3.16 km (90–150 min) from Príncipe Real to Cais do Sodré, 100% offline.",
+        "At every stop, weigh Tomasz’s ink ledger against Vesper’s pencil margin using real street details.",
+        "Record confirmed findings in your Field Dossier to clear three harbour locks at the finale.",
+        "Choose any of 7 game languages (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT), independent of site language.",
+        "Receive all 3 formats automatically: Smartphone Interactive (9:16), A4 Premium Colour and A4 Ink-Saver, with sealed hints and solutions."
+      ],
+      "whoIsItFor": "For adults and teens aged 16+, couples, friends or travellers who love historical espionage mysteries, ciphers and real-world observation.",
+      "metaDescriptionSuggestion": "Lisbon 1941 (16+): walking espionage mystery from Príncipe Real to Cais do Sodré. 12 stops, 3.16 km, 7 languages & 3 PDF formats."
+    },
+    "fr": {
+      "missionHook": "Octobre 1941. Lisbonne neutre est le dernier port ouvert d’Europe. À minuit, les visas de transit du Dr Clara Lindemann et de sa fille Hannah expirent. Leur seul passage est le paquebot Alvorada. Suivez le registre à l’encre du courrier disparu Tomasz en descente de Príncipe Real à Cais do Sodré, confrontez chaque note au crayon de Vesper aux vraies rues et débloquez les trois verrous du port.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Départ sous le grand cèdre près du bassin où la lettre de Clara ouvre le dossier."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "La terrasse supérieure avec vue sur la ville basse et la colline du château."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "La montée du funiculaire historique où vous attendent l’étape 3 et le ticket poinçonné."
+        },
+        {
+          "name": "Bairro Alto & Chiado",
+          "note": "Portails d’azulejos, ruelles calmes et places où l’encre et le crayon s’opposent."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Le quai du Tage où se dénouent les trois verrous du port avant minuit."
+        }
+      ],
+      "whatToExpect": [
+        "12 étapes en descente sur 3,16 km (90–150 min) de Príncipe Real à Cais do Sodré, 100 % hors ligne.",
+        "À chaque étape, vérifiez le registre de Tomasz et les notes de Vesper grâce aux vrais détails de la rue.",
+        "Consignez vos preuves dans le dossier de terrain pour ouvrir les trois verrous portuaires.",
+        "Choisissez 1 des 7 langues de jeu (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT).",
+        "Recevez automatiquement les 3 formats : Smartphone Interactif (9:16), A4 Couleur et A4 Éco-Encre, indices et solutions inclus."
+      ],
+      "whoIsItFor": "Pour adultes et ados dès 16 ans, couples, amis ou voyageurs amateurs d’espionnage historique et d’énigmes en plein air.",
+      "metaDescriptionSuggestion": "Lisbonne 1941 (16+) : jeu d’espionnage à pied de Príncipe Real à Cais do Sodré. 12 étapes, 3,16 km, 7 langues et 3 formats PDF."
+    },
+    "de": {
+      "missionHook": "Oktober 1941. Das neutrale Lissabon ist Europas letzter offener Hafen. Um Mitternacht laufen die Transitvisa von Ärztin Dr. Clara Lindemann und ihrer Tochter Hannah ab. Ihre einzige Passage ist die Alvorada. Folge dem Tinten-Register des verschwundenen Kuriers Tomasz bergab von Príncipe Real zum Cais do Sodré, prüfe Vespers Bleistiftnotizen an den echten Straßen und öffne alle drei Hafenschlösser.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Start unter der großen Zeder am Zierteich, wo Claras Notiz den Fall eröffnet."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "Die obere Terrasse mit Blick über die Unterstadt zum Burghügel."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "Die historische Standseilbahn-Gasse für Station 3 und das gelochte Ticket."
+        },
+        {
+          "name": "Bairro Alto & Chiado",
+          "note": "Azulejo-Portale, ruhige Gassen und Plätze voller Widersprüche zwischen Tinte und Bleistift."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Der Kai am Tejo, an dem sich vor Mitternacht alle drei Hafenschlösser schließen."
+        }
+      ],
+      "whatToExpect": [
+        "12 Stationen bergab über 3,16 km (90–150 Min.) von Príncipe Real zum Cais do Sodré, 100 % offline.",
+        "Vergleiche an jeder Station Tomasz’ Register und Vespers Randnotizen mit echten Details vor Ort.",
+        "Sammle deine Beweise im Feld-Dossier und entschlüssele drei Hafenschlösser.",
+        "Wähle 1 von 7 Spielsprachen (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT).",
+        "Erhalte automatisch alle 3 Formate: Smartphone Interaktiv (9:16), A4 Farbe und A4 Ink-Saver inkl. Hinweisen & Lösungen."
+      ],
+      "whoIsItFor": "Für Erwachsene und Jugendliche ab 16 Jahren, Paare, Freunde und Reisende mit Lust auf historische Spionage-Rätsel.",
+      "metaDescriptionSuggestion": "Lissabon 1941 (16+): Spionage-Stadtspiel bergab von Príncipe Real zum Cais do Sodré. 12 Stationen, 3,16 km, 7 Sprachen & 3 PDF-Formate."
+    },
+    "es": {
+      "missionHook": "Octubre de 1941. La Lisboa neutral es el último puerto abierto de Europa. Esta noche a medianoche caducan los visados de la doctora Clara Lindemann y su hija Hannah. Su único pasaje es el buque Alvorada. Sigue el registro del correo desaparecido Tomasz cuesta abajo desde Príncipe Real hasta Cais do Sodré, contrasta cada nota de Vesper con las calles reales y abre los tres cierres del puerto.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Comienzo bajo el gran cedro junto al estanque donde la nota de Clara inicia el dossier."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "La terraza superior con vistas sobre la ciudad baja hacia la colina del castillo."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "La histórica cuesta del funicular donde confluyen la parada 3 y el billete perforado."
+        },
+        {
+          "name": "Bairro Alto y Chiado",
+          "note": "Portales de azulejos, callejuelas y plazas donde tinta y lápiz se contradicen."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "El muelle junto al Tajo donde se resuelven los tres cierres del puerto antes de medianoche."
+        }
+      ],
+      "whatToExpect": [
+        "12 paradas cuesta abajo en 3,16 km (90–150 min) de Príncipe Real a Cais do Sodré, 100 % sin conexión.",
+        "Comprueba en cada parada el registro de Tomasz frente a las notas a lápiz de Vesper en la calle real.",
+        "Anota tus hallazgos en el dossier de campo para abrir los tres cierres portuarios.",
+        "Elige 1 de los 7 idiomas de juego (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT).",
+        "Recibe automáticamente los 3 formatos: Smartphone Interactivo (9:16), A4 Color y A4 Ahorro de Tinta, con pistas y soluciones."
+      ],
+      "whoIsItFor": "Para adultos y jóvenes desde 16 años, parejas, amigos o viajeros amantes del espionaje histórico y los códigos.",
+      "metaDescriptionSuggestion": "Lisboa 1941 (16+): misterio de espionaje a pie de Príncipe Real a Cais do Sodré. 12 paradas, 3,16 km, 7 idiomas y 3 formatos PDF."
+    },
+    "it": {
+      "missionHook": "Ottobre 1941. La Lisbona neutrale è l’ultimo porto aperto d’Europa. A mezzanotte scadono i visti della dottoressa Clara Lindemann e di sua figlia Hannah. L’unica via d’uscita è la nave Alvorada. Segui il registro del corriere scomparso Tomasz in discesa da Príncipe Real a Cais do Sodré, verifica ogni nota a matita di Vesper sulle strade reali e sblocca i tre sigilli del porto.",
+      "whatYouWillSee": [
+        {
+          "name": "Jardim do Príncipe Real",
+          "note": "Partenza sotto il grande cedro presso il laghetto dove il biglietto di Clara apre il dossier."
+        },
+        {
+          "name": "Miradouro de São Pedro de Alcântara",
+          "note": "La terrazza superiore affacciata sulla città bassa e sulla collina del castello."
+        },
+        {
+          "name": "Elevador da Glória — Calçada da Glória",
+          "note": "La storica salita della funicolare con la tappa 3 e il biglietto forato."
+        },
+        {
+          "name": "Bairro Alto e Chiado",
+          "note": "Portali in azulejos, vicoli e piazze dove inchiostro e matita si contraddicono."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Il molo sul Tago dove si decidono i tre sigilli del porto prima di mezzanotte."
+        }
+      ],
+      "whatToExpect": [
+        "12 tappe in discesa su 3,16 km (90–150 min) da Príncipe Real a Cais do Sodré, 100 % offline.",
+        "Confronta a ogni tappa il registro di Tomasz e le note di Vesper con i veri dettagli della città.",
+        "Annota le prove nel dossier di campo per sbloccare i tre sigilli del porto.",
+        "Scegli 1 delle 7 lingue di gioco (NL-BE, EN-GB, FR-FR, DE-DE, ES-ES, IT-IT, PT-PT).",
+        "Ricevi automaticamente tutti e 3 i formati: Smartphone Interattivo (9:16), A4 Colore e A4 Ink-Saver, con indizi e soluzioni."
+      ],
+      "whoIsItFor": "Per adulti e ragazzi dai 16 anni in su, coppie, amici o viaggiatori appassionati di spionaggio storico ed enigmi all’aperto.",
+      "metaDescriptionSuggestion": "Lisbona 1941 (16+): gioco di spionaggio a piedi da Príncipe Real a Cais do Sodré. 12 tappe, 3,16 km, 7 lingue e 3 formati PDF."
+    }
+  },
+  "lisbon-bundle": {
+    "nl": {
+      "missionHook": "Twee complete Lissabon-avonturen in één voordelige bundel (€19,95). Kinderen (kies 6–8 of 9–12 jaar) zoeken het Verloren Azulejo-Kompas langs de Baixa en de Taag, terwijl volwassenen en tieners (16+) het 1941-spionagemysterie bergaf van Príncipe Real naar Cais do Sodré ontrafelen. Kies je leeftijdsgroep en 1 van de 7 speltalen en ontvang meteen alle 6 PDF’s.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas & Baixa",
+          "note": "Het startpunt van de kinderspeurtocht langs pleinen, tegelgevels en de Taag."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "De beroemde puntgevel waar de kinderroute eindigt."
+        },
+        {
+          "name": "Jardim do Príncipe Real & Miradouro",
+          "note": "De start en het panoramaterras van Lissabon 1941."
+        },
+        {
+          "name": "Elevador da Glória & Bairro Alto",
+          "note": "Historische tramrails en azulejo-straten op de volwassenenroute."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "De havenkade voor de finale van De Laatste Overtocht."
+        }
+      ],
+      "whatToExpect": [
+        "Twee volledige spellen (24 haltes samen): 2,48 km voor kinderen en 3,16 km bergaf voor volwassenen (16+).",
+        "Kies de kinderleeftijd (6–8 of 9–12 jaar) én 1 van de 7 speltalen (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Automatische levering van alle 6 PDF’s: Smartphone Interactive (9:16), A4 Kleur en A4 Ink-Saver voor beide spellen.",
+        "100% offline te spelen op eigen tempo, op twee verschillende dagen of elk met een eigen dossier.",
+        "Inclusief stapsgewijze hints en oplossingen achteraan elk spel."
+      ],
+      "whoIsItFor": "Voor gezinnen met kinderen (6–12) en tieners of volwassenen (16+) die Lissabon met beide spellen willen beleven en €4,95 besparen.",
+      "metaDescriptionSuggestion": "Lissabon Bundel (€19,95): kinderspeurtocht (6–8 of 9–12) + Lissabon 1941 (16+) samen. 24 haltes, 7 speltalen en 6 PDF’s inbegrepen."
+    },
+    "en": {
+      "missionHook": "Two complete Lisbon walking games in one value bundle (€19.95). Kids (pick ages 6–8 or 9–12) hunt for The Lost Azulejo Compass across Baixa and the riverfront, while adults and teens (16+) solve Lisbon 1941 — The Last Passage downhill from Príncipe Real to Cais do Sodré. Pick your kids’ age band and any of 7 game languages to receive all 6 PDFs.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas & Baixa",
+          "note": "The starting point of the kids’ trail along squares, tiled facades and the river."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "The spiked Renaissance facade where the kids’ adventure concludes."
+        },
+        {
+          "name": "Jardim do Príncipe Real & Miradouro",
+          "note": "The opening cedar garden and terrace overlook of Lisbon 1941."
+        },
+        {
+          "name": "Elevador da Glória & Bairro Alto",
+          "note": "Historic funicular rails and tiled alleys on the adult espionage route."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "The Tagus quay where The Last Passage reaches its midnight finale."
+        }
+      ],
+      "whatToExpect": [
+        "Two full games (24 stops total): 2.48 km for kids and 3.16 km downhill for adults (16+).",
+        "Choose the kids’ age band (6–8 or 9–12) plus any of 7 game languages (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Automatic delivery of all 6 PDFs: Smartphone Interactive (9:16), A4 Premium Colour and A4 Ink-Saver for both games.",
+        "100% offline at your own pace — play on two separate days or split into two teams.",
+        "Includes progressive hints and solutions at the back of each dossier."
+      ],
+      "whoIsItFor": "For families with kids (6–12) and teens or adults (16+) who want both Lisbon adventures together and save €4.95.",
+      "metaDescriptionSuggestion": "Lisbon Bundle (€19.95): Kids’ treasure hunt (6–8 or 9–12) + Lisbon 1941 (16+) together. 24 stops, 7 game languages & 6 PDFs included."
+    },
+    "fr": {
+      "missionHook": "Deux jeux de piste complets à Lisbonne dans un seul pack avantageux (19,95 €). Les enfants (6–8 ou 9–12 ans au choix) suivent La Boussole d’Azulejos Perdue, tandis que les adultes et ados (16+) mènent l’enquête Lisbonne 1941 en descente de Príncipe Real à Cais do Sodré. Choisissez la tranche d’âge et 1 des 7 langues pour recevoir les 6 PDF.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas & Baixa",
+          "note": "Départ du jeu enfants entre places historiques, azulejos et bord du Tage."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "La célèbre façade à pointes où se conclut le parcours enfants."
+        },
+        {
+          "name": "Jardim do Príncipe Real & Miradouro",
+          "note": "Le jardin du cèdre et le belvédère du jeu Lisbonne 1941."
+        },
+        {
+          "name": "Elevador da Glória & Bairro Alto",
+          "note": "Rails du funiculaire et ruelles d’azulejos sur le parcours adultes."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Le quai du Tage où s’achève La Dernière Traversée."
+        }
+      ],
+      "whatToExpect": [
+        "Deux jeux complets (24 étapes au total) : 2,48 km pour enfants et 3,16 km en descente pour adultes (16+).",
+        "Choisissez l’âge enfants (6–8 ou 9–12 ans) et 1 des 7 langues de jeu (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Livraison automatique des 6 PDF : Smartphone Interactif (9:16), A4 Couleur et A4 Éco-Encre pour les deux jeux.",
+        "100 % hors ligne à votre rythme, sur deux jours ou en deux équipes.",
+        "Indices progressifs et solutions inclus à la fin de chaque jeu."
+      ],
+      "whoIsItFor": "Pour les familles avec enfants (6–12 ans) et ados ou adultes (16+) souhaitant profiter des deux jeux à Lisbonne et économiser 4,95 €.",
+      "metaDescriptionSuggestion": "Pack Lisbonne (19,95 €) : jeu enfants (6–8 ou 9–12 ans) + Lisbonne 1941 (16+) réunis. 24 étapes, 7 langues de jeu et 6 PDF inclus."
+    },
+    "de": {
+      "missionHook": "Zwei komplette Lissabon-Stadtspiele in einem Vorteilspaket (19,95 €). Kinder (6–8 oder 9–12 Jahre nach Wahl) suchen den Verlorenen Azulejo-Kompass, während Erwachsene und Jugendliche (16+) Lissabon 1941 bergab von Príncipe Real zum Cais do Sodré lösen. Wähle die Kinder-Altersstufe und 1 von 7 Spielsprachen für alle 6 PDFs.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas & Baixa",
+          "note": "Start der Kinder-Schatzsuche entlang historischer Plätze und des Tejo."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "Die berühmte Steinfassade am Ziel der Kinderroute."
+        },
+        {
+          "name": "Jardim do Príncipe Real & Miradouro",
+          "note": "Zederngarten und Aussichtsterrasse zum Start von Lissabon 1941."
+        },
+        {
+          "name": "Elevador da Glória & Bairro Alto",
+          "note": "Standseilbahn-Gasse und Azulejo-Gassen auf der Erwachsenenroute."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Der Hafen-Kai für das Finale von Die Letzte Überfahrt."
+        }
+      ],
+      "whatToExpect": [
+        "Zwei vollständige Spiele (24 Stationen): 2,48 km für Kinder und 3,16 km bergab für Erwachsene (16+).",
+        "Wähle die Kinder-Altersstufe (6–8 oder 9–12 Jahre) sowie 1 von 7 Spielsprachen (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Automatische Lieferung aller 6 PDFs: Smartphone Interaktiv (9:16), A4 Farbe und A4 Ink-Saver für beide Spiele.",
+        "100 % offline im eigenen Tempo, an zwei Tagen oder parallel spielbar.",
+        "Inklusive gestaffelter Hinweise und Lösungen am Ende jedes Dossiers."
+      ],
+      "whoIsItFor": "Für Familien mit Kindern (6–12) und Jugendlichen oder Erwachsenen (16+), die beide Lissabon-Abenteuer kombinieren und 4,95 € sparen möchten.",
+      "metaDescriptionSuggestion": "Lissabon-Paket (19,95 €): Kinderspiel (6–8 oder 9–12) + Lissabon 1941 (16+) zusammen. 24 Stationen, 7 Spielsprachen & 6 PDFs."
+    },
+    "es": {
+      "missionHook": "Dos juegos completos por Lisboa en un solo pack (19,95 €). Los niños (elige 6–8 o 9–12 años) buscan La Brújula de Azulejos Perdida por la Baixa, mientras adultos y jóvenes (16+) resuelven Lisboa 1941 cuesta abajo de Príncipe Real a Cais do Sodré. Elige la edad infantil y 1 de los 7 idiomas para recibir los 6 PDF.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas y Baixa",
+          "note": "Inicio de la búsqueda del tesoro infantil entre plazas, azulejos y el Tajo."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "La fachada renacentista donde termina el recorrido infantil."
+        },
+        {
+          "name": "Jardim do Príncipe Real y Miradouro",
+          "note": "El jardín del cedro y el mirador con los que arranca Lisboa 1941."
+        },
+        {
+          "name": "Elevador da Glória y Bairro Alto",
+          "note": "Vías históricas del funicular y callejuelas de la ruta de adultos."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "El muelle del Tajo donde culmina La Última Travesía."
+        }
+      ],
+      "whatToExpect": [
+        "Dos juegos completos (24 paradas en total): 2,48 km infantil y 3,16 km cuesta abajo para adultos (16+).",
+        "Elige la edad infantil (6–8 o 9–12 años) y 1 de los 7 idiomas de juego (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Entrega automática de los 6 PDF: Smartphone Interactivo (9:16), A4 Color y A4 Ahorro de Tinta para ambos juegos.",
+        "100 % sin conexión y a tu ritmo, en dos días distintos o en dos equipos.",
+        "Incluye pistas progresivas y soluciones al final de cada juego."
+      ],
+      "whoIsItFor": "Para familias con niños (6–12) y jóvenes o adultos (16+) que quieren ambos juegos de Lisboa y ahorrar 4,95 €.",
+      "metaDescriptionSuggestion": "Pack Lisboa (19,95 €): juego infantil (6–8 o 9–12) + Lisboa 1941 (16+) juntos. 24 paradas, 7 idiomas de juego y 6 PDF incluidos."
+    },
+    "it": {
+      "missionHook": "Due giochi completi a Lisbona in un unico pacchetto (19,95 €). I bambini (scegli 6–8 o 9–12 anni) cercano La Bussola di Azulejos Perduta tra Baixa e Tago, mentre adulti e ragazzi (16+) risolvono Lisbona 1941 in discesa da Príncipe Real a Cais do Sodré. Scegli la fascia d’età e 1 delle 7 lingue per ricevere tutti e 6 i PDF.",
+      "whatYouWillSee": [
+        {
+          "name": "Cais das Colunas e Baixa",
+          "note": "Partenza del percorso bambini tra piazze storiche, azulejos e lungofiume."
+        },
+        {
+          "name": "Casa dos Bicos",
+          "note": "La celebre facciata a punte dove si conclude la caccia al tesoro bambini."
+        },
+        {
+          "name": "Jardim do Príncipe Real e Miradouro",
+          "note": "Il giardino del cedro e il belvedere all’inizio di Lisbona 1941."
+        },
+        {
+          "name": "Elevador da Glória e Bairro Alto",
+          "note": "Binari storici della funicolare e vicoli del percorso adulti."
+        },
+        {
+          "name": "Cais do Sodré",
+          "note": "Il molo sul Tago dove si compie il finale de L’Ultimo Passaggio."
+        }
+      ],
+      "whatToExpect": [
+        "Due giochi completi (24 tappe totali): 2,48 km per bambini e 3,16 km in discesa per adulti (16+).",
+        "Scegli l’età bambini (6–8 o 9–12 anni) e 1 delle 7 lingue di gioco (NL, EN, FR, DE, ES, IT, PT-PT).",
+        "Consegna automatica di tutti e 6 i PDF: Smartphone Interattivo (9:16), A4 Colore e A4 Ink-Saver per entrambi i giochi.",
+        "100 % offline al proprio ritmo, in due giornate diverse o in due squadre.",
+        "Include indizi progressivi e soluzioni alla fine di ogni fascicolo."
+      ],
+      "whoIsItFor": "Per famiglie con bambini (6–12) e ragazzi o adulti (16+) che vogliono entrambi i giochi di Lisbona risparmiando 4,95 €.",
+      "metaDescriptionSuggestion": "Pacchetto Lisbona (19,95 €): gioco bambini (6–8 o 9–12) + Lisbona 1941 (16+) insieme. 24 tappe, 7 lingue di gioco e 6 PDF inclusi."
+    }
+  },
 };
 

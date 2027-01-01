@@ -213,6 +213,8 @@ model OrderItem {
   productId  String
   /// Language of the files, which can differ from the shop UI language.
   locale     String
+  /// Optional selected age band (e.g. "6-8" or "9-12") for age-selectable games.
+  ageGroup   String?
   name       String
   quantity   Int
   netCents   Int

@@ -44,6 +44,8 @@ const HONG_KONG_NAME: Record<string, string> = {
   nl: "Hongkong",
   fr: "Hong Kong",
   de: "Hongkong",
+  es: "Hong Kong",
+  it: "Hong Kong",
 };
 
 export function countryName(code: string, locale: string): string {

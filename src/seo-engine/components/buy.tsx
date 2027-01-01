@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { Price } from "@/components/price";
 
-export type CartGame = { slug: string; name: string; priceCents: number; fileLocale: string };
+export type CartGame = { slug: string; name: string; priceCents: number; fileLocale: string; chooseAge: boolean };
 
-export function AddGame({ game, cartHref, addLabel, cartLabel, className = "" }: { game: CartGame; cartHref: string; addLabel: string; cartLabel: string; className?: string }) {
+export function AddGame({ game, cartHref, gameHref, labels, className = "" }: { game: CartGame; cartHref: string; gameHref: string; labels: { add: string; cart: string; view: string }; className?: string }) {
   const cart = useCart();
   const inCart = cart.ready && cart.lines.some((line) => line.slug === game.slug);
   const base = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition ${className}`;
@@ -16,7 +16,15 @@ export function AddGame({ game, cartHref, addLabel, cartLabel, className = "" }:
     return (
       <Link href={cartHref} prefetch={false} className={`${base} bg-paper text-sea-night ring-1 ring-sea/30 hover:bg-foam`}>
         <Check className="h-4 w-4" aria-hidden />
-        {cartLabel}
+        {labels.cart}
+      </Link>
+    );
+  }
+  // The buyer picks an age level on the game page; the order needs it.
+  if (game.chooseAge) {
+    return (
+      <Link href={gameHref} prefetch={false} data-guide-product={game.slug} className={`${base} bg-brass text-sea-night hover:bg-[#f0cd92]`}>
+        {labels.view}
       </Link>
     );
   }
@@ -28,7 +36,7 @@ export function AddGame({ game, cartHref, addLabel, cartLabel, className = "" }:
       className={`${base} bg-brass text-sea-night hover:bg-[#f0cd92]`}
     >
       <ShoppingBag className="h-4 w-4" aria-hidden />
-      {addLabel}
+      {labels.add}
     </button>
   );
 }

@@ -17,7 +17,7 @@ test("stray file paths go to the localized 404 instead of crashing a page", () =
 });
 
 test("app files, static folders and paths in a language are left alone", () => {
-  for (const path of ["/favicon.ico", "/apple-icon.png", "/robots.txt", "/sitemap.xml", "/logo.png", "/llms.txt", "/8b389990a084c5699161513685f0126d.txt", "/previews/venice-kids/en/1.webp", "/samples/x.pdf", "/teasers/City-Adventures-Bruges-3-Stop-Teaser-EN.pdf", "/og/site-en.jpg", "/fonts/inter-latin-v1.woff2", "/nl/foo.php", "/en/foo.png"]) {
+  for (const path of ["/favicon.ico", "/apple-icon.png", "/robots.txt", "/sitemap.xml", "/logo.png", "/llms.txt", "/8b389990a084c5699161513685f0126d.txt", "/previews/venice-kids/en/1.webp", "/samples/x.pdf", "/teasers/City-Adventures-Bruges-3-Stop-Teaser-EN.pdf", "/og/site-en.jpg", "/fonts/inter-latin-v1.woff2", "/nl/foo.php", "/es/foo.php", "/en/foo.png"]) {
     assert.equal(strayFileRewrite(path, null), null, path);
     const response = run(path);
     assert.equal(response.headers.get("x-middleware-rewrite"), null, path);
@@ -34,7 +34,7 @@ test("paths without an extension keep the language redirect", () => {
 test("language choice for the 404", () => {
   assert.equal(preferredLocale(null), "nl");
   assert.equal(preferredLocale("de-DE,de;q=0.9"), "de");
-  assert.equal(preferredLocale("es-ES,es;q=0.9,en;q=0.5"), "en");
+  assert.equal(preferredLocale("es-ES,es;q=0.9,en;q=0.5"), "es");
   assert.equal(preferredLocale("en;q=0.2,fr;q=0.8"), "fr");
   assert.equal(preferredLocale("ja"), "nl");
 });

@@ -33,11 +33,11 @@ faqs:
 ## City Adventures Rome: At a Glance
 
 - **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
-- **Duration:** Kids' trail about 2 hours with breaks (6 stops, ~1.9 km / 1.2 miles); Adults' puzzle hunt 2.5–3.5 hours with breaks (9 stops, ~2.7 km / 1.7 miles)
+- **Duration:** Kids' trail about 2–2.5 hours with breaks (12 stops, 2.8 km / 1.7 miles); Adults' puzzle hunt 2.5–3.5 hours with breaks (9 stops, ~2.7 km / 1.7 miles)
 - **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
-- **Starting point:** Kids' game starts at **Piazza Navona** (finishes at the **Trevi Fountain**); Adults' game runs through the **historic centre**
+- **Starting point:** Kids' game starts at **Fontana delle Tartarughe** (finishes at **Piazza Navona**); Adults' game runs through the **historic centre**
 - **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
-- **Game languages:** English, Dutch, French, and German (EN / NL / FR / DE)
+- **Game languages:** Kids' game in 6 languages (EN / NL / FR / DE / ES / IT); adults' game in 4 languages (EN / NL / FR / DE)
 
 Visiting **Rome with kids** can be either magical or exhausting, and the difference almost always comes down to pacing. Rome is vast, loud, sunny, and overflowing with two millennia of history. Trying to cram the Colosseum, the Vatican Museums, and four churches into a single day is the fastest way to trigger meltdowns—for children and adults alike.
 

@@ -4,7 +4,7 @@ import { company, siteUrl } from "@/lib/company";
 import { LOCALES } from "@/lib/locales";
 import { ORGANIZATION_SAME_AS } from "@/lib/social";
 
-export const OG_LOCALE: Record<string, string> = { nl: "nl_BE", en: "en_GB", fr: "fr_BE", de: "de_DE" };
+export const OG_LOCALE: Record<string, string> = { nl: "nl_BE", en: "en_GB", fr: "fr_BE", de: "de_DE", es: "es_ES", it: "it_IT" };
 
 /** Brand suffix applied by the locale layout title template. */
 export const TITLE_SUFFIX = " · City Adventures";

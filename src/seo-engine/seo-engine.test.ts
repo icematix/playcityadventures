@@ -7,7 +7,7 @@ import { strayFileRewrite } from "@/lib/stray-paths";
 import { documentTexts, similarity, textSignature } from "./document";
 import { credits, leadingTouch, readJourney, trafficChannel, withClick, withView, type Journey } from "./journey";
 import { GUIDE_LABELS } from "./labels";
-import { GUIDE_LOCALES, guidePath, isGuideOnlyPath } from "./locales";
+import { GUIDE_LOCALES, guidePath } from "./locales";
 import { buildGuides, exportPackage, packageProblems, parsePackage, splitPackage, type StoredImage } from "./package-build";
 import { shownStatus } from "./page-types";
 import { checkGuide, checkSimilar, typedPrices, type QualityContext } from "./quality";
@@ -181,11 +181,8 @@ test("ZIP: one JSON at the top, only real images, no paths", async () => {
   assert.equal(imageKind(strToU8("<html>".padEnd(64))), null);
 });
 
-test("addresses per language; Spanish and Italian paths stay out of the shop's language handling", () => {
+test("addresses per language", () => {
   assert.deepEqual(GUIDE_LOCALES.map((locale) => guidePath(locale, "x")), ["/nl/gidsen/x", "/en/guides/x", "/fr/guides/x", "/de/reisefuehrer/x", "/es/guias/x", "/it/guide/x"]);
-  assert.equal(isGuideOnlyPath("/es/guias/x"), true);
-  assert.equal(isGuideOnlyPath("/es/adventures"), false);
-  assert.equal(isGuideOnlyPath("/nl/gidsen/x"), false);
   assert.equal(strayFileRewrite("/guide-images/0123456789abcdef-1600.webp", null), null);
 });
 

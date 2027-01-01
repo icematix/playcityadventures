@@ -6,7 +6,7 @@
  * Those folders are cached for a week, so the query string forces browsers and
  * Cloudflare to fetch the new cover instead of a stale copy.
  */
-export const ASSET_VERSION = "20261227";
+export const ASSET_VERSION = "20270101";
 
 /** Append `?v=` to a preview or share-image path. Leaves other URLs unchanged. */
 export function withAssetVersion(path: string): string {
@@ -26,8 +26,8 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "amsterdam-kids": { en: 3 },
   "barcelona-adult": { en: 6 },
   "barcelona-kids": { en: 6 },
-  "bruges-adult": { de: 6, en: 6, fr: 6, nl: 6 },
-  "bruges-kids": { de: 6, en: 6, fr: 6, nl: 6 },
+  "bruges-adult": { de: 7, en: 7, es: 7, fr: 7, it: 7, nl: 7 },
+  "bruges-kids": { de: 9, en: 9, es: 9, fr: 9, it: 9, nl: 9 },
   "london-adult": { de: 6, en: 6, fr: 6, nl: 6 },
   "london-kids": { de: 6, en: 6, fr: 6, nl: 6 },
   "new-york-adult": { de: 6, en: 6, fr: 6, nl: 6 },
@@ -35,7 +35,7 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "paris-adult": { de: 6, en: 6, fr: 6, nl: 6 },
   "paris-kids": { de: 6, en: 6, fr: 6, nl: 6 },
   "rome-adult": { de: 6, en: 6, fr: 6, nl: 6 },
-  "rome-kids": { de: 6, en: 6, fr: 6, nl: 6 },
+  "rome-kids": { de: 6, en: 6, es: 6, fr: 6, it: 6, nl: 6 },
   "venice-adult": { en: 6 },
   "venice-kids": { en: 6 },
   "edinburgh-adult": { en: 6 },
@@ -51,6 +51,8 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "berlin-adult": { en: 3 },
   "porto-kids": { en: 3 },
   "porto-adult": { en: 3 },
+  "lisbon-kids": { de: 7, en: 7, es: 7, fr: 7, it: 7, nl: 7, pt: 7 },
+  "lisbon-adult": { de: 7, en: 7, es: 7, fr: 7, it: 7, nl: 7, pt: 7 },
 };
 
 export type PreviewKind = "kids" | "adult";
@@ -66,6 +68,8 @@ export const PAGE_ROLES: Record<PreviewKind, readonly string[]> = {
  * The same order holds in every language a game has.
  */
 export const GAME_ROLES: Record<string, readonly string[]> = {
+  "bruges-kids": ["cover", "story", "map", "stop68", "stop912", "smartphone", "a4colour", "inksaver", "certificate"],
+  "bruges-adult": ["cover", "brief", "map", "stop", "suspects", "smartphone", "inksaver"],
   "amsterdam-kids": ["cover", "map", "stop"],
   "amsterdam-adult": ["cover", "map", "stop"],
   "venice-kids": ["cover", "story", "map", "stop", "stop", "certificate"],
@@ -80,6 +84,8 @@ export const GAME_ROLES: Record<string, readonly string[]> = {
   "berlin-adult": ["cover", "map", "suspects"],
   "porto-kids": ["cover", "map", "stop"],
   "porto-adult": ["cover", "map", "stop"],
+  "lisbon-kids": ["cover", "story", "stop68", "stop912", "smartphone", "a4colour", "inksaver"],
+  "lisbon-adult": ["cover", "story", "brief", "map", "stop", "smartphone", "inksaver"],
 };
 
 /** The role of page `index` (0-based) of a game. */

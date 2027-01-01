@@ -4,7 +4,7 @@
  * Texts are written for shoppers: facts (stops, distance, time, file language) match games.ts.
  */
 
-type Lang3 = { nl: string; fr: string; de: string };
+type Lang3 = { nl: string; fr: string; de: string; es?: string; it?: string };
 
 export const destinationSummaries: Record<string, Partial<Lang3>> = {
   bruges: {
@@ -61,14 +61,13 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
     },
   },
   "bruges-adult": {
-    summary: {
-      fr: "Une enquête en autonomie dans l’ancien quartier des marchands. Un antiquaire a disparu et son registre a été remplacé par un faux. Écrit pour les 16 ans et plus. Disponible en français, anglais, néerlandais et allemand.",
-      de: "Ein Detektivspiel auf eigene Faust durch das alte Kaufmannsviertel. Ein Antiquitätenhändler ist verschwunden, und sein Geschäftsbuch wurde gegen eine Fälschung getauscht. Geschrieben ab 16 Jahren. Erhältlich auf Deutsch, Englisch, Niederländisch und Französisch.",
-    },
+    summary: {},
     facts: {
-      nl: "12 haltes plus een proloog · ongeveer 2,1 km · 90–150 minuten.",
-      fr: "12 étapes plus un prologue · environ 2,1 km · 90 à 150 minutes.",
-      de: "12 Stationen plus Prolog · etwa 2,1 km · 90–150 Minuten.",
+      nl: "12 haltes plus een proloog · ±2,1 km · 90–150 minuten · 3 PDF’s per taal.",
+      fr: "12 étapes plus un prologue · ~2,1 km · 90 à 150 minutes · 3 PDF par langue.",
+      de: "12 Stationen plus Prolog · ca. 2,1 km · 90–150 Minuten · 3 PDFs pro Sprache.",
+      es: "12 paradas más prólogo · ~2,1 km · 90–150 minutos · 3 PDF por idioma.",
+      it: "12 tappe più prologo · ~2,1 km · 90–150 minuti · 3 PDF per lingua.",
     },
   },
   "amsterdam-kids": {
@@ -214,13 +213,17 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "rome-kids": {
     summary: {
-      fr: "Un jeu de piste à imprimer, en autonomie, de la Piazza Navona à la fontaine de Trevi, pour les enfants de 6 à 12 ans et un adulte. Disponible en anglais, néerlandais, français et allemand.",
-      de: "Eine Schnitzeljagd zum Ausdrucken, auf eigene Faust, von der Piazza Navona bis zum Trevi-Brunnen, für Kinder von 6 bis 12 Jahren und einen Erwachsenen. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
+      fr: "Un jeu de piste narratif à travers le centre historique de Rome (12 étapes, 2,8 km). Choisissez 6–8 ou 9–12 ans et votre langue (6 langues) et recevez les 3 formats PDF.",
+      de: "Eine narrative Stadtrallye durch das historische Rom (12 Stationen, 2,8 km). Wähle 6–8 oder 9–12 Jahre und deine Spielsprache (6 Sprachen) und erhalte alle 3 PDF-Formate.",
+      es: "Una aventura a pie por el centro histórico de Roma (12 paradas, 2,8 km). Elige 6–8 o 9–12 años y tu idioma (6 idiomas) y recibe los 3 formatos PDF.",
+      it: "Un’avventura a piedi nel centro storico di Roma (12 tappe, 2,8 km). Scegli 6–8 o 9–12 anni e la lingua (6 lingue) e ricevi tutti e 3 i formati PDF.",
     },
     facts: {
-      nl: "6 haltes · ongeveer 1,9 km · ongeveer 2 uur met pauzes.",
-      fr: "6 étapes · environ 1,9 km · environ 2 heures avec les pauses.",
-      de: "6 Stationen · etwa 1,9 km · etwa 2 Stunden mit Pausen.",
+      nl: "12 haltes · 2,8 km · ca. 2–2,5 uur · 100% offline PDF.",
+      fr: "12 étapes · 2,8 km · env. 2–2,5 h · PDF 100 % hors ligne.",
+      de: "12 Stationen · 2,8 km · ca. 2–2,5 Std. · 100 % Offline-PDF.",
+      es: "12 paradas · 2,8 km · aprox. 2–2,5 h · PDF 100 % sin conexión.",
+      it: "12 tappe · 2,8 km · circa 2–2,5 ore · PDF 100 % offline.",
     },
   },
   "rome-adult": {
@@ -235,15 +238,34 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       de: "9 Stationen · etwa 2,7 km · 2½–3½ Stunden mit Pausen.",
     },
   },
-  "bruges-bundle": {
-    summary: {
-      fr: "The Secret of the Golden Dragon et The Mystery of the Missing Merchant ensemble. Disponible en français, néerlandais et allemand.",
-      de: "The Secret of the Golden Dragon und The Mystery of the Missing Merchant zusammen. Erhältlich auf Deutsch, Niederländisch und Französisch.",
-    },
+  "lisbon-adult": {
+    summary: {},
     facts: {
-      nl: "Twee wandelingen met samen 24 haltes: 1,8 km voor het kinderspel en 2,1 km voor het spel voor volwassenen.",
-      fr: "Deux balades, 24 étapes au total : 1,8 km pour le jeu enfants et 2,1 km pour le jeu adultes.",
-      de: "Zwei Spaziergänge mit zusammen 24 Stationen: 1,8 km für das Kinderspiel und 2,1 km für das Spiel für Erwachsene.",
+      nl: "12 haltes · 3,16 km · 90–150 min · 100% offline.",
+      fr: "12 étapes · 3,16 km · 90–150 min · 100 % hors ligne.",
+      de: "12 Stationen · 3,16 km · 90–150 Min. · 100 % offline.",
+      es: "12 paradas · 3,16 km · 90–150 min · 100 % sin conexión.",
+      it: "12 tappe · 3,16 km · 90–150 min · 100 % offline.",
+    },
+  },
+  "lisbon-bundle": {
+    summary: {},
+    facts: {
+      nl: "Twee wandelingen, 24 haltes: 2,48 km kinderspel (6–8 of 9–12, 3 PDF’s) en 3,16 km volwassenen (16+, 3 PDF’s) — 6 PDF’s in jouw taal.",
+      fr: "Deux balades, 24 étapes : 2,48 km enfants (6–8 ou 9–12 ans, 3 PDF) et 3,16 km adultes (16+, 3 PDF) — 6 PDF dans votre langue.",
+      de: "Zwei Spaziergänge, 24 Stationen: 2,48 km Kinder (6–8 oder 9–12, 3 PDFs) und 3,16 km Erwachsene (16+, 3 PDFs) — 6 PDFs in deiner Sprache.",
+      es: "Dos recorridos, 24 paradas: 2,48 km infantil (6–8 o 9–12 años, 3 PDF) y 3,16 km adultos (16+, 3 PDF) — 6 PDF en tu idioma.",
+      it: "Due percorsi, 24 tappe: 2,48 km bambini (6–8 o 9–12 anni, 3 PDF) e 3,16 km adulti (16+, 3 PDF) — 6 PDF nella tua lingua.",
+    },
+  },
+  "bruges-bundle": {
+    summary: {},
+    facts: {
+      nl: "Twee wandelingen met samen 24 haltes: 2,5 km voor het kinderspel (6 PDF’s) en 2,1 km voor volwassenen (3 PDF’s) — 9 PDF’s per taal.",
+      fr: "Deux balades, 24 étapes au total : 2,5 km pour le jeu enfants (6 PDF) et 2,1 km pour le jeu adultes (3 PDF) — 9 PDF par langue.",
+      de: "Zwei Spaziergänge mit 24 Stationen: 2,5 km Kinderspiel (6 PDFs) und 2,1 km Erwachsenenspiel (3 PDFs) — 9 PDFs pro Sprache.",
+      es: "Dos recorridos, 24 paradas en total: 2,5 km infantil (6 PDF) y 2,1 km adultos (3 PDF) — 9 PDF por idioma.",
+      it: "Due percorsi, 24 tappe in totale: 2,5 km bambini (6 PDF) e 2,1 km adulti (3 PDF) — 9 PDF per lingua.",
     },
   },
   "rome-bundle": {
@@ -253,9 +275,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       de: "The Stone Parade und The Broken Medallion. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
     },
     facts: {
-      nl: "Twee wandelingen met samen 15 haltes: 1,9 km voor het kinderspel en 2,7 km voor het spel voor volwassenen.",
-      fr: "Deux balades, 15 étapes au total : 1,9 km pour le jeu enfants et 2,7 km pour le jeu adultes.",
-      de: "Zwei Spaziergänge mit zusammen 15 Stationen: 1,9 km für das Kinderspiel und 2,7 km für das Spiel für Erwachsene.",
+      nl: "Twee wandelingen met samen 21 haltes: 2,8 km voor het kinderspel en 2,7 km voor het spel voor volwassenen.",
+      fr: "Deux balades, 21 étapes au total : 2,8 km pour le jeu enfants et 2,7 km pour le jeu adultes.",
+      de: "Zwei Spaziergänge mit zusammen 21 Stationen: 2,8 km für das Kinderspiel und 2,7 km für das Spiel für Erwachsene.",
     },
   },
   "barcelona-kids": {

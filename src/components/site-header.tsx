@@ -7,7 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { blogAlternatePath } from "@/lib/blog-nav";
 import { useCart } from "./cart-provider";
 
-const locales = ["nl", "en", "fr", "de"] as const;
+const locales = ["nl", "en", "fr", "de", "es", "it"] as const;
 const currencies = ["EUR", "USD", "GBP"] as const;
 
 export function Mark({ className = "h-10 w-10" }: { className?: string }) {

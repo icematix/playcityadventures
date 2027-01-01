@@ -57,11 +57,8 @@ export async function adminCities(locale: string): Promise<{ slug: string; name:
     .sort((a, b) => a.name.localeCompare(b.name, locale));
 }
 
-/** Languages the shop itself has. Spanish and Italian guides are extra, so their absence is not a gap. */
-const WANTED: GuideLocale[] = ["nl", "en", "fr", "de"];
-
 export function missingTranslations(rows: GuideRow[]): { key: string; locale: GuideLocale }[] {
-  return [...new Set(rows.map((row) => row.key))].flatMap((key) => WANTED.filter((locale) => !rows.some((row) => row.key === key && row.locale === locale)).map((locale) => ({ key, locale })));
+  return [...new Set(rows.map((row) => row.key))].flatMap((key) => GUIDE_LOCALES.filter((locale) => !rows.some((row) => row.key === key && row.locale === locale)).map((locale) => ({ key, locale })));
 }
 
 export type MatrixLine = { type: PageType; topic: string; cells: { locale: GuideLocale; row: GuideRow | null }[] };

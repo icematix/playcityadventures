@@ -1,16 +1,38 @@
 // Game titles in the shop language, as printed on the covers of the game files in that language.
 const TITLES: Record<string, Partial<Record<string, string>>> = {
+  "lisbon-kids": {
+    en: "The Lost Azulejo Compass",
+    nl: "Het Verloren Azulejo-Kompas",
+    fr: "La Boussole d’Azulejos Perdue",
+    de: "Der Verlorene Azulejo-Kompass",
+    es: "La Brújula de Azulejos Perdida",
+    it: "La Bussola di Azulejos Perduta",
+    pt: "A Bússola de Azulejos Perdida",
+  },
+  "lisbon-adult": {
+    en: "Lisbon 1941 — The Last Passage",
+    nl: "Lissabon 1941 — De Laatste Overtocht",
+    fr: "Lisbonne 1941 — La Dernière Traversée",
+    de: "Lissabon 1941 — Die Letzte Überfahrt",
+    es: "Lisboa 1941 — La Última Travesía",
+    it: "Lisbona 1941 — L’Ultimo Passaggio",
+    pt: "Lisboa 1941 — A Última Travessia",
+  },
   "bruges-kids": {
     en: "The Secret of the Golden Dragon",
     nl: "Het geheim van de Gouden Draak",
     fr: "Le secret du dragon d’or",
     de: "Das Geheimnis des Goldenen Drachen",
+    es: "El secreto del Dragón Dorado",
+    it: "Il segreto del Drago d’Oro",
   },
   "bruges-adult": {
     en: "The Mystery of the Missing Merchant",
     nl: "Het mysterie van de verdwenen koopman",
     fr: "Le mystère du marchand disparu",
     de: "Das Rätsel um den verschwundenen Kaufmann",
+    es: "El misterio del mercader desaparecido",
+    it: "Il mistero del mercante scomparso",
   },
   "paris-kids": {
     nl: "De waterspuwer en de gouden ster",
@@ -49,6 +71,8 @@ const TITLES: Record<string, Partial<Record<string, string>>> = {
     nl: "De Stenen Parade",
     fr: "La Parade de Pierre",
     de: "Die Steinparade",
+    es: "El Desfile de Piedra",
+    it: "La Parata di Pietra",
   },
   "rome-adult": {
     en: "The Broken Medallion",
@@ -63,6 +87,8 @@ const BUNDLE: Record<string, (city: string) => string> = {
   en: (city) => `${city} bundle`,
   fr: (city) => `Pack ${city}`,
   de: (city) => `${city}-Paket`,
+  es: (city) => `Pack ${city}`,
+  it: (city) => `Pacchetto ${city}`,
 };
 
 /** The product name to show in a shop language. Falls back to the catalogue name. */

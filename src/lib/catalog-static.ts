@@ -8,10 +8,12 @@ const SOURCE_NOTE: Record<string, string> = {
   nl: "Brontekst Engels.",
   fr: "Texte source en anglais.",
   de: "Quelltext auf Englisch.",
+  es: "Texto fuente en inglés.",
+  it: "Testo sorgente in inglese.",
 };
 
-function textFor(texts: { en: string; nl?: string; fr?: string; de?: string }, locale: string): string {
-  const direct = texts[locale as "en" | "nl" | "fr" | "de"];
+function textFor(texts: { en: string; nl?: string; fr?: string; de?: string; es?: string; it?: string }, locale: string): string {
+  const direct = texts[locale as "en" | "nl" | "fr" | "de" | "es" | "it"];
   if (direct) return direct;
   const note = SOURCE_NOTE[locale];
   return note ? `${texts.en} (${note})` : texts.en;

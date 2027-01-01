@@ -1,10 +1,12 @@
 import de from "../../messages/de.json";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
+import es from "../../messages/es.json";
+import it from "../../messages/it.json";
 import nl from "../../messages/nl.json";
 
 type GiftCopy = typeof nl.giftMail;
-const COPY: Record<string, GiftCopy> = { nl: nl.giftMail, en: en.giftMail, fr: fr.giftMail, de: de.giftMail };
+const COPY: Record<string, GiftCopy> = { nl: nl.giftMail, en: en.giftMail, fr: fr.giftMail, de: de.giftMail, es: es.giftMail, it: it.giftMail };
 
 export type GiftMailInput = {
   locale: string;

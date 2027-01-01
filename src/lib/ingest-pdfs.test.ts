@@ -9,7 +9,7 @@ test("a complete kids folder is planned and checksummed", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "ca-pdfs-"));
   try {
     const body = Buffer.from("%PDF-1.4 bruges kids sample bytes");
-    for (const locale of ["en", "nl", "fr", "de"]) {
+    for (const locale of ["nl", "en", "fr", "de", "es", "it"]) {
       const dir = path.join(root, "bruges-kids", locale);
       await mkdir(dir, { recursive: true });
       for (const name of ["kids-a4.pdf", "kids-letter.pdf", "companions.pdf"]) {
@@ -19,7 +19,7 @@ test("a complete kids folder is planned and checksummed", async () => {
     await mkdir(path.join(root, "not-a-city", "en"), { recursive: true });
     await writeFile(path.join(root, "not-a-city", "en", "kids-a4.pdf"), body);
     const plan = await planIngest(root);
-    assert.equal(plan.files.length, 12);
+    assert.equal(plan.files.length, 18);
     assert.equal(plan.complete.includes("bruges-kids"), true);
     assert.equal(plan.complete.includes("bruges-adult"), false);
     assert.equal(plan.files[0]?.sha256.length, 64);

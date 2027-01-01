@@ -5,18 +5,23 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 export type CartLine = {
   slug: string;
   fileLocale: string;
+  ageGroup?: string;
   qty: number;
   name: string;
   priceGrossBeCents: number;
 };
+
+export function cartLineKey(slug: string, ageGroup?: string): string {
+  return ageGroup ? `${slug}::${ageGroup}` : slug;
+}
 
 type CartContextValue = {
   lines: CartLine[];
   ready: boolean;
   count: number;
   add: (line: CartLine) => void;
-  remove: (slug: string) => void;
-  setQty: (slug: string, qty: number) => void;
+  remove: (slug: string, ageGroup?: string) => void;
+  setQty: (slug: string, qty: number, ageGroup?: string) => void;
   clear: () => void;
 };
 
@@ -50,11 +55,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       ready,
       count: lines.reduce((sum, line) => sum + line.qty, 0),
       add: (line) =>
-        setLines((current) => [...current.filter((item) => item.slug !== line.slug), line]),
-      remove: (slug) => setLines((current) => current.filter((item) => item.slug !== slug)),
-      setQty: (slug, qty) =>
+        setLines((current) => [
+          ...current.filter((item) => cartLineKey(item.slug, item.ageGroup) !== cartLineKey(line.slug, line.ageGroup)),
+          line,
+        ]),
+      remove: (slug, ageGroup) =>
         setLines((current) =>
-          current.map((item) => (item.slug === slug ? { ...item, qty } : item)),
+          current.filter((item) => cartLineKey(item.slug, item.ageGroup) !== cartLineKey(slug, ageGroup)),
+        ),
+      setQty: (slug, qty, ageGroup) =>
+        setLines((current) =>
+          current.map((item) =>
+            cartLineKey(item.slug, item.ageGroup) === cartLineKey(slug, ageGroup) ? { ...item, qty } : item,
+          ),
         ),
       clear: () => setLines([]),
     }),
