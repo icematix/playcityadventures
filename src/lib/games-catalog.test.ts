@@ -55,6 +55,13 @@ test("Lisbon Kids supports 7 independent game languages without adding PT as a w
   assert.deepEqual(lisbonKids.fileLocales, ["nl", "en", "fr", "de", "es", "it", "pt"]);
   assert.equal(productRequiresAgeGroup("lisbon-kids"), true);
   assert.equal(productRequiresAgeGroup("bruges-kids"), false);
+
+  const romeKids = products.find((product) => product.slug === "rome-kids");
+  assert.ok(romeKids, "rome-kids should exist in products");
+  assert.equal(romeKids.stops, 12);
+  assert.equal(romeKids.distanceKm, 2.8);
+  assert.deepEqual(romeKids.fileLocales, ["nl", "en", "fr", "de", "es", "it"]);
+  assert.equal(productRequiresAgeGroup("rome-kids"), true);
 });
 
 test("ageGroup file entitlement delivers only the 3 matching PDFs when selected and keeps legacy orders untouched", () => {

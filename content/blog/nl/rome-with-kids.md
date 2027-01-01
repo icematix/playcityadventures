@@ -33,11 +33,11 @@ faqs:
 ## City Adventures Rome in het kort
 
 - **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
-- **Duur:** Kinderspeurtocht ca. 2 uur met pauzes (6 haltes, ca. 1,9 km); Puzzeltocht volwassenen 2,5–3,5 uur met pauzes (9 haltes, ca. 2,7 km)
+- **Duur:** Kinderspeurtocht ca. 2–2,5 uur met pauzes (12 haltes, 2,8 km); Puzzeltocht volwassenen 2,5–3,5 uur met pauzes (9 haltes, ca. 2,7 km)
 - **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
-- **Vertrekpunt:** Het kinderspel start op **Piazza Navona** (eindpunt: **Trevifontein**); het volwassenenspel loopt door het **historische centrum**
+- **Vertrekpunt:** Het kinderspel start bij de **Fontana delle Tartarughe** (eindpunt: **Piazza Navona**); het volwassenenspel loopt door het **historische centrum**
 - **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
-- **Speltalen:** Nederlands, Engels, Frans en Duits (NL / EN / FR / DE)
+- **Speltalen:** Kinderspel in 6 talen (NL / EN / FR / DE / ES / IT); volwassenenspel in 4 talen (NL / EN / FR / DE)
 
 Een citytrip naar **Rome met kinderen** kan magisch zijn — of doodvermoeiend. Het verschil zit bijna altijd in het tempo. Rome is groot, druk, zonnig en ligt vol bezienswaardigheden uit meer dan tweeduizend jaar geschiedenis. Wie het Colosseum, de Vaticaanse Musea en vier kerken in één dag probeert te proppen, vraagt om vermoeide benen en chagrijnige gezichten.
 
@@ -111,7 +111,7 @@ Wil je de Sint-Pietersbasiliek of andere grote kerken binnenstappen? Dan moeten 
 
 Geef je kinderen een eigen missie tussen de fonteinen, standbeelden en pleinen van Rome. Bekijk alle routes op de [Rome-pagina van City Adventures](https://playcityadventures.com/nl/destinations/italy/rome):
 
-- **Speurtocht voor kinderen (6–12 jaar):** [De Stenen Parade](https://playcityadventures.com/nl/adventures/rome-kids) — 6 haltes, verhaal, puzzels en certificaat (€9,95)
+- **Speurtocht voor kinderen (6–12 jaar):** [De Stenen Parade](https://playcityadventures.com/nl/adventures/rome-kids) — 12 haltes (2,8 km), kies 6–8 of 9–12 jaar, 3 PDF-formaten (€9,95)
 - **Detectivezaak voor tieners & volwassenen (16+):** [Het Gebroken Medaillon](https://playcityadventures.com/nl/adventures/rome-adult) — 9 locaties, verdachten en aanwijzingen op straat (€14,95)
 - **Gezinsbundel:** [Bundel Rome](https://playcityadventures.com/nl/adventures/rome-bundle) — beide spellen samen voor €19,95
 

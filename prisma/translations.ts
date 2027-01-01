@@ -213,13 +213,17 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
   },
   "rome-kids": {
     summary: {
-      fr: "Un jeu de piste à imprimer, en autonomie, de la Piazza Navona à la fontaine de Trevi, pour les enfants de 6 à 12 ans et un adulte. Disponible en anglais, néerlandais, français et allemand.",
-      de: "Eine Schnitzeljagd zum Ausdrucken, auf eigene Faust, von der Piazza Navona bis zum Trevi-Brunnen, für Kinder von 6 bis 12 Jahren und einen Erwachsenen. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
+      fr: "Un jeu de piste narratif à travers le centre historique de Rome (12 étapes, 2,8 km). Choisissez 6–8 ou 9–12 ans et votre langue (6 langues) et recevez les 3 formats PDF.",
+      de: "Eine narrative Stadtrallye durch das historische Rom (12 Stationen, 2,8 km). Wähle 6–8 oder 9–12 Jahre und deine Spielsprache (6 Sprachen) und erhalte alle 3 PDF-Formate.",
+      es: "Una aventura a pie por el centro histórico de Roma (12 paradas, 2,8 km). Elige 6–8 o 9–12 años y tu idioma (6 idiomas) y recibe los 3 formatos PDF.",
+      it: "Un’avventura a piedi nel centro storico di Roma (12 tappe, 2,8 km). Scegli 6–8 o 9–12 anni e la lingua (6 lingue) e ricevi tutti e 3 i formati PDF.",
     },
     facts: {
-      nl: "6 haltes · ongeveer 1,9 km · ongeveer 2 uur met pauzes.",
-      fr: "6 étapes · environ 1,9 km · environ 2 heures avec les pauses.",
-      de: "6 Stationen · etwa 1,9 km · etwa 2 Stunden mit Pausen.",
+      nl: "12 haltes · 2,8 km · ca. 2–2,5 uur · 100% offline PDF.",
+      fr: "12 étapes · 2,8 km · env. 2–2,5 h · PDF 100 % hors ligne.",
+      de: "12 Stationen · 2,8 km · ca. 2–2,5 Std. · 100 % Offline-PDF.",
+      es: "12 paradas · 2,8 km · aprox. 2–2,5 h · PDF 100 % sin conexión.",
+      it: "12 tappe · 2,8 km · circa 2–2,5 ore · PDF 100 % offline.",
     },
   },
   "rome-adult": {
@@ -271,9 +275,9 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
       de: "The Stone Parade und The Broken Medallion. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
     },
     facts: {
-      nl: "Twee wandelingen met samen 15 haltes: 1,9 km voor het kinderspel en 2,7 km voor het spel voor volwassenen.",
-      fr: "Deux balades, 15 étapes au total : 1,9 km pour le jeu enfants et 2,7 km pour le jeu adultes.",
-      de: "Zwei Spaziergänge mit zusammen 15 Stationen: 1,9 km für das Kinderspiel und 2,7 km für das Spiel für Erwachsene.",
+      nl: "Twee wandelingen met samen 21 haltes: 2,8 km voor het kinderspel en 2,7 km voor het spel voor volwassenen.",
+      fr: "Deux balades, 21 étapes au total : 2,8 km pour le jeu enfants et 2,7 km pour le jeu adultes.",
+      de: "Zwei Spaziergänge mit zusammen 21 Stationen: 2,8 km für das Kinderspiel und 2,7 km für das Spiel für Erwachsene.",
     },
   },
   "barcelona-kids": {

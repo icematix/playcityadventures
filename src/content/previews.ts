@@ -6,7 +6,7 @@
  * Those folders are cached for a week, so the query string forces browsers and
  * Cloudflare to fetch the new cover instead of a stale copy.
  */
-export const ASSET_VERSION = "20261231";
+export const ASSET_VERSION = "20270101";
 
 /** Append `?v=` to a preview or share-image path. Leaves other URLs unchanged. */
 export function withAssetVersion(path: string): string {
@@ -35,7 +35,7 @@ export const PREVIEW_SETS: Record<string, Record<string, number>> = {
   "paris-adult": { de: 6, en: 6, fr: 6, nl: 6 },
   "paris-kids": { de: 6, en: 6, fr: 6, nl: 6 },
   "rome-adult": { de: 6, en: 6, fr: 6, nl: 6 },
-  "rome-kids": { de: 6, en: 6, fr: 6, nl: 6 },
+  "rome-kids": { de: 6, en: 6, es: 6, fr: 6, it: 6, nl: 6 },
   "venice-adult": { en: 6 },
   "venice-kids": { en: 6 },
   "edinburgh-adult": { en: 6 },

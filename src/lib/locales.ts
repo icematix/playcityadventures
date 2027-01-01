@@ -51,7 +51,7 @@ export function isAgeGroup(value: string | null | undefined): value is AgeGroup 
   return typeof value === "string" && (AGE_GROUPS as readonly string[]).includes(value);
 }
 
-const AGE_SELECTABLE_SLUGS = new Set<string>(["lisbon-kids", "lisbon-bundle"]);
+const AGE_SELECTABLE_SLUGS = new Set<string>(["lisbon-kids", "lisbon-bundle", "rome-kids"]);
 
 export function productRequiresAgeGroup(slug: string): boolean {
   return AGE_SELECTABLE_SLUGS.has(slug);

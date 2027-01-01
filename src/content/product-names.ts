@@ -71,6 +71,8 @@ const TITLES: Record<string, Partial<Record<string, string>>> = {
     nl: "De Stenen Parade",
     fr: "La Parade de Pierre",
     de: "Die Steinparade",
+    es: "El Desfile de Piedra",
+    it: "La Parata di Pietra",
   },
   "rome-adult": {
     en: "The Broken Medallion",

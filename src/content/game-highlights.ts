@@ -2435,156 +2435,84 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
   },
   "rome-kids": {
     "nl": {
-      "missionHook": "Psst! Hier beneden, bij je schoen! Een piepklein marmeren schildpadje knippert naar je omhoog. Buongiorno! Hij is Tito, het kleinste stenen dier van Rome, en het traagste. Elk jaar houden de stenen vrienden van Rome een geheime optocht, de Stenen Parade, maar dit jaar is het een ramp: niemand weet nog wie waar loopt. Zes stenen vrienden zitten verstopt langs de route, en elk van hen bewaart een Mysteriekaart. Verzamel ze allemaal, zet de parade in de juiste volgorde en ontdek wat de kaarten prijsgeven. O, en Tito vertelt moppen. Heel goede moppen.",
+      "missionHook": "Met Tito de stenen schildpad als gids volg je 12 echte haltes door historisch Rome — van de Fontana delle Tartarughe, het Pantheon en Bernini's olifant tot Piazza Navona. Kies 6–8 jaar (speels speuren, tellen en spiegelpuzzels) of 9–12 jaar (lettercodes, Latijnse inscripties en De Schaduwschrijver) op dezelfde route van 2,8 km.",
       "whatYouWillSee": [
-        {
-          "name": "Piazza Navona",
-          "note": "De Fontein van de Vier Rivieren, waar de parade begint."
-        },
-        {
-          "name": "Het Pantheon",
-          "note": "De antieke tempel aan de Piazza della Rotonda."
-        },
-        {
-          "name": "Piazza della Minerva",
-          "note": "De stenen vriend van Bernini naast de kerk."
-        },
-        {
-          "name": "De Marmeren Voet",
-          "note": "De reusachtige Piè di Marmo in een smal straatje."
-        },
-        {
-          "name": "Piazza di Pietra",
-          "note": "De Tempel van Hadrianus, ingebouwd in de muur van een later gebouw."
-        },
-        {
-          "name": "De Trevifontein",
-          "note": "De beroemde fontein waar de parade samenkomt."
-        }
+        { "name": "Fontana delle Tartarughe", "note": "Startpunt op Piazza Mattei, waar Tito de schildpad het avontuur opent." },
+        { "name": "Sant'Andrea della Valle & Largo Argentina", "note": "Romeinse tempelruïnes en gevels vol verborgen aanwijzingen." },
+        { "name": "Het Pantheon", "note": "De beroemde koepel en het grote plein vol details op kinderooghoogte." },
+        { "name": "Piazza della Minerva", "note": "Bernini's marmeren olifant met de Egyptische obelisk op zijn rug." },
+        { "name": "Fontana dei Libri & Piazza di Pasquino", "note": "Stenen boeken, sprekende beelden en korte raadsels onderweg." },
+        { "name": "Piazza Navona", "note": "Feestelijke finale bij de Vierstromenfontein midden in Rome." }
       ],
       "whatToExpect": [
-        "Wandel langs 6 haltes over ongeveer 1,9 km, van Piazza Navona naar de Trevifontein.",
-        "Twee leeftijdssporen volgen dezelfde route: Kleine Ontdekkers spotten, tellen, spellen en tekenen, terwijl Jonge Avonturiers Latijn ontcijferen, rekenen en schetsen.",
-        "Elke halte verbergt een Mysteriekaart; los je opdracht op en de stenen vriend laat zich zien.",
-        "Alles is buiten en gratis, en je hebt nooit een ticket nodig.",
-        "Reken op ongeveer 2 uur met pauzes, en gebruik het plan B als er ter plaatse iets veranderd is. Op het einde zet je de stenen vrienden in de juiste volgorde en marcheer je zelf mee in de parade."
+        "Wandel 12 echte historische haltes over 2,8 km (ca. 2–2,5 uur op gezinstempo).",
+        "Kies bij je bestelling jouw leeftijdseditie (6–8 of 9–12 jaar) en speltaal (6 talen: NL, EN, FR, DE, ES, IT).",
+        "Ontvang direct alle 3 formaten (3 PDF's): Interactieve Smartphone 9:16, A4 Kleur (24 p.) en A4 Ink-Saver.",
+        "100% offline PDF zonder app, login of gps, met een slim 3-traps hintsysteem zodat niemand vastloopt.",
+        "Alle haltes liggen in de openbare ruimte — geen toegangstickets nodig."
       ],
-      "whoIsItFor": "Voor gezinnen met kinderen van 6 tot 12 jaar en een volwassene, met een speels verhaal en twee moeilijkheidsgraden.",
-      "metaDescriptionSuggestion": "Speurtocht in Rome voor kinderen van 6 tot 12: help schildpadje Tito zes stenen vrienden vinden en zet de Stenen Parade op, van Navona tot de Trevi."
+      "whoIsItFor": "Gezinnen met kinderen van 6 tot 12 jaar (met een volwassene) die historisch Rome speels en schermarm te voet willen verkennen.",
+      "metaDescriptionSuggestion": "Rome met kinderen: 100% offline wandelspel van 2,8 km langs 12 echte haltes. Kies 6–8 of 9–12 jaar en je speltaal en ontvang direct 3 PDF-formaten."
     },
     "en": {
-      "missionHook": "Psst! Down here, by your shoe! A tiny marble turtle blinks up at you. Buongiorno! He is Tito, the smallest stone animal in Rome, and the slowest. Every year the stone friends of Rome hold a secret parade, the Stone Parade, but this year it is a disaster: nobody remembers who walks where. Six stone friends are hiding along the route, and each one keeps a Mystery Card. Collect them all, line up the parade, and see what the cards reveal. Oh, and Tito tells jokes. Very good jokes.",
+      "missionHook": "With Tito the stone turtle as your guide, follow 12 real landmarks through historic Rome — from Fontana delle Tartarughe, the Pantheon and Bernini's elephant to Piazza Navona. Choose Ages 6–8 (playful spotting, counting and mirror puzzles) or Ages 9–12 (letter codes, Latin inscriptions and the Shadow Scribe) along the same 2.8 km route.",
       "whatYouWillSee": [
-        {
-          "name": "Piazza Navona",
-          "note": "The Fountain of the Four Rivers, where the parade begins."
-        },
-        {
-          "name": "The Pantheon",
-          "note": "The ancient temple on Piazza della Rotonda."
-        },
-        {
-          "name": "Piazza della Minerva",
-          "note": "Bernini's stone friend beside the church."
-        },
-        {
-          "name": "The Marble Foot",
-          "note": "The giant Piè di Marmo in a narrow street."
-        },
-        {
-          "name": "Piazza di Pietra",
-          "note": "The Temple of Hadrian, built into the wall of a later building."
-        },
-        {
-          "name": "The Trevi Fountain",
-          "note": "The famous fountain where the parade comes together."
-        }
+        { "name": "Fontana delle Tartarughe", "note": "The starting fountain on Piazza Mattei where Tito opens the quest." },
+        { "name": "Sant'Andrea della Valle & Largo Argentina", "note": "Ancient temple ruins and facades packed with real-world clues." },
+        { "name": "The Pantheon", "note": "The ancient dome and piazza filled with details kids love to spot." },
+        { "name": "Piazza della Minerva", "note": "Bernini's marble elephant carrying an Egyptian obelisk." },
+        { "name": "Fontana dei Libri & Piazza di Pasquino", "note": "Stone books, talking statues and quick puzzles along the lanes." },
+        { "name": "Piazza Navona", "note": "The grand finale by the Fountain of the Four Rivers." }
       ],
       "whatToExpect": [
-        "Walk 6 stops over about 1.9 km, from Piazza Navona to the Trevi Fountain.",
-        "Two age tracks share the route: Little Explorers spot, count, spell and draw, while Junior Adventurers decode Latin, calculate and sketch.",
-        "Each stop hides a Mystery Card; solve your task and the stone friend reveals itself.",
-        "Everything is outdoors and free, and you never need a ticket.",
-        "Allow about 2 hours with breaks, and use the Plan B if something on site has changed. At the end you put the stone friends in the right order and march the parade yourselves."
+        "Walk 12 real historic stops over 2.8 km (about 2–2.5 hours at family pace).",
+        "Choose your age edition (6–8 or 9–12) and game language (6 languages: EN, NL, FR, DE, ES, IT) at checkout.",
+        "Receive all 3 PDF formats immediately: Interactive Smartphone 9:16, A4 Premium Colour (24 p.) and A4 Ink-Saver.",
+        "100% offline PDF with no app, login or GPS, plus a 3-step hint ladder so nobody ever gets stuck.",
+        "Every stop is in the open air — no museum or monument tickets required."
       ],
-      "whoIsItFor": "For families with children aged 6–12 and a grown-up, with a playful story and two difficulty levels.",
-      "metaDescriptionSuggestion": "Rome treasure hunt for kids aged 6–12: help the little turtle Tito find six stone friends and line up the Stone Parade, from Piazza Navona to Trevi."
+      "whoIsItFor": "Families with children aged 6 to 12 (with a grown-up) who want to explore historic Rome on foot with real-world clues instead of screen maps.",
+      "metaDescriptionSuggestion": "Rome with kids: 100% offline 2.8 km walking adventure across 12 real landmarks. Choose Ages 6–8 or 9–12 and your language to get all 3 PDF formats."
     },
     "fr": {
-      "missionHook": "Psst ! Ici, en bas, près de ta chaussure ! Une minuscule tortue de marbre lève les yeux vers toi. Buongiorno ! C'est Tito, le plus petit animal de pierre de Rome, et le plus lent. Chaque année, les amis de pierre de Rome organisent un défilé secret, la Parade de Pierre, mais cette année, c'est la catastrophe : plus personne ne sait qui marche où. Six amis de pierre se cachent le long du parcours, et chacun garde une Carte Mystère. Collectionnez-les toutes, remettez le défilé dans le bon ordre, et découvrez ce que les cartes révèlent. Ah, et Tito raconte des blagues. De très bonnes blagues.",
+      "missionHook": "Avec Tito la tortue de pierre comme guide, suivez 12 vrais arrêts dans le centre historique de Rome — de la Fontana delle Tartarughe au Panthéon, l'éléphant du Bernin et la Piazza Navona. Choisissez 6–8 ans (observation, comptage et énigmes miroir) ou 9–12 ans (codes de lettres et inscriptions latines) sur le même parcours de 2,8 km.",
       "whatYouWillSee": [
-        {
-          "name": "La piazza Navona",
-          "note": "La fontaine des Quatre-Fleuves, où commence le défilé."
-        },
-        {
-          "name": "Le Panthéon",
-          "note": "Le temple antique de la piazza della Rotonda."
-        },
-        {
-          "name": "La piazza della Minerva",
-          "note": "L'ami de pierre du Bernin, à côté de l'église."
-        },
-        {
-          "name": "Le Pied de marbre",
-          "note": "Le gigantesque Piè di Marmo dans une ruelle étroite."
-        },
-        {
-          "name": "La piazza di Pietra",
-          "note": "Le temple d'Hadrien, intégré au mur d'un bâtiment plus tardif."
-        },
-        {
-          "name": "La fontaine de Trevi",
-          "note": "La célèbre fontaine où le défilé se rassemble."
-        }
+        { "name": "Fontana delle Tartarughe", "note": "Point de départ sur la Piazza Mattei où Tito lance l'aventure." },
+        { "name": "Sant'Andrea della Valle et Largo Argentina", "note": "Vestiges antiques et façades riches en indices à observer." },
+        { "name": "Le Panthéon", "note": "La célèbre coupole et sa place pleine de détails à repérer." },
+        { "name": "Piazza della Minerva", "note": "L'éléphant de marbre du Bernin portant un obélisque égyptien." },
+        { "name": "Fontana dei Libri et Piazza di Pasquino", "note": "Livres de pierre, statues parlantes et énigmes en chemin." },
+        { "name": "Piazza Navona", "note": "Final festif devant la fontaine des Quatre-Fleuves." }
       ],
       "whatToExpect": [
-        "Parcourez 6 étapes sur environ 1,9 km, de la piazza Navona à la fontaine de Trevi.",
-        "Deux niveaux d'âge suivent le même parcours : les Petits Explorateurs repèrent, comptent, épellent et dessinent, tandis que les Jeunes Aventuriers décodent le latin, calculent et esquissent.",
-        "Chaque étape cache une Carte Mystère ; résolvez votre défi et l'ami de pierre se révèle.",
-        "Tout est en extérieur et gratuit, et vous n'avez jamais besoin de billet.",
-        "Comptez environ 2 heures avec les pauses, et utilisez le plan B si quelque chose a changé sur place. À la fin, vous placez les amis de pierre dans le bon ordre et vous défilez vous-mêmes !"
+        "Parcourez 12 vraies étapes historiques sur 2,8 km (environ 2 à 2 h 30 à rythme familial).",
+        "Choisissez votre tranche d'âge (6–8 ou 9–12 ans) et votre langue de jeu (6 langues : FR, EN, NL, DE, ES, IT).",
+        "Recevez immédiatement les 3 formats PDF : Smartphone 9:16 interactif, A4 Couleur (24 p.) et A4 Économique.",
+        "PDF 100 % hors ligne sans application ni GPS, avec 3 niveaux d'indices pour ne jamais rester bloqué.",
+        "Toutes les étapes sont en plein air — aucun billet d'entrée nécessaire."
       ],
-      "whoIsItFor": "Pour les familles avec des enfants de 6 à 12 ans et un adulte, avec une histoire ludique et deux niveaux de difficulté.",
-      "metaDescriptionSuggestion": "Chasse au trésor à Rome pour enfants de 6 à 12 ans : aidez la petite tortue Tito à trouver six amis de pierre et à former la Parade de Pierre, à Rome."
+      "whoIsItFor": "Les familles avec des enfants de 6 à 12 ans (avec un adulte) souhaitant découvrir la Rome historique à pied de manière ludique.",
+      "metaDescriptionSuggestion": "Rome avec enfants : jeu de piste 100 % hors ligne de 2,8 km et 12 vrais arrêts. Choisissez 6–8 ou 9–12 ans et votre langue pour recevoir 3 formats PDF."
     },
     "de": {
-      "missionHook": "Psst! Hier unten, neben deinem Schuh! Eine winzige Marmorschildkröte blinzelt zu dir hoch. Buongiorno! Er ist Tito, das kleinste Steintier Roms, und das langsamste. Jedes Jahr halten die Steinfreunde Roms eine geheime Parade, die Stone Parade, aber dieses Jahr ist es eine Katastrophe: Niemand weiß mehr, wer wo geht. Sechs Steinfreunde verstecken sich entlang der Route, und jeder hütet eine Geheimniskarte. Sammelt sie alle, stellt die Parade auf und seht, was die Karten verraten. Und übrigens: Tito erzählt Witze. Sehr gute Witze.",
+      "missionHook": "Mit Tito der Steinschildkröte als Begleiter entdeckt ihr 12 echte Stationen im historischen Rom — von der Fontana delle Tartarughe über das Pantheon und Berninis Elefanten bis zur Piazza Navona. Wählt 6–8 Jahre (spielerisches Suchen, Zählen und Spiegelrätsel) oder 9–12 Jahre (Buchstabencodes und lateinische Inschriften) auf derselben 2,8-km-Route.",
       "whatYouWillSee": [
-        {
-          "name": "Die Piazza Navona",
-          "note": "Der Vierströmebrunnen, wo die Parade beginnt."
-        },
-        {
-          "name": "Das Pantheon",
-          "note": "Der antike Tempel an der Piazza della Rotonda."
-        },
-        {
-          "name": "Die Piazza della Minerva",
-          "note": "Berninis Steinfreund neben der Kirche."
-        },
-        {
-          "name": "Der Marmorfuß",
-          "note": "Der riesige Piè di Marmo in einer schmalen Gasse."
-        },
-        {
-          "name": "Die Piazza di Pietra",
-          "note": "Der Hadrianstempel, eingebaut in die Wand eines späteren Gebäudes."
-        },
-        {
-          "name": "Der Trevi-Brunnen",
-          "note": "Der berühmte Brunnen, wo die Parade zusammenkommt."
-        }
+        { "name": "Fontana delle Tartarughe", "note": "Startpunkt auf der Piazza Mattei, wo Tito die Suche eröffnet." },
+        { "name": "Sant'Andrea della Valle & Largo Argentina", "note": "Antike Tempelruinen und Fassaden voller echter Hinweise." },
+        { "name": "Das Pantheon", "note": "Die berühmte Kuppel und der Platz voller Details auf Augenhöhe." },
+        { "name": "Piazza della Minerva", "note": "Berninis Marmorelefant mit dem ägyptischen Obelisken." },
+        { "name": "Fontana dei Libri & Piazza di Pasquino", "note": "Steinerne Bücher, sprechende Statuen und kurze Rätsel unterwegs." },
+        { "name": "Piazza Navona", "note": "Großes Finale am Vierströmebrunnen mitten in Rom." }
       ],
       "whatToExpect": [
-        "Geht 6 Stationen über etwa 1,9 km, von der Piazza Navona zum Trevi-Brunnen.",
-        "Zwei Altersstufen teilen sich die Route: Kleine Entdecker entdecken, zählen, buchstabieren und zeichnen, Junior-Abenteurer entschlüsseln Latein, rechnen und skizzieren.",
-        "Jede Station verbirgt eine Geheimniskarte; löst eure Aufgabe, und der Steinfreund zeigt sich.",
-        "Alles ist draußen und kostenlos, und ihr braucht nie ein Ticket.",
-        "Plant etwa 2 Stunden mit Pausen ein, und nutzt den Plan B, falls sich vor Ort etwas geändert hat. Am Ende stellt ihr die Steinfreunde in die richtige Reihenfolge und marschiert die Parade selbst."
+        "Entdeckt 12 echte historische Stationen auf 2,8 km (ca. 2–2,5 Stunden im Familientempo).",
+        "Wählt beim Kauf eure Altersedition (6–8 oder 9–12 Jahre) und Spielsprache (6 Sprachen: DE, EN, NL, FR, ES, IT).",
+        "Erhaltet sofort alle 3 PDF-Formate: Interaktives Smartphone 9:16, A4 Farbe (24 S.) und A4 Ink-Saver.",
+        "100 % Offline-PDF ohne App, Login oder GPS, mit 3-stufigem Hinweissystem für entspanntes Spielen.",
+        "Alle Stationen liegen im Freien — keine Eintrittskarten erforderlich."
       ],
-      "whoIsItFor": "Für Familien mit Kindern von 6 bis 12 Jahren und einer erwachsenen Begleitung, mit einer verspielten Geschichte und zwei Schwierigkeitsstufen.",
-      "metaDescriptionSuggestion": "Schatzsuche in Rom für Kinder von 6 bis 12: Helft der kleinen Schildkröte Tito, sechs Steinfreunde zu finden und die geheime Stone Parade aufzustellen."
+      "whoIsItFor": "Familien mit Kindern von 6 bis 12 Jahren (mit einem Erwachsenen), die das historische Rom spielerisch zu Fuß entdecken möchten.",
+      "metaDescriptionSuggestion": "Rom mit Kindern: 100 % Offline-Stadtrallye (2,8 km, 12 echte Stationen). Wähle 6–8 oder 9–12 Jahre und deine Sprache und erhalte sofort 3 PDF-Formate."
     }
   },
   "rome-adult": {
@@ -2771,8 +2699,8 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
         }
       ],
       "whatToExpect": [
-        "Twee volledige spellen: 6 haltes voor de kinderen en 9 haltes voor de volwassenen.",
-        "De kinderroute is ongeveer 1,9 km en duurt ongeveer 2 uur; de route voor volwassenen is ongeveer 2,7 km en duurt 2,5 tot 3,5 uur.",
+        "Twee volledige spellen: 12 haltes voor de kinderen en 9 haltes voor de volwassenen.",
+        "De kinderroute is 2,8 km en duurt ongeveer 2 tot 2,5 uur; de route voor volwassenen is ongeveer 2,7 km en duurt 2,5 tot 3,5 uur.",
         "Kinderen ontgrendelen Mysteriekaarten, met twee leeftijdssporen op dezelfde route.",
         "Detectives beantwoorden vragen aan de hand van de stenen van Rome en herstellen verloren letters op fragmentkaarten.",
         "Hints, oplossingen en plan B-kaarten zijn inbegrepen. Alles is buiten en gratis, zonder tickets."
@@ -2781,7 +2709,7 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
       "metaDescriptionSuggestion": "Bundel Rome: de speurtocht van de Stenen Parade voor kinderen van 6 tot 12 en de detectivezaak Het Gebroken Medaillon voor 16+, twee wandelingen in Rome."
     },
     "en": {
-      "missionHook": "Two adventures in the historic centre of Rome. In The Stone Parade, Tito, the smallest stone animal in Rome, needs help because nobody remembers the order of the secret parade of stone friends. In The Broken Medallion, a retired curator fights to prove that a bronze medal about to be auctioned is a cast, using nine worn rim fragments. Children search for Mystery Cards from Piazza Navona to the Trevi Fountain, while detectives test a dealer's certificate against the stones of Rome.",
+      "missionHook": "Two adventures in the historic centre of Rome. In The Stone Parade, Tito, the smallest stone animal in Rome, needs help because nobody remembers the order of the secret parade of stone friends. In The Broken Medallion, a retired curator fights to prove that a bronze medal about to be auctioned is a cast, using nine worn rim fragments. Children search for Mystery Cards from Fontana delle Tartarughe to Piazza Navona, while detectives test a dealer's certificate against the stones of Rome.",
       "whatYouWillSee": [
         {
           "name": "Piazza Navona",
@@ -2809,8 +2737,8 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
         }
       ],
       "whatToExpect": [
-        "Two complete games: 6 stops for the kids and 9 stops for the adults.",
-        "The kids' route is about 1.9 km and takes about 2 hours; the adult route is about 2.7 km and takes 2½–3½ hours.",
+        "Two complete games: 12 stops for the kids and 9 stops for the adults.",
+        "The kids' route is 2.8 km and takes about 2–2.5 hours; the adult route is about 2.7 km and takes 2½–3½ hours.",
         "Children unlock Mystery Cards with two age tracks on the same route.",
         "Detectives answer questions from the stones of Rome and restore lost letters on fragment cards.",
         "Hints, solutions and Plan B cards are included. Everything is outdoors and free, with no tickets needed."
@@ -2819,7 +2747,7 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
       "metaDescriptionSuggestion": "Rome bundle: the Stone Parade treasure hunt for kids aged 6–12 and The Broken Medallion detective case for ages 16+, two self-guided walks in Rome."
     },
     "fr": {
-      "missionHook": "Deux aventures dans le centre historique de Rome. Dans La Parade de Pierre, Tito, le plus petit animal de pierre de Rome, a besoin d'aide, car plus personne ne connaît l'ordre du défilé secret des amis de pierre. Dans Le Médaillon Brisé, une conservatrice à la retraite lutte pour prouver qu'une médaille de bronze mise aux enchères est un moulage, grâce à neuf fragments de bord usés. Les enfants cherchent des Cartes Mystère de la piazza Navona à la fontaine de Trevi, tandis que les détectives confrontent le certificat d'un marchand aux pierres de Rome.",
+      "missionHook": "Deux aventures dans le centre historique de Rome. Dans La Parade de Pierre, Tito, le plus petit animal de pierre de Rome, a besoin d'aide, car plus personne ne connaît l'ordre du défilé secret des amis de pierre. Dans Le Médaillon Brisé, une conservatrice à la retraite lutte pour prouver qu'une médaille de bronze mise aux enchères est un moulage, grâce à neuf fragments de bord usés. Les enfants cherchent des Cartes Mystère de la Fontana delle Tartarughe à la Piazza Navona, tandis que les détectives confrontent le certificat d'un marchand aux pierres de Rome.",
       "whatYouWillSee": [
         {
           "name": "La piazza Navona",
@@ -2847,8 +2775,8 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
         }
       ],
       "whatToExpect": [
-        "Deux jeux complets : 6 étapes pour les enfants et 9 étapes pour les adultes.",
-        "Le parcours enfants fait environ 1,9 km et dure environ 2 heures ; le parcours adultes fait environ 2,7 km et dure 2 h 30 à 3 h 30.",
+        "Deux jeux complets : 12 étapes pour les enfants et 9 étapes pour les adultes.",
+        "Le parcours enfants fait 2,8 km et dure environ 2 à 2 h 30 ; le parcours adultes fait environ 2,7 km et dure 2 h 30 à 3 h 30.",
         "Les enfants débloquent des Cartes Mystère, avec deux niveaux d'âge sur le même parcours.",
         "Les détectives répondent à des questions grâce aux pierres de Rome et restituent des lettres perdues sur des cartes de fragments.",
         "Des indices, des solutions et des cartes plan B sont inclus. Tout est en extérieur et gratuit, sans billet."
@@ -2857,7 +2785,7 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
       "metaDescriptionSuggestion": "Pack Rome : la chasse au trésor de la Parade de Pierre pour enfants de 6 à 12 ans et l'enquête Le Médaillon Brisé dès 16 ans, deux parcours dans Rome."
     },
     "de": {
-      "missionHook": "Zwei Abenteuer im historischen Zentrum von Rom. In Die Steinparade braucht Tito, das kleinste Steintier Roms, Hilfe, weil niemand mehr die Reihenfolge der geheimen Parade der Steinfreunde kennt. In Das zerbrochene Medaillon kämpft eine pensionierte Kuratorin darum zu beweisen, dass eine Bronzemedaille, die gleich versteigert wird, ein Abguss ist, mithilfe von neun abgenutzten Randfragmenten. Kinder suchen Geheimniskarten von der Piazza Navona zum Trevi-Brunnen, während Detektive das Zertifikat eines Händlers an den Steinen Roms prüfen.",
+      "missionHook": "Zwei Abenteuer im historischen Zentrum von Rom. In Die Steinparade braucht Tito, das kleinste Steintier Roms, Hilfe, weil niemand mehr die Reihenfolge der geheimen Parade der Steinfreunde kennt. In Das zerbrochene Medaillon kämpft eine pensionierte Kuratorin darum zu beweisen, dass eine Bronzemedaille, die gleich versteigert wird, ein Abguss ist, mithilfe von neun abgenutzten Randfragmenten. Kinder suchen Geheimniskarten von der Fontana delle Tartarughe zur Piazza Navona, während Detektive das Zertifikat eines Händlers an den Steinen Roms prüfen.",
       "whatYouWillSee": [
         {
           "name": "Die Piazza Navona",
@@ -2885,8 +2813,8 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
         }
       ],
       "whatToExpect": [
-        "Zwei vollständige Spiele: 6 Stationen für die Kinder und 9 Stationen für die Erwachsenen.",
-        "Die Kinderroute ist etwa 1,9 km lang und dauert etwa 2 Stunden; die Route für Erwachsene ist etwa 2,7 km lang und dauert 2,5 bis 3,5 Stunden.",
+        "Zwei vollständige Spiele: 12 Stationen für die Kinder und 9 Stationen für die Erwachsenen.",
+        "Die Kinderroute ist 2,8 km lang und dauert etwa 2 bis 2,5 Stunden; die Route für Erwachsene ist etwa 2,7 km lang und dauert 2,5 bis 3,5 Stunden.",
         "Kinder schalten Geheimniskarten frei, mit zwei Altersstufen auf derselben Route.",
         "Detektive beantworten Fragen anhand der Steine Roms und stellen verlorene Buchstaben auf Fragmentkarten wieder her.",
         "Hinweise, Lösungen und Plan-B-Karten sind enthalten. Alles ist draußen und kostenlos, ohne Tickets."
