@@ -42,10 +42,8 @@ test("preview and small-copy URLs carry the shared asset version", () => {
 
 test("every city and the site itself have a share image in every shop language", () => {
   const cities = [...new Set(Object.keys(PREVIEW_SETS).map((game) => game.replace(/-(kids|adult)$/, "")))];
-  // Paris in Spanish and Italian arrives with the new Paris covers.
-  const pending = new Set(["paris-es", "paris-it"]);
   const missing = ["site", ...cities]
     .flatMap((name) => ["nl", "en", "fr", "de", "es", "it"].map((locale) => `${name}-${locale}`))
-    .filter((name) => !pending.has(name) && !existsSync(`public/og/${name}.jpg`));
+    .filter((name) => !existsSync(`public/og/${name}.jpg`));
   assert.deepEqual(missing, []);
 });
