@@ -1,0 +1,963 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "City Adventures travel guide package 1.0",
+  "description": "One package holds the guides of one city. Text is plain text with **bold**, *italic*, [link](address) and {{price:product-slug}}; HTML is refused. seasonal-guide and special-interest need a topic, the other types must not have one.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 60,
+      "description": "Name of this package, for example bruges-2026-12"
+    },
+    "citySlug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 60,
+      "description": "Slug of an existing city in the shop, for example bruges"
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 60,
+            "description": "Short name, used by sourceIds elsewhere in the page"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Name of the page or document"
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Organisation behind the source"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri",
+            "pattern": "^https://",
+            "description": "Address of the source"
+          },
+          "lastVerified": {
+            "type": "string",
+            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+            "description": "Day the information was read at the source"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "url",
+          "lastVerified"
+        ],
+        "additionalProperties": false,
+        "description": "Where a fact comes from"
+      },
+      "minItems": 1,
+      "maxItems": 80
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 60,
+            "description": "Name of the image inside the package"
+          },
+          "file": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^images\\/[A-Za-z0-9][A-Za-z0-9._-]*\\.(?:webp|avif|jpe?g|png)$",
+            "description": "File inside the ZIP. Leave out when the image is already in the library under this id"
+          },
+          "alt": {
+            "type": "object",
+            "properties": {
+              "nl": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "What the photo shows"
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "What the photo shows"
+              },
+              "fr": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "What the photo shows"
+              },
+              "de": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "What the photo shows"
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "What the photo shows"
+              },
+              "it": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "What the photo shows"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Alt text per language"
+          },
+          "credit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Photographer"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "For example CC BY-SA 4.0, CC0 or Own photo"
+          },
+          "licenseUrl": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri",
+            "pattern": "^https://",
+            "description": "Text of the licence"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri",
+            "pattern": "^https://",
+            "description": "Page the photo comes from"
+          }
+        },
+        "required": [
+          "id",
+          "alt",
+          "credit",
+          "license"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 60,
+      "default": []
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 60,
+            "description": "Name of the place inside the package"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "nl": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 90,
+                "description": "Name"
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 90,
+                "description": "Name"
+              },
+              "fr": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 90,
+                "description": "Name"
+              },
+              "de": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 90,
+                "description": "Name"
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 90,
+                "description": "Name"
+              },
+              "it": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 90,
+                "description": "Name"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Name per language"
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "GPS latitude, decimal degrees"
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "GPS longitude, decimal degrees"
+          },
+          "note": {
+            "type": "object",
+            "properties": {
+              "nl": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "description": "One line for the map"
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "description": "One line for the map"
+              },
+              "fr": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "description": "One line for the map"
+              },
+              "de": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "description": "One line for the map"
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "description": "One line for the map"
+              },
+              "it": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "description": "One line for the map"
+              }
+            },
+            "additionalProperties": false
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "maxLength": 60,
+              "description": "A source id"
+            },
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "lat",
+          "lng"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 80,
+      "default": []
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "city-guide",
+              "family-guide",
+              "treasure-hunt",
+              "adult-experiences",
+              "one-day-itinerary",
+              "seasonal-guide",
+              "special-interest"
+            ]
+          },
+          "topic": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 60,
+            "description": "Needed for seasonal-guide and special-interest, for example christmas"
+          },
+          "heroImageId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 60,
+            "description": "An image id from images"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "maxLength": 60,
+              "description": "Product slug or id"
+            },
+            "maxItems": 6,
+            "default": [],
+            "description": "Existing products, the featured game first"
+          },
+          "route": {
+            "type": "object",
+            "properties": {
+              "placeIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                  "maxLength": 60,
+                  "description": "A place id"
+                },
+                "minItems": 2,
+                "maxItems": 25
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "nl": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 900,
+                    "description": "Explanation"
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 900,
+                    "description": "Explanation"
+                  },
+                  "fr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 900,
+                    "description": "Explanation"
+                  },
+                  "de": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 900,
+                    "description": "Explanation"
+                  },
+                  "es": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 900,
+                    "description": "Explanation"
+                  },
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 900,
+                    "description": "Explanation"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "placeIds"
+            ],
+            "additionalProperties": false
+          },
+          "placeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "maxLength": 60,
+              "description": "A place id"
+            },
+            "maxItems": 40,
+            "description": "Places for the map. Leave out to use the places in the text and the route"
+          },
+          "overlap": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^\\/[a-z0-9/-]+$"
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "different-intent",
+                  "redirect-existing"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 400,
+                "default": ""
+              }
+            },
+            "required": [
+              "path",
+              "decision"
+            ],
+            "additionalProperties": false
+          },
+          "reviewBy": {
+            "type": "string",
+            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+            "description": "Check the facts again after this day"
+          },
+          "translations": {
+            "type": "object",
+            "properties": {
+              "nl": {
+                "$ref": "#/$defs/translation"
+              },
+              "en": {
+                "$ref": "#/$defs/translation"
+              },
+              "fr": {
+                "$ref": "#/$defs/translation"
+              },
+              "de": {
+                "$ref": "#/$defs/translation"
+              },
+              "es": {
+                "$ref": "#/$defs/translation"
+              },
+              "it": {
+                "$ref": "#/$defs/translation"
+              }
+            },
+            "additionalProperties": false,
+            "description": "One entry per language: nl, en, fr, de, es, it"
+          }
+        },
+        "required": [
+          "type",
+          "heroImageId",
+          "translations"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 12
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "packageId",
+    "citySlug",
+    "sources",
+    "pages"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "translation": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 60,
+          "description": "Last part of the address, in the language of the page"
+        },
+        "metaTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 70,
+          "description": "Title in Google, 60 characters at most"
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 170,
+          "description": "Text in Google, 155 characters at most"
+        },
+        "ogTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Title when shared"
+        },
+        "ogDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220,
+          "description": "Text when shared"
+        },
+        "kicker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Small line above the title"
+        },
+        "h1": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 110,
+          "description": "Title of the page"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900,
+          "description": "Two or three sentences that open the guide"
+        },
+        "heroImageId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 60,
+          "description": "Overrides the hero image for this language"
+        },
+        "summary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "description": "Label"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 220,
+                "description": "Value"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 8,
+          "description": "At a glance"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/section"
+          },
+          "minItems": 3,
+          "maxItems": 16
+        },
+        "practical": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "description": "Subject"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 700,
+                "description": "Information"
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                  "maxLength": 60,
+                  "description": "A source id"
+                },
+                "maxItems": 10
+              }
+            },
+            "required": [
+              "label",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 12,
+          "default": []
+        },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "q": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "description": "Question"
+              },
+              "a": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 900,
+                "description": "Answer"
+              }
+            },
+            "required": [
+              "q",
+              "a"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 12,
+          "default": []
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 110,
+                "description": "Link text"
+              },
+              "to": {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^(?:guide:[a-z0-9:-]+|\\/[a-z0-9/-]*)$",
+                "description": "guide:<page key> or a site path without the language"
+              }
+            },
+            "required": [
+              "label",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 8,
+          "default": []
+        }
+      },
+      "required": [
+        "slug",
+        "metaTitle",
+        "metaDescription",
+        "h1",
+        "intro",
+        "summary",
+        "sections"
+      ],
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 60,
+          "description": "Anchor of the section, unique in the page"
+        },
+        "heading": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 110,
+          "description": "H2 of the section"
+        },
+        "tocLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Shorter text for the table of contents"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "id",
+        "heading",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000,
+              "description": "Paragraphs, separated by an empty line"
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "tip"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 90,
+              "description": "Title of the tip"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 900,
+              "description": "The local tip"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "list"
+            },
+            "ordered": {
+              "type": "boolean"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "description": "One item"
+              },
+              "minItems": 2,
+              "maxItems": 20
+            }
+          },
+          "required": [
+            "type",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "image"
+            },
+            "imageId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "maxLength": 60,
+              "description": "An image id from images"
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 220,
+              "description": "Caption under the photo"
+            }
+          },
+          "required": [
+            "type",
+            "imageId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "place"
+            },
+            "placeId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "maxLength": 60,
+              "description": "The place this entry is about; it links to the map"
+            },
+            "heading": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 90,
+              "description": "Heading of this recommendation"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000,
+              "description": "What to do there and why"
+            },
+            "imageId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "maxLength": 60,
+              "description": "An image id from images"
+            },
+            "tip": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "One concrete tip"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "For example Address"
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220,
+                    "description": "The fact"
+                  },
+                  "sourceId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                    "maxLength": 60,
+                    "description": "A source id"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 8
+            }
+          },
+          "required": [
+            "type",
+            "placeId",
+            "heading",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "map"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "route"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "game"
+            },
+            "variant": {
+              "type": "string",
+              "enum": [
+                "featured",
+                "kids",
+                "adult",
+                "bundle",
+                "compare",
+                "teaser",
+                "preview"
+              ],
+              "description": "featured, kids, adult, bundle: one game. compare: all games. teaser: free trial. preview: real pages"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600,
+              "description": "Bridge between the article and the game"
+            }
+          },
+          "required": [
+            "type",
+            "variant"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

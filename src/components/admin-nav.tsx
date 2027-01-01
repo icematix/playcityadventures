@@ -10,15 +10,16 @@ const TABS = [
   { href: "/admin/partners", id: "partners" },
   { href: "/admin/products", id: "products" },
   { href: "/admin/payouts", id: "payouts" },
+  { href: "/admin/guides", id: "guides" },
 ] as const;
 
-export function AdminNav({ pending }: { pending: number }) {
+export function AdminNav({ pending, guides = false }: { pending: number; guides?: boolean }) {
   const t = useTranslations("admin.nav");
   const pathname = usePathname();
   return (
     <nav className="-mx-4 mt-6 overflow-x-auto px-4" aria-label={t("label")}>
       <ul className="flex min-w-max gap-1 rounded-full border border-line bg-white p-1 text-sm">
-        {TABS.map((tab) => {
+        {TABS.filter((tab) => guides || tab.id !== "guides").map((tab) => {
           const active = tab.href === "/admin" ? pathname === "/admin" : pathname.startsWith(tab.href);
           return (
             <li key={tab.id}>

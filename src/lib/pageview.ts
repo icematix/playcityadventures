@@ -3,13 +3,14 @@
  * The Worker (cloudflare/worker.ts) calls pageViewFor() for every response and stores the row in D1.
  * Nothing that identifies a visitor is kept: no cookie, no IP address, no user agent string.
  */
+import { isGuideOnlyPath } from "../seo-engine/locales";
 import { isBot } from "./bots";
 
 const LOCALES = new Set(["nl", "en", "fr", "de"]);
 const OWN_HOSTS = new Set(["playcityadventures.com", "www.playcityadventures.com"]);
 
 /** Sections that are not counted: the admin itself and the logged-in partner portal. */
-const SKIPPED_SECTIONS = new Set(["admin"]);
+const SKIPPED_SECTIONS = new Set(["admin", "guide-preview"]);
 const PARTNER_PORTAL = /^\/partners\/(dashboard|login|forgot|reset|settings)(\/|$)/;
 
 export type PageViewRow = {
@@ -83,7 +84,7 @@ export function pageViewFor(
   const url = new URL(request.url);
   const parts = url.pathname.split("/");
   const locale = parts[1] ?? "";
-  if (!LOCALES.has(locale)) return null;
+  if (!LOCALES.has(locale) && !isGuideOnlyPath(url.pathname)) return null;
   const rest = `/${parts.slice(2).join("/")}`.replace(/\/+$/, "") || "/";
   if (SKIPPED_SECTIONS.has(parts[2] ?? "") || PARTNER_PORTAL.test(rest)) return null;
   if (/\.[a-z0-9]+$/i.test(rest)) return null;

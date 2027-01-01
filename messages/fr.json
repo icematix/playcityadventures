@@ -681,7 +681,8 @@
       "orders": "Commandes",
       "partners": "Partenaires",
       "products": "Produits",
-      "payouts": "Paiements"
+      "payouts": "Paiements",
+      "guides": "SEO & guides"
     },
     "orderCount": "{count, plural, =0 {aucune commande} one {# commande} other {# commandes}}",
     "pendingBanner": "{count, plural, one {# nouvelle demande de partenaire :} other {# nouvelles demandes de partenaire :}}",

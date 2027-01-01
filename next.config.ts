@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The guide editor shows the preview in a frame. Nothing else on the site may be framed.
+        source: "/:locale/guide-preview/:id",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
+      },
+      {
         source: "/robots.txt",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400" }],
       },

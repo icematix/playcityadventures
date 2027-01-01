@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
@@ -11,6 +11,8 @@ import { unlinkOffline } from "@/lib/live-links";
 import { localeTag } from "@/lib/locales";
 import { countrySlug, destinationPath } from "@/lib/places";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage, pageMetadata } from "@/lib/seo";
+import { guidePath } from "@/seo-engine/locales";
+import { guideReplacing } from "@/seo-engine/store";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = false;
@@ -44,6 +46,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ lo
   setRequestLocale(locale);
   const post = await getBlogPost(locale, slug);
   if (!post) notFound();
+  // Only when the owner chose, for a published guide, that it takes over from this article.
+  const guide = await guideReplacing(locale, `/blog/${slug}`).catch(() => null);
+  if (guide) permanentRedirect(guidePath(guide.locale, guide.slug));
 
   const t = await getTranslations("blog");
   const nav = await getTranslations("nav");

@@ -407,3 +407,155 @@ model TeaserSignup {
   @@map("teaser_signups")
 }
 
+
+// ---------------------------------------------------------------------------
+// SEO Engine (src/seo-engine). Separate module: these tables stand alone, with
+// no relations to the shop tables. Created in D1 by prisma/seo-engine.sql.
+// ---------------------------------------------------------------------------
+
+/// One guide of a city, in any number of languages.
+model SeoPage {
+  id           String           @id @default(cuid())
+  /// city:type or city:type:topic, for example bruges:family-guide.
+  key          String           @unique
+  /// Destination.slug. Checked in code, not a foreign key.
+  citySlug     String
+  type         String
+  topic        String           @default("")
+  createdAt    DateTime         @default(now())
+  translations SeoTranslation[]
+
+  @@index([citySlug])
+}
+
+/// A guide in one language. The working copy and the published copy are separate documents.
+model SeoTranslation {
+  id              String        @id @default(cuid())
+  pageId          String
+  locale          String
+  /// Slug of the working copy.
+  slug            String
+  /// draft | review | approved | published | update
+  status          String        @default("draft")
+  title           String
+  metaTitle       String        @default("")
+  metaDescription String        @default("")
+  /// Guide document (src/seo-engine/schema.ts).
+  draft           Json
+  live            Json?
+  /// Set while published. Visitors and the sitemap only look at rows with a live slug.
+  liveSlug        String?
+  /// The working copy differs from the published copy.
+  dirty           Boolean       @default(false)
+  /// Existing page (path without language) that redirects here while this guide is published.
+  replacesPath    String        @default("")
+  /// YYYY-MM-DD: the facts need a new check after this day.
+  reviewBy        String        @default("")
+  /// Text fingerprint, for the similarity check.
+  signature       String        @default("")
+  /// Result of the last quality check.
+  quality         Json?
+  errorCount      Int           @default(0)
+  warningCount    Int           @default(0)
+  importId        String?
+  publishedAt     DateTime?
+  liveUpdatedAt   DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @default(now())
+  page            SeoPage       @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  revisions       SeoRevision[]
+
+  @@unique([pageId, locale])
+  @@unique([locale, slug])
+  @@index([locale, liveSlug])
+  @@index([importId])
+}
+
+/// Every saved version of a guide, for the history and for restoring.
+model SeoRevision {
+  id            String         @id @default(cuid())
+  translationId String
+  createdAt     DateTime       @default(now())
+  /// save | import | publish | unpublish | restore | status
+  action        String
+  note          String         @default("")
+  status        String
+  document      Json
+  importId      String?
+  translation   SeoTranslation @relation(fields: [translationId], references: [id], onDelete: Cascade)
+
+  @@index([translationId, createdAt])
+}
+
+/// Published addresses that changed: the old one keeps redirecting.
+model SeoSlugHistory {
+  id            String   @id @default(cuid())
+  locale        String
+  slug          String
+  translationId String
+  createdAt     DateTime @default(now())
+
+  @@unique([locale, slug])
+}
+
+model SeoImport {
+  id           String    @id @default(cuid())
+  packageId    String
+  citySlug     String
+  filename     String    @default("")
+  /// applying | applied | rolled_back
+  status       String
+  summary      Json
+  createdAt    DateTime  @default(now())
+  rolledBackAt DateTime?
+}
+
+/// A stored photo. The files are named after their content, so they never change.
+model SeoImage {
+  id         String   @id @default(cuid())
+  citySlug   String
+  /// Name used in import packages, unique per city.
+  ref        String
+  /// [{ "w": 960, "file": "<hash>-960.webp" }], small to large.
+  files      Json
+  width      Int
+  height     Int
+  bytes      Int
+  credit     String   @default("")
+  license    String   @default("")
+  licenseUrl String   @default("")
+  sourceUrl  String   @default("")
+  importId   String?
+  createdAt  DateTime @default(now())
+
+  @@unique([citySlug, ref])
+}
+
+/// Daily counters of guide events. No visitor data.
+model SeoMetric {
+  id      String @id @default(cuid())
+  day     String
+  /// Guide key.
+  guide   String
+  locale  String
+  event   String
+  channel String
+  count   Int    @default(0)
+
+  @@unique([day, guide, locale, event, channel])
+}
+
+/// One guide's part in one paid order. The amounts stay in the shop's own order table.
+model SeoConversion {
+  id          String   @id @default(cuid())
+  orderNumber String
+  guide       String
+  locale      String
+  /// direct | assisted. At most one direct row per order, so revenue is never counted twice.
+  role        String
+  channel     String
+  createdAt   DateTime @default(now())
+
+  @@unique([orderNumber, guide, locale])
+  @@index([guide])
+}
