@@ -43,7 +43,7 @@ Bestaat er al een blogartikel over hetzelfde onderwerp, dan meldt de kwaliteitsc
 - **Andere zoekvraag**: beide pagina's blijven bestaan.
 - **Deze gids neemt het over**: het oude adres stuurt door, zolang de gids online is en alleen in die taal. Haal je de gids offline, dan is het artikel weer bereikbaar.
 
-Voor de gezinsgids van Brugge staat deze keuze nog open: `/blog/bruges-with-kids` gaat over hetzelfde.
+De gezinsgids van Brugge neemt `/blog/bruges-with-kids` over zodra hij online staat, per taal. In het Frans en Duits blijft het artikel bestaan.
 
 ## Importeren
 

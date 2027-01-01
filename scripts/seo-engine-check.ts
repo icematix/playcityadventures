@@ -53,6 +53,8 @@ async function main() {
   step("the tables can be added, also twice");
 
   const pkg = JSON.parse(readFileSync("docs/seo-engine/BRUGES_EXAMPLE_IMPORT.json", "utf8"));
+  // Without the decision about the blog article, so the check also sees that publishing waits for it.
+  for (const page of pkg.pages) delete page.overlap;
   assert.ok((await imports.planImport(pkg)).problems.some((row) => /image library/.test(row.message)) || pkg.images[0].file);
   for (const image of pkg.images) {
     await prisma.seoImage.create({ data: { citySlug: "bruges", ref: image.id, files: [{ w: 1600, file: "0123456789abcdef-1600.webp" }], width: 1600, height: 1000, bytes: 1, credit: image.credit, license: image.license, licenseUrl: "", sourceUrl: "" } });

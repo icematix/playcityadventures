@@ -2,56 +2,56 @@
   "schemaVersion": "1.0",
   "packageId": "bruges-pilot-2026-12",
   "citySlug": "bruges",
-  "note": "Bruges pilot: three guides in Dutch and English. All facts read at the source on 2026-12-29.",
+  "note": "Bruges pilot: three guides in Dutch and English. All facts read at the source on 2026-12-29, prices again on 2027-01-01.",
   "sources": [
     {
       "id": "mb-belfort",
       "title": "Belfort",
       "publisher": "Musea Brugge",
       "url": "https://www.museabrugge.be/bezoek/locaties/belfort",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "mb-volkskunde",
       "title": "Volkskundemuseum",
       "publisher": "Musea Brugge",
       "url": "https://www.museabrugge.be/bezoek/locaties/volkskundemuseum",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "mb-molen",
       "title": "Sint-Janshuismolen",
       "publisher": "Musea Brugge",
       "url": "https://www.museabrugge.be/bezoek/locaties/sint-janshuismolen",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "mb-hospitaal",
       "title": "Museum Sint-Janshospitaal",
       "publisher": "Musea Brugge",
       "url": "https://www.museabrugge.be/bezoek/locaties/sint-janshospitaal",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "mb-olv",
       "title": "O.L.V.-kerk Museum",
       "publisher": "Musea Brugge",
       "url": "https://www.museabrugge.be/bezoek/locaties/olv-kerk-museum",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "mb-stadhuis",
       "title": "Stadhuis",
       "publisher": "Musea Brugge",
       "url": "https://www.museabrugge.be/bezoek/locaties/stadhuis",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "mb-brusk",
       "title": "BRUSK",
       "publisher": "Musea Brugge",
       "url": "https://www.museabrugge.be/bezoek/locaties/brusk",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "mb-faq",
@@ -65,7 +65,7 @@
       "title": "Brugge vanaf het water: boottocht",
       "publisher": "Visit Bruges",
       "url": "https://www.visitbruges.be/nl/wat-te-doen/sightseeing/brugge-boot",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "vb-bereikbaar",
@@ -177,21 +177,21 @@
       "title": "Concertgebouw Circuit",
       "publisher": "Visit Bruges",
       "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/concertgebouw-circuit",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "vb-historium",
       "title": "Historium Brugge",
       "publisher": "Visit Bruges",
       "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/historium-brugge",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "vb-beer",
       "title": "Bruges Beer Experience",
       "publisher": "Visit Bruges",
       "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/bruges-beer-experience",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     },
     {
       "id": "vb-coupure",
@@ -212,7 +212,7 @@
       "title": "Bezoek onze brouwerij",
       "publisher": "Brouwerij De Halve Maan",
       "url": "https://www.halvemaan.be/nl/bezoek/brouwerij",
-      "lastVerified": "2026-12-29"
+      "lastVerified": "2027-01-01"
     }
   ],
   "images": [
@@ -660,7 +660,12 @@
         "bruges-bundle",
         "bruges-adult"
       ],
-      "reviewBy": "2027-01-15",
+      "reviewBy": "2027-03-10",
+      "overlap": {
+        "path": "/blog/bruges-with-kids",
+        "decision": "redirect-existing",
+        "note": "Keuze van de eigenaar op 1 januari 2027."
+      },
       "translations": {
         "nl": {
           "slug": "brugge-met-kinderen",
@@ -821,8 +826,8 @@
                       "sourceId": "vb-boot"
                     },
                     {
-                      "label": "Prijs in 2026",
-                      "value": "€ 15, 4 tot 11 jaar € 9, jonger gratis",
+                      "label": "Ticket",
+                      "value": "€ 17, 4 tot 11 jaar € 10, jonger gratis",
                       "sourceId": "vb-boot"
                     },
                     {
@@ -1165,8 +1170,8 @@
                       "sourceId": "vb-boot"
                     },
                     {
-                      "label": "Price in 2026",
-                      "value": "€15, ages 4–11 €9, younger free",
+                      "label": "Ticket",
+                      "value": "€17, ages 4–11 €10, younger free",
                       "sourceId": "vb-boot"
                     },
                     {
@@ -1359,7 +1364,7 @@
         "bruges-kids",
         "bruges-bundle"
       ],
-      "reviewBy": "2027-01-15",
+      "reviewBy": "2027-03-10",
       "route": {
         "placeIds": [
           "minnewater",
@@ -1533,7 +1538,7 @@
                   "imageId": "reien",
                   "heading": "Rozenhoedkaai",
                   "text": "Het water maakt hier een bocht en het Belfort steekt boven de daken uit. Ooit verkocht men er rozenkransen, vandaag is het de plek waar iedereen dezelfde foto maakt. Doe dat gerust ook. Kom 's avonds terug en je krijgt een heel ander beeld.",
-                  "tip": "Hier vlakbij stap je op de boot: een halfuur varen kost in 2026 € 15 en reserveren kan niet."
+                  "tip": "Hier vlakbij stap je op de boot: een halfuur varen kost € 17 en reserveren kan niet."
                 },
                 {
                   "type": "place",
@@ -1574,7 +1579,7 @@
                     },
                     {
                       "label": "Open",
-                      "value": "Dagelijks 9.30–17 uur; op 13 en 14 januari dicht voor onderhoud",
+                      "value": "Dagelijks 9.30–17 uur, behalve op feestdagen en bij onderhoud",
                       "sourceId": "mb-stadhuis"
                     }
                   ]
@@ -1873,7 +1878,7 @@
                   "imageId": "reien",
                   "heading": "Rozenhoedkaai",
                   "text": "The canal bends here and the Belfry rises above the roofs. Rosaries were once sold on this quay. Now it is where everybody takes the same picture, and you should too. Come back after dark for a different one.",
-                  "tip": "You can board a boat close by. Half an hour costs €15 in 2026 and there is no booking."
+                  "tip": "You can board a boat close by. Half an hour costs €17 and there is no booking."
                 },
                 {
                   "type": "place",
@@ -1914,7 +1919,7 @@
                     },
                     {
                       "label": "Open",
-                      "value": "Daily 9.30am–5pm; closed 13 and 14 January for maintenance",
+                      "value": "Daily 9.30am–5pm, except on public holidays and maintenance days",
                       "sourceId": "mb-stadhuis"
                     }
                   ]
@@ -2072,7 +2077,7 @@
         "bruges-bundle",
         "bruges-kids"
       ],
-      "reviewBy": "2027-01-15",
+      "reviewBy": "2027-03-10",
       "translations": {
         "nl": {
           "slug": "originele-activiteiten-brugge-koppels-vrienden",

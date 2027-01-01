@@ -57,10 +57,11 @@ test("the Bruges example is a valid package of six guides", () => {
   assert.equal(new Set(built().map((row) => row.document.metaTitle)).size, 6);
 });
 
-test("the Bruges guides pass every quality check, except the choice the owner has to make about the blog article", () => {
+test("the Bruges guides pass every quality check, and a guide about an existing article waits for a decision", () => {
   for (const row of built()) {
-    const errors = codes(row.document, { pageKey: row.key, pageType: row.type, locale: row.locale, translationId: `${row.key}/${row.locale}` });
-    assert.deepEqual(errors, row.type === "family-guide" ? ["overlap"] : [], `${row.key}/${row.locale}`);
+    const where = { pageKey: row.key, pageType: row.type, locale: row.locale, translationId: `${row.key}/${row.locale}` };
+    assert.deepEqual(codes(row.document, where), [], where.translationId);
+    if (row.type === "family-guide") assert.deepEqual(codes({ ...row.document, overlap: undefined }, where), ["overlap"], where.translationId);
   }
 });
 
