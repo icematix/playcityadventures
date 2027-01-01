@@ -33,7 +33,7 @@ faqs:
 ## City Adventures Rom auf einen Blick
 
 - **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
-- **Dauer:** Kinderschatzsuche ca. 2–2,5 Stunden mit Pausen (12 Stationen, 2,8 km); Rätseltour für Erwachsene 2,5–3,5 Stunden mit Pausen (9 Stationen, ca. 2,7 km)
+- **Dauer:** Kinderschatzsuche ca. 2–2,5 Stunden mit Pausen (12 Stationen, 2,8 km); Rätseltour für Erwachsene 2,5–3,5 Stunden mit Pausen (12 Stationen, ca. 3,4 km)
 - **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
 - **Startpunkt:** Das Kinderspiel startet an der **Fontana delle Tartarughe** (Ziel: **Piazza Navona**); das Erwachsenenspiel führt durch das **historische Zentrum**
 - **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
@@ -71,7 +71,7 @@ Spaziert vom Kolosseum ein paar Straßen weiter ins Viertel **Monti** (rund um d
 
 Mit frischer Energie geht es ins weitgehend verkehrsberuhigte **Centro Storico** — entlang von **Piazza Navona**, **Pantheon**, **Trevi-Brunnen** und **Spanischer Treppe**. Erwachsene schlendern hier einfach staunend weiter; für Kinder verschwimmen der dritte Brunnen und die vierte Kirche dagegen schnell, wenn keine eigene Aufgabe dahintersteckt.
 
-Ein selbstgeführtes Stadtspiel ändert das sofort. Die [Schatzsuche für Kinder in Rom von City Adventures](https://playcityadventures.com/de/adventures/rome-kids) (*Die Steinparade*, 9,95 €) richtet sich an Kinder von 6 bis 12 Jahren und verbindet 6 zentrale Stationen mit einer Geschichte, Rätseln direkt vor Ort und einer Urkunde am Ende. Ihr spielt am Handy oder mit dem ausgedruckten PDF, macht jederzeit Gelato-Pause und seid an keinen Guide gebunden. Wer mit Jugendlichen unterwegs ist oder selbst ermitteln will, kann parallel [Das zerbrochene Medaillon](https://playcityadventures.com/de/adventures/rome-adult) (14,95 €, ab 16 Jahren, 9 Orte) spielen — oder beides im [Rom-Paket](https://playcityadventures.com/de/adventures/rome-bundle) für 19,95 € kombinieren. Alle Rom-Spiele sind auf Deutsch, Englisch, Niederländisch und Französisch erhältlich.
+Ein selbstgeführtes Stadtspiel ändert das sofort. Die [Schatzsuche für Kinder in Rom von City Adventures](https://playcityadventures.com/de/adventures/rome-kids) (*Die Steinparade*, 9,95 €) richtet sich an Kinder von 6 bis 12 Jahren und verbindet 6 zentrale Stationen mit einer Geschichte, Rätseln direkt vor Ort und einer Urkunde am Ende. Ihr spielt am Handy oder mit dem ausgedruckten PDF, macht jederzeit Gelato-Pause und seid an keinen Guide gebunden. Wer mit Jugendlichen unterwegs ist oder selbst ermitteln will, kann parallel [Rom 1676 — Das Passetto-Protokoll](https://playcityadventures.com/de/adventures/rome-adult) (14,95 €, ab 16 Jahren, 9 Orte) spielen — oder beides im [Rom-Paket](https://playcityadventures.com/de/adventures/rome-bundle) für 19,95 € kombinieren. Alle Rom-Spiele sind auf Deutsch, Englisch, Niederländisch und Französisch erhältlich.
 
 Beendet eure Altstadtrunde mit dem Weg über die **Engelsbrücke (Ponte Sant'Angelo)** bis zur **Engelsburg (Castel Sant'Angelo)**. Die spiralförmige Rampe, die dicken Festungsmauern, die Kanonen und die Dachterrasse mit Blick auf Tiber und Petersdom begeistern Kinder meist deutlich mehr als klassische Gemäldegalerien.
 
@@ -112,7 +112,7 @@ Für den Petersdom und große Kirchen müssen Schultern und Knie bedeckt sein. E
 Gebt euren Kindern eine eigene Mission zwischen Brunnen, Statuen und Plätzen. Alle Routen findet ihr auf der [Rom-Seite von City Adventures](https://playcityadventures.com/de/destinations/italy/rome):
 
 - **Schatzsuche für Kinder (6–12 Jahre):** [Die Steinparade](https://playcityadventures.com/de/adventures/rome-kids) — 6 historische Stationen, Geschichte, Rätsel und Urkunde (9,95 €)
-- **Detektivfall für Jugendliche & Erwachsene (16+):** [Das zerbrochene Medaillon](https://playcityadventures.com/de/adventures/rome-adult) — 9 Orte, Verdächtige und Hinweise auf der Straße (14,95 €)
+- **Detektivfall für Jugendliche & Erwachsene (16+):** [Rom 1676 — Das Passetto-Protokoll](https://playcityadventures.com/de/adventures/rome-adult) — 9 Orte, Verdächtige und Hinweise auf der Straße (14,95 €)
 - **Familienpaket:** [Rom-Paket](https://playcityadventures.com/de/adventures/rome-bundle) — beide Spiele zusammen für 19,95 €
 
 Sofort digital verfügbar fürs Handy oder als druckbares PDF, auf Deutsch, Englisch, Niederländisch und Französisch. Ohne Führung und ohne festen Zeitplan — ganz im Rhythmus eurer Familie.

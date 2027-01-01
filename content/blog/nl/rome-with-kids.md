@@ -33,7 +33,7 @@ faqs:
 ## City Adventures Rome in het kort
 
 - **Leeftijd:** Kinderen 6–12 jaar (met een volwassene), Volwassenen 16+ en Gezinsbundel (beide spellen)
-- **Duur:** Kinderspeurtocht ca. 2–2,5 uur met pauzes (12 haltes, 2,8 km); Puzzeltocht volwassenen 2,5–3,5 uur met pauzes (9 haltes, ca. 2,7 km)
+- **Duur:** Kinderspeurtocht ca. 2–2,5 uur met pauzes (12 haltes, 2,8 km); Puzzeltocht volwassenen 2,5–3,5 uur met pauzes (12 haltes, ca. 3,4 km)
 - **Prijs:** Kinderen €9,95 · Volwassenen €14,95 · Gezinsbundel €19,95
 - **Vertrekpunt:** Het kinderspel start bij de **Fontana delle Tartarughe** (eindpunt: **Piazza Navona**); het volwassenenspel loopt door het **historische centrum**
 - **Offline speelbaar:** Ja — directe download als printbare pdf (A4 & US Letter, kleur en printvriendelijk) én mobielvriendelijke pdf; geen app of internet nodig tijdens het spelen
@@ -71,7 +71,7 @@ Wandel na het Colosseum een paar straten weg van de grootste drukte richting de 
 
 Wanneer iedereen weer opgeladen is, trek je het autoluwe **Centro Storico** in: de klassieke route langs **Piazza Navona**, het **Pantheon**, de **Trevifontein** en de **Spaanse Trappen**. Voor volwassenen is rondkijken tussen barokke fonteinen al prachtig, maar voor kinderen beginnen de zoveelste kerk en het zoveelste plein al snel op elkaar te lijken als ze geen eigen doel hebben.
 
-Een zelfgeleide speurtocht verandert dat meteen. De [speurtocht voor kinderen in Rome van City Adventures](https://playcityadventures.com/nl/adventures/rome-kids) (*De Stenen Parade*, €9,95) is gemaakt voor 6 tot 12 jaar en verbindt 6 bekende plekken in het historische centrum met een verhaal, puzzels in de straat en een certificaat als beloning. Je speelt op je gsm of print de pdf op voorhand uit, je pauzeert wanneer iemand zin heeft in een ijsje, en je zit nergens aan een gids of groep vast. Willen tieners of ouders zelf een pittiger raadsel oplossen, dan maakt [Het Gebroken Medaillon](https://playcityadventures.com/nl/adventures/rome-adult) (€14,95, 16+) van 9 locaties in Rome een detectivezaak — of je kiest samen voor de [gezinsbundel Rome](https://playcityadventures.com/nl/adventures/rome-bundle) (€19,95). Alle Rome-spellen zijn beschikbaar in het Nederlands, Engels, Frans en Duits.
+Een zelfgeleide speurtocht verandert dat meteen. De [speurtocht voor kinderen in Rome van City Adventures](https://playcityadventures.com/nl/adventures/rome-kids) (*De Stenen Parade*, €9,95) is gemaakt voor 6 tot 12 jaar en verbindt 6 bekende plekken in het historische centrum met een verhaal, puzzels in de straat en een certificaat als beloning. Je speelt op je gsm of print de pdf op voorhand uit, je pauzeert wanneer iemand zin heeft in een ijsje, en je zit nergens aan een gids of groep vast. Willen tieners of ouders zelf een pittiger raadsel oplossen, dan maakt [Rome 1676 — Het Passetto-Protocol](https://playcityadventures.com/nl/adventures/rome-adult) (€14,95, 16+) van 9 locaties in Rome een detectivezaak — of je kiest samen voor de [gezinsbundel Rome](https://playcityadventures.com/nl/adventures/rome-bundle) (€19,95). Alle Rome-spellen zijn beschikbaar in het Nederlands, Engels, Frans en Duits.
 
 Sluit je lus door het centrum af met een wandeling over de **Ponte Sant'Angelo** — met de rij marmeren engelen — naar **Castel Sant'Angelo** (de Engelenburcht). Kinderen vinden de spiraalvormige opgang, de dikke vestingsmuren, de kanonnen en het terras met uitzicht op de Tiber en de Sint-Pietersbasiliek meestal een van de leukste stops van de hele trip.
 
@@ -112,7 +112,7 @@ Wil je de Sint-Pietersbasiliek of andere grote kerken binnenstappen? Dan moeten 
 Geef je kinderen een eigen missie tussen de fonteinen, standbeelden en pleinen van Rome. Bekijk alle routes op de [Rome-pagina van City Adventures](https://playcityadventures.com/nl/destinations/italy/rome):
 
 - **Speurtocht voor kinderen (6–12 jaar):** [De Stenen Parade](https://playcityadventures.com/nl/adventures/rome-kids) — 12 haltes (2,8 km), kies 6–8 of 9–12 jaar, 3 PDF-formaten (€9,95)
-- **Detectivezaak voor tieners & volwassenen (16+):** [Het Gebroken Medaillon](https://playcityadventures.com/nl/adventures/rome-adult) — 9 locaties, verdachten en aanwijzingen op straat (€14,95)
+- **Detectivezaak voor tieners & volwassenen (16+):** [Rome 1676 — Het Passetto-Protocol](https://playcityadventures.com/nl/adventures/rome-adult) — 9 locaties, verdachten en aanwijzingen op straat (€14,95)
 - **Gezinsbundel:** [Bundel Rome](https://playcityadventures.com/nl/adventures/rome-bundle) — beide spellen samen voor €19,95
 
 Direct digitaal beschikbaar op je gsm of als printbare pdf, in het Nederlands, Engels, Frans en Duits. Zonder gids en zonder vast uur: helemaal in het tempo van jullie gezin.

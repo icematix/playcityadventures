@@ -2517,310 +2517,402 @@ export const GAME_HIGHLIGHTS: Record<string, Partial<Record<Locale, GameHighligh
   },
   "rome-adult": {
     "nl": {
-      "missionHook": "Morgen om tien uur veilt handelaar Ottavio Brandi een bronzen medaille die hij het Medaillon van de Keizer noemt, met een fraai certificaat vol data en beroemde namen. Voor professoressa Livia Conti, een gepensioneerde conservator, is dit persoonlijk: veertig jaar geleden verdween een bronzen medaillon uit het depot waarvoor zij verantwoordelijk was. Ze heeft negen versleten randfragmenten opgespoord en is ervan overtuigd dat Brandi een afgietsel verkoopt. Sluit je aan bij haar team, beantwoord de vragen die alleen de stenen van Rome kunnen beantwoorden, en vind de ene bewering die niet waar kan zijn.",
+      "missionHook": "Augustus 1676. Rome zindert in de hitte van het pauselijk conclaaf. De pauselijke koerier Matteo Rossi verdwijnt spoorloos kort nadat hij een verzegeld dossier langs de Passetto di Borgo probeert weg te smokkelen. In zijn spoor duiken vervalste kanselarijdocumenten, diplomatieke alibi's en verborgen aanwijzingen op langs twaalf historische locaties tussen Castel Sant'Angelo, Campo de' Fiori, Via Giulia en het Tibereiland. Verzamel het echte bewijs ter plaatse, kraak drie opeenvolgende finalesloten en neem aan het einde een onomkeerbare morele beslissing.",
       "whatYouWillSee": [
         {
-          "name": "Piazza di Spagna",
-          "note": "De Barcaccia, de zinkende bootfontein aan de voet van de Spaanse Trappen."
+          "name": "Passetto di Borgo & Castel Sant’Angelo",
+          "note": "De geheime pauselijke vluchtgang en de Engelenbrug met Bernini’s marmeren engelen."
         },
         {
-          "name": "De Trevifontein",
-          "note": "Het water van de jonge vrouw, en een legende over een vondst in het bekken."
+          "name": "Arco dei Banchi & Via dei Coronari",
+          "note": "Renaissancebanken, geheime doorgangen en historische gevels op weg naar het centrum."
         },
         {
-          "name": "Piazza Colonna en Montecitorio",
-          "note": "De spiraalzuil en de obelisk die ooit schaduwen aanwees."
+          "name": "Arco degli Acetari & Campo de’ Fiori",
+          "note": "Een verborgen Romeinse binnenplaats en het levendige marktplein vol 17e-eeuwse intriges."
         },
         {
-          "name": "Piazza di Pietra",
-          "note": "De Tempel van Hadrianus, ingebouwd in de muur."
+          "name": "Palazzo Farnese & Via Giulia",
+          "note": "Het paleis van de Franse gezant, de Arco Farnese en Palazzo Spada."
         },
         {
-          "name": "Het Pantheon en Piazza della Minerva",
-          "note": "De naam van Agrippa op de tempelgevel, en de olifant die een obelisk draagt."
+          "name": "Portico d’Ottavia & Teatro di Marcello",
+          "note": "Antieke zuilengalerijen en Romeins steenwerk in de historische Joodse wijk."
         },
         {
-          "name": "Largo di Torre Argentina en Piazza Navona",
-          "note": "Het heilige gebied dat verbonden is met Caesars laatste dag, en het lange plein met de Fontein van de Vier Rivieren."
+          "name": "Ponte Fabricio & Tibereiland",
+          "note": "De oudste nog intacte brug van Rome als decor voor je drie finalesloten en eindoordeel."
         }
       ],
       "whatToExpect": [
-        "Wandel langs 9 haltes over ongeveer 2,7 km, van Piazza di Spagna naar Piazza Navona.",
-        "Elke halte heeft één vraag, te beantwoorden met iets wat je vanaf een veilige openbare plek ziet, plus het bewijsstuk op de pagina.",
-        "Elk antwoord herstelt één verloren letter op een fragmentkaart.",
-        "Je volgt het verdachtenbord en kijkt wie voor welke bewering instaat.",
-        "Reken op 2,5 tot 3,5 uur met pauzes, in je eigen tempo. Hints en oplossingen bevatten een duwtje, een methode en een plan B met foto of schets voor elke halte."
+        "Download direct na aankoop alle 3 PDF-formaten in jouw gekozen taal (geen app, geen account, geen mobiel internet nodig).",
+        "Wandel op eigen tempo langs 12 echte Romeinse locaties (~3,4 km, ca. 2,5–3 uur) zonder verplichte betalende toegang.",
+        "Observeer echte architectuur, inscripties en straatdetails om valse verklaringen te ontkrachten en bewijsstukken te verzamelen.",
+        "Gebruik je verzamelde bewijsdossier om de drie finalesloten te openen en kies uiteindelijk jouw eigen epiloog."
       ],
-      "whoIsItFor": "Voor volwassenen en tieners vanaf 16 jaar die houden van Romeinse geschiedenis, inscripties en zorgvuldig speurwerk.",
-      "metaDescriptionSuggestion": "Detectivezaak in Rome voor 16+: herstel een verloren bronzen medaillon langs 9 haltes van Piazza di Spagna naar Piazza Navona en ontmasker een vervalsing."
+      "whoIsItFor": "Voor volwassenen en tieners vanaf 16 jaar die houden van historische thrillers, echte architectuurdetails en scherp speurwerk in Rome.",
+      "metaDescriptionSuggestion": "Rome 1676 — Het Passetto-Protocol: historische thriller voor volwassenen (12 haltes, 3,4 km, 6 talen). Directe offline PDF in 3 formaten."
     },
     "en": {
-      "missionHook": "Tomorrow at ten, the dealer Ottavio Brandi will auction a bronze medal he calls the Emperor's Medallion, with a handsome certificate full of dates and famous names. For Professoressa Livia Conti, a retired curator, this is personal: forty years ago a bronze medallion vanished from the store room she was responsible for. She has tracked down nine worn rim fragments and is sure Brandi is selling a cast. Join her field team, answer the questions only the stones of Rome can answer, and find the one claim that cannot be true.",
+      "missionHook": "August 1676. Rome swelters through the suspense of a papal conclave. Papal courier Matteo Rossi disappears without a trace shortly after attempting to smuggle a sealed dossier along the Passetto di Borgo. In his wake emerge forged chancery documents, diplomatic alibis, and physical clues hidden in plain sight across twelve historic landmarks between Castel Sant'Angelo, Campo de' Fiori, Via Giulia, and Tiber Island. Verify real stone details on location, break three sequential finale locks, and face an irreversible moral choice at the end.",
       "whatYouWillSee": [
         {
-          "name": "Piazza di Spagna",
-          "note": "The Barcaccia, the sinking boat fountain at the foot of the Spanish Steps."
+          "name": "Passetto di Borgo & Castel Sant’Angelo",
+          "note": "The secret papal escape corridor and Bernini’s marble angels on Ponte Sant’Angelo."
         },
         {
-          "name": "The Trevi Fountain",
-          "note": "The maiden's water, and a legend about a find in the basin."
+          "name": "Arco dei Banchi & Via dei Coronari",
+          "note": "Renaissance banking arches and historic street facades leading into old Rome."
         },
         {
-          "name": "Piazza Colonna and Montecitorio",
-          "note": "The spiral column and the obelisk that once pointed shadows."
+          "name": "Arco degli Acetari & Campo de’ Fiori",
+          "note": "A tucked-away Roman courtyard and the lively square at the heart of 1676 intrigue."
         },
         {
-          "name": "Piazza di Pietra",
-          "note": "The Temple of Hadrian, built into the wall."
+          "name": "Palazzo Farnese & Via Giulia",
+          "note": "The French envoy’s palace, the Arco Farnese, and Palazzo Spada."
         },
         {
-          "name": "The Pantheon and Piazza della Minerva",
-          "note": "Agrippa's name on the temple front, and the elephant carrying an obelisk."
+          "name": "Portico d’Ottavia & Teatro di Marcello",
+          "note": "Ancient colonnades and Roman stonework across the historic Jewish Quarter."
         },
         {
-          "name": "Largo di Torre Argentina and Piazza Navona",
-          "note": "The sacred area linked to Caesar's last day, and the long square with the Fountain of the Four Rivers."
+          "name": "Ponte Fabricio & Tiber Island",
+          "note": "Rome’s oldest intact bridge, where three finale locks await your final verdict."
         }
       ],
       "whatToExpect": [
-        "Walk 9 stops over about 2.7 km, from Piazza di Spagna to Piazza Navona.",
-        "Each stop has one question, answered by something you can see from a safe public spot plus the exhibit on the page.",
-        "Each answer restores one lost letter on a fragment card.",
-        "You follow the suspect board and check who vouches for which claim.",
-        "Allow 2½–3½ hours with breaks, at your own pace. Hints and solutions include a nudge, a method and a Plan B card with a photo or sketch for every stop."
+        "Download all 3 PDF formats immediately after purchase in your chosen language (no app, no login, no mobile data required).",
+        "Walk at your own pace across 12 real Roman landmarks (~3.4 km, approx. 2.5–3 hours) with zero mandatory entry tickets.",
+        "Inspect real architecture, Latin inscriptions, and street alignments to dismantle forged testimonies and record real on-site evidence.",
+        "Cross-check your collected evidence dossier to crack three finale locks and choose your own ending."
       ],
-      "whoIsItFor": "For adults and teens aged 16+ who love Roman history, inscriptions and careful deduction.",
-      "metaDescriptionSuggestion": "Rome detective game for ages 16+: rebuild a lost bronze medallion across 9 stops from Piazza di Spagna to Piazza Navona and expose a forged certificate."
+      "whoIsItFor": "For adults and teens aged 16+ who enjoy historical thrillers, real architectural observation, and sharp deduction in Rome.",
+      "metaDescriptionSuggestion": "Rome 1676 — The Passetto Protocol: adult historical walking game across 12 Roman landmarks (3.4 km, 6 languages). Instant offline PDF in 3 formats."
     },
     "fr": {
-      "missionHook": "Demain à dix heures, le marchand Ottavio Brandi mettra aux enchères une médaille de bronze qu'il appelle le Médaillon de l'Empereur, accompagnée d'un beau certificat plein de dates et de noms célèbres. Pour la professeure Livia Conti, conservatrice à la retraite, c'est personnel : il y a quarante ans, un médaillon de bronze a disparu de la réserve dont elle était responsable. Elle a retrouvé neuf fragments de bord usés et elle est convaincue que Brandi vend un moulage. Rejoignez son équipe, répondez aux questions que seules les pierres de Rome peuvent résoudre, et trouvez l'affirmation qui ne peut pas être vraie.",
+      "missionHook": "Août 1676. Rome étouffe sous la tension du conclave pontifical. Le courrier papal Matteo Rossi disparaît sans laisser de trace peu après avoir tenté d'exfiltrer un dossier scellé le long du Passetto di Borgo. Sur sa piste surgissent des documents de chancellerie falsifiés, des alibis diplomatiques et des indices gravés dans la pierre à travers douze lieux historiques entre le Castel Sant'Angelo, Campo de' Fiori, Via Giulia et l'Île Tibérine. Vérifiez les faits sur place, déverrouillez trois serrures finales successives et tranchez face à un dilemme moral décisif.",
       "whatYouWillSee": [
         {
-          "name": "La piazza di Spagna",
-          "note": "La Barcaccia, la fontaine en forme de barque qui coule, au pied de l'escalier de la Trinité-des-Monts."
+          "name": "Passetto di Borgo & Château Saint-Ange",
+          "note": "Le couloir secret papal et les anges de marbre du Bernin sur le pont Saint-Ange."
         },
         {
-          "name": "La fontaine de Trevi",
-          "note": "L'eau de la jeune fille, et une légende sur une trouvaille dans le bassin."
+          "name": "Arco dei Banchi & Via dei Coronari",
+          "note": "Voûtes bancaires de la Renaissance et façades historiques vers le cœur de Rome."
         },
         {
-          "name": "La piazza Colonna et Montecitorio",
-          "note": "La colonne en spirale et l'obélisque qui indiquait autrefois les ombres."
+          "name": "Arco degli Acetari & Campo de’ Fiori",
+          "note": "Une cour cachée et la place animée au cœur des intrigues du conclave de 1676."
         },
         {
-          "name": "La piazza di Pietra",
-          "note": "Le temple d'Hadrien, intégré au mur."
+          "name": "Palais Farnèse & Via Giulia",
+          "note": "Le palais de l’ambassadeur de France, l’Arco Farnese et le Palais Spada."
         },
         {
-          "name": "Le Panthéon et la piazza della Minerva",
-          "note": "Le nom d'Agrippa sur la façade du temple, et l'éléphant qui porte un obélisque."
+          "name": "Portique d’Octavie & Théâtre de Marcellus",
+          "note": "Colonnes antiques et pierre romaine dans le quartier historique juif."
         },
         {
-          "name": "Le largo di Torre Argentina et la piazza Navona",
-          "note": "L'aire sacrée liée au dernier jour de César, et la longue place avec la fontaine des Quatre-Fleuves."
+          "name": "Pont Fabricius & Île Tibérine",
+          "note": "Le plus ancien pont intact de Rome, théâtre de vos trois verrous finaux."
         }
       ],
       "whatToExpect": [
-        "Parcourez 9 étapes sur environ 2,7 km, de la piazza di Spagna à la piazza Navona.",
-        "Chaque étape pose une question, à résoudre grâce à ce que vous voyez depuis un endroit public sûr et à la pièce du dossier imprimée sur la page.",
-        "Chaque réponse restitue une lettre perdue sur une carte de fragment.",
-        "Vous suivez le tableau des suspects et vérifiez qui se porte garant de quelle affirmation.",
-        "Comptez 2 h 30 à 3 h 30 avec les pauses, à votre rythme. Les indices et solutions comprennent un coup de pouce, une méthode et une carte plan B avec photo ou croquis pour chaque étape."
+        "Téléchargez immédiatement les 3 formats PDF dans la langue choisie (aucune application, aucun compte, aucun réseau requis).",
+        "Parcourez librement 12 vrais sites romains (~3,4 km, env. 2h30–3h) sans aucune entrée payante obligatoire.",
+        "Observez l'architecture réelle, les inscriptions latines et les perspectives urbaines pour déjouer les faux témoignages.",
+        "Croisez vos pièces à conviction pour ouvrir les trois serrures finales et choisir votre propre épilogue."
       ],
-      "whoIsItFor": "Pour les adultes et les ados dès 16 ans qui aiment l'histoire romaine, les inscriptions et la déduction minutieuse.",
-      "metaDescriptionSuggestion": "Enquête à Rome dès 16 ans : reconstituez un médaillon de bronze perdu en 9 étapes, de la piazza di Spagna à la piazza Navona, et démasquez un faux."
+      "whoIsItFor": "Pour adultes et ados dès 16 ans amateurs de thrillers historiques, d’observation architecturale et d’enquêtes en autonomie.",
+      "metaDescriptionSuggestion": "Rome 1676 — Le Protocole du Passetto : jeu de piste thriller pour adultes (12 étapes, 3,4 km, 6 langues). PDF hors ligne immédiat en 3 formats."
     },
     "de": {
-      "missionHook": "Morgen um zehn versteigert der Händler Ottavio Brandi eine Bronzemedaille, die er das Medaillon des Kaisers nennt, mit einem prächtigen Zertifikat voller Daten und berühmter Namen. Für Professoressa Livia Conti, eine pensionierte Kuratorin, ist das persönlich: Vor vierzig Jahren verschwand ein Bronzemedaillon aus dem Lagerraum, für den sie verantwortlich war. Sie hat neun abgenutzte Randfragmente aufgespürt und ist sicher, dass Brandi einen Abguss verkauft. Schließt euch ihrem Feldteam an, beantwortet die Fragen, die nur die Steine Roms beantworten können, und findet die eine Behauptung, die nicht stimmen kann.",
+      "missionHook": "August 1676. Rom flirrt in der Hitze des päpstlichen Konklaves. Der päpstliche Kurier Matteo Rossi verschwindet spurlos, kurz nachdem er versucht hat, eine versiegelte Akte entlang des Passetto di Borgo in Sicherheit zu bringen. Auf seiner Spur tauchen gefälschte Kanzleidokumente, diplomatische Alibis und steinerne Beweise an zwölf historischen Schauplätzen zwischen Engelsburg, Campo de' Fiori, Via Giulia und Tiberinsel auf. Prüfen Sie echte Architekturdetails vor Ort, knacken Sie drei aufeinanderfolgende Finalschlösser und treffen Sie am Ende eine folgenschwere moralische Entscheidung.",
       "whatYouWillSee": [
         {
-          "name": "Die Piazza di Spagna",
-          "note": "Die Barcaccia, der sinkende Bootsbrunnen am Fuß der Spanischen Treppe."
+          "name": "Passetto di Borgo & Engelsburg",
+          "note": "Der geheime päpstliche Fluchtgang und Berninis Marmor-Engel auf der Engelsbrücke."
         },
         {
-          "name": "Der Trevi-Brunnen",
-          "note": "Das Wasser der Jungfrau und eine Legende über einen Fund im Becken."
+          "name": "Arco dei Banchi & Via dei Coronari",
+          "note": "Renaissance-Bögen und historische Fassaden auf dem Weg ins alte Rom."
         },
         {
-          "name": "Die Piazza Colonna und Montecitorio",
-          "note": "Die Spiralsäule und der Obelisk, der einst Schatten warf."
+          "name": "Arco degli Acetari & Campo de’ Fiori",
+          "note": "Ein versteckter römischer Innenhof und der lebendige Platz voller Konklave-Intrigen."
         },
         {
-          "name": "Die Piazza di Pietra",
-          "note": "Der Hadrianstempel, eingebaut in die Wand."
+          "name": "Palazzo Farnese & Via Giulia",
+          "note": "Der Palast des französischen Gesandten, der Arco Farnese und Palazzo Spada."
         },
         {
-          "name": "Das Pantheon und die Piazza della Minerva",
-          "note": "Agrippas Name an der Tempelfront und der Elefant, der einen Obelisken trägt."
+          "name": "Portico d’Ottavia & Marcellustheater",
+          "note": "Antike Säulengänge und römisches Mauerwerk im historischen jüdischen Viertel."
         },
         {
-          "name": "Largo di Torre Argentina und die Piazza Navona",
-          "note": "Das heilige Areal, das mit Caesars letztem Tag verbunden ist, und der lange Platz mit dem Vierströmebrunnen."
+          "name": "Ponte Fabricio & Tiberinsel",
+          "note": "Roms älteste erhaltene Brücke als Schauplatz der drei Final-Schlösser."
         }
       ],
       "whatToExpect": [
-        "Geht 9 Stationen über etwa 2,7 km, von der Piazza di Spagna zur Piazza Navona.",
-        "Jede Station hat eine Frage, beantwortet durch etwas, das ihr von einem sicheren öffentlichen Ort aus seht, plus das Exponat auf der Seite.",
-        "Jede Antwort stellt einen verlorenen Buchstaben auf einer Fragmentkarte wieder her.",
-        "Ihr folgt der Verdächtigentafel und prüft, wer für welche Behauptung bürgt.",
-        "Plant 2,5 bis 3,5 Stunden mit Pausen ein, in eurem eigenen Tempo. Hinweise und Lösungen enthalten einen Anstoß, eine Methode und eine Plan-B-Karte mit Foto oder Skizze für jede Station."
+        "Laden Sie direkt nach dem Kauf alle 3 PDF-Formate in Ihrer Wunschsprache herunter (keine App, kein Login, kein mobiles Internet nötig).",
+        "Erkunden Sie in eigenem Tempo 12 echte römische Schauplätze (~3,4 km, ca. 2,5–3 Stunden) ganz ohne Pflichteintritte.",
+        "Prüfen Sie echte Bauwerke, lateinische Inschriften und Sichtachsen vor Ort, um falsche Aussagen zu widerlegen.",
+        "Kombinieren Sie Ihr Beweisdossier, knacken Sie alle drei Finalschlösser und wählen Sie Ihren eigenen Epilog."
       ],
-      "whoIsItFor": "Für Erwachsene und Jugendliche ab 16, die römische Geschichte, Inschriften und sorgfältiges Schlussfolgern mögen.",
-      "metaDescriptionSuggestion": "Detektivspiel in Rom ab 16: Setzt ein verlorenes Bronzemedaillon an 9 Stationen von der Piazza di Spagna zur Piazza Navona zusammen. Findet die Fälschung."
+      "whoIsItFor": "Für Erwachsene und Jugendliche ab 16 Jahren, die historische Thriller, echte Architekturdetails und kluge Deduktion lieben.",
+      "metaDescriptionSuggestion": "Rom 1676 — Das Passetto-Protokoll: historisches Stadtspiel für Erwachsene (12 Stationen, 3,4 km, 6 Sprachen). Sofort-PDF in 3 Formaten."
+    },
+    "es": {
+      "missionHook": "Agosto de 1676. Roma arde bajo la tensión del cónclave papal. El correo pontificio Matteo Rossi desaparece sin dejar rastro poco después de intentar sacar un expediente sellado a lo largo del Passetto di Borgo. Tras sus pasos emergen documentos de cancillería falsificados, coartadas diplomáticas y pistas reales en doce lugares históricos entre Castel Sant'Angelo, Campo de' Fiori, Via Giulia y la Isla Tiberina. Verifica cada detalle en persona, abre tres cerraduras finales consecutivas y toma al final una decisión moral decisiva.",
+      "whatYouWillSee": [
+        {
+          "name": "Passetto di Borgo y Castel Sant’Angelo",
+          "note": "El pasadizo secreto papal y los ángeles de mármol de Bernini en el puente."
+        },
+        {
+          "name": "Arco dei Banchi y Via dei Coronari",
+          "note": "Arcos renacentistas y fachadas históricas camino del centro antiguo."
+        },
+        {
+          "name": "Arco degli Acetari y Campo de’ Fiori",
+          "note": "Un patio romano oculto y la plaza vibrante en el centro de las intrigas de 1676."
+        },
+        {
+          "name": "Palazzo Farnese y Via Giulia",
+          "note": "El palacio del enviado francés, el Arco Farnese y el Palazzo Spada."
+        },
+        {
+          "name": "Pórtico de Octavia y Teatro de Marcelo",
+          "note": "Columnatas antiguas y piedra romana en el histórico barrio judío."
+        },
+        {
+          "name": "Ponte Fabricio e Isla Tiberina",
+          "note": "El puente intacto más antiguo de Roma, escenario de tus tres cierres finales."
+        }
+      ],
+      "whatToExpect": [
+        "Descarga al instante los 3 formatos PDF en el idioma elegido (sin app, sin registro y sin conexión a internet).",
+        "Recorre a tu ritmo 12 ubicaciones reales de Roma (~3,4 km, aprox. 2,5–3 horas) sin entradas de pago obligatorias.",
+        "Observa la arquitectura real, inscripciones latinas y calles históricas para desmontar declaraciones falsas.",
+        "Cruza las pruebas reunidas en tu expediente para abrir las tres cerraduras finales y elegir tu propio epílogo."
+      ],
+      "whoIsItFor": "Para adultos y jóvenes desde 16 años amantes de los thrillers históricos, la observación arquitectónica y la deducción.",
+      "metaDescriptionSuggestion": "Roma 1676 — El Protocolo del Passetto: thriller urbano para adultos (12 paradas, 3,4 km, 6 idiomas). PDF sin conexión inmediato en 3 formatos."
+    },
+    "it": {
+      "missionHook": "Agosto 1676. Roma brucia nella tensione del conclave papale. Il corriere pontificio Matteo Rossi scompare nel nulla poco dopo aver tentato di mettere in salvo un fascicolo sigillato lungo il Passetto di Borgo. Sulle sue tracce affiorano atti di cancelleria contraffatti, alibi diplomatici e indizi reali tra dodici luoghi storici da Castel Sant'Angelo a Campo de' Fiori, Via Giulia e l'Isola Tiberina. Verifica di persona architetture e iscrizioni, forza tre serrature finali consecutive e affronta un'irreversibile scelta morale.",
+      "whatYouWillSee": [
+        {
+          "name": "Passetto di Borgo e Castel Sant’Angelo",
+          "note": "Il passaggio segreto papale e gli angeli in marmo del Bernini su Ponte Sant’Angelo."
+        },
+        {
+          "name": "Arco dei Banchi e Via dei Coronari",
+          "note": "Archi rinascimentali e facciate storiche verso il cuore antico di Roma."
+        },
+        {
+          "name": "Arco degli Acetari e Campo de’ Fiori",
+          "note": "Un cortile nascosto e la piazza animata al centro degli intrighi del 1676."
+        },
+        {
+          "name": "Palazzo Farnese e Via Giulia",
+          "note": "Il palazzo dell’ambasciatore francese, l’Arco Farnese e Palazzo Spada."
+        },
+        {
+          "name": "Portico d’Ottavia e Teatro di Marcello",
+          "note": "Antichi colonnati e pietra romana nello storico quartiere ebraico."
+        },
+        {
+          "name": "Ponte Fabricio e Isola Tiberina",
+          "note": "Il ponte intatto più antico di Roma, teatro dei tre sigilli finali."
+        }
+      ],
+      "whatToExpect": [
+        "Scarica subito tutti e 3 i formati PDF nella lingua scelta (nessuna app, nessun account, nessuna connessione necessaria).",
+        "Cammina al tuo ritmo tra 12 veri luoghi romani (~3,4 km, circa 2,5–3 ore) senza alcun biglietto d'ingresso obbligatorio.",
+        "Osserva architetture, iscrizioni latine e scorci reali per smontare testimonianze false e raccogliere prove certe.",
+        "Incrocia il tuo fascicolo di prove per aprire le tre serrature finali e scegliere il tuo epilogo."
+      ],
+      "whoIsItFor": "Per adulti e ragazzi dai 16 anni che amano i thriller storici, l’osservazione dal vivo e la deduzione.",
+      "metaDescriptionSuggestion": "Roma 1676 — Il Protocollo del Passetto: thriller storico urbano per adulti (12 tappe, 3,4 km, 6 lingue). PDF offline immediato in 3 formati."
     }
   },
   "rome-bundle": {
     "nl": {
-      "missionHook": "Twee avonturen in het historische centrum van Rome. In De Stenen Parade heeft Tito, het kleinste stenen dier van Rome, hulp nodig, want niemand weet nog de volgorde van de geheime optocht van stenen vrienden. In Het Gebroken Medaillon vecht een gepensioneerde conservator om te bewijzen dat een bronzen medaille die geveild wordt een afgietsel is, met behulp van negen versleten randfragmenten. Kinderen zoeken Mysteriekaarten van Piazza Navona tot de Trevifontein, terwijl detectives het certificaat van een handelaar toetsen aan de stenen van Rome.",
+      "missionHook": "Haal het maximale uit jullie stedentrip naar Rome met beide complete stadsspellen in één voordeelbundel. Kies jouw taal en de gewenste Kids-leeftijdsgroep (6–8 of 9–12 jaar) en ontvang direct 6 kant-en-klare offline PDF's: 3 formaten van Rome Kids — De Stenen Parade (Smartphone, A4 Colour, A4 Ink-Saver) én 3 formaten van Rome 1676 — Het Passetto-Protocol (Smartphone, A4 Colour, A4 Ink-Saver).",
       "whatYouWillSee": [
         {
-          "name": "Piazza Navona",
-          "note": "De Fontein van de Vier Rivieren, start van de parade en einde van de detectiveroute."
+          "name": "Fontana delle Tartarughe & Pantheon (Kids)",
+          "note": "Start en hoogtepunten van De Stenen Parade langs 12 kindvriendelijke haltes (2,8 km)."
         },
         {
-          "name": "Het Pantheon",
-          "note": "De antieke tempel aan de Piazza della Rotonda."
+          "name": "Piazza Navona (Kids-finale)",
+          "note": "De beroemde fonteinen en stenen dieren van Rome als feestelijke afsluiting voor 6–8 en 9–12 jaar."
         },
         {
-          "name": "Piazza della Minerva",
-          "note": "De stenen vriend van Bernini en de olifant die een obelisk draagt."
+          "name": "Passetto di Borgo & Castel Sant’Angelo (Adult 1676)",
+          "note": "De geheime pauselijke vluchtgang en Bernini’s engelen aan de start van de historische thriller (12 haltes, 3,4 km)."
         },
         {
-          "name": "De Marmeren Voet en Piazza di Pietra",
-          "note": "De reusachtige Piè di Marmo en de Tempel van Hadrianus."
-        },
-        {
-          "name": "De Trevifontein",
-          "note": "De beroemde fontein waar de parade samenkomt."
-        },
-        {
-          "name": "Piazza di Spagna en Piazza Colonna",
-          "note": "De Barcaccia-fontein en de spiraalzuil op de detectiveroute."
+          "name": "Campo de’ Fiori, Palazzo Farnese & Tibereiland (Adult 1676)",
+          "note": "Diplomatieke intriges, vervalste akten en de drie finalesloten op Ponte Fabricio."
         }
       ],
       "whatToExpect": [
-        "Twee volledige spellen: 12 haltes voor de kinderen en 9 haltes voor de volwassenen.",
-        "De kinderroute is 2,8 km en duurt ongeveer 2 tot 2,5 uur; de route voor volwassenen is ongeveer 2,7 km en duurt 2,5 tot 3,5 uur.",
-        "Kinderen ontgrendelen Mysteriekaarten, met twee leeftijdssporen op dezelfde route.",
-        "Detectives beantwoorden vragen aan de hand van de stenen van Rome en herstellen verloren letters op fragmentkaarten.",
-        "Hints, oplossingen en plan B-kaarten zijn inbegrepen. Alles is buiten en gratis, zonder tickets."
+        "2 complete Rome-wandelspellen voor €19,95 (bespaar €4,95 t.o.v. €24,90 los).",
+        "Kies je speltaal (NL, EN, FR, DE, ES, IT) en Kids-leeftijdsgroep (6–8 of 9–12 jaar).",
+        "Directe download van 6 offline PDF’s: Smartphone 9:16, A4 Kleur en A4 Ink-Saver voor elk spel.",
+        "€0 verplichte entreegelden — 100% op straat te spelen zonder app of internet."
       ],
-      "whoIsItFor": "Voor het hele gezin: kinderen van 6 tot 12 leiden de Stenen Parade met een volwassene, terwijl tieners en volwassenen vanaf 16 jaar het medaillon onderzoeken.",
-      "metaDescriptionSuggestion": "Bundel Rome: de speurtocht van de Stenen Parade voor kinderen van 6 tot 12 en de detectivezaak Het Gebroken Medaillon voor 16+, twee wandelingen in Rome."
+      "whoIsItFor": "Voor gezinnen, vriendengroepen en stellen die zowel Rome Kids als Rome 1676 Adult op één trip willen spelen.",
+      "metaDescriptionSuggestion": "Rome Bundel (€19,95, bespaar €4,95): Rome Kids (6–8 of 9–12) + Rome 1676 Adult (16+). 24 haltes, 6 talen, 6 directe offline PDF’s."
     },
     "en": {
-      "missionHook": "Two adventures in the historic centre of Rome. In The Stone Parade, Tito, the smallest stone animal in Rome, needs help because nobody remembers the order of the secret parade of stone friends. In The Broken Medallion, a retired curator fights to prove that a bronze medal about to be auctioned is a cast, using nine worn rim fragments. Children search for Mystery Cards from Fontana delle Tartarughe to Piazza Navona, while detectives test a dealer's certificate against the stones of Rome.",
+      "missionHook": "Get the most out of your Rome trip with both complete self-guided walking games in one value bundle. Choose your language and Kids age edition (6–8 or 9–12) and receive 6 ready-to-play offline PDFs immediately: all 3 formats of Rome Kids — The Stone Parade plus all 3 formats of Rome 1676 — The Passetto Protocol.",
       "whatYouWillSee": [
         {
-          "name": "Piazza Navona",
-          "note": "The Fountain of the Four Rivers, start of the parade and end of the detective route."
+          "name": "Fontana delle Tartarughe & Pantheon (Kids)",
+          "note": "Start and highlights of The Stone Parade across 12 family-friendly stops (2.8 km)."
         },
         {
-          "name": "The Pantheon",
-          "note": "The ancient temple on Piazza della Rotonda."
+          "name": "Piazza Navona (Kids Finale)",
+          "note": "Rome’s famous fountains and stone animals for both the 6–8 and 9–12 age editions."
         },
         {
-          "name": "Piazza della Minerva",
-          "note": "Bernini's stone friend and the elephant carrying an obelisk."
+          "name": "Passetto di Borgo & Castel Sant’Angelo (Adult 1676)",
+          "note": "The secret papal corridor and Bernini’s angels opening the 1676 historical thriller (12 stops, 3.4 km)."
         },
         {
-          "name": "The Marble Foot and Piazza di Pietra",
-          "note": "The giant Piè di Marmo and the Temple of Hadrian."
-        },
-        {
-          "name": "The Trevi Fountain",
-          "note": "The famous fountain where the parade comes together."
-        },
-        {
-          "name": "Piazza di Spagna and Piazza Colonna",
-          "note": "The Barcaccia fountain and the spiral column on the detective route."
+          "name": "Campo de’ Fiori, Palazzo Farnese & Tiber Island (Adult 1676)",
+          "note": "Diplomatic intrigue, forged chancery papers, and three finale locks at Ponte Fabricio."
         }
       ],
       "whatToExpect": [
-        "Two complete games: 12 stops for the kids and 9 stops for the adults.",
-        "The kids' route is 2.8 km and takes about 2–2.5 hours; the adult route is about 2.7 km and takes 2½–3½ hours.",
-        "Children unlock Mystery Cards with two age tracks on the same route.",
-        "Detectives answer questions from the stones of Rome and restore lost letters on fragment cards.",
-        "Hints, solutions and Plan B cards are included. Everything is outdoors and free, with no tickets needed."
+        "2 complete Rome walking games for €19.95 (save €4.95 vs €24.90 separately).",
+        "Choose your game language (NL, EN, FR, DE, ES, IT) and Kids age edition (6–8 or 9–12).",
+        "Instant download of 6 offline PDFs: Smartphone 9:16, A4 Colour, and A4 Ink-Saver for each game.",
+        "€0 mandatory entry fees — 100% playable outdoors with no app or mobile data."
       ],
-      "whoIsItFor": "For the whole family: children aged 6–12 lead the Stone Parade with a grown-up, while teens and adults aged 16+ investigate the medallion.",
-      "metaDescriptionSuggestion": "Rome bundle: the Stone Parade treasure hunt for kids aged 6–12 and The Broken Medallion detective case for ages 16+, two self-guided walks in Rome."
+      "whoIsItFor": "For families and multi-generational groups wanting both Rome Kids and Rome 1676 Adult on one trip.",
+      "metaDescriptionSuggestion": "Rome Bundle (€19.95, save €4.95): Rome Kids (ages 6–8 or 9–12) + Rome 1676 Adult (16+). 24 stops, 6 languages, 6 instant offline PDFs."
     },
     "fr": {
-      "missionHook": "Deux aventures dans le centre historique de Rome. Dans La Parade de Pierre, Tito, le plus petit animal de pierre de Rome, a besoin d'aide, car plus personne ne connaît l'ordre du défilé secret des amis de pierre. Dans Le Médaillon Brisé, une conservatrice à la retraite lutte pour prouver qu'une médaille de bronze mise aux enchères est un moulage, grâce à neuf fragments de bord usés. Les enfants cherchent des Cartes Mystère de la Fontana delle Tartarughe à la Piazza Navona, tandis que les détectives confrontent le certificat d'un marchand aux pierres de Rome.",
+      "missionHook": "Profitez pleinement de votre séjour à Rome avec nos deux jeux de piste complets dans un seul pack avantageux. Choisissez votre langue et la tranche d'âge Enfants (6–8 ou 9–12 ans) et recevez immédiatement 6 PDF hors ligne prêts à jouer : les 3 formats de Rome Enfants ainsi que les 3 formats de Rome 1676 — Le Protocole du Passetto.",
       "whatYouWillSee": [
         {
-          "name": "La piazza Navona",
-          "note": "La fontaine des Quatre-Fleuves, départ du défilé et arrivée du parcours de l'enquête."
+          "name": "Fontana delle Tartarughe & Panthéon (Enfants)",
+          "note": "Départ et temps forts de La Parade de Pierre sur 12 étapes familiales (2,8 km)."
         },
         {
-          "name": "Le Panthéon",
-          "note": "Le temple antique de la piazza della Rotonda."
+          "name": "Piazza Navona (Finale Enfants)",
+          "note": "Fontaines célèbres et animaux de pierre de Rome pour les éditions 6–8 et 9–12 ans."
         },
         {
-          "name": "La piazza della Minerva",
-          "note": "L'ami de pierre du Bernin et l'éléphant qui porte un obélisque."
+          "name": "Passetto di Borgo & Château Saint-Ange (Adultes 1676)",
+          "note": "Le couloir papal secret et les anges du Bernin au départ du thriller historique (12 étapes, 3,4 km)."
         },
         {
-          "name": "Le Pied de marbre et la piazza di Pietra",
-          "note": "Le gigantesque Piè di Marmo et le temple d'Hadrien."
-        },
-        {
-          "name": "La fontaine de Trevi",
-          "note": "La célèbre fontaine où le défilé se rassemble."
-        },
-        {
-          "name": "La piazza di Spagna et la piazza Colonna",
-          "note": "La fontaine de la Barcaccia et la colonne en spirale sur le parcours de l'enquête."
+          "name": "Campo de’ Fiori, Palais Farnèse & Île Tibérine (Adultes 1676)",
+          "note": "Intrigues diplomatiques, faux actes et trois verrous finaux sur le pont Fabricius."
         }
       ],
       "whatToExpect": [
-        "Deux jeux complets : 12 étapes pour les enfants et 9 étapes pour les adultes.",
-        "Le parcours enfants fait 2,8 km et dure environ 2 à 2 h 30 ; le parcours adultes fait environ 2,7 km et dure 2 h 30 à 3 h 30.",
-        "Les enfants débloquent des Cartes Mystère, avec deux niveaux d'âge sur le même parcours.",
-        "Les détectives répondent à des questions grâce aux pierres de Rome et restituent des lettres perdues sur des cartes de fragments.",
-        "Des indices, des solutions et des cartes plan B sont inclus. Tout est en extérieur et gratuit, sans billet."
+        "2 jeux de piste complets à Rome pour 19,95 € (économisez 4,95 € sur 24,90 €).",
+        "Choisissez votre langue (NL, EN, FR, DE, ES, IT) et l’âge Enfants (6–8 ou 9–12 ans).",
+        "Téléchargement immédiat de 6 PDF hors ligne : Smartphone 9:16, A4 Couleur et A4 Économique.",
+        "0 € d’entrée obligatoire — jouable 100 % en extérieur sans appli ni réseau."
       ],
-      "whoIsItFor": "Pour toute la famille : les enfants de 6 à 12 ans mènent la Parade de Pierre avec un adulte, tandis que les ados et adultes dès 16 ans enquêtent sur le médaillon.",
-      "metaDescriptionSuggestion": "Pack Rome : la chasse au trésor de la Parade de Pierre pour enfants de 6 à 12 ans et l'enquête Le Médaillon Brisé dès 16 ans, deux parcours dans Rome."
+      "whoIsItFor": "Pour les familles et groupes souhaitant jouer à la fois à Rome Enfants et à Rome 1676 Adultes.",
+      "metaDescriptionSuggestion": "Pack Rome (19,95 €, -4,95 €) : Rome Enfants (6–8 ou 9–12 ans) + Rome 1676 Adultes (16+). 24 étapes, 6 langues, 6 PDF hors ligne."
     },
     "de": {
-      "missionHook": "Zwei Abenteuer im historischen Zentrum von Rom. In Die Steinparade braucht Tito, das kleinste Steintier Roms, Hilfe, weil niemand mehr die Reihenfolge der geheimen Parade der Steinfreunde kennt. In Das zerbrochene Medaillon kämpft eine pensionierte Kuratorin darum zu beweisen, dass eine Bronzemedaille, die gleich versteigert wird, ein Abguss ist, mithilfe von neun abgenutzten Randfragmenten. Kinder suchen Geheimniskarten von der Fontana delle Tartarughe zur Piazza Navona, während Detektive das Zertifikat eines Händlers an den Steinen Roms prüfen.",
+      "missionHook": "Holen Sie das Beste aus Ihrer Rom-Reise heraus mit beiden kompletten Stadtspielen in einem Vorteilspaket. Wählen Sie Ihre Sprache und die Kinder-Altersstufe (6–8 oder 9–12 Jahre) und erhalten Sie sofort 6 spielfertige Offline-PDFs: alle 3 Formate von Rom Kinder plus alle 3 Formate von Rom 1676 — Das Passetto-Protokoll.",
       "whatYouWillSee": [
         {
-          "name": "Die Piazza Navona",
-          "note": "Der Vierströmebrunnen, Start der Parade und Ende der Detektivroute."
+          "name": "Fontana delle Tartarughe & Pantheon (Kinder)",
+          "note": "Start und Höhepunkte der Steinparade über 12 familienfreundliche Stationen (2,8 km)."
         },
         {
-          "name": "Das Pantheon",
-          "note": "Der antike Tempel an der Piazza della Rotonda."
+          "name": "Piazza Navona (Kinder-Finale)",
+          "note": "Roms berühmte Brunnen und steinerne Tiere für die Ausgaben 6–8 und 9–12 Jahre."
         },
         {
-          "name": "Die Piazza della Minerva",
-          "note": "Berninis Steinfreund und der Elefant, der einen Obelisken trägt."
+          "name": "Passetto di Borgo & Engelsburg (Erwachsene 1676)",
+          "note": "Der geheime päpstliche Fluchtgang und Berninis Engel zum Auftakt des Thrillers (12 Stationen, 3,4 km)."
         },
         {
-          "name": "Der Marmorfuß und die Piazza di Pietra",
-          "note": "Der riesige Piè di Marmo und der Hadrianstempel."
-        },
-        {
-          "name": "Der Trevi-Brunnen",
-          "note": "Der berühmte Brunnen, wo die Parade zusammenkommt."
-        },
-        {
-          "name": "Die Piazza di Spagna und die Piazza Colonna",
-          "note": "Der Barcaccia-Brunnen und die Spiralsäule auf der Detektivroute."
+          "name": "Campo de’ Fiori, Palazzo Farnese & Tiberinsel (Erwachsene 1676)",
+          "note": "Diplomatische Intrigen, gefälschte Akten und drei Final-Schlösser am Ponte Fabricio."
         }
       ],
       "whatToExpect": [
-        "Zwei vollständige Spiele: 12 Stationen für die Kinder und 9 Stationen für die Erwachsenen.",
-        "Die Kinderroute ist 2,8 km lang und dauert etwa 2 bis 2,5 Stunden; die Route für Erwachsene ist etwa 2,7 km lang und dauert 2,5 bis 3,5 Stunden.",
-        "Kinder schalten Geheimniskarten frei, mit zwei Altersstufen auf derselben Route.",
-        "Detektive beantworten Fragen anhand der Steine Roms und stellen verlorene Buchstaben auf Fragmentkarten wieder her.",
-        "Hinweise, Lösungen und Plan-B-Karten sind enthalten. Alles ist draußen und kostenlos, ohne Tickets."
+        "2 komplette Rom-Stadtspiele für 19,95 € (4,95 € sparen gegenüber 24,90 € einzeln).",
+        "Wähle deine Spielsprache (NL, EN, FR, DE, ES, IT) und Kinder-Altersstufe (6–8 oder 9–12 Jahre).",
+        "Sofort-Download von 6 Offline-PDFs: Smartphone 9:16, A4 Farbe und A4 Ink-Saver für jedes Spiel.",
+        "0 € verpflichtende Eintritte — 100 % draußen spielbar ohne App oder Internet."
       ],
-      "whoIsItFor": "Für die ganze Familie: Kinder von 6 bis 12 führen mit einem Erwachsenen die Steinparade an, während Teenager und Erwachsene ab 16 das Medaillon untersuchen.",
-      "metaDescriptionSuggestion": "Rom-Paket: die Schatzsuche der Steinparade für Kinder von 6 bis 12 und der Detektivfall Das zerbrochene Medaillon ab 16, zwei Spaziergänge im alten Rom."
+      "whoIsItFor": "Für Familien und Gruppen, die sowohl Rom Kinder als auch Rom 1676 Erwachsene erleben möchten.",
+      "metaDescriptionSuggestion": "Rom-Paket (19,95 €, 4,95 € sparen): Rom Kinder (6–8 oder 9–12) + Rom 1676 Erwachsene (16+). 24 Stationen, 6 Sprachen, 6 Offline-PDFs."
+    },
+    "es": {
+      "missionHook": "Aprovecha al máximo tu viaje a Roma con los dos juegos urbanos completos en un solo pack ahorro. Elige tu idioma y la edición infantil (6–8 o 9–12 años) y recibe al instante 6 PDF sin conexión listos para jugar: los 3 formatos de Roma Niños y los 3 formatos de Roma 1676 — El Protocolo del Passetto.",
+      "whatYouWillSee": [
+        {
+          "name": "Fontana delle Tartarughe y Panteón (Niños)",
+          "note": "Inicio y momentos clave de El Desfile de Piedra en 12 paradas familiares (2,8 km)."
+        },
+        {
+          "name": "Piazza Navona (Final Niños)",
+          "note": "Fuentes famosas y animales de piedra de Roma para las ediciones de 6–8 y 9–12 años."
+        },
+        {
+          "name": "Passetto di Borgo y Castel Sant’Angelo (Adultos 1676)",
+          "note": "El pasadizo secreto papal y los ángeles de Bernini al inicio del thriller histórico (12 paradas, 3,4 km)."
+        },
+        {
+          "name": "Campo de’ Fiori, Palazzo Farnese e Isla Tiberina (Adultos 1676)",
+          "note": "Intrigas diplomáticas, documentos falsos y tres cierres finales en Ponte Fabricio."
+        }
+      ],
+      "whatToExpect": [
+        "2 juegos urbanos completos de Roma por 19,95 € (ahorra 4,95 € frente a 24,90 €).",
+        "Elige tu idioma (NL, EN, FR, DE, ES, IT) y la edición infantil (6–8 o 9–12 años).",
+        "Descarga inmediata de 6 PDF sin conexión: Smartphone 9:16, A4 Color y A4 Ahorro de tinta.",
+        "0 € en entradas obligatorias — 100 % jugable en la calle sin app ni datos."
+      ],
+      "whoIsItFor": "Para familias y grupos que quieren disfrutar tanto de Roma Niños como de Roma 1676 Adultos.",
+      "metaDescriptionSuggestion": "Pack Roma (19,95 €, ahorra 4,95 €): Roma Niños (6–8 o 9–12) + Roma 1676 Adultos (16+). 24 paradas, 6 idiomas, 6 PDF sin conexión."
+    },
+    "it": {
+      "missionHook": "Vivi al meglio il tuo viaggio a Roma con entrambi i giochi urbani completi in un unico pacchetto conveniente. Scegli la lingua e la fascia d'età Bambini (6–8 o 9–12 anni) e ricevi subito 6 PDF offline pronti da giocare: tutti e 3 i formati di Roma Bambini e tutti e 3 i formati di Roma 1676 — Il Protocollo del Passetto.",
+      "whatYouWillSee": [
+        {
+          "name": "Fontana delle Tartarughe e Pantheon (Bambini)",
+          "note": "Partenza e tappe chiave de La Parata di Pietra lungo 12 tappe per famiglie (2,8 km)."
+        },
+        {
+          "name": "Piazza Navona (Finale Bambini)",
+          "note": "Celebri fontane e animali di pietra di Roma per le edizioni 6–8 e 9–12 anni."
+        },
+        {
+          "name": "Passetto di Borgo e Castel Sant’Angelo (Adulti 1676)",
+          "note": "Il passaggio segreto papale e gli angeli del Bernini all’inizio del thriller storico (12 tappe, 3,4 km)."
+        },
+        {
+          "name": "Campo de’ Fiori, Palazzo Farnese e Isola Tiberina (Adulti 1676)",
+          "note": "Intrighi diplomatici, atti falsificati e tre sigilli finali a Ponte Fabricio."
+        }
+      ],
+      "whatToExpect": [
+        "2 giochi urbani completi di Roma a 19,95 € (risparmi 4,95 € rispetto a 24,90 €).",
+        "Scegli la lingua (NL, EN, FR, DE, ES, IT) e la fascia d’età Bambini (6–8 o 9–12 anni).",
+        "Download immediato di 6 PDF offline: Smartphone 9:16, A4 Colore e A4 Risparmio inchiostro.",
+        "0 € di biglietti obbligatori — 100 % giocabile all’aperto senza app né rete."
+      ],
+      "whoIsItFor": "Per famiglie e gruppi che vogliono vivere sia Roma Bambini che Roma 1676 Adulti nello stesso viaggio.",
+      "metaDescriptionSuggestion": "Pacchetto Roma (19,95 €, -4,95 €): Roma Bambini (6–8 o 9–12) + Roma 1676 Adulti (16+). 24 tappe, 6 lingue, 6 PDF offline."
     }
   },
   "barcelona-kids": {
