@@ -33,7 +33,7 @@ faqs:
 ## City Adventures Rome: At a Glance
 
 - **Age:** Kids 6–12 (with a grown-up), Adults 16+, and Family Bundle (both games)
-- **Duration:** Kids' trail about 2–2.5 hours with breaks (12 stops, 2.8 km / 1.7 miles); Adults' puzzle hunt 2.5–3.5 hours with breaks (9 stops, ~2.7 km / 1.7 miles)
+- **Duration:** Kids' trail about 2–2.5 hours with breaks (12 stops, 2.8 km / 1.7 miles); Adults' puzzle hunt 2.5–3.5 hours with breaks (12 stops, ~3.4 km / 1.7 miles)
 - **Price:** Kids €9.95 · Adults €14.95 · Family Bundle €19.95
 - **Starting point:** Kids' game starts at **Fontana delle Tartarughe** (finishes at **Piazza Navona**); Adults' game runs through the **historic centre**
 - **Offline playable:** Yes — instant-download printable PDF (A4 & US Letter, colour + printer-friendly) and mobile-friendly PDF; no app or internet connection needed while playing
@@ -71,7 +71,7 @@ Step a few streets away from the Colosseum toward **Monti** (around Via dei Serp
 
 Once energy returns, head into Rome's pedestrianised **Centro Storico**—the classic stretch linking **Piazza Navona**, the **Pantheon**, the **Trevi Fountain**, and the **Spanish Steps**. For adults, strolling between Baroque fountains and marble facades is enough; for children, four churches and three fountains in a row can quickly blur together unless they have a mission.
 
-A self-guided walking game solves that problem effortlessly. The [City Adventures kids' treasure hunt in Rome](https://playcityadventures.com/en/adventures/rome-kids) (*The Stone Parade*, €9.95) is designed for ages 6 to 12 and links 6 iconic stops in the historic centre with a story, street-level puzzles, and a finisher's certificate. You can play on your phone or print the PDF ahead of time, pause for a gelato whenever you like, and skip the rigid pace of a group tour. If teens or parents want a deeper mystery to crack alongside the kids, [The Broken Medallion](https://playcityadventures.com/en/adventures/rome-adult) (€14.95, ages 16+) turns 9 Roman locations into a detective case—or you can get both together in the [Rome family bundle](https://playcityadventures.com/en/adventures/rome-bundle) (€19.95). All Rome games are available in English, Dutch, French, and German.
+A self-guided walking game solves that problem effortlessly. The [City Adventures kids' treasure hunt in Rome](https://playcityadventures.com/en/adventures/rome-kids) (*The Stone Parade*, €9.95) is designed for ages 6 to 12 and links 6 iconic stops in the historic centre with a story, street-level puzzles, and a finisher's certificate. You can play on your phone or print the PDF ahead of time, pause for a gelato whenever you like, and skip the rigid pace of a group tour. If teens or parents want a deeper mystery to crack alongside the kids, [Rome 1676 — The Passetto Protocol](https://playcityadventures.com/en/adventures/rome-adult) (€14.95, ages 16+) turns 9 Roman locations into a detective case—or you can get both together in the [Rome family bundle](https://playcityadventures.com/en/adventures/rome-bundle) (€19.95). All Rome games are available in English, Dutch, French, and German.
 
 Finish your Centro Storico loop with a walk across the **Ponte Sant'Angelo**—lined with marble angels—to **Castel Sant'Angelo**. Kids usually love exploring the spiral ramp, thick fortress walls, cannons, and rooftop views over the Tiber and St. Peter's dome.
 
@@ -112,7 +112,7 @@ If you step inside St. Peter's Basilica or major churches, knees and shoulders n
 Give your kids a reason to look up at every statue, fountain, and inscription. Browse all routes on the [Rome City Adventures page](https://playcityadventures.com/en/destinations/italy/rome):
 
 - **Kids' Treasure Hunt (ages 6–12):** [The Stone Parade](https://playcityadventures.com/en/adventures/rome-kids) — 6 historic stops, story, puzzles, and a finisher's certificate (€9.95)
-- **Adults & Teens Detective Case (ages 16+):** [The Broken Medallion](https://playcityadventures.com/en/adventures/rome-adult) — 9 locations, suspects, and street-level clues (€14.95)
+- **Adults & Teens Detective Case (ages 16+):** [Rome 1676 — The Passetto Protocol](https://playcityadventures.com/en/adventures/rome-adult) — 9 locations, suspects, and street-level clues (€14.95)
 - **Family Bundle:** [Rome Bundle](https://playcityadventures.com/en/adventures/rome-bundle) — both games together for €19.95
 
 Instant digital access on your phone or as a printable PDF, available in English, Dutch, French, and German. Play entirely at your family's pace—no guide, no fixed schedule.

@@ -4,7 +4,7 @@ import { localizeBundleCopy, productName } from "./product-names";
 
 test("games carry the title printed on the files of that language", () => {
   assert.equal(productName("bruges-kids", "kids", "nl", "The Secret of the Golden Dragon", "Brugge"), "Het geheim van de Gouden Draak");
-  assert.equal(productName("rome-adult", "adult", "de", "The Broken Medallion", "Rom"), "Das zerbrochene Medaillon");
+  assert.equal(productName("rome-adult", "adult", "de", "Rome 1676 — The Passetto Protocol", "Rom"), "Rom 1676 — Das Passetto-Protokoll");
   assert.equal(productName("bruges-kids", "kids", "en", "The Secret of the Golden Dragon", "Bruges"), "The Secret of the Golden Dragon");
 });
 

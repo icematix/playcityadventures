@@ -75,10 +75,12 @@ const TITLES: Record<string, Partial<Record<string, string>>> = {
     it: "La Parata di Pietra",
   },
   "rome-adult": {
-    en: "The Broken Medallion",
-    nl: "Het Gebroken Medaillon",
-    fr: "Le Médaillon Brisé",
-    de: "Das zerbrochene Medaillon",
+    en: "Rome 1676 — The Passetto Protocol",
+    nl: "Rome 1676 — Het Passetto-Protocol",
+    fr: "Rome 1676 — Le Protocole du Passetto",
+    de: "Rom 1676 — Das Passetto-Protokoll",
+    es: "Roma 1676 — El Protocolo del Passetto",
+    it: "Roma 1676 — Il Protocollo del Passetto",
   },
 };
 

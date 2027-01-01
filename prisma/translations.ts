@@ -227,15 +227,13 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
     },
   },
   "rome-adult": {
-    summary: {
-      nl: "Een zelfgeleide puzzeltocht door de geschiedenis, voor volwassenen en tieners vanaf 16 jaar. Verkrijgbaar in het Engels, Nederlands, Frans en Duits.",
-      fr: "Une chasse aux énigmes historiques en autonomie, pour adultes et ados dès 16 ans. Disponible en anglais, néerlandais, français et allemand.",
-      de: "Eine Rätseljagd durch die Geschichte auf eigene Faust, für Erwachsene und Jugendliche ab 16 Jahren. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
-    },
+    summary: {},
     facts: {
-      nl: "9 haltes · ongeveer 2,7 km · 2½–3½ uur met pauzes.",
-      fr: "9 étapes · environ 2,7 km · 2 h 30 à 3 h 30 avec les pauses.",
-      de: "9 Stationen · etwa 2,7 km · 2½–3½ Stunden mit Pausen.",
+      nl: "12 haltes · 3,4 km · ca. 2,5–3 uur · 100% offline PDF.",
+      fr: "12 étapes · 3,4 km · env. 2,5–3 h · PDF 100 % hors ligne.",
+      de: "12 Stationen · 3,4 km · ca. 2,5–3 Std. · 100 % Offline-PDF.",
+      es: "12 paradas · 3,4 km · aprox. 2,5–3 h · PDF 100 % sin conexión.",
+      it: "12 tappe · 3,4 km · circa 2,5–3 ore · PDF 100 % offline.",
     },
   },
   "lisbon-adult": {
@@ -269,15 +267,13 @@ export const productTexts: Record<string, { summary: Partial<Lang3>; facts: Lang
     },
   },
   "rome-bundle": {
-    summary: {
-      nl: "The Stone Parade en The Broken Medallion. Verkrijgbaar in het Engels, Nederlands, Frans en Duits.",
-      fr: "The Stone Parade et The Broken Medallion. Disponible en anglais, néerlandais, français et allemand.",
-      de: "The Stone Parade und The Broken Medallion. Erhältlich auf Englisch, Niederländisch, Französisch und Deutsch.",
-    },
+    summary: {},
     facts: {
-      nl: "Twee wandelingen met samen 21 haltes: 2,8 km voor het kinderspel en 2,7 km voor het spel voor volwassenen.",
-      fr: "Deux balades, 21 étapes au total : 2,8 km pour le jeu enfants et 2,7 km pour le jeu adultes.",
-      de: "Zwei Spaziergänge mit zusammen 21 Stationen: 2,8 km für das Kinderspiel und 2,7 km für das Spiel für Erwachsene.",
+      nl: "Twee wandelingen, 24 haltes: 2,8 km kinderspel (6–8 of 9–12, 3 PDF’s) en 3,4 km volwassenen (16+, 3 PDF’s) — 6 PDF’s in jouw taal.",
+      fr: "Deux balades, 24 étapes : 2,8 km enfants (6–8 ou 9–12 ans, 3 PDF) et 3,4 km adultes (16+, 3 PDF) — 6 PDF dans votre langue.",
+      de: "Zwei Spaziergänge, 24 Stationen: 2,8 km Kinder (6–8 oder 9–12, 3 PDFs) und 3,4 km Erwachsene (16+, 3 PDFs) — 6 PDFs in deiner Sprache.",
+      es: "Dos recorridos, 24 paradas: 2,8 km infantil (6–8 o 9–12 años, 3 PDF) y 3,4 km adultos (16+, 3 PDF) — 6 PDF en tu idioma.",
+      it: "Due percorsi, 24 tappe: 2,8 km bambini (6–8 o 9–12 anni, 3 PDF) e 3,4 km adulti (16+, 3 PDF) — 6 PDF nella tua lingua.",
     },
   },
   "barcelona-kids": {
