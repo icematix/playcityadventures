@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Price } from "@/components/price";
-import { shopLocale, type GuideLocale } from "../locales";
+import { type GuideLocale } from "../locales";
 import { paragraphs, parseInline } from "../text";
 
 /** What the text needs to know to turn a link or price mark into something on the page. */
@@ -15,7 +15,7 @@ export type TextContext = {
 /** The address behind a link mark, or null when it leads to a guide that is not online yet. */
 export function linkHref(to: string, ctx: TextContext): string | null {
   if (to.startsWith("guide:")) return ctx.guides.get(to.slice(6)) ?? null;
-  if (to.startsWith("/")) return `/${shopLocale(ctx.locale)}${to === "/" ? "" : to}`;
+  if (to.startsWith("/")) return `/${ctx.locale}${to === "/" ? "" : to}`;
   return to;
 }
 

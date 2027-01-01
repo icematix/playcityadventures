@@ -5,7 +5,7 @@ import { showBrugesTeaser } from "@/lib/teaser";
 import { distanceKm, lastVerified, readingMinutes } from "../document";
 import type { GuideGame } from "../games";
 import { fill, type GuideLabels } from "../labels";
-import { GUIDE_LOCALE_NAME, GUIDE_LOCALE_TAG, guideIndexPath, guidePath, shopLocale, type GuideLocale } from "../locales";
+import { GUIDE_LOCALE_NAME, GUIDE_LOCALE_TAG, guideIndexPath, guidePath, type GuideLocale } from "../locales";
 import type { Block, GuideDocument } from "../schema";
 import { cartGame, GameBlockView, type GameContext } from "./game-blocks";
 import { StickyGame } from "./buy";
@@ -31,8 +31,7 @@ const H2 = "font-serif text-[1.75rem] font-semibold leading-tight tracking-[-0.0
 export function GuideView({ locale, l, doc, games, text, city, updatedAt, siblings, more }: GuideViewProps) {
   const dates = new Intl.DateTimeFormat(GUIDE_LOCALE_TAG[locale], { dateStyle: "long", timeZone: "Europe/Brussels" });
   const hero = doc.images[doc.heroImageId ?? ""];
-  const shop = shopLocale(locale);
-  const cityHref = `/${shop}/destinations/${countrySlug(city.countryCode)}/${city.slug}`;
+  const cityHref = `/${locale}/destinations/${countrySlug(city.countryCode)}/${city.slug}`;
   const points: MapPoint[] = doc.places.map((place, i) => ({ id: place.id, name: place.name, lat: place.lat, lng: place.lng, note: place.note, number: i + 1 }));
   const numbers = new Map(points.map((point) => [point.id, point.number]));
   const gameCtx: GameContext = { locale, l, games, text, teaser: showBrugesTeaser(locale, city.slug) };
@@ -319,7 +318,7 @@ export function GuideView({ locale, l, doc, games, text, city, updatedAt, siblin
           </footer>
         </div>
       </div>
-      {main ? <StickyGame game={cartGame(main)} gameHref={`/${shop}/adventures/${main.slug}`} cartHref={`/${shop}/cart`} labels={{ view: l.viewGame, cart: l.inCart }} /> : null}
+      {main ? <StickyGame game={cartGame(main)} gameHref={`/${locale}/adventures/${main.slug}`} cartHref={`/${locale}/cart`} labels={{ view: l.viewGame, cart: l.inCart }} /> : null}
     </article>
   );
 }

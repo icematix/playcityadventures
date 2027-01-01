@@ -16,15 +16,13 @@ import { placesInText, wordCount } from "./document";
 import { seoEngineEnabled } from "./flag";
 import { guideGames, type GuideGame } from "./games";
 import { GUIDE_LABELS, TYPE_LABELS } from "./labels";
-import { GUIDE_LOCALE_TAG, GUIDE_SECTION, guideIndexPath, guidePath, guidePreviewPath, isGuideLocale, shopLocale, type GuideLocale } from "./locales";
+import { GUIDE_LOCALE_TAG, GUIDE_SECTION, guideIndexPath, guidePath, guidePreviewPath, isGuideLocale, type GuideLocale } from "./locales";
 import { isPageType, type PageType } from "./page-types";
 import type { GuideDocument } from "./schema";
 import { getLiveGuide, getTranslation, guideRedirect, listLiveGuides, readDocument, type LiveGuide } from "./store";
 import { plainText } from "./text";
 
 type Address = { locale: string; section: string; slug: string };
-
-const LOCALE_TAG_OG: Record<GuideLocale, string> = { nl: OG_LOCALE.nl, en: OG_LOCALE.en, fr: OG_LOCALE.fr, de: OG_LOCALE.de, es: "es_ES", it: "it_IT" };
 
 /** hreflang of the published languages only. x-default is English, or else the first language there is. */
 export function guideLanguages(siblings: { locale: GuideLocale; slug: string }[]): Record<string, string> {
@@ -49,7 +47,7 @@ export async function guideMetadata({ locale, section, slug }: Address): Promise
     title: doc.metaTitle,
     description: doc.metaDescription,
     absoluteTitle: true,
-    image: share || largest ? absoluteUrl(imageUrl(share ?? largest!)) : ogImage(shopLocale(locale), guide.citySlug),
+    image: share || largest ? absoluteUrl(imageUrl(share ?? largest!)) : ogImage(locale, guide.citySlug),
     imageAlt: hero?.alt ?? doc.h1,
     type: "article",
     languages: guideLanguages(guide.siblings),
@@ -62,15 +60,15 @@ export async function guideMetadata({ locale, section, slug }: Address): Promise
       ...base.openGraph,
       title: doc.ogTitle ?? doc.metaTitle,
       description: doc.ogDescription ?? doc.metaDescription,
-      locale: LOCALE_TAG_OG[locale],
-      alternateLocale: guide.siblings.filter((row) => row.locale !== locale).map((row) => LOCALE_TAG_OG[row.locale]),
+      locale: OG_LOCALE[locale],
+      alternateLocale: guide.siblings.filter((row) => row.locale !== locale).map((row) => OG_LOCALE[row.locale]),
     },
     twitter: { ...base.twitter, title: doc.ogTitle ?? doc.metaTitle, description: doc.ogDescription ?? doc.metaDescription },
   };
 }
 
 async function cityOf(citySlug: string, locale: GuideLocale) {
-  const city = await getDestination(citySlug, shopLocale(locale));
+  const city = await getDestination(citySlug, locale);
   return { slug: citySlug, name: city?.name ?? citySlug, countryCode: city?.countryCode ?? "" };
 }
 
@@ -79,7 +77,6 @@ function structuredData(guide: LiveGuide, games: GuideGame[], city: { name: stri
   const l = GUIDE_LABELS[locale];
   const url = absoluteUrl(guidePath(locale, guide.slug));
   const hero = doc.images[doc.heroImageId ?? ""];
-  const shop = shopLocale(locale);
   const out: object[] = [
     {
       "@context": "https://schema.org",
@@ -102,10 +99,10 @@ function structuredData(guide: LiveGuide, games: GuideGame[], city: { name: stri
         name: game.name,
         sku: game.sku,
         description: game.summary,
-        image: ogImage(shop, game.citySlug),
-        url: absoluteUrl(`/${shop}/adventures/${game.slug}`),
+        image: ogImage(locale, game.citySlug),
+        url: absoluteUrl(`/${locale}/adventures/${game.slug}`),
         brand: { "@type": "Brand", name: "City Adventures" },
-        offers: { "@type": "Offer", price: (game.priceCents / 100).toFixed(2), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: absoluteUrl(`/${shop}/adventures/${game.slug}`) },
+        offers: { "@type": "Offer", price: (game.priceCents / 100).toFixed(2), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: absoluteUrl(`/${locale}/adventures/${game.slug}`) },
       })),
     },
     breadcrumbJsonLd([
@@ -140,7 +137,7 @@ const visibleText = (text: string, games: GuideGame[]) =>
 
 export async function GuideRoute({ locale, section, slug }: Address) {
   if (!seoEngineEnabled() || !isGuideLocale(locale)) notFound();
-  setRequestLocale(shopLocale(locale));
+  setRequestLocale(locale);
   const guide = await getLiveGuide(locale, slug);
   if (guide && GUIDE_SECTION[locale] !== section) permanentRedirect(guidePath(locale, slug));
   if (!guide) {
@@ -148,7 +145,7 @@ export async function GuideRoute({ locale, section, slug }: Address) {
     if (target && "guide" in target) permanentRedirect(guidePath(target.guide.locale, target.guide.slug));
     if (target) {
       const city = await cityOf(target.citySlug, locale);
-      if (city.countryCode) redirect(`/${shopLocale(locale)}/destinations/${countrySlug(city.countryCode)}/${city.slug}`);
+      if (city.countryCode) redirect(`/${locale}/destinations/${countrySlug(city.countryCode)}/${city.slug}`);
     }
     notFound();
   }
@@ -194,18 +191,18 @@ export async function guideIndexMetadata({ locale, section }: Omit<Address, "slu
     path: `/${section}`,
     title: l.guides,
     description: l.guidesLead,
-    image: ogImage(shopLocale(locale)),
+    image: ogImage(locale),
     languages: {
       ...Object.fromEntries(locales.map((code) => [code, absoluteUrl(guideIndexPath(code))])),
       ...(fallback ? { "x-default": absoluteUrl(guideIndexPath(fallback)) } : {}),
     },
   });
-  return { ...base, openGraph: { ...base.openGraph, locale: LOCALE_TAG_OG[locale] } };
+  return { ...base, openGraph: { ...base.openGraph, locale: OG_LOCALE[locale] } };
 }
 
 export async function GuideIndexRoute({ locale, section }: Omit<Address, "slug">) {
   if (!seoEngineEnabled() || !isGuideLocale(locale)) notFound();
-  setRequestLocale(shopLocale(locale));
+  setRequestLocale(locale);
   const guides = await listLiveGuides(locale);
   if (guides.length === 0) notFound();
   if (GUIDE_SECTION[locale] !== section) permanentRedirect(guideIndexPath(locale));
@@ -275,7 +272,7 @@ export async function CityGuides({ locale, citySlug, cityName }: { locale: strin
 /** The working copy of one guide, for a logged-in admin only. The caller checks the login. */
 export async function GuidePreview({ locale, id }: { locale: string; id: string }) {
   if (!isGuideLocale(locale)) notFound();
-  setRequestLocale(shopLocale(locale));
+  setRequestLocale(locale);
   const row = await getTranslation(id);
   const doc: GuideDocument | null = readDocument(row?.draft);
   if (!row || !doc || row.locale !== locale) notFound();

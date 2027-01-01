@@ -1,6 +1,6 @@
 import { productName } from "@/content/product-names";
 import { prisma } from "./db";
-import { isLocale, type Locale } from "./locales";
+import { fileMatchesAgeGroup, isAgeGroup, isGameLocale, productRequiresAgeGroup, type AgeGroup, type GameLocale } from "./locales";
 import { partnerSalesThisMonth } from "./commission";
 import { commissionCentsForSale, reversalAmount } from "./finance";
 import { attributedPartnerId, shouldCreateCommission } from "./tracking";
@@ -21,6 +21,7 @@ const MAX_GRANTS = 5;
 export type CartLineInput = {
   slug: string;
   fileLocale: string;
+  ageGroup?: string;
   qty: number;
 };
 
@@ -29,7 +30,8 @@ export type PricedLine = {
   slug: string;
   sku: string;
   kind: string;
-  fileLocale: Locale;
+  fileLocale: GameLocale;
+  ageGroup?: AgeGroup;
   name: string;
   quantity: number;
   unit: PricedAmount;
@@ -56,7 +58,7 @@ export async function priceLines(input: {
 
   const priced: PricedLine[] = [];
   for (const line of input.lines) {
-    if (!isLocale(line.fileLocale)) throw new OrderError("bad_locale", 400);
+    if (!isGameLocale(line.fileLocale)) throw new OrderError("bad_locale", 400);
     if (!Number.isInteger(line.qty) || line.qty < 1 || line.qty > 3) {
       throw new OrderError("bad_quantity", 400);
     }
@@ -69,6 +71,17 @@ export async function priceLines(input: {
       },
     });
     if (!product || product.files.length === 0) throw new OrderError("unknown_product", 400);
+    let selectedAgeGroup: AgeGroup | undefined;
+    if (productRequiresAgeGroup(product.slug)) {
+      if (!isAgeGroup(line.ageGroup)) throw new OrderError("bad_age_group", 400);
+      if (!product.files.some((file) => fileMatchesAgeGroup(file.role, line.ageGroup))) {
+        throw new OrderError("unknown_product", 400);
+      }
+      selectedAgeGroup = line.ageGroup;
+    } else if (line.ageGroup !== undefined) {
+      if (!isAgeGroup(line.ageGroup)) throw new OrderError("bad_age_group", 400);
+      selectedAgeGroup = line.ageGroup;
+    }
     const translation =
       product.translations.find((item) => item.locale === input.shopLocale) ??
       product.translations.find((item) => item.locale === "en") ??
@@ -92,6 +105,7 @@ export async function priceLines(input: {
       sku: product.sku,
       kind: product.kind,
       fileLocale: line.fileLocale,
+      ageGroup: selectedAgeGroup,
       // A game is named as on the cover of the files bought; a bundle in the shop language.
       name: productName(
         product.slug,
@@ -131,16 +145,22 @@ export async function quoteLines(input: {
   if (input.lines.length > 12) throw new OrderError("too_many_lines", 400);
   const products = await prisma.product.findMany({
     where: { slug: { in: [...new Set(input.lines.map((line) => line.slug))] }, published: true },
-    select: { slug: true, priceGrossBeCents: true, files: { select: { locale: true } } },
+    select: { slug: true, priceGrossBeCents: true, files: { select: { locale: true, role: true } } },
   });
   const bySlug = new Map(products.map((product) => [product.slug, product]));
   const amounts: PricedAmount[] = [];
   for (const line of input.lines) {
-    if (!isLocale(line.fileLocale)) throw new OrderError("bad_locale", 400);
+    if (!isGameLocale(line.fileLocale)) throw new OrderError("bad_locale", 400);
     if (!Number.isInteger(line.qty) || line.qty < 1 || line.qty > 3) throw new OrderError("bad_quantity", 400);
     const product = bySlug.get(line.slug);
     if (!product || !product.files.some((file) => file.locale === line.fileLocale)) {
       throw new OrderError("unknown_product", 400);
+    }
+    if (productRequiresAgeGroup(product.slug)) {
+      if (!isAgeGroup(line.ageGroup)) throw new OrderError("bad_age_group", 400);
+      if (!product.files.some((file) => file.locale === line.fileLocale && fileMatchesAgeGroup(file.role, line.ageGroup))) {
+        throw new OrderError("unknown_product", 400);
+      }
     }
     const unit = priceFromBelgianGross(product.priceGrossBeCents, input.countryCode, input.vatNumber);
     amounts.push({ ...unit, netCents: unit.netCents * line.qty, vatCents: unit.vatCents * line.qty, grossCents: unit.grossCents * line.qty });
@@ -221,6 +241,8 @@ export async function createPendingOrder(input: {
         create: priced.lines.map((line) => ({
           productId: line.productId,
           locale: line.fileLocale,
+
+          ageGroup: line.ageGroup ?? null,
           name: line.name,
           quantity: line.quantity,
           netCents: line.line.netCents,

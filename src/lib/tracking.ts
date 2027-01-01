@@ -95,7 +95,7 @@ export function sanitizeTrackingPath(path: string | null | undefined): string {
   }
   if (!value.startsWith("/")) value = `/${value}`;
   value = value.replace(/\/{2,}/g, "/");
-  value = value.replace(/^\/(nl|en|fr|de)(?=\/|$)/, "") || "/";
+  value = value.replace(/^\/(nl|en|fr|de|es|it)(?=\/|$)/, "") || "/";
   if (value !== "/" && !/^\/[A-Za-z0-9/_-]+$/.test(value)) return "/";
   return value === "/" ? "/" : value.replace(/\/$/, "") || "/";
 }

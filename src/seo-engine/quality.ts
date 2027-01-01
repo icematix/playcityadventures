@@ -1,6 +1,6 @@
 /** Automatic checks of one guide. Pure: everything it needs from the database comes in through QualityContext. */
 import { documentLinks, documentTexts, similarity, usedImageIds, wordCount } from "./document";
-import { GUIDE_LOCALES, shopLocale, type GuideLocale } from "./locales";
+import { GUIDE_LOCALES, type GuideLocale } from "./locales";
 import type { GuideDocument } from "./schema";
 import { linkAllowed, parseInline } from "./text";
 
@@ -174,14 +174,14 @@ export function checkGuide(doc: GuideDocument, ctx: QualityContext): Issue[] {
       else if (!productPaths.has(path) && !cityPaths.has(path) && !ctx.knownPaths.has(path)) add("error", "link-broken", where, { to });
     } else {
       const own = /^https:\/\/(?:www\.)?playcityadventures\.com(\/[a-z]{2})?(?:\/|$)/i.exec(to);
-      if (own) add("error", own[1] && own[1] !== `/${shopLocale(ctx.locale)}` ? "language-link" : "link-broken", where, { to });
+      if (own) add("error", own[1] && own[1] !== `/${ctx.locale}` ? "language-link" : "link-broken", where, { to });
       else if (!linkAllowed(to)) add("error", "link-broken", where, { to });
     }
   }
 
   /* Translations */
   const siblings = others.filter((row) => row.key === ctx.pageKey);
-  for (const locale of ["nl", "en", "fr", "de"] as const) {
+  for (const locale of GUIDE_LOCALES) {
     if (locale === ctx.locale) continue;
     const sibling = siblings.find((row) => row.locale === locale);
     if (!sibling) add("info", "translation-missing", undefined, { language: locale });

@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, Check, ChevronRight, Clock, Download, FileText, F
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AddToCart } from "@/components/add-to-cart";
+import { productRequiresAgeGroup } from "@/lib/locales";
 import { MobileBuyAction } from "@/components/mobile-buy-action";
 import { ageLabel, ProductCard } from "@/components/product-card";
 import { CoverStack } from "@/components/cover-stack";
@@ -89,9 +90,12 @@ export default async function AdventurePage({
   const hasRoute = Boolean(product.routeFrom && product.routeFrom !== "not stated" && product.routeTo && product.routeTo !== "not stated");
   const fileLocales = [...new Set(product.files.map((file) => file.locale))];
   const roles = new Set(product.files.map((file) => file.role));
+  const hasDualAgeKids = roles.has("kids-6-8-mobile") && roles.has("kids-9-12-mobile");
   const hasA4 = [...roles].some((role) => role.endsWith("-a4"));
+  const hasA4Colour = [...roles].some((role) => role.endsWith("-a4-colour"));
+  const hasA4InkSaver = [...roles].some((role) => role.endsWith("-a4-inksaver"));
   const hasLetter = [...roles].some((role) => role.endsWith("-letter"));
-  const hasPhone = roles.has("companions");
+  const hasPhone = roles.has("companions") || [...roles].some((role) => role.endsWith("-mobile"));
   const covers = productCovers(product.destinationSlug, kind, locale);
   const pageRoles = city.raw("pageRole") as Record<string, string>;
   const galleryLabels = city.raw("gallery") as { close: string; previous: string; next: string; enlarge: string; pageOf: string };
@@ -164,14 +168,25 @@ export default async function AdventurePage({
     hasCertificate ? t("howCertificate") : null,
   ].filter(Boolean) as string[];
 
-  const downloads = [
-    hasA4 ? { icon: Printer, title: t("fileA4"), text: t("fileA4Text") } : null,
-    hasLetter ? { icon: FileText, title: t("fileLetter"), text: t("fileLetterText") } : null,
-    hasPhone ? { icon: Smartphone, title: t("filePhone"), text: t("filePhoneText") } : null,
-    oneLanguage
-      ? { icon: Languages, title: t("fileLangOne"), text: t("faqLangOneA", { lang: langList }) }
-      : { icon: Languages, title: t("fileLangs"), text: `${langList}. ${t("fileLangsText")}` },
-  ].filter(Boolean) as { icon: typeof Printer; title: string; text: string }[];
+  const downloads = (hasDualAgeKids
+    ? [
+        { icon: Users, title: productRequiresAgeGroup(product.slug) ? t("fileSelectableAge") : t("fileDualAge"), text: productRequiresAgeGroup(product.slug) ? t("fileSelectableAgeText") : t("fileDualAgeText") },
+        { icon: Smartphone, title: t("fileMobilePdf"), text: t("fileMobilePdfText") },
+        hasA4Colour ? { icon: Printer, title: t("fileA4Colour"), text: t("fileA4ColourText") } : null,
+        hasA4InkSaver ? { icon: FileText, title: t("fileA4InkSaver"), text: t("fileA4InkSaverText") } : null,
+        oneLanguage
+          ? { icon: Languages, title: t("fileLangOne"), text: t("faqLangOneA", { lang: langList }) }
+          : { icon: Languages, title: t("fileLangs"), text: `${langList}. ${t("fileLangsText")}` },
+      ]
+    : [
+        hasA4 ? { icon: Printer, title: t("fileA4"), text: t("fileA4Text") } : null,
+        hasLetter ? { icon: FileText, title: t("fileLetter"), text: t("fileLetterText") } : null,
+        hasPhone ? { icon: Smartphone, title: t("filePhone"), text: t("filePhoneText") } : null,
+        oneLanguage
+          ? { icon: Languages, title: t("fileLangOne"), text: t("faqLangOneA", { lang: langList }) }
+          : { icon: Languages, title: t("fileLangs"), text: `${langList}. ${t("fileLangsText")}` },
+      ]
+  ).filter(Boolean) as { icon: typeof Printer; title: string; text: string }[];
 
   const practical = [
     duration ? [t("time"), duration] : null,
@@ -241,7 +256,7 @@ export default async function AdventurePage({
 
   const trust = [
     [Download, t("trust.1")],
-    [Printer, t("trust.2")],
+    [Printer, hasDualAgeKids && !hasLetter ? t("trust2Dual") : t("trust.2")],
     [Users, t("trust.3")],
   ] as const;
 
@@ -323,7 +338,7 @@ export default async function AdventurePage({
               <p className="text-xs text-ink/65">{home("inclBe")}</p>
             </div>
             <div className="mt-4">
-              <AddToCart slug={product.slug} name={product.name} priceGrossBeCents={product.priceGrossBeCents} defaultLocale={locale} fileLocales={fileLocales} />
+              <AddToCart slug={product.slug} name={product.name} priceGrossBeCents={product.priceGrossBeCents} defaultLocale={locale} fileLocales={fileLocales} ageSelectable={productRequiresAgeGroup(product.slug)} />
             </div>
             <ul className="mt-4 space-y-2 border-t border-line pt-4 text-sm text-ink/70">
               {trust.map(([Icon, label]) => (
@@ -575,7 +590,7 @@ export default async function AdventurePage({
                 <p className="text-xs text-ink/65">{home("inclBe")}</p>
               </div>
               <div className="mt-6">
-                <AddToCart slug={product.slug} name={product.name} priceGrossBeCents={product.priceGrossBeCents} defaultLocale={locale} fileLocales={fileLocales} />
+                <AddToCart slug={product.slug} name={product.name} priceGrossBeCents={product.priceGrossBeCents} defaultLocale={locale} fileLocales={fileLocales} ageSelectable={productRequiresAgeGroup(product.slug)} />
               </div>
               <ul className="mt-6 space-y-3 border-t border-line pt-5 text-sm text-ink/70">
                 {[...trust, [Gift, t("trust.gift")] as const, [Lock, t("trust.4")] as const].map(([Icon, label]) => (

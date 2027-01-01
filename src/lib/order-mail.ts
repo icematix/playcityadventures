@@ -1,12 +1,14 @@
 import de from "../../messages/de.json";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
+import es from "../../messages/es.json";
+import it from "../../messages/it.json";
 import nl from "../../messages/nl.json";
 import { localeTag } from "./locales";
 import { formatMoney } from "./money";
 
 type MailCopy = typeof nl.mail;
-const COPY: Record<string, MailCopy> = { nl: nl.mail, en: en.mail, fr: fr.mail, de: de.mail };
+const COPY: Record<string, MailCopy> = { nl: nl.mail, en: en.mail, fr: fr.mail, de: de.mail, es: es.mail, it: it.mail };
 
 export type OrderMailLine = { name: string; locale: string; quantity: number };
 

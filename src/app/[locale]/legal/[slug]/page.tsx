@@ -19,6 +19,8 @@ const UPDATED_LABEL: Record<string, string> = {
   en: "Last updated:",
   fr: "Dernière mise à jour :",
   de: "Zuletzt aktualisiert:",
+  es: "Última actualización:",
+  it: "Ultimo aggiornamento:",
 };
 
 export default async function LegalPage({

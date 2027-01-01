@@ -33,11 +33,11 @@ faqs:
 ## City Adventures Rom auf einen Blick
 
 - **Alter:** Kinder 6–12 Jahre (mit einer erwachsenen Begleitperson), Erwachsene 16+ und Familien-Bundle (beide Spiele)
-- **Dauer:** Kinderschatzsuche ca. 2 Stunden mit Pausen (6 Stationen, ca. 1,9 km); Rätseltour für Erwachsene 2,5–3,5 Stunden mit Pausen (9 Stationen, ca. 2,7 km)
+- **Dauer:** Kinderschatzsuche ca. 2–2,5 Stunden mit Pausen (12 Stationen, 2,8 km); Rätseltour für Erwachsene 2,5–3,5 Stunden mit Pausen (9 Stationen, ca. 2,7 km)
 - **Preis:** Kinder 9,95 € · Erwachsene 14,95 € · Familien-Bundle 19,95 €
-- **Startpunkt:** Das Kinderspiel startet auf der **Piazza Navona** (Ziel: **Trevi-Brunnen**); das Erwachsenenspiel führt durch das **historische Zentrum**
+- **Startpunkt:** Das Kinderspiel startet an der **Fontana delle Tartarughe** (Ziel: **Piazza Navona**); das Erwachsenenspiel führt durch das **historische Zentrum**
 - **Offline spielbar:** Ja — sofortiger Download als druckbares PDF (A4 & US Letter, in Farbe und druckerfreundlich) sowie Smartphone-PDF; keine App und kein Internet beim Spielen nötig
-- **Spielsprachen:** Deutsch, Englisch, Niederländisch und Französisch (DE / EN / NL / FR)
+- **Spielsprachen:** Kinderspiel in 6 Sprachen (DE / EN / NL / FR / ES / IT); Erwachsenenspiel in 4 Sprachen (DE / EN / NL / FR)
 
 Eine Städtereise nach **Rom mit Kindern** kann großartig werden — oder völlig erschöpfend. Den Unterschied macht fast immer die Tagesplanung. Rom ist groß, lebendig, sonnig und voller Eindrücke aus über zweitausend Jahren Geschichte. Wer Kolosseum, Vatikanische Museen und vier Kirchen in einen einzigen Tag packt, überfordert Kinder genauso wie Erwachsene.
 

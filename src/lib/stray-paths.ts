@@ -6,8 +6,8 @@
  */
 
 import { INDEXNOW_KEY_PATH } from "./indexnow";
+import { LOCALES } from "./locales";
 
-const LOCALES = ["nl", "en", "fr", "de"] as const;
 const DEFAULT_LOCALE = "nl";
 
 /** Files the app itself serves at the top level. */

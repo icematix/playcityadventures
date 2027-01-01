@@ -7,7 +7,7 @@ import { kindsOf, previewPages, previewSrcSet, productCovers } from "@/content/p
 import { TEASER_PATH, type TeaserLang } from "@/lib/teaser";
 import type { GuideGame } from "../games";
 import type { GuideLabels } from "../labels";
-import { shopLocale, type GuideLocale } from "../locales";
+import { type GuideLocale } from "../locales";
 import type { Block } from "../schema";
 import { AddGame } from "./buy";
 import { Inline, type TextContext } from "./inline";
@@ -15,11 +15,11 @@ import { Inline, type TextContext } from "./inline";
 type GameBlock = Extract<Block, { type: "game" }>;
 export type GameContext = { locale: GuideLocale; l: GuideLabels; games: GuideGame[]; text: TextContext; teaser: boolean };
 
-const gameHref = (game: GuideGame, locale: GuideLocale) => `/${shopLocale(locale)}/adventures/${game.slug}`;
-export const cartGame = (game: GuideGame) => ({ slug: game.slug, name: game.name, priceCents: game.priceCents, fileLocale: game.fileLocale });
+const gameHref = (game: GuideGame, locale: GuideLocale) => `/${locale}/adventures/${game.slug}`;
+export const cartGame = (game: GuideGame) => ({ slug: game.slug, name: game.name, priceCents: game.priceCents, fileLocale: game.fileLocale, chooseAge: game.chooseAge });
 
 function Covers({ game, locale, className = "" }: { game: GuideGame; locale: GuideLocale; className?: string }) {
-  const covers = productCovers(game.citySlug, game.kind, shopLocale(locale));
+  const covers = productCovers(game.citySlug, game.kind, locale);
   return (
     <div className={`flex justify-center ${className}`}>
       {covers.map((cover, i) => (
@@ -66,7 +66,7 @@ function FeaturedGame({ game, ctx, block }: { game: GuideGame; ctx: GameContext;
             <span className="text-sm text-paper/70">{l.perGroup}</span>
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <AddGame game={cartGame(game)} cartHref={`/${shopLocale(locale)}/cart`} addLabel={l.addToCart} cartLabel={l.inCart} />
+            {game.chooseAge ? null : <AddGame game={cartGame(game)} cartHref={`/${locale}/cart`} labels={{ add: l.addToCart, cart: l.inCart, view: l.viewGame }} gameHref={gameHref(game, locale)} />}
             <Link
               href={gameHref(game, locale)}
               prefetch={false}
@@ -81,7 +81,6 @@ function FeaturedGame({ game, ctx, block }: { game: GuideGame; ctx: GameContext;
             <Download className="h-4 w-4 shrink-0" aria-hidden />
             {l.deliveryText}
           </p>
-          {l.shopEnglish ? <p className="mt-2 text-sm text-paper/70">{l.shopEnglish}</p> : null}
         </div>
       </div>
     </aside>
@@ -122,17 +121,16 @@ function CompareGames({ ctx, block }: { ctx: GameContext; block: GameBlock }) {
                 <Price cents={game.priceCents} /> <span className="font-normal text-ink/65">{l.perGroup}</span>
               </p>
             </div>
-            <AddGame game={cartGame(game)} cartHref={`/${shopLocale(locale)}/cart`} addLabel={l.addToCart} cartLabel={l.inCart} className="col-span-2 sm:col-span-1" />
+            <AddGame game={cartGame(game)} cartHref={`/${locale}/cart`} labels={{ add: l.addToCart, cart: l.inCart, view: l.viewGame }} gameHref={gameHref(game, locale)} className="col-span-2 sm:col-span-1" />
           </li>
         ))}
       </ul>
-      {l.shopEnglish ? <p className="mt-3 text-sm text-ink/70">{l.shopEnglish}</p> : null}
     </aside>
   );
 }
 
 function Cover({ game, locale }: { game: GuideGame; locale: GuideLocale }) {
-  const covers = productCovers(game.citySlug, game.kind, shopLocale(locale));
+  const covers = productCovers(game.citySlug, game.kind, locale);
   return (
     <span className="relative block aspect-[5/7] w-full overflow-hidden rounded bg-sand">
       {covers.slice(0, 2).map((cover, i) => (
@@ -170,10 +168,9 @@ function Teaser({ ctx, block }: { ctx: GameContext; block: GameBlock }) {
 async function RealPages({ ctx, block }: { ctx: GameContext; block: GameBlock }) {
   const game = ctx.games[0];
   if (!game) return null;
-  const shop = shopLocale(ctx.locale);
-  const pages = previewPages(game.citySlug, kindsOf(game.kind)[0], shop).slice(0, 3);
+  const pages = previewPages(game.citySlug, kindsOf(game.kind)[0], ctx.locale).slice(0, 3);
   if (pages.length === 0) return null;
-  const t = await getTranslations({ locale: shop, namespace: "city" });
+  const t = await getTranslations({ locale: ctx.locale, namespace: "city" });
   const roles = t.raw("pageRole") as Record<string, string>;
   const gallery = t.raw("gallery") as { close: string; previous: string; next: string; enlarge: string; pageOf: string };
   return (

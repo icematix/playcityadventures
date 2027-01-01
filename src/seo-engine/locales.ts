@@ -1,4 +1,4 @@
-/** Languages and public addresses of the guides. Spanish and Italian exist for guides only: the shop has no pages in them. */
+/** Languages and public addresses of the guides: the same languages as the shop. */
 
 export const GUIDE_LOCALES = ["nl", "en", "fr", "de", "es", "it"] as const;
 export type GuideLocale = (typeof GUIDE_LOCALES)[number];
@@ -31,15 +31,8 @@ export const GUIDE_LOCALE_NAME: Record<GuideLocale, string> = {
   it: "Italiano",
 };
 
-/** Languages that have guides but no shop. Their links to games go to the English shop. */
-export const GUIDE_ONLY_LOCALES = ["es", "it"] as const;
-
 export function isGuideLocale(value: string): value is GuideLocale {
   return (GUIDE_LOCALES as readonly string[]).includes(value);
-}
-
-export function shopLocale(locale: GuideLocale): "nl" | "en" | "fr" | "de" {
-  return locale === "es" || locale === "it" ? "en" : locale;
 }
 
 export function guideIndexPath(locale: GuideLocale): string {
@@ -53,11 +46,4 @@ export function guidePath(locale: GuideLocale, slug: string): string {
 /** Path of the login-only preview of one translation. */
 export function guidePreviewPath(locale: GuideLocale, id: string): string {
   return `/${locale}/guide-preview/${id}`;
-}
-
-/** True for /es/guias/…, /it/guide/… and their previews: paths the shop's language handling must leave alone. */
-export function isGuideOnlyPath(pathname: string): boolean {
-  const [, locale, section] = pathname.split("/");
-  if (locale !== "es" && locale !== "it") return false;
-  return section === GUIDE_SECTION[locale] || section === "guide-preview";
 }

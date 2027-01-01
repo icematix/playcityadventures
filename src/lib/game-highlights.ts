@@ -17,5 +17,7 @@ function highlightsPath(slug: string, locale: Locale): string {
  */
 export async function getGameHighlights(slug: string, locale: string): Promise<GameHighlights | null> {
   if (!isLocale(locale) || !SLUG.test(slug)) return null;
-  return readStaticJson<GameHighlights>(highlightsPath(slug, locale));
+  const direct = await readStaticJson<GameHighlights>(highlightsPath(slug, locale));
+  if (direct) return direct;
+  return locale === "en" ? null : readStaticJson<GameHighlights>(highlightsPath(slug, "en"));
 }

@@ -4,7 +4,7 @@ import { listBlogPosts } from "@/lib/blog";
 import { LOCALES } from "@/lib/locales";
 import { countrySlug } from "@/lib/places";
 import { isTeaserLang, showBrugesTeaser, TEASER_PATH } from "@/lib/teaser";
-import { shopLocale, type GuideLocale } from "./locales";
+import { type GuideLocale } from "./locales";
 import type { QualityContext } from "./quality";
 
 const SHOP_PATHS = ["/", "/adventures", "/destinations", "/how-it-works", "/faq", "/about", "/partners", "/collections", "/indoor", "/blog", "/legal/terms", "/legal/privacy", "/legal/cookies", "/legal/partners"];
@@ -33,9 +33,8 @@ export async function qualityContext(
   base?: QualityBase,
 ): Promise<QualityContext> {
   const data = base ?? (await qualityBase());
-  const shop = shopLocale(row.locale);
-  const posts = listBlogPosts(shop);
-  const teaserPath = isTeaserLang(shop) ? [TEASER_PATH[shop]] : [];
+  const posts = listBlogPosts(row.locale);
+  const teaserPath = isTeaserLang(row.locale) ? [TEASER_PATH[row.locale]] : [];
   return {
     ...row,
     today: new Date().toISOString().slice(0, 10),

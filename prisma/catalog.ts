@@ -4,7 +4,7 @@
  */
 import type { Locale } from "../src/lib/locales";
 
-export type Localized = Record<Locale, string>;
+export type Localized = Record<"nl" | "en" | "fr" | "de", string>;
 
 type DestinationSeed = {
   slug: string;
@@ -40,10 +40,10 @@ type ProductSeed = {
   subtitle: Localized;
   summary: Localized;
   detail: Localized;
-  includes: Record<Locale, string[]>;
+  includes: Record<"nl" | "en" | "fr" | "de", string[]>;
 };
 
-const kidsIncludes: Record<Locale, string[]> = {
+const kidsIncludes: Record<"nl" | "en" | "fr" | "de", string[]> = {
   nl: [
     "Spelersboek",
     "Gids voor de volwassene, met oplossingen",
@@ -78,7 +78,7 @@ const kidsIncludes: Record<Locale, string[]> = {
   ],
 };
 
-const adultIncludes: Record<Locale, string[]> = {
+const adultIncludes: Record<"nl" | "en" | "fr" | "de", string[]> = {
   nl: [
     "Onderzoeksdossier met route, briefing en minikaarten",
     "Kaarten of notitiebladzijden om te vouwen",
@@ -113,7 +113,7 @@ const adultIncludes: Record<Locale, string[]> = {
   ],
 };
 
-const bundleIncludes: Record<Locale, string[]> = {
+const bundleIncludes: Record<"nl" | "en" | "fr" | "de", string[]> = {
   nl: [
     "Het kinderspel en het spel voor volwassenen",
     "Beide in A4 en US Letter",

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { fileMatchesAgeGroup } from "@/lib/locales";
 import { allow, clientIp } from "@/lib/rate-limit";
 import { sha256 } from "@/lib/secrets";
 import { contentTypeFor, openStoredStream } from "@/lib/storage";
@@ -27,7 +28,10 @@ export async function GET(
   const file = await prisma.productFile.findUnique({ where: { id: fileId } });
   if (!file) return NextResponse.json({ error: "not_found" }, { status: 404 });
   const entitled = grant.order.items.some(
-    (item) => item.productId === file.productId && item.locale === file.locale,
+    (item) =>
+      item.productId === file.productId &&
+      item.locale === file.locale &&
+      fileMatchesAgeGroup(file.role, item.ageGroup),
   );
   if (!entitled) return NextResponse.json({ error: "not_found" }, { status: 404 });
 

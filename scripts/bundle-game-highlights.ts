@@ -20,7 +20,7 @@ rmSync(outDir, { recursive: true, force: true });
 let files = 0;
 for (const [slug, byLocale] of Object.entries(GAME_HIGHLIGHTS)) {
   for (const locale of LOCALES) {
-    const entry = byLocale[locale];
+    const entry = byLocale[locale] ?? byLocale.en;
     if (!entry) {
       throw new Error(`game highlights: missing ${slug}/${locale}`);
     }

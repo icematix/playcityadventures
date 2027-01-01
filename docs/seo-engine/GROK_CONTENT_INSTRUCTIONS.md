@@ -132,15 +132,20 @@ Name products by slug or by SKU. Put the game that fits the page best first.
 |---|---|---|
 | `amsterdam` | `/destinations/netherlands/amsterdam` | `amsterdam-kids`, `amsterdam-adult`, `amsterdam-bundle` |
 | `barcelona` | `/destinations/spain/barcelona` | `barcelona-kids`, `barcelona-adult`, `barcelona-bundle` |
+| `berlin` | `/destinations/de/berlin` | `berlin-kids`, `berlin-adult`, `berlin-bundle` |
 | `bruges` | `/destinations/belgium/bruges` | `bruges-kids`, `bruges-adult`, `bruges-bundle` |
 | `edinburgh` | `/destinations/united-kingdom/edinburgh` | `edinburgh-kids`, `edinburgh-adult`, `edinburgh-bundle` |
+| `florence` | `/destinations/italy/florence` | `florence-kids`, `florence-adult`, `florence-bundle` |
+| `lisbon` | `/destinations/pt/lisbon` | `lisbon-kids`, `lisbon-adult`, `lisbon-bundle` |
 | `london` | `/destinations/united-kingdom/london` | `london-kids`, `london-adult`, `london-bundle` |
 | `new-york` | `/destinations/united-states/new-york` | `new-york-kids`, `new-york-adult`, `new-york-bundle` |
 | `paris` | `/destinations/france/paris` | `paris-kids`, `paris-adult`, `paris-bundle` |
+| `porto` | `/destinations/pt/porto` | `porto-kids`, `porto-adult`, `porto-bundle` |
+| `prague` | `/destinations/cz/prague` | `prague-kids`, `prague-adult`, `prague-bundle` |
 | `rome` | `/destinations/italy/rome` | `rome-kids`, `rome-adult`, `rome-bundle` |
 | `venice` | `/destinations/italy/venice` | `venice-kids`, `venice-adult`, `venice-bundle` |
 
-The kids games are for ages 6 to 12 with an adult, the adult games for 16 and up, the bundle holds both. Take every other fact about a game from its page in the shop. The free trial (`teaser`) exists only for Bruges, in Dutch, English and German. A new city must first exist in the shop.
+The kids games are for ages 6 to 12 with an adult, the adult games for 16 and up, the bundle holds both. For some kids games the buyer picks an age level (6–8 or 9–12) on the game page; the shop shows the right button by itself. Take every other fact about a game from its page in the shop. The free trial (`teaser`) exists only for Bruges, in Dutch, English and German. A new city must first exist in the shop.
 
 ## 9. Before you deliver
 
@@ -158,3 +163,5 @@ With the repository at hand you can test a package without the shop: `npm run se
 ## 10. Prompt to start a city
 
 > Make a guide package for **[city]** according to GROK_CONTENT_INSTRUCTIONS.md and SEO_ENGINE_SCHEMA_V1.json, with BRUGES_EXAMPLE_IMPORT.json as the example. Guides: **[types]**. Languages: **[languages]**. First give me the sources you will use and the angle of each guide. After my approval, deliver one ZIP with `package.json` and `images/`, and list every fact you could not confirm.
+
+For the monthly upkeep of guides that are online, use `GROK_MAINTENANCE_PROMPT.md`.
